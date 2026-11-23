@@ -162,6 +162,27 @@ Details of A, with phases P0–P6, are in `Research\Tech-Approach-Multi-Account-
 - Add the agreed items to the follow-ups (N9) and to the status report on the tracked timeline, in client-facing wording.
 - Complete single-account validation, then plan the multi-account isolation soak test (Test Plan Cycle B3).
 
+---
+
+## 12. Progress log
+
+### TOTP pass-through research (follow-up item N13)
+**Status:** In Progress, blocked on account access. Included in the next status report.
+
+**Why it matters:** headless gateway login for each customer depends on the account's TOTP secret (§2.2, 27–28 Sep research). The research needs the **private key (TOTP secret) from the IBKR account security settings**. Handle it as a secret: do not record it in documents, chats or tickets.
+
+**Issue:** login to the IBKR test account (`sl*****26`) is blocked. IBKR sends a verification code by email to the registered address (`dw************ns@gmail.com`) and the code is not received, so the security settings cannot be opened.
+
+| Date | Progress |
+|---|---|
+| 21-Nov-2026 | Anand and Chandu worked on the issue. Not resolved. |
+| By 23-Nov-2026 | Anand called IBKR support. Support advised that Chandu call support himself to resolve it. |
+| 23-Nov-2026 | Anand sent Chandu an email and a WhatsApp message with the request. |
+
+**Next step:** Chandu calls IBKR support to restore access (confirm the registered email, or have it changed). Then the TOTP secret is read from the security settings and the pass-through research continues. Owner for research: Dinesh. Owner for account access: Anand / Chandu.
+
+**Impact:** research on multi-user headless login (MT-F2, MT-F4, MT-N4) cannot continue until access is restored. Phase 1 single-account delivery is not affected.
+
 
 ---
 Reviewed: Anand
