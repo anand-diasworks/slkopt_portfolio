@@ -1,0 +1,44 @@
+Chandu
+The following are the different possibilities discussed today. This should include below outlined items. 
+Track 1. Maintenance Project
+- Hand offs & Knowledge Transition (Tech stack & Business Domain, Code base git repo)
+- SOPs, SLAs and Access Transition
+- Production maintenance (bug fixes, Enhancement requests)
+
+Track 2. Feature based development
+- Feature requests will be planned during offtime from Production Maintenance
+- This will run into sprint planning & execution
+
+Analyze this requirement and create a combined scope document clearly articulating individual tracks. The scope document should enable ease of estimation and arrival at cost estimates.
+
+
+===========================
+
+Core Engine Library - C# for Console application (No Logging)
+Old website - - Aspx  
+New Website Front-end- React, Backend Azure webservices APIs
+Data storage = SQL Server (Stored procs, Webhooks, Table relations etc)
+
+
+Work
+Bugfixing & enhancements to production system
+Porting of Old website to New website and correction of errors/issues 
+
+======================================
+This is the scope of work given by Sleek Options. Read the scope and analyze the following based on below context:
+1. Track 1: regular maintenance work, Production/Maintenance tickets, Low volume
+2. Track 2: planned & sized volume work
+3. Plan: Track 2 work fills Track 1 idle time
+4. Create a plan listing
+- Work breakdown
+- Timeline by tracks
+- Resource and skill requirements
+
+
+
+
+
+
+
+
+

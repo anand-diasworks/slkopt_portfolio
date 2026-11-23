@@ -1,0 +1,33 @@
+To:      Vinod Achanta (Dias.Works); Shekar Gupta Vinnakota Chandra (shekar@sleekoptions.com)
+Cc:      Bhargav Kandula; Prasanna (Dias.Works)
+From:    Prasanna (Dias.Works)
+Subject: For Signature — NDA & Limited Code Access Agreement (DotWeb Ideas LLP & SleekOptions Investment LLC)
+
+Hi Vinod, Hi Chandu,
+
+Please find attached the finalised Non-Disclosure and Limited Code Access Agreement between DotWeb Ideas LLP (Dias.Works) and SleekOptions Investment LLC, covering the three active project streams:
+
+1. SleekOptions – Signals Integrations
+2. Scoring Model Integration
+3. Production Support & Operations Maintenance
+
+The agreement has been reviewed and is ready for signature. It enables Dias.Works to access, review, and integrate the Sleek Options utility code and related materials for these projects, with appropriate confidentiality, security, and IP protections for both parties.
+
+Request: We would appreciate signatures at the earliest. Having the NDA executed unblocks secure code and notebook sharing between the teams and gives us the flexibility to proceed with development, integration, and the Scoring Model knowledge transfer without delay. The Scoring Model KT sessions in particular are gated on this, so an early turnaround directly helps the project execution.
+
+Signing details:
+- For Dias.Works: Vinod Achanta, CEO & Founder, DotWeb Ideas LLP
+- For Sleek Options: Shekar Gupta Vinnakota Chandra, SleekOptions Investment LLC (title to be filled in at signing)
+- Please date the signature as of execution.
+
+If you would prefer a quick call to walk through any clause before signing, we are happy to set that up. Otherwise, kindly return the signed copy at your earliest convenience.
+
+Thank you both.
+
+Best regards,
+Prasanna
+Dias.Works
+www.dias.works
+
+Attachment:
+- Non-Disclosure-Agreement-DiasWorks-SleekOptions.docx

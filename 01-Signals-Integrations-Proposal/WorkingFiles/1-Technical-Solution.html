@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Technical Solution — Signals Pipeline | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 160px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        .arch-flow { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 16px 0; }
+        .arch-node { background: #1a237e; color: #fff; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.82em; text-align: center; }
+        .arch-node.ext { background: #ff6f00; }
+        .arch-node.exists { background: #616161; }
+        .arch-node.new { background: #22c186; }
+        .arch-arrow { font-size: 1.3em; color: #616161; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 0.78em; font-weight: 600; }
+        .badge-exists { background: #e0e0e0; color: #424242; }
+        .badge-new { background: #e8f5e9; color: #1b5e20; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Technical Solution — Signals Pipeline</span>
+</div>
+<div class="header">
+    <h1>Technical Solution</h1>
+    <p>Data Sync Layer & IBKR Integration — Phase 1</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Platform</td><td>Azure API</td></tr>
+        <tr><td>Type</td><td>Fixed Bid — Project Delivery</td></tr>
+    </table>
+</div>
+
+<h2>1. Scope Boundary</h2>
+<table>
+    <tr><th>Component</th><th>Status</th><th>In Scope?</th></tr>
+    <tr><td>Upstream Provider (Polygon/Webhook)</td><td><span class="badge badge-exists">EXISTS</span></td><td class="num">No</td></tr>
+    <tr><td>Signal Ingestion (Webhook Receiver)</td><td><span class="badge badge-exists">EXISTS</span></td><td class="num">No</td></tr>
+    <tr><td>Stock Alerts Platform (Processing & Recommendations)</td><td><span class="badge badge-exists">IN PRODUCTION</span></td><td class="num">No</td></tr>
+    <tr><td>User Authentication (oAuth)</td><td><span class="badge badge-exists">EXISTS</span></td><td class="num">No</td></tr>
+    <tr><td><strong>Data Sync Layer (DataMapper)</strong></td><td><span class="badge badge-new">TO BUILD</span></td><td class="num"><strong>Yes</strong></td></tr>
+    <tr><td><strong>IBKR API Connectivity & Triggers</strong></td><td><span class="badge badge-new">TO BUILD</span></td><td class="num"><strong>Yes</strong></td></tr>
+    <tr><td><strong>IBKR Response Handling & Storage</strong></td><td><span class="badge badge-new">TO BUILD</span></td><td class="num"><strong>Yes</strong></td></tr>
+    <tr><td><strong>Audit & Logging (Azure)</strong></td><td><span class="badge badge-new">TO BUILD</span></td><td class="num"><strong>Yes</strong></td></tr>
+</table>
+
+<h2>2. Solution Architecture</h2>
+<div class="arch-flow">
+    <span class="arch-node exists">Sleek Options API<br><small>(Existing)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node new">Data Mapper<br><small>(NEW)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node new">IBKR API Client<br><small>(NEW)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node ext">IBKR<br><small>(Public API)</small></span>
+</div>
+<div class="arch-flow">
+    <span class="arch-node ext">IBKR Response</span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node new">Response Handler<br><small>(NEW)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node exists">Sleek Options DB<br><small>(Existing)</small></span>
+</div>
+
+<h2>3. Transaction Design</h2>
+<h3>Transaction 1: Receive Upstream Payload</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Source</td><td>Sleek Options API (existing endpoint)</td></tr>
+    <tr><td>Payload</td><td>Pre-processed data with recommendations (not raw signals)</td></tr>
+    <tr><td>Authentication</td><td>oAuth — user ID authenticated (existing)</td></tr>
+    <tr><td>Our work</td><td>Accept payload at integration point; pass to DataMapper</td></tr>
+</table>
+
+<h3>Transaction 2: Prepare & Trigger IBKR API</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>DataMapper</td><td>Transform Sleek Options model → IBKR model using metadata configuration</td></tr>
+    <tr><td>Validation</td><td>Validate mapped payload before push (rules defined during discovery)</td></tr>
+    <tr><td>API Call</td><td>Trigger IBKR public API (1 or more endpoints)</td></tr>
+    <tr><td>Auth</td><td>Per IBKR API documentation</td></tr>
+    <tr><td>Error handling</td><td>Timeout, connection failures, rate limit awareness</td></tr>
+</table>
+
+<h3>Transaction 3: IBKR Response Handling</h3>
+<table>
+    <tr><th>Scenario</th><th>Description</th><th>Processing</th></tr>
+    <tr><td><strong>1</strong></td><td>All trades success</td><td>Store executed trades + P&L data per symbol</td></tr>
+    <tr><td><strong>2</strong></td><td>Request success, all trades failed</td><td>Store failure details; log errors</td></tr>
+    <tr><td><strong>3</strong></td><td>Request success, partial success</td><td>Store successes; flag failures separately</td></tr>
+    <tr><td><strong>4</strong></td><td>Partial failed processing</td><td>To be elaborated during discovery</td></tr>
+</table>
+<div class="callout">
+    <strong>Scope boundary:</strong> Dias.Works triggers the data feed to IBKR and stores the response. What IBKR does with the data (including trade execution) is IBKR's domain.
+</div>
+
+<h2>4. Components</h2>
+<table>
+    <tr><th>#</th><th>Component</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>1</td><td>Data Mapper</td><td>.NET / C#</td><td>Payload transformation using metadata mapping</td></tr>
+    <tr><td>2</td><td>Mapper Validation</td><td>.NET / C#</td><td>Pre-push validation (rules from discovery)</td></tr>
+    <tr><td>3</td><td>IBKR API Client</td><td>.NET HTTP Client</td><td>Auth, call endpoints, handle errors</td></tr>
+    <tr><td>4</td><td>Response Handler</td><td>.NET / C#</td><td>Parse response; route to scenario processor</td></tr>
+    <tr><td>5</td><td>Response Storage</td><td>SQL Server</td><td>Persist trades, P&L, failures, status</td></tr>
+    <tr><td>6</td><td>Audit Logger</td><td>Azure App Insights</td><td>Log all transactions with timestamps</td></tr>
+</table>
+
+<h2>5. Database Additions</h2>
+<table>
+    <tr><th>Table</th><th>Purpose</th></tr>
+    <tr><td>IBKRSyncRequest</td><td>Track outgoing requests to IBKR</td></tr>
+    <tr><td>IBKRSyncResponse</td><td>Store full IBKR response payloads</td></tr>
+    <tr><td>TradeResults</td><td>Executed trade details per symbol</td></tr>
+    <tr><td>SymbolPnL</td><td>Profit/Loss data per symbol</td></tr>
+    <tr><td>MappingMetadata</td><td>DataMapper field configuration</td></tr>
+    <tr><td>AuditLog</td><td>Transaction audit trail</td></tr>
+</table>
+
+<h2>6. Technology Stack</h2>
+<table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Backend</td><td>.NET / C#</td></tr>
+    <tr><td>API Platform</td><td>Azure (existing)</td></tr>
+    <tr><td>Database</td><td>SQL Server (existing)</td></tr>
+    <tr><td>External API</td><td>IBKR Public REST API</td></tr>
+    <tr><td>Logging</td><td>Azure Application Insights</td></tr>
+    <tr><td>Secrets</td><td>Azure Key Vault</td></tr>
+</table>
+
+<h2>7. Security</h2>
+<table>
+    <tr><th>Concern</th><th>Mitigation</th></tr>
+    <tr><td>IBKR credentials</td><td>Azure Key Vault; never in source code</td></tr>
+    <tr><td>Data in transit</td><td>HTTPS/TLS for all external calls</td></tr>
+    <tr><td>Audit retention</td><td>Azure platform logging with policy</td></tr>
+</table>
+
+<h2>8. Pre-Conditions</h2>
+<ul>
+    <li>Codebase access and walkthrough before development begins</li>
+    <li>IBKR API documentation and sandbox access provided</li>
+    <li>Sample payload from Sleek Options API</li>
+    <li>Azure environment access</li>
+</ul>
+
+<h2>9. Phase 2 (Not in This Engagement)</h2>
+<table>
+    <tr><th>Item</th><th>Timing</th></tr>
+    <tr><td>Monitoring & dashboards (Grafana)</td><td>After Phase 1 stabilizes</td></tr>
+    <tr><td>Advanced retry / circuit breaker</td><td>After observing IBKR in production</td></tr>
+    <tr><td>Additional brokerage integrations</td><td>Future scope</td></tr>
+</table>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

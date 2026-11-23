@@ -1,0 +1,17 @@
+Question raised by client
+- Re: RY entry not executed on 10 Nov — "are you looking at NYSE / NASDAQ?" 
+
+Developer Analysis (may have used Kiro) 
+It's not an exchange-routing issue and not an IBKR data gap — RY (Royal Bank of Canada) options do exist and are multi-listed across NYSE and NASDAQ venues, as you noted.
+ 
+The cause is in our contract-resolution step. For each alert we look up the underlying at IBKR by ticker, then request the exact option contract (strike, right, expiry). For most symbols the first search result is the US-listed company. But "RY" is an ambiguous ticker — IBKR's search returns more than one instrument, and our code was taking the first result instead of specifically selecting the US-listed, optionable RBC listing. When the first result isn't the optionable US root, IBKR returns an empty option chain, so we correctly marked the alert "Not executed" rather than place a wrong contract.
+ 
+So the system behaved conservatively (it never substitutes a different strike or expiry), but the root cause was a resolution bug on our side for ambiguous tickers.
+ 
+Fix applied: the option lookup now selects the US-listed, optionable underlying (NYSE / NASDAQ / ARCA / AMEX / BATS, with an options chain) — the same rule we already use for stocks — instead of the first search hit. After the gateway redeploys, RY and other dual/cross-listed tickers will resolve correctly, and we'll re-run an RY alert to confirm the fill. We still never substitute expiry/strike: a genuinely unlisted strike/expiry will still be marked "Not executed" with the exact contract we attempted, preserving the audit trail.
+
+Anand - Hints/Questions
+RY = (Royal Bank of Canada) - Validate this. If correct, can RY be listed in NYSE/NASDAQ being a Canadian entity? Is the web info correct? or confirm with Client?
+What is RBC listing?
+From the Alert structure, can it be identified whether a symbol is US or Canadian or other?
+Fix applied - do not close until confirmed. This may be due to the developer's code context and fix.

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Signals Integration — Status Report | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 150px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  p { margin: 6px 0 10px; font-size: 0.92em; }
+  ul { margin: 4px 0 12px 20px; }
+  li { margin: 4px 0; font-size: 0.9em; }
+
+  .flow { text-align: center; margin: 14px 0; font-size: 0.88em; }
+  .flow .node { display: inline-block; padding: 8px 14px; border-radius: 6px; font-weight: 700; margin: 2px; }
+  .flow .n1 { background: #dbe3f7; color: #1a237e; }
+  .flow .n2 { background: #d6f3e6; color: #12805c; }
+  .flow .n3 { background: #ffe4b3; color: #a35400; }
+  .flow .arrow { color: #1a237e; font-weight: 700; margin: 0 3px; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+  .stat { flex: 1; min-width: 120px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; text-align: center; background: #fcfcfd; }
+  .stat .n { font-size: 1.6em; font-weight: 700; }
+  .stat .l { font-size: 0.74em; color: #616161; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  .stat .n.blue { color: #1a237e; } .stat .n.green { color: #12805c; } .stat .n.red { color: #c62828; } .stat .n.amber { color: #c65200; } .stat .n.purple { color: #5e35b1; }
+
+  .callout { border-left: 4px solid #22c186; background: #f0fbf6; padding: 10px 14px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.9em; }
+  .callout.info { border-left-color: #1a237e; background: #f4f6fc; }
+  .callout.warn { border-left-color: #ff6f00; background: #fff8f0; }
+  .callout b { display: block; margin-bottom: 2px; color: #12805c; }
+  .callout.info b { color: #1a237e; }
+  .callout.warn b { color: #c65200; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.87em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.76em; font-weight: 700; white-space: nowrap; }
+  .p-done    { background: #e7f7ef; color: #12805c; }
+  .p-prog    { background: #fff3e0; color: #c65200; }
+  .p-pending { background: #e8eef9; color: #1a237e; }
+  .p-block   { background: #fde8e8; color: #c62828; }
+  .p-next    { background: #ede7f6; color: #5e35b1; }
+
+  .step-list { counter-reset: step; list-style: none; margin: 8px 0 14px; padding: 0; }
+  .step-list li { counter-increment: step; position: relative; padding: 6px 0 6px 34px; font-size: 0.9em; border-bottom: 1px solid #f0f0f0; }
+  .step-list li::before { content: counter(step); position: absolute; left: 0; top: 5px; width: 22px; height: 22px; background: #1a237e; color: #fff; border-radius: 50%; text-align: center; font-size: 0.78em; font-weight: 700; line-height: 22px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 14px; font-size: 0.8em; align-items: center; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, th, .callout, .pill, .flow .node, .stat, .step-list li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Signals Integration — Status Report</span>
+</div>
+
+<div class="header">
+  <h1>Signals Integration (Phase 1) — Status Report</h1>
+  <p>Production Go-Live · 3-Day Live-Alert Window · Customer &amp; Team Action Items</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>Report date</td><td>05 November 2026</td></tr>
+    <tr><td>Covers</td><td>Production deployment (03-Nov) and the 03–05 Nov live-alert window; action items for Sleek Options and Dias.Works</td></tr>
+  </table>
+</div>
+
+<!-- 1 OVERVIEW -->
+<h2>1. Executive Summary</h2>
+<p>The integration <strong>went live on Production on 03 November 2026</strong> and ran continuously across three trading days (03, 04, 05 Nov) on the IBKR paper account. <strong>159 paper orders were placed and all counts reconcile</strong> against the webhook log and orders table. Entries, staged exits (exit 1 / 2 / 3), and multi-day round trips all worked correctly, and <strong>all three prior defects (RCA-001 to RCA-003) are now confirmed closed</strong> through this live window. One watch item remains — a Nov-5 fill-status question that points to the IBKR paper simulation rather than the integration. Focus now moves to setting up a <strong>real customer paper account</strong> and the parallel <strong>Scoring Model &amp; Production Operations</strong> tracks.</p>
+
+<div class="flow">
+  <span class="node n1">Sleek Options Alert</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n2">Integration Layer (Prod; IBKR Gateway, Docker)</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n3">IBKR Order (Paper)</span>
+</div>
+<p style="text-align:center;color:#616161;font-size:0.85em;">Production deployment: IL code on Azure Prod pointing to the named URL; IBKR Gateway runs on the Dev instance. Straddles and multi-account/multi-gateway support remain deferred to a later phase.</p>
+
+<!-- 2 PROGRESS -->
+<h2>2. Progress Since Last Report (23 Oct)</h2>
+<div class="callout">
+  <b>Completed</b>
+  <ul style="margin:4px 0 0 18px;">
+    <li><strong>Production deployment done (03-Nov-2026)</strong> — IL code deployed to Azure Production, pointing to Prod as the named URL; IBKR Gateway on the Dev instance.</li>
+    <li><strong>Alert delivery restored</strong> — the earlier blocker (C: drive full; Dev-vs-Prod reader contention) is resolved by moving testing to Production.</li>
+    <li><strong>03–05 Nov live-alert window completed</strong> — 159 orders placed, all counts reconcile.</li>
+    <li><strong>All three defects confirmed closed</strong> — RCA-001 (exact-expiry match), RCA-002 (alert delivery), RCA-003 (exit-to-entry match).</li>
+    <li><strong>Multi-day round trips verified</strong> — entries and staged exits across session boundaries matched correctly.</li>
+  </ul>
+</div>
+<div class="stats">
+  <div class="stat"><div class="n green">159</div><div class="l">Orders placed</div></div>
+  <div class="stat"><div class="n red">3</div><div class="l">Failed (non-code)</div></div>
+  <div class="stat"><div class="n amber">4</div><div class="l">Not executed</div></div>
+  <div class="stat"><div class="n purple">220</div><div class="l">Skipped (by design)</div></div>
+</div>
+<p style="text-align:center;color:#616161;font-size:0.85em;">Full day-by-day detail in the companion <em>Test Summary — 03–05 Nov 2026</em>.</p>
+
+<!-- 3 OPEN / IN FOCUS -->
+<h2>3. Current Focus &amp; Watch Item</h2>
+<div class="callout warn">
+  <b>Watch item — Nov 5 fill status</b>
+  Almost all orders placed on 5 November stayed at <strong>PreSubmitted / PendingSubmit</strong>. The gateway accepted them all (HTTP 200) and they exist in the orders table — this points to an <strong>IBKR paper account market-data / fill simulation issue</strong>, not a defect in the integration. Nov 3 and Nov 4 filled normally under the same code. We are monitoring and expect the pending orders to resolve once the paper account's market data is refreshed.
+</div>
+<p>The three rejected orders over the window are all non-code: <strong>IT Put 190</strong> (×2, 03-Nov) due to a missing options strategy permission on the paper account, and <strong>MRK Put 143</strong> (04-Nov) due to an emergency-exit arriving before the entry confirmed (both-sides block). Four alerts were <strong>not executed</strong> because the exact contract was unavailable at IBKR — handled correctly with no fallback.</p>
+<div class="callout info">
+  <b>Options trading permission — recommended tier</b>
+  For the account to accept the options strategies in scope (such as the IT Put case above), the recommended IBKR options trading permission is <strong>Level 3 or Level 4</strong>. Sleek Options to check the account's current tier and enable the appropriate level. The exact level depends on the strategies traded; Level 3 / 4 covers the single-leg long and short options used in this phase.
+</div>
+
+<!-- 4 SLEEK OPTIONS ACTION ITEMS -->
+<h2>4. Action Items — Sleek Options</h2>
+<div class="legend">
+  <span><span class="pill p-block">Immediate / High</span></span>
+  <span><span class="pill p-pending">Medium</span></span>
+</div>
+<table>
+  <tr><th style="width:5%;">#</th><th style="width:26%;">Item</th><th style="width:52%;">Detail</th><th style="width:17%;">Priority</th></tr>
+  <tr>
+    <td>S1</td><td>Enable options trading permission on paper account</td>
+    <td>Account <code>DUR292360</code> rejected IT Put 190 twice (03-Nov) as the account lacks the required options tier. Recommended level is <strong>Level 3 or Level 4</strong> (Sleek Options to confirm the current tier). Enable in IBKR Client Portal &rarr; Settings &rarr; Account Configuration &rarr; Trading Permissions.</td>
+    <td><span class="pill p-block">High</span></td>
+  </tr>
+  <tr>
+    <td>S2</td><td>Confirm Nov 5 fill status (account-side check)</td>
+    <td>The orders placed on 05-Nov afternoon were accepted by the gateway but stayed PreSubmitted. From the IBKR account side, please confirm whether paper account <code>DUR292360</code> had healthy options market data that afternoon — i.e. the market-data subscription was active and no other IBKR login (TWS / mobile / another gateway) was connected to the same account at the time — and whether those pending orders have since filled. This helps us confirm the pending status was a paper-simulation data effect rather than anything in the integration.</td>
+    <td><span class="pill p-block">Immediate</span></td>
+  </tr>
+  <tr>
+    <td>S3</td><td>Confirm customer paper account start date</td>
+    <td>The customer paper trading account has been <strong>provisioned</strong>. Please confirm the <strong>start date of 09-Nov</strong> to begin the observation cycle. Written customer consent (acknowledging paper orders appear in the customer's IBKR Portal) and the account&rarr;session mapping to be in place before the start.</td>
+    <td><span class="pill p-block">High — gates next cycle</span></td>
+  </tr>
+  <tr>
+    <td>S4</td><td>NDA sign-off</td>
+    <td>The revised Texas-law NDA is under review. Dias.Works has shared a recommended approach and counter-markup for the open points (liability cap, governing law / arbitration, IP assignment timing, Background IP licence scope); we suggest adopting that recommended approach to reach sign-off. Signature converts provisional access to permanent and enables contractual formalisation.</td>
+    <td><span class="pill p-block">High — blocker</span></td>
+  </tr>
+  <tr>
+    <td>S5</td><td>Jira setup</td>
+    <td>Provision a Jira project for backlog, defect tracking, and issue management across the integration and scoring streams.</td>
+    <td><span class="pill p-pending">Medium</span></td>
+  </tr>
+  <tr>
+    <td>S6</td><td>Scoring Model — scope &amp; SoW sign-off</td>
+    <td>Agree scope for the Scoring Model integration track; sign off the corresponding Statement of Work.</td>
+    <td><span class="pill p-pending">Medium — 2-wk cadence</span></td>
+  </tr>
+  <tr>
+    <td>S7</td><td>Production Operations &amp; Maintenance — scope &amp; SoW sign-off</td>
+    <td>Agree scope for the Prod Support &amp; Maintenance track (including handover from Vardhan); sign off the corresponding Statement of Work.</td>
+    <td><span class="pill p-pending">Medium — 2-wk cadence</span></td>
+  </tr>
+</table>
+
+<!-- 5 DIAS.WORKS ACTION ITEMS -->
+<h2>5. Action Items — Dias.Works</h2>
+<div class="legend">
+  <span><span class="pill p-prog">High / In Progress</span></span>
+  <span><span class="pill p-pending">Medium</span></span>
+  <span><span class="pill p-next">Deferred</span></span>
+</div>
+<table>
+  <tr><th style="width:5%;">#</th><th style="width:26%;">Item</th><th style="width:52%;">Detail</th><th style="width:17%;">Priority</th></tr>
+  <tr>
+    <td>D1</td><td>Customer paper trading observation (Production)</td>
+    <td>From the confirmed start date (targeting 09-Nov per S3), monitor the customer paper account daily for about a week; reconcile each alert against the customer's IBKR Portal; report observations; and gather customer feedback to assess readiness to progress. This observation picks up from the 03–05 Nov test summary and the Nov-5 fill-status check in S2.</td>
+    <td><span class="pill p-prog">High — next cycle</span></td>
+  </tr>
+  <tr>
+    <td>D2</td><td>Entry-confirmation wait before exit (MRK)</td>
+    <td>Hold the exit until the corresponding entry order is confirmed (Filled / not pending) before submitting the exit — prevents the both-sides rejection seen with MRK Put 143 on 04-Nov.</td>
+    <td><span class="pill p-prog">High — next iteration</span></td>
+  </tr>
+  <tr>
+    <td>D3</td><td>Scoring model deployment</td>
+    <td>Deploy the existing FastAPI scoring model as a prototype/baseline (Azure Function or equivalent); integrate the score column into the DB and API call path; test with the existing model.pkl.</td>
+    <td><span class="pill p-prog">High — 2-wk sprint</span></td>
+  </tr>
+  <tr>
+    <td>D4</td><td>Production Operations handover from Vardhan</td>
+    <td>Take over day-to-day Production operations and maintenance from Vardhan within the 2-week sprint; covers Scoring and Prod Ops tracks.</td>
+    <td><span class="pill p-prog">High — 2-wk sprint</span></td>
+  </tr>
+  <tr>
+    <td>D5</td><td>NDA counter-markup to Sleek Options</td>
+    <td>Counter-markup covering the agreed points (liability cap, governing law / arbitration, IP assignment timing, Background IP licence scope) has been shared with Sleek Options. Hand-off complete; next step sits with Sleek Options under S4.</td>
+    <td><span class="pill p-done">Closed</span></td>
+  </tr>
+  <tr>
+    <td>D6</td><td>Production deployment model decision</td>
+    <td>Complete tech lead and client architect review of the IL deployment architecture (Container Apps vs Docker VM); agree the target platform and proceed.</td>
+    <td><span class="pill p-pending">Medium</span></td>
+  </tr>
+  <tr>
+    <td>D7</td><td>IBKR Gateway restart cadence</td>
+    <td>Define and implement a scheduled restart / session-health check cadence for the Gateway in Production; agree the frequency with Sleek Options.</td>
+    <td><span class="pill p-pending">Medium</span></td>
+  </tr>
+  <tr>
+    <td>D8</td><td>Multiple customer account support (design)</td>
+    <td>Container-per-customer design is defined; implementation follows single-customer paper validation. No action in the current cycle.</td>
+    <td><span class="pill p-next">Deferred</span></td>
+  </tr>
+</table>
+
+<!-- 6 NEXT STEPS -->
+<h2>6. Next Steps</h2>
+<ol class="step-list">
+  <li><strong>Sleek Options:</strong> enable the options trading permission (Level 3 / 4) on the paper account, and complete the account-side Nov-5 fill-status check (S1, S2).</li>
+  <li><strong>Sleek Options:</strong> confirm setting up the customer account — based on the 03–05 Nov test summary and the S2 fill-status check — with a start date of 09-Nov (S3). This gates the next observation cycle.</li>
+  <li><strong>Dias.Works:</strong> begin the customer paper observation from the confirmed start date; implement the entry-confirmation wait for exits (D1, D2).</li>
+  <li><strong>Both:</strong> progress the Scoring Model and Production Operations tracks within the 2-week sprint; finalise the NDA and respective SoWs (S4&ndash;S7, D3&ndash;D4).</li>
+</ol>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Signals Integration (Phase 1) — Status Report · 05 November 2026 · Client-facing · Paper trading — no real-money exposure
+</div>
+
+</div>
+</body>
+</html>

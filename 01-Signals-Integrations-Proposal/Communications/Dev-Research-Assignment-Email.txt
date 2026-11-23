@@ -1,0 +1,37 @@
+To: dinesh@dwi.agency
+Cc: prasanna@dwi.agency, anand@dwi.agency
+From: anand@dwi.agency
+Subject: Signals Integration - IBKR Request API Research (Dev Task)
+Attachment: Developer-Research-Request-APIs.md
+
+---
+
+Hi Dinesh,
+
+Ahead of the discovery phase for the Signals Integration project, please pick up a focused research task on the IBKR request APIs. The goal is to nail down, with evidence, how we place requests and read back the data we need.
+
+For each of the three items below, figure out: (1) the suitable IBKR API (Web API vs TWS), (2) the contract / endpoint to hit, (3) a request snippet (schema/sample), and (4) the response (schema/sample):
+
+  1. Day Open / Close prices for a symbol - which API/endpoint returns the day's open and close (OHLC)?
+  2. PnL data - does it come from the same request as open/close, or a different one? (Expectation: different - market data vs account/position data.)
+  3. Straddles (Call + Put) - sent as one combo/multi-leg request or two separate order requests? Note the client's input (MoM 04 Sep): a straddle = 2 contracts for one order; consider 2 API calls. Also capture partial-fill behaviour if one leg fills and the other does not.
+
+The full task sheet is attached (Developer-Research-Request-APIs.md) with candidate endpoints and fill-in fields. A few pointers:
+
+  - Base assumption is the Client Portal Web API (REST), which we already validated in the earlier probe. TWS API is the fallback.
+  - Confirm endpoint names against live IBKR docs; where unclear, note it for the email to IBKR support.
+  - Resolve conid first (secdef flow) for any symbol/option lookups.
+  - Capture live evidence where possible (probe / Postman) - request + response samples.
+
+Please note: this is research/discovery only - no build yet. The API selection is gated on IBKR confirmation and client acceptance (see the Developer Activities doc, section 1.4).
+
+Deliverable: a short findings note per item (chosen API, endpoint, confirmed request sample, confirmed response sample) to feed the technical design. Let's target a first cut by [date] and review together.
+
+Shout if anything is blocked - especially IBKR account/sandbox access.
+
+Thanks,
+
+Anand Kasiraju
+Dias.Works
+anand@dwi.agency
+www.dias.works

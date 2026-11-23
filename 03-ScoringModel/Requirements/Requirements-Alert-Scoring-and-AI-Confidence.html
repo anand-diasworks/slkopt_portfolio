@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Requirements — Alert Scoring &amp; AI Confidence Indicator | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 150px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  h2.ph1 { border-left-color: #12805c; background: #eef9f4; color: #12805c; }
+  h2.ph2 { border-left-color: #5e35b1; background: #f3effa; color: #5e35b1; }
+  h3 { font-size: 1em; color: #424242; margin: 16px 0 6px; }
+  p { margin: 6px 0 10px; font-size: 0.92em; }
+  ul, ol { margin: 4px 0 12px 20px; }
+  li { margin: 3px 0; font-size: 0.9em; }
+  code { background: #f5f5f5; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.85em; color: #1a237e; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.87em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; vertical-align: middle; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  td.id-cell { font-weight: 700; color: #1a237e; white-space: nowrap; }
+  .req-id { font-weight: 700; color: #1a237e; white-space: nowrap; }
+
+  /* Priority / status pills */
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.76em; font-weight: 700; white-space: nowrap; }
+  .pri-must   { background: #fde8e8; color: #c62828; }
+  .pri-should { background: #fff3e0; color: #c65200; }
+  .pri-could  { background: #e8eef9; color: #1a237e; }
+  .pri-exists { background: #e7f7ef; color: #12805c; }
+  .tag-assumption { background: #ede7f6; color: #5e35b1; }
+  .tag-open { background: #fff8e1; color: #8d6e00; }
+  .phase-1 { background: #e7f7ef; color: #12805c; }
+  .phase-2 { background: #ede7f6; color: #5e35b1; }
+  .phase-both { background: #e8eef9; color: #1a237e; }
+
+  /* Callouts */
+  .callout { border-left: 4px solid #1a237e; background: #f4f6fc; padding: 9px 13px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.88em; }
+  .callout.warn { border-left-color: #ff6f00; background: #fff8f0; }
+  .callout.future { border-left-color: #5e35b1; background: #f3effa; }
+  .callout b { display: block; margin-bottom: 2px; color: #1a237e; }
+  .callout.warn b { color: #c65200; }
+  .callout.future b { color: #5e35b1; }
+
+  /* Traffic light */
+  .tl { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .tl-g { background: #22c186; }
+  .tl-o { background: #ff9800; }
+  .tl-r { background: #ef5350; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 14px; font-size: 0.8em; align-items: center; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, th, .callout, .pill, .tl, h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Requirements — Alert Scoring &amp; AI Confidence Indicator</span>
+</div>
+
+<div class="header">
+  <h1>Requirements — Alert Scoring &amp; AI Confidence Indicator</h1>
+  <p>SleekOptions Platform · Phase 1: integrate the existing scoring code · Phase 2 / Future: model enhancements and AI confidence indicator</p>
+  <table class="meta-table">
+    <tr><td>Feature</td><td>Alert Scoring (Phase 1) · Model enhancements and AI Confidence Indicator (Phase 2 / Future)</td></tr>
+    <tr><td>Platform</td><td>SleekOptions Platform</td></tr>
+    <tr><td>Source</td><td>Elaboration session, 26 September 2026 (discussion notes) · Scoring Model KT-01, 09 October 2026 (minutes and flow notes)</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>Status</td><td>Draft, organised in two phases for scoping and prioritisation</td></tr>
+    <tr><td>Engagement note</td><td>Distinct platform feature. <strong>Not</strong> in scope of Signals Integration or Production Support. To be scoped and quoted separately.</td></tr>
+  </table>
+</div>
+
+<div class="callout">
+  <b>How to read this document</b>
+  Items marked <span class="pill tag-assumption">Assumption</span> are inferred and need confirmation. Items marked <span class="pill tag-open">Open</span> are unresolved decisions. <strong>Phase 2 / Future has not been discussed yet</strong>; it is recorded so nothing from the 26-Sep discussion is lost.
+</div>
+
+<div class="legend">
+  <span>Priority:</span>
+  <span><span class="pill pri-must">Must</span></span>
+  <span><span class="pill pri-should">Should</span></span>
+  <span><span class="pill pri-could">Could</span></span>
+  <span><span class="pill pri-exists">Exists</span></span>
+  <span>Phase:</span>
+  <span><span class="pill phase-1">Phase 1</span></span>
+  <span><span class="pill phase-2">Phase 2 / Future</span></span>
+</div>
+
+<!-- 1 -->
+<h2>1. Purpose &amp; Background</h2>
+<p>The SleekOptions platform generates trading alerts. A proof-of-concept <strong>ML scoring model</strong> already exists that scores each alert by predicted profitability. The business wants to:</p>
+<ol>
+  <li><strong>(Phase 1)</strong> put the existing scoring code into the platform so every alert receives a score, and</li>
+  <li><strong>(Phase 2 / Future)</strong> later improve the model and add a complementary <strong>AI confidence indicator</strong> that uses external market context.</li>
+</ol>
+<p>The guiding business intent (Bhargav): the priority is <strong>reducing exposure to losing trades</strong>, not maximising upside prediction. Both signals are <strong>advisory</strong>; they inform the trader and do not change or block the trading algorithm.</p>
+
+<!-- 2 -->
+<h2>2. Phasing Overview</h2>
+<table>
+  <tr><th style="width:14%;">Phase</th><th style="width:22%;">Focus</th><th>What it contains</th><th style="width:22%;">Status</th></tr>
+  <tr>
+    <td><span class="pill phase-1">Phase 1</span></td>
+    <td>Integrate the existing scoring code so alerts get a score</td>
+    <td>Deploy the existing model as a scoring service; call it when an alert is generated; prepare inputs; turn the model probability into a score of 1 to 5; store the score against the alert; show it if the UI is in scope</td>
+    <td>Discussed (26-Sep and KT-01, 09-Oct). Ready for scoping</td>
+  </tr>
+  <tr>
+    <td><span class="pill phase-2">Phase 2 / Future</span></td>
+    <td>Enhancements to the ML model and the AI confidence indicator</td>
+    <td>Per-score accuracy breakdown, retraining, experiments, version tracking, dynamic scoring; AI Red / Orange / Green indicator</td>
+    <td><strong>Not discussed yet.</strong> No commitment on scope, timing or effort</td>
+  </tr>
+</table>
+<div class="callout">
+  <b>Boundary rule</b>
+  Phase 1 uses the model <strong>as it is today</strong> (no retraining, no change to accuracy). Anything that changes the model, measures it further, or adds the AI colour is Phase 2.
+</div>
+<p><strong>Item at the boundary:</strong> recording the model version with each score (P2-A4) is small if done during the Phase 1 database change. To be decided at scoping.</p>
+
+<!-- 3 -->
+<h2>3. Goals &amp; Non-Goals</h2>
+<h3>3.1 Goals</h3>
+<table>
+  <tr><th style="width:8%;">ID</th><th>Goal</th><th style="width:16%;">Phase</th></tr>
+  <tr><td class="id-cell">G1</td><td>Move the alert scoring model from proof of concept to a production-usable capability, so every alert gets a score. (Keeping it accurate over time is Phase 2.)</td><td><span class="pill phase-1">1</span></td></tr>
+  <tr><td class="id-cell">G2</td><td>Provide per-score reliability data so score bands can be trusted for decision-making.</td><td><span class="pill phase-2">2</span></td></tr>
+  <tr><td class="id-cell">G3</td><td>Introduce an AI confidence indicator (Red / Orange / Green) alongside each alert.</td><td><span class="pill phase-2">2</span></td></tr>
+  <tr><td class="id-cell">G4</td><td>Help traders make better entry, exit and position-sizing decisions.</td><td><span class="pill phase-1">1</span> <span class="pill phase-2">2</span></td></tr>
+</table>
+<h3>3.2 Non-Goals (both phases)</h3>
+<ul>
+  <li><strong>NG1.</strong> The scoring model is <strong>not</strong> an alert filter. It does not auto-pass or auto-reject alerts.</li>
+  <li><strong>NG2.</strong> Neither signal alters, delays, or blocks the trading algorithm or the alert itself.</li>
+  <li><strong>NG3.</strong> No automated trade execution is introduced by this feature.</li>
+</ul>
+
+<!-- 4 PHASE 1 -->
+<h2 class="ph1">4. Phase 1 — Integrate the Existing Scoring Code</h2>
+
+<h3>4.1 Objective</h3>
+<p>Take the existing proof-of-concept scoring code into the SleekOptions platform so that <strong>each alert receives a score</strong>, stored with the alert. The model is used as it is today.</p>
+
+<h3>4.2 Scope</h3>
+<p><strong>In scope</strong></p>
+<ul>
+  <li>Deploy the existing model as a scoring service (the decision on approach is part of Phase 1).</li>
+  <li>Call the service when an alert is generated.</li>
+  <li>Prepare the model inputs from the alert.</li>
+  <li>Turn the model output into a score of 1 to 5.</li>
+  <li>Store the score against the alert (database change).</li>
+  <li>Show the score next to the alert, if the UI is in scope <span class="pill tag-open">Open</span>.</li>
+</ul>
+<p><strong>Not in Phase 1</strong></p>
+<ul>
+  <li>Retraining or retuning the model.</li>
+  <li>Per-score accuracy breakdown as a product feature, model version tracking, dynamic scoring (Phase 2).</li>
+  <li>The AI confidence indicator (Phase 2).</li>
+  <li>Any change to alert generation or the trading algorithm.</li>
+</ul>
+
+<h3>4.3 Baseline (current state)</h3>
+<ul>
+  <li>Proof of concept, <strong>not deployed</strong>. Exists as a trained model file and a training notebook.</li>
+  <li><strong>Traditional ML model</strong>, not an LLM (random forest; XGBoost and linear regression were also tried). Built in Python (pandas, NumPy, scikit-learn, matplotlib).</li>
+  <li>Trained about <strong>1 year ago</strong> on about 440K cleaned historical alert rows; not retrained since.</li>
+  <li>Test-set accuracy about <strong>60 to 70%</strong> at training time.</li>
+  <li><strong>Static</strong> at call time: one score per call, no live update.</li>
+  <li>Advisory only; it does not change the alert-generation process.</li>
+</ul>
+
+<p><strong>Flow (from KT-01)</strong></p>
+<ol>
+  <li>An alert is generated.</li>
+  <li>A database trigger calls the scoring service's <code>/predict</code> endpoint (similar to the webhook pattern).</li>
+  <li>The service transforms the alert into model inputs.</li>
+  <li>The model returns the <strong>probability</strong> that the alert will make a profit over a threshold. The starting threshold is <strong>30%</strong>, historically the best performing.</li>
+  <li>The probability (0 to 1) is placed in a band to give the score.</li>
+  <li>The score is stored against the alert (target state; nothing is stored today).</li>
+</ol>
+
+<p><strong>Model inputs</strong></p>
+<table>
+  <tr><th>Input</th><th style="width:22%;">Type</th></tr>
+  <tr><td>Alert id, symbol, option symbol, option price, option type, previous volume, previous open interest</td><td>Direct from the alert</td></tr>
+  <tr><td>OTM percentage, days to expiry</td><td>Calculated</td></tr>
+</table>
+<p>Peak profit % and latest profit % are training-only fields. They are unknown at alert time and <strong>must not</strong> be used for prediction.</p>
+
+<p><strong>Score bands (from KT-01)</strong></p>
+<table>
+  <tr><th style="width:30%;">Probability</th><th>Score</th></tr>
+  <tr><td>0 to 0.2</td><td class="id-cell">1</td></tr>
+  <tr><td>0.2 to 0.4</td><td class="id-cell">2</td></tr>
+  <tr><td>0.4 to 0.6</td><td class="id-cell">3</td></tr>
+  <tr><td>0.6 to 0.8</td><td class="id-cell">4</td></tr>
+  <tr><td>0.8 and above</td><td class="id-cell">5</td></tr>
+</table>
+<div class="callout warn">
+  <b>Open: which score definition is correct?</b>
+  The 26-Sep notes described the same five bands as <strong>predicted profit ranges</strong> (1 = 0 to 20% profit, up to 5 = 80%+) and a scale of 0 to 5. KT-01 describes <strong>probability bands</strong> and a scale of 1 to 5. Confirm which is correct (P1-Q2).
+</div>
+
+<h3>4.4 Functional Requirements</h3>
+<table>
+  <tr><th style="width:9%;">ID</th><th>Requirement</th><th style="width:13%;">Priority</th><th style="width:15%;">Origin</th></tr>
+  <tr><td class="req-id">P1-FR1</td><td>The system shall accept an alert and return a profitability score for it.</td><td><span class="pill pri-exists">Must (exists in the PoC)</span></td><td>FR-A1</td></tr>
+  <tr><td class="req-id">P1-FR2</td><td>The system shall prepare the model inputs from the alert as listed in 4.3, calculating OTM percentage and days to expiry, and shall not use fields that are unknown at alert time.</td><td><span class="pill pri-must">Must</span></td><td>KT-01</td></tr>
+  <tr><td class="req-id">P1-FR3</td><td>The system shall convert the model probability into a score of 1 to 5 using the bands in 4.3, with a starting threshold of 30%.</td><td><span class="pill pri-must">Must</span></td><td>KT-01 (decision D2)</td></tr>
+  <tr><td class="req-id">P1-FR4</td><td>The system shall expose the model as a separate scoring service with a <code>/predict</code> endpoint that loads the trained model file. The hosting approach (Azure Function or other) is open.</td><td><span class="pill pri-must">Must</span></td><td>KT-01 (decision D3)</td></tr>
+  <tr><td class="req-id">P1-FR5</td><td>The system shall call the scoring service when an alert is generated (database trigger).</td><td><span class="pill pri-must">Must</span></td><td>KT-01</td></tr>
+  <tr><td class="req-id">P1-FR6</td><td>The system shall store the score against the alert (database change: a new column).</td><td><span class="pill pri-must">Must</span></td><td>KT-01 (decision D5); FR-A3</td></tr>
+  <tr><td class="req-id">P1-FR7</td><td>The system shall make the stored score available for display alongside the alert. Whether it is rendered in the UI in Phase 1 is open.</td><td><span class="pill pri-should">Should</span></td><td>FR-A3; KT-01 ("optionally render")</td></tr>
+  <tr><td class="req-id">P1-FR8</td><td>If scoring is slow or unavailable, the alert shall still be published without a score. <span class="pill tag-assumption">Assumption</span></td><td><span class="pill pri-must">Must</span></td><td>NG2</td></tr>
+  <tr><td class="req-id">P1-FR9</td><td>The score threshold should be changeable without a code change, so it can be tuned later. <span class="pill tag-assumption">Assumption</span></td><td><span class="pill pri-could">Could</span></td><td>KT-01 (decision D2)</td></tr>
+</table>
+
+<h3>4.5 Business Rules</h3>
+<ul>
+  <li><strong>P1-BR1.</strong> Low scores (for example 1 and 2) indicate likely poor performers; the priority is reliably identifying these to <strong>avoid losses</strong>. (BR-A1)</li>
+  <li><strong>P1-BR2.</strong> The score is advisory. The decision to act on it (filter, size, skip) is a product or trader decision, not an automated action. (BR-A2, NG1)</li>
+</ul>
+
+<h3>4.6 Non-Functional Requirements</h3>
+<ul>
+  <li><strong>P1-NFR1.</strong> Scoring must not delay alert publication. (NFR-A1)</li>
+  <li><strong>P1-NFR2.</strong> The existing model is used as is, with baseline accuracy of about 60 to 70%. The accuracy acceptable for go-live is to be agreed. <span class="pill tag-open">Open</span> (NFR-A2)</li>
+</ul>
+
+<h3>4.7 Proposed Acceptance Criteria <span class="pill tag-assumption">Assumption</span></h3>
+<ul>
+  <li>Every alert generated after go-live has a score of 1 to 5 stored against it, or no score if scoring failed (P1-FR8).</li>
+  <li>Alert publication is not noticeably delayed (limit to agree).</li>
+  <li>The stored score matches the model output for the same alert and threshold.</li>
+  <li>The score is visible next to the alert, if UI display is in Phase 1.</li>
+</ul>
+
+<h3>4.8 Dependencies &amp; Assumptions</h3>
+<ul>
+  <li><strong>P1-D1.</strong> NDA formalities are completed, which unlocks access to the model, notebook and data-set query (KT-01 decision D4).</li>
+  <li><strong>P1-D2.</strong> Vardhan's knowledge-transfer sessions continue (KT-02 onward).</li>
+  <li><strong>P1-D3.</strong> Dias.Works takes ownership of the scoring model: productionise, integrate and maintain (KT-01 decision D1).</li>
+  <li><strong>P1-D4.</strong> A database change (new score column) and the alert trigger can be made. <span class="pill tag-assumption">Assumption</span></li>
+  <li><strong>P1-D5.</strong> The existing scoring code and notebook are available and can yield a per-score accuracy breakdown. (A1; Vardhan to confirm)</li>
+  <li><strong>P1-D6.</strong> If the score is shown in the UI, a UI surface exists or will be extended. (A4)</li>
+  <li><strong>P1-D7.</strong> This is a <strong>separate engagement</strong> from Signals Integration and Production Support, scoped and quoted independently. (A5)</li>
+</ul>
+
+<h3>4.9 User Stories</h3>
+<ul>
+  <li><strong>US-1.</strong> As a trader, I want a score on each alert so I can gauge its historical profitability profile.</li>
+  <li><strong>US-6.</strong> As the business owner, I want losing alerts flagged so exposure to bad trades is reduced. (Reliability of the flag is limited by the baseline accuracy until Phase 2.)</li>
+</ul>
+
+<h3>4.10 Open Questions</h3>
+<table>
+  <tr><th style="width:8%;">#</th><th>Question</th><th style="width:20%;">Owner</th><th style="width:18%;">Source</th></tr>
+  <tr><td class="id-cell">P1-Q1</td><td>Which deployment approach for the scoring service (Azure Function or other)?</td><td>Dinesh / Prakyath</td><td>KT-01 decision D3</td></tr>
+  <tr><td class="id-cell">P1-Q2</td><td>Which score definition is correct: 1 to 5 by probability band (KT-01) or 0 to 5 by predicted profit range (26-Sep)?</td><td>Vardhan / Anand</td><td>New (this review)</td></tr>
+  <tr><td class="id-cell">P1-Q3</td><td>What are the exact profit threshold and the per-score accuracy in the training notebook?</td><td>Vardhan</td><td>KT-01 action 5; Q1</td></tr>
+  <tr><td class="id-cell">P1-Q4</td><td>What accuracy is acceptable for the existing model to go live?</td><td>Bhargav + Anand</td><td>NFR-A2; Q3</td></tr>
+  <tr><td class="id-cell">P1-Q5</td><td>Is the score shown in the UI in Phase 1, and in what form (column, badge)?</td><td>Bhargav / Sleek Options</td><td>KT-01</td></tr>
+  <tr><td class="id-cell">P1-Q6</td><td>How is the trigger call made so alert generation is not delayed (wait for the answer or call and continue)?</td><td>Dinesh + Vardhan</td><td>NFR-A1 (new)</td></tr>
+</table>
+
+<h3>4.11 Next Steps (Phase 1)</h3>
+<table>
+  <tr><th style="width:6%;">#</th><th>Action</th><th style="width:30%;">Owner</th></tr>
+  <tr><td class="id-cell">1</td><td>Complete NDA formalities to unlock access to code, notebook and data set.</td><td>Dinesh (lead), Prasanna (NDA), Shekhar / Vinod</td></tr>
+  <tr><td class="id-cell">2</td><td>Share notebooks, model files and the data-set construction query.</td><td>Vardhan (after Sleek Options approval)</td></tr>
+  <tr><td class="id-cell">3</td><td>Research the deployment approach for the scoring service.</td><td>Dinesh / Prakyath</td></tr>
+  <tr><td class="id-cell">4</td><td>Confirm the per-score accuracy and exact profit threshold from the notebook (KT-02).</td><td>Vardhan</td></tr>
+  <tr><td class="id-cell">5</td><td>Scope and quote Phase 1 separately from current engagements.</td><td>Dias.Works</td></tr>
+</table>
+
+<!-- 5 PHASE 2 -->
+<h2 class="ph2">5. Phase 2 / Future — Model Enhancements and AI Confidence Indicator</h2>
+<div class="callout future">
+  <b>Not discussed yet</b>
+  Everything below is carried from the 26-Sep discussion and KT-01 so it is not lost. Priorities are indicative. There is no commitment on scope, timing or effort.
+</div>
+
+<h3>5.1 Feature A — Enhancements to the ML Model</h3>
+<table>
+  <tr><th style="width:9%;">ID</th><th>Requirement</th><th style="width:13%;">Priority (indicative)</th><th style="width:15%;">Origin</th></tr>
+  <tr><td class="req-id">P2-A1</td><td>The system shall expose a <strong>per-score accuracy breakdown</strong>: the historical hit-rate at each score band, so reliability per band is visible.</td><td><span class="pill pri-must">Must</span></td><td>FR-A2</td></tr>
+  <tr><td class="req-id">P2-A2</td><td>The system shall support <strong>periodic retraining</strong> on updated historical data.</td><td><span class="pill pri-must">Must</span></td><td>FR-A4</td></tr>
+  <tr><td class="req-id">P2-A3</td><td>New model versions and experiments shall be evaluated against the current baseline before promotion.</td><td><span class="pill pri-should">Should</span></td><td>FR-A5</td></tr>
+  <tr><td class="req-id">P2-A4</td><td>The system should record the model version used to produce each score, for traceability.</td><td><span class="pill pri-should">Should</span></td><td>FR-A6</td></tr>
+  <tr><td class="req-id">P2-A5</td><td>The system may support <strong>dynamic / live re-scoring</strong> as market conditions change. <span class="pill tag-open">Open</span></td><td><span class="pill pri-could">Could</span></td><td>FR-A7</td></tr>
+  <tr><td class="req-id">P2-A6</td><td>The system should monitor predicted probability against actual outcome and detect drift.</td><td><span class="pill pri-should">Should</span></td><td>KT-01</td></tr>
+  <tr><td class="req-id">P2-A7</td><td>The 30% threshold should be retuned on more current data.</td><td><span class="pill pri-should">Should</span></td><td>KT-01 (decision D2)</td></tr>
+  <tr><td class="req-id">P2-A8</td><td>Retraining should be supported by an automated pipeline (tools such as MLflow were suggested). <span class="pill tag-assumption">Assumption</span></td><td><span class="pill pri-could">Could</span></td><td>KT-01</td></tr>
+</table>
+<p><strong>Non-functional</strong></p>
+<ul>
+  <li><strong>P2-NFR1.</strong> An improvement target for model accuracy is to be agreed; the baseline is about 60 to 70%. <span class="pill tag-open">Open</span> (NFR-A2)</li>
+  <li><strong>P2-NFR2.</strong> Retraining cadence and ownership are to be defined. (NFR-A3)</li>
+</ul>
+
+<h3>5.2 Feature B — AI Confidence Indicator (New)</h3>
+<p><strong>Concept.</strong> A second, <strong>complementary</strong> signal to the score. When an alert is published, an external LLM (for example Grok or ChatGPT) is queried with the alert details plus external market context. Its response is turned into a traffic-light colour:</p>
+<table>
+  <tr><th style="width:28%;">Colour</th><th>Meaning</th></tr>
+  <tr><td><span class="tl tl-g"></span>Green</td><td>Strong positive signal from external AI</td></tr>
+  <tr><td><span class="tl tl-o"></span>Orange</td><td>Uncertain / mixed</td></tr>
+  <tr><td><span class="tl tl-r"></span>Red</td><td>Negative signal</td></tr>
+</table>
+<p>The two signals are distinct and run in parallel:</p>
+<ul>
+  <li><strong>ML score</strong> is based on <strong>internal</strong> historical data.</li>
+  <li><strong>AI colour</strong> is based on <strong>external</strong> data (market indicators, news, public knowledge) via LLM / RAG.</li>
+</ul>
+
+<table>
+  <tr><th style="width:9%;">ID</th><th>Requirement</th><th style="width:13%;">Priority (indicative)</th><th style="width:15%;">Origin</th></tr>
+  <tr><td class="req-id">P2-B1</td><td>On alert publication, the system shall query an external AI / LLM with the alert and relevant external context.</td><td><span class="pill pri-must">Must</span></td><td>FR-B1</td></tr>
+  <tr><td class="req-id">P2-B2</td><td>The system shall map the AI response to a Red / Orange / Green indicator.</td><td><span class="pill pri-must">Must</span></td><td>FR-B2</td></tr>
+  <tr><td class="req-id">P2-B3</td><td>The indicator shall be displayed alongside the alert and its ML score.</td><td><span class="pill pri-must">Must</span></td><td>FR-B3</td></tr>
+  <tr><td class="req-id">P2-B4</td><td>The AI query and indicator shall run <strong>asynchronously</strong> and must not block or delay the alert or any trade.</td><td><span class="pill pri-must">Must</span></td><td>FR-B4</td></tr>
+  <tr><td class="req-id">P2-B5</td><td>The indicator may update if the AI re-evaluates (for example colour changes over time) to signal changing conditions.</td><td><span class="pill pri-should">Should</span></td><td>FR-B5</td></tr>
+  <tr><td class="req-id">P2-B6</td><td>The system should record which AI model or source and prompt produced each indicator, for traceability.</td><td><span class="pill pri-should">Should</span></td><td>FR-B6</td></tr>
+  <tr><td class="req-id">P2-B7</td><td>The AI source (Grok / ChatGPT / other) should be configurable. <span class="pill tag-assumption">Assumption</span></td><td><span class="pill pri-could">Could</span></td><td>FR-B7</td></tr>
+</table>
+<p><strong>Business rules</strong></p>
+<ul>
+  <li><strong>P2-BR1.</strong> The AI colour is <strong>purely informational</strong>. It does not change the alert, the ML score, or the trading algorithm. (BR-B1, NG2)</li>
+  <li><strong>P2-BR2.</strong> The trader decides how to use the colour, for example position sizing, earlier exit, or choosing between exit 2 and exit 3. (BR-B2)</li>
+</ul>
+<p><strong>Non-functional</strong></p>
+<ul>
+  <li><strong>P2-NFR3.</strong> <strong>Latency isolation:</strong> AI processing must be fully decoupled from the alert and trade path (asynchronous, best effort). (NFR-B1)</li>
+  <li><strong>P2-NFR4.</strong> <strong>Graceful degradation:</strong> if the AI source is slow or unavailable, the alert and score still surface without the colour. (NFR-B2)</li>
+  <li><strong>P2-NFR5.</strong> Cost and rate limits of the external LLM are to be considered in design. <span class="pill tag-assumption">Assumption</span> (NFR-B3)</li>
+</ul>
+
+<h3>5.3 User Stories (Phase 2)</h3>
+<ul>
+  <li><strong>US-2.</strong> As a trader, I want to know how reliable each score band is so I know which scores to trust.</li>
+  <li><strong>US-3.</strong> As a trader, I want a Red / Orange / Green indicator reflecting current external market sentiment so I have a second, independent view.</li>
+  <li><strong>US-4.</strong> As a trader, when I see a strong Green with a high score, I want the confidence to increase my position size.</li>
+  <li><strong>US-5.</strong> As a trader, when the colour shifts quickly, I want to be prompted to consider an earlier exit.</li>
+  <li><strong>US-7.</strong> As the platform owner, I want the model retrained on a defined cadence so accuracy does not drift.</li>
+</ul>
+
+<h3>5.4 Use Cases (Phase 2)</h3>
+<ul>
+  <li><strong>UC-1. Position sizing at entry:</strong> strong Green and a high score, so the trader may increase quantity.</li>
+  <li><strong>UC-2. Exit timing:</strong> rapidly changing colour, so the trader prepares to exit earlier; helps choose between exit 2 and exit 3.</li>
+  <li><strong>UC-3. Loss avoidance:</strong> low score and Red, so the trader may reduce or skip.</li>
+</ul>
+
+<h3>5.5 Dependencies &amp; Assumptions (Phase 2)</h3>
+<ul>
+  <li><strong>P2-D1.</strong> Historical alert outcome data is available and sufficient for retraining. (A2)</li>
+  <li><strong>P2-D2.</strong> Access to an external LLM (Grok / ChatGPT / other) with acceptable cost and rate limits. (A3)</li>
+  <li><strong>P2-D3.</strong> The UI can be extended to show the colour next to each alert. (A4)</li>
+  <li><strong>P2-D4.</strong> Phase 1 is in place, so alerts already carry a stored score.</li>
+</ul>
+
+<h3>5.6 Open Questions (Phase 2)</h3>
+<table>
+  <tr><th style="width:8%;">#</th><th>Question</th><th style="width:20%;">Owner</th><th style="width:18%;">Source</th></tr>
+  <tr><td class="id-cell">P2-Q1</td><td>Is dynamic / live re-scoring required, or is static-at-call-time enough?</td><td>Bhargav / Sleek Options</td><td>FR-A7; Q2</td></tr>
+  <tr><td class="id-cell">P2-Q2</td><td>Which LLM / source for the AI indicator, and what external data feeds it (market indicators, news, RAG corpus)?</td><td>Bhargav / Sleek Options</td><td>Q4</td></tr>
+  <tr><td class="id-cell">P2-Q3</td><td>How should the colour surface in the UI (badge, cell colour, tooltip with rationale)?</td><td>Bhargav / Sleek Options</td><td>Q5</td></tr>
+  <tr><td class="id-cell">P2-Q4</td><td>What retraining cadence and ownership (who retrains, how often, promotion process)?</td><td>Bhargav + Anand</td><td>Q6</td></tr>
+</table>
+<p><em>Former Q7 (is the AI indicator in Phase 1 of the feature?) is answered by this structure: the AI indicator is Phase 2 / Future.</em></p>
+
+<h3>5.7 Next Steps (Phase 2, when taken up)</h3>
+<table>
+  <tr><th style="width:6%;">#</th><th>Action</th><th style="width:30%;">Owner</th></tr>
+  <tr><td class="id-cell">1</td><td>Define the AI confidence indicator: use cases, data sources, LLM choice, latency approach, UI surfacing.</td><td>Bhargav / Sleek Options</td></tr>
+  <tr><td class="id-cell">2</td><td>Agree model retraining cadence and ownership as part of engagement scope.</td><td>Bhargav + Anand</td></tr>
+  <tr><td class="id-cell">3</td><td>Define data-set requirements for retraining.</td><td>Dinesh + Vardhan</td></tr>
+  <tr><td class="id-cell">4</td><td>Scope and quote Phase 2 separately.</td><td>Dias.Works</td></tr>
+</table>
+
+<!-- 6 -->
+<h2>6. Traceability to the Previous Version</h2>
+<table>
+  <tr><th style="width:36%;">Previous ID</th><th>Now</th><th style="width:16%;">Phase</th></tr>
+  <tr><td>G1 / G2 / G3 / G4</td><td>G1 / G2 / G3 / G4 (phase shown in 3.1)</td><td>1, 2, 2, 1 and 2</td></tr>
+  <tr><td>NG1 to NG3</td><td>NG1 to NG3</td><td>Both</td></tr>
+  <tr><td>FR-A1</td><td>P1-FR1</td><td>1</td></tr>
+  <tr><td>FR-A2 / FR-A4 / FR-A5 / FR-A6 / FR-A7</td><td>P2-A1 / P2-A2 / P2-A3 / P2-A4 / P2-A5</td><td>2</td></tr>
+  <tr><td>FR-A3</td><td>P1-FR6, P1-FR7</td><td>1</td></tr>
+  <tr><td>BR-A1, BR-A2</td><td>P1-BR1, P1-BR2</td><td>1</td></tr>
+  <tr><td>NFR-A1</td><td>P1-NFR1</td><td>1</td></tr>
+  <tr><td>NFR-A2</td><td>P1-NFR2 (go-live), P2-NFR1 (improvement target)</td><td>1 and 2</td></tr>
+  <tr><td>NFR-A3</td><td>P2-NFR2</td><td>2</td></tr>
+  <tr><td>FR-B1 to FR-B7</td><td>P2-B1 to P2-B7</td><td>2</td></tr>
+  <tr><td>BR-B1, BR-B2</td><td>P2-BR1, P2-BR2</td><td>2</td></tr>
+  <tr><td>NFR-B1 to NFR-B3</td><td>P2-NFR3 to P2-NFR5</td><td>2</td></tr>
+  <tr><td>US-1, US-6</td><td>US-1, US-6</td><td>1</td></tr>
+  <tr><td>US-2, US-3, US-4, US-5, US-7</td><td>Same</td><td>2</td></tr>
+  <tr><td>UC-1 to UC-3</td><td>Same</td><td>2</td></tr>
+  <tr><td>A1 / A4 / A5</td><td>P1-D5 / P1-D6 / P1-D7</td><td>1</td></tr>
+  <tr><td>A2 / A3</td><td>P2-D1 / P2-D2</td><td>2</td></tr>
+  <tr><td>Q1 / Q3</td><td>P1-Q3 / P1-Q4</td><td>1</td></tr>
+  <tr><td>Q2 / Q4 / Q5 / Q6</td><td>P2-Q1 / P2-Q2 / P2-Q3 / P2-Q4</td><td>2</td></tr>
+  <tr><td>Q7</td><td>Answered by the phasing</td><td>n/a</td></tr>
+  <tr><td>New in this version</td><td>P1-FR2 to P1-FR5, P1-FR8, P1-FR9, P1-NFR2 note, P2-A6 to P2-A8, P1-Q1, P1-Q2, P1-Q5, P1-Q6</td><td>From KT-01 and this review</td></tr>
+</table>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Requirements — Alert Scoring &amp; AI Confidence Indicator · Organised in two phases from the 26 September 2026 session and KT-01 (09 October 2026) · Draft for review
+</div>
+
+</div>
+</body>
+</html>

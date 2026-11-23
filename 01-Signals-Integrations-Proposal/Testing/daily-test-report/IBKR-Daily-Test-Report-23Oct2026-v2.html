@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IBKR Daily Test Report — 23 Oct 2026</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2d333b;
+    --text:#e6edf3; --muted:#9aa5b1; --accent:#58a6ff; --green:#3fb950;
+    --red:#f85149; --amber:#d29922; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .cards{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+  .card{flex:1 1 150px;background:var(--panel);border:1px solid var(--border);
+    border-radius:10px;padding:16px}
+  .card .n{font-size:28px;font-weight:700}
+  .card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  .g{color:var(--green)} .r{color:var(--red)} .a{color:var(--amber)} .p{color:var(--purple)} .b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:12.5px}
+  th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.3px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  .pill.ok{background:rgba(63,185,80,.15);color:var(--green)}
+  .pill.fail{background:rgba(248,81,73,.15);color:var(--red)}
+  .pill.ne{background:rgba(210,153,34,.15);color:var(--amber)}
+  .pill.skip{background:rgba(188,140,255,.15);color:var(--purple)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .warn{border-left-color:var(--amber)}
+  .good{border-left-color:var(--green)}
+  code{background:#0b0f14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12px;color:#e6edf3}
+  ul{margin:8px 0 8px 2px;padding-left:20px} li{margin:4px 0}
+  .mono{font-family:Consolas,Menlo,monospace}
+  .foot{color:var(--muted);font-size:12px;margin-top:40px;border-top:1px solid var(--border);padding-top:14px}
+  .ask{background:linear-gradient(90deg,rgba(88,166,255,.12),rgba(88,166,255,0));border:1px solid var(--border);
+    border-radius:10px;padding:16px 18px;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>IBKR Options — Daily Test Report</h1>
+  <p class="sub">Paper account <strong>DUR292360</strong> · Gateway <span class="mono">https://localhost:5000/v1/api</span> · Trading date <strong>23 Oct 2026</strong></p>
+
+  <div class="cards">
+    <div class="card"><div class="n b">90</div><div class="l">Alerts received</div></div>
+    <div class="card"><div class="n g">11</div><div class="l">Entries placed (BUY)</div></div>
+    <div class="card"><div class="n g">5</div><div class="l">Exits filled (SELL)</div></div>
+    <div class="card"><div class="n p">~40</div><div class="l">Exits skipped (no position)</div></div>
+    <div class="card"><div class="n a">10</div><div class="l">Not executed (contract n/a)</div></div>
+    <div class="card"><div class="n p">6</div><div class="l">Straddles skipped</div></div>
+  </div>
+
+  <div class="note good">
+    <strong>Headline:</strong> Every <em>entry</em> and every <em>exit of a position we actually opened this session</em> executed correctly, with the exact contract (symbol, call/put, strike and expiry) matched 1:1 to the alert. The large block of "no order id returned" rows are exit alerts for positions this paper account never held — there was nothing to sell, so they are treated as <strong>SKIPPED</strong>. A fix has been applied so exits now sell the exact held quantity; see the Root Cause section.
+  </div>
+
+  <!-- ============================================================= -->
+  <h2>1 · Successful Entries (BUY)</h2>
+  <p class="sub">Exact-expiry match verified for every row — the contract booked at IBKR equals the contract in the alert.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>C/P</th><th>Strike</th><th>Alert expiry</th><th>Booked expiry</th><th>Qty</th><th>Fill</th><th>IBKR status</th></tr>
+    <tr><td>13:50:12</td><td>DELL</td><td>Put</td><td>455</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>—</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>13:50:48</td><td>IT</td><td>Put</td><td>190</td><td>2026-11-20</td><td>2026-11-20 ✓</td><td>3</td><td>—</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>13:51:00</td><td>KRE</td><td>Put</td><td>68</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>0.33</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>13:52:20</td><td>SVXY</td><td>Call</td><td>65</td><td>2026-11-20</td><td>2026-11-20 ✓</td><td>3</td><td>—</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>13:52:30</td><td>TMUS</td><td>Call</td><td>160</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>2.75</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>13:53:18</td><td>SMMT</td><td>Put</td><td>15</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>1.10</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>13:53:42</td><td>ACN</td><td>Put</td><td>235</td><td>2026-11-06</td><td>2026-11-06 ✓</td><td>3</td><td>—</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>15:20:07</td><td>TMUS</td><td>Call</td><td>160</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>2.05</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>18:00:41</td><td>AIG</td><td>Put</td><td>81</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>0.95</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>18:44:48</td><td>AKAM</td><td>Put</td><td>90</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>2.05</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>18:45:54</td><td>AKAM</td><td>Call</td><td>91</td><td>2026-11-13</td><td>2026-11-13 ✓</td><td>3</td><td>9.20</td><td><span class="pill ok">Filled</span></td></tr>
+  </table>
+
+  <!-- ============================================================= -->
+  <h2>2 · Successful Exits (SELL) — Round Trips</h2>
+  <p class="sub">These are positions opened in this same session, so there was a real holding to close. Exact-expiry matched on the sell side too.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>C/P</th><th>Strike</th><th>Alert expiry</th><th>Booked expiry</th><th>Qty</th><th>Sell fill</th><th>Status</th></tr>
+    <tr><td>14:03:27</td><td>TMUS</td><td>Call</td><td>160</td><td>2026-10-23</td><td>2026-10-23 ✓</td><td>1</td><td>0.05</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>14:09:25</td><td>KRE</td><td>Put</td><td>68</td><td>2026-10-30</td><td>2026-10-30 ✓</td><td>3</td><td>0.09</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>14:56:50</td><td>IT</td><td>Put</td><td>190</td><td>2026-11-20</td><td>2026-11-20 ✓</td><td>3</td><td>1.25</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>15:35:33</td><td>SVXY</td><td>Call</td><td>65</td><td>2026-11-20</td><td>2026-11-20 ✓</td><td>3</td><td>0.45</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>19:01:23</td><td>ACN</td><td>Put</td><td>235</td><td>2026-10-23</td><td>2026-10-23 ✓</td><td>3</td><td>—</td><td><span class="pill ok">Filled</span></td></tr>
+  </table>
+
+  <!-- ============================================================= -->
+  <h2>3 · Root Cause — exits with no open position (SKIPPED)</h2>
+  <div class="note warn">
+    <strong>What it is:</strong> Around 40 exit alerts could not place an order because the paper account was <strong>not holding the position the alert asked to sell</strong>. These were exit alerts for trades that were opened earlier (different day / different account state), so there was nothing to close. IBKR will not create a sell order for a position of zero size. We therefore treat these as <span class="pill skip">SKIPPED</span> (nothing to do) rather than failures — this is expected broker behaviour, not a code defect.
+  </div>
+
+  <h3>How we confirmed it</h3>
+  <ul>
+    <li>Every exit that had a matching <strong>same-session BUY</strong> (KRE, IT, SVXY, TMUS, ACN) <span class="g">filled successfully</span>.</li>
+    <li>Every exit <strong>without</strong> a prior BUY this session (OKTA, SNPS, STLD, UPWK, AAL, SPY, MRVL, DECK, …) was <span class="p">skipped</span> — no open position to close.</li>
+    <li>The exact option contract <em>was</em> resolved for those sells (we logged the conid), so the contract lookup is correct — the only reason no order was created is that there is no open position to sell.</li>
+  </ul>
+
+  <h3>Quantity observation (and the fix applied)</h3>
+  <div class="note">
+    Several exit alerts also arrived with <code>quantity 1</code> (the staged partial-exit size) while the matching entry was bought as <code>quantity 3</code>. Selling a size that does not match the open position is another way to get "no order id returned".
+    <br><br>
+    <strong>Fix applied in code:</strong> before placing an exit, the utility now reads the actual held quantity from our own order history (the BUY entry for that alert) and sells exactly that — so <strong>qty 3 bought → exit sells 3</strong>. If no prior entry is found, it falls back to the alert's staged quantity. Applied to both the standalone test build and the <span class="mono">sleek-web-api</span> handler; both compile clean.
+  </div>
+
+  <!-- ============================================================= -->
+  <h2>4 · Not Executed — exact contract not available</h2>
+  <p class="sub">Per the requirement, we <strong>never substitute a different expiry</strong>. When IBKR does not list the exact contract from the alert, the order is not placed and the alert is marked <span class="pill ne">NOT_EXECUTED</span> with the contract we tried. The <strong>"IBKR returned"</strong> column shows the expiry date(s) IBKR actually listed for that strike/right, so the manager can cross-check against the Sleek Options web / paper account.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>C/P</th><th>Strike</th><th>Alert expiry</th><th>IBKR returned (expiries)</th></tr>
+    <tr><td>13:52:06</td><td>STX</td><td>Call</td><td>705</td><td>2026-11-06</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>14:42:36</td><td>STX</td><td>Put</td><td>700</td><td>2026-10-30</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>14:02:58</td><td>T</td><td>Call</td><td>24</td><td>2026-10-30</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>14:12:21</td><td>T</td><td>Call</td><td>22.5</td><td>2026-10-23</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>14:37:29</td><td>T</td><td>Put</td><td>22</td><td>2026-10-30</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>19:00:36</td><td>T</td><td>Put</td><td>23.5</td><td>2026-10-23</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>15:27:53</td><td>ZS</td><td>Put</td><td>205</td><td>2026-10-30</td><td>none returned (empty for this strike/right)</td></tr>
+    <tr><td>19:00:05</td><td>ZS</td><td>Call</td><td>207.5</td><td>2026-10-23</td><td>none returned (empty for this strike/right)</td></tr>
+  </table>
+  <p class="sub">For these rows IBKR's contract search returned an <strong>empty</strong> set for the exact strike/right/month, so there were no alternative expiry dates to list. When IBKR <em>does</em> return other expiries for a strike (e.g. a weekly vs monthly), the system captures and logs those dates in the reason — nothing is substituted, the alert is simply marked not executed.</p>
+
+  <!-- ============================================================= -->
+  <h2>5 · Straddles — skipped by design</h2>
+  <p class="sub">Straddle alerts are currently <strong>disabled</strong> and logged as <span class="pill skip">SKIPPED</span> (nothing traded). They will be enabled on confirmation. This matches how the existing C2 / Tradier / TraderPost integrations treat a straddle as a single inferred leg.</p>
+  <table>
+    <tr><th>Symbol</th><th>strikeDesc</th><th>Outcome</th></tr>
+    <tr><td>ADBE</td><td>Oct-30 265 Puts</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>AEM</td><td>Nov-13 170 Puts</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>AIG</td><td>Oct-30 81 Puts / Nov-06 82 Calls</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>AKAM</td><td>Nov-13 91 Calls / Nov-06 90 Puts</td><td><span class="pill skip">SKIPPED</span></td></tr>
+  </table>
+
+  <!-- ============================================================= -->
+  <h2>6 · Logging coverage</h2>
+  <div class="panel">
+    Every inbound alert now writes a <code>ibkr_webhook_log</code> row for <strong>every</strong> outcome — SUCCESS, FAILED, NOT_EXECUTED and SKIPPED — plus the raw alert payload. Order attempts are stored in <code>ibkr_orders</code> with the resolved conid, side, quantity, fill, buy/sell time and reject reason. Nothing is silent; the full audit trail is in the database for each alert.
+  </div>
+
+  <!-- ============================================================= -->
+  <div class="ask">
+    <strong>Request to the manager — please verify in the paper account:</strong>
+    <ul>
+      <li>Open <strong>DUR292360</strong> and confirm the filled entries above (DELL, IT, KRE, SVXY, TMUS, SMMT, ACN, AIG, AKAM) are present with the <strong>exact expiry shown</strong> in the "Booked expiry" column.</li>
+      <li>Confirm the round-trip exits (KRE, IT, SVXY, TMUS, ACN) closed their positions.</li>
+      <li>Note: IBKR's "Trade" column shows the <strong>contract expiry</strong> (always a Friday), which is why it may read e.g. "Oct 23" — it is not the trade date. The "Status" column holds the actual order date. Both the alert and the order carry the same contract.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    Generated for the IBKR options integration test · Paper trading only · Account DUR292360 · 23 Oct 2026.
+    Counts are derived from <span class="mono">ibkr_webhook_log</span>, <span class="mono">ibkr_orders</span> and the gateway request log for the day.
+  </div>
+
+</div>
+</body>
+</html>

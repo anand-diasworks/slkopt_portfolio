@@ -1,0 +1,120 @@
+IBKR POC — 31 AUGUST 2026 RUN (Evidence Playbook)
+
+Companion to: POC_play book_11092026.txt (the 11 Sep live run)
+Source evidence: Signals-Integrations-Proposal\Research\probe-scripts\0831\
+Account: DUR996658  (isPaper:true, isFT:true — paper/free-trial; NO real money, NO real trade)
+
+WHAT THIS RUN PROVED (in one line):
+The IBKR order mechanics work (request format understood end-to-end); the only blockers are
+ACCOUNT FUNDING (no USD buying power) and FX PERMISSION (Forex conversion denied). Neither is a code issue.
+
+==============================================================================================================================================================
+
+
+1. SESSION + ACCOUNT (probe-curl.ps1 / probe-output.txt)
+
+Confirmed an authenticated session against the Client Portal Gateway.
+- authenticated:true, connected:true
+- accounts:["DUR996658"], isPaper:true, isFT:true
+- HTTP 200 throughout
+
+Meaning: real, authenticated API session — same connection model the production integration uses.
+
+==============================================================================================================================================================
+
+
+2. ACCOUNT FUNDING STATE (probe-ledger.ps1 / ledger-output.txt)
+
+The ledger revealed WHY orders later get rejected:
+- USD  cashbalance = -3197.0   (a margin loan / negative USD)
+- INR  cashbalance = 1000000.0 (the real buying power — funded in INR)
+- BASE netliquidation ~= 1,000,124
+
+Meaning: the account is funded in INR, NOT USD. There is no USD buying power.
+This is the root cause of the USD rejections below — a provisioning matter, not a code matter.
+
+==============================================================================================================================================================
+
+
+3. USD ORDER ATTEMPT — REJECTED, Scenario 2 (probe-order.ps1 / order-output.txt)
+
+Resolved AAPL (multiple listings returned; NASDAQ STK = conid 265598), then submitted a BUY 10 AAPL MKT.
+
+REQUEST BODY:
+{
+  "orders": [
+    { "conid": 265598, "orderType": "MKT", "side": "BUY", "quantity": 10, "tif": "DAY", "cOID": "research-mock-001" }
+  ]
+}
+
+RESPONSE:
+{"error":"CASH AVAILABLE: 0.00; CASH NEEDED FOR THIS ORDER AND OTHER PENDING ORDERS: 3355.12;
+THERE IS 10484.38 USD CASH ACROSS ALL CURRENCIES; PLEASE CONSIDER CONVERTING FUNDS TO USD AND TRYING ORDER AGAIN."}
+
+[6] No reply prompt returned (order handled directly).
+[7] GET /iserver/account/orders -> {"orders":[],"snapshot":false}
+
+What this means:
+- The request FORMAT was UNDERSTOOD by IBKR (conid, orderType, side, quantity, tif, cOID) — it reached the risk engine.
+- The REJECTION was a BUSINESS RULE (insufficient USD cash), NOT a format error.
+- This is Response Scenario 2 (request success / trade failed) with a parseable, machine-readable reason.
+- IBKR will NOT auto-convert funds; it asks the caller to convert to USD first.
+
+DID A TRADE HAPPEN? NO. Rejected before execution. No fill, no position from this order.
+
+==============================================================================================================================================================
+
+
+4. FX CONVERSION ATTEMPT (INR -> USD) — BLOCKED (probe-optionA.ps1 / optionA-output.txt)
+
+To unblock the USD order, we tried to FX-convert INR->USD via the API (isCcyConv order on the USD cash conid).
+
+REQUEST (FX convert INR->USD 6000):
+{
+  "orders": [
+    { "conid": 42292708, "orderType": "MKT", "side": "BUY", "isCcyConv": true, "fxQty": 6000, "tif": "DAY", "cOID": "research-fx-usd-001" }
+  ]
+}
+
+RESPONSE:
+{"error":"\"SELL 6,000 BGN USD.BGN Forex\"\nNo Trading Permission, Regulatory Restriction. Please contact customer service..."}
+
+What this means:
+- Forex conversion is BLOCKED on this trial account: "No Trading Permission, Regulatory Restriction."
+- TWO findings:
+  (a) PERMISSION: the account reports allowFXConv:true, but the ACTUAL conversion is denied by trading
+      permissions — a capability flag is NOT sufficient; a regulatory/permission layer also applies.
+  (b) CURRENCY-PAIR: IBKR mis-paired the generic USD cash conid (42292708) to USD.BGN (Bulgarian lev),
+      not USD.INR — a bare currency conid is insufficient; the specific pair must be targeted.
+- The follow-on AAPL order in this same run again rejected: "CASH AVAILABLE: -3197.00 ... convert funds to USD."
+
+FX pair lookup (probe-fxlookup.ps1 / fxlookup-output.txt) confirmed the USD IDEALPRO cash conid is 42292708,
+reinforcing that the correct currency PAIR (not a bare USD conid) is required for conversion.
+
+==============================================================================================================================================================
+
+
+5. LEFTOVER POSITION NOTE (positions/0)
+
+positions/0 shows AAPL 10 @ ~319.7 (USD) as an existing position on the paper account.
+This is a pre-existing paper position on the account state, NOT a fill produced by the rejected orders above.
+(It is the same AAPL position visible in the 11 Sep run — carried on the paper account.)
+
+==============================================================================================================================================================
+
+
+6. CONCLUSION STORY (31 Aug)
+
+PROVEN:
+- Authenticated IBKR API session.
+- Contract resolution (AAPL), including multi-listing disambiguation (NASDAQ STK).
+- Order submission mechanics — request format understood end-to-end.
+- Response Scenario 2 (request success / trade failed) captured with a parseable rejection reason and
+  a structured error envelope (cqe / order_id) usable for Response Processing design.
+
+BLOCKED (and why — NOT a code/feasibility issue):
+- USD happy-path fill: account has NO USD buying power (funded in INR; USD -3197).
+- FX conversion INR->USD: denied by trading permission (regulatory restriction), independent of caller IP.
+- Therefore a representative USD trade needs a USD-funded, US-permissioned dev/test account (see POC-Questions.md B3).
+
+

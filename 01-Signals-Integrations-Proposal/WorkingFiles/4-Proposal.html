@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Proposal — Signals Pipeline Integration | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 180px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .highlight-box { border: 2px solid #1a237e; border-radius: 8px; padding: 16px 20px; margin: 16px 0; background: #f5f5f5; text-align: center; }
+        .highlight-box .amount { font-size: 1.6em; color: #1a237e; font-weight: 700; }
+        .highlight-box .label { font-size: 0.88em; color: #616161; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .arch-flow { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 16px 0; }
+        .arch-node { background: #1a237e; color: #fff; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.82em; text-align: center; }
+        .arch-node.ext { background: #ff6f00; }
+        .arch-node.exists { background: #616161; }
+        .arch-node.new { background: #22c186; }
+        .arch-arrow { font-size: 1.3em; color: #616161; }
+        .sig-block { margin-top: 40px; display: flex; gap: 60px; }
+        .sig-col { flex: 1; }
+        .sig-col p { margin: 4px 0; font-size: 0.88em; }
+        .sig-line { border-bottom: 1px solid #212121; height: 40px; margin: 20px 0 4px 0; }
+        .footer { margin-top: 40px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Proposal — Signals Pipeline Integration</span>
+</div>
+<div class="header">
+    <h1>Proposal — Data Sync & IBKR Integration</h1>
+    <p>Phase 1: Signals Pipeline — Sleek Options Platform to Interactive Brokers</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Engagement Type</td><td>Fixed Bid — Project Delivery</td></tr>
+        <tr><td>Reference</td><td>PROP/DW/SO/2026-SIG-002</td></tr>
+    </table>
+</div>
+
+<h2>1. Executive Summary</h2>
+<p>Dias.Works proposes to design, develop, and deploy the Data Sync Layer and IBKR Integration for the Sleek Options signals pipeline. The existing platform handles signal ingestion, processing, and recommendation generation. This engagement builds the final link: mapping platform data to IBKR's model and pushing it through their public API, with full response handling and audit logging on Azure.</p>
+
+<div class="highlight-box">
+    <div class="amount">₹1,18,800 / ~$1,238</div>
+    <div class="label">Fixed Project Cost | 3–4 Weeks | 1 .NET Developer</div>
+</div>
+
+<h2>2. What Gets Built</h2>
+<div class="arch-flow">
+    <span class="arch-node exists">Sleek Options API<br><small>(Existing)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node new">Data Mapper<br><small>(NEW)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node new">IBKR Client<br><small>(NEW)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node ext">IBKR API</span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node new">Response Handler<br><small>(NEW)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node exists">DB<br><small>(Existing)</small></span>
+</div>
+
+<h2>3. Scope</h2>
+<h3>Included</h3>
+<ul>
+    <li>Codebase walkthrough and integration point identification</li>
+    <li>Data Mapper (Sleek Options model → IBKR model)</li>
+    <li>IBKR API connectivity, authentication, and data push</li>
+    <li>Response handling — 4 scenarios (all success, all failed, partial success, partial failed)</li>
+    <li>P&L data storage from IBKR responses</li>
+    <li>Database schema additions</li>
+    <li>Audit & logging via Azure platform services</li>
+    <li>Integration testing against IBKR sandbox</li>
+    <li>Production deployment on Azure</li>
+    <li>3-day production hypercare</li>
+</ul>
+<h3>Excluded</h3>
+<ul>
+    <li>Signal ingestion / webhook receiver (already exists)</li>
+    <li>Recommendation engine (already in production)</li>
+    <li>User authentication (already exists)</li>
+    <li>Auto-trade execution logic (IBKR's domain)</li>
+    <li>Monitoring dashboards / Grafana (Phase 2)</li>
+    <li>Advanced retry / circuit breaker (Phase 2)</li>
+    <li>UI changes or historical data migration</li>
+    <li>Ongoing maintenance post-hypercare</li>
+</ul>
+
+<h2>4. Timeline</h2>
+<table>
+    <tr><th>Week</th><th>Focus</th><th>Milestone</th></tr>
+    <tr><td class="num">1</td><td>Discovery + Data Mapper</td><td>Integration points confirmed; mapper functional</td></tr>
+    <tr><td class="num">2</td><td>IBKR API Client + Response Processing</td><td>E2E pipeline working in sandbox</td></tr>
+    <tr><td class="num">3</td><td>Logging + Testing + Deployment</td><td>Production deployment</td></tr>
+    <tr><td class="num">3–4</td><td>Hypercare</td><td>Stabilized and handed over</td></tr>
+</table>
+
+<h2>5. Cost & Payment</h2>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Fixed project cost</td><td class="currency">₹1,18,800 / ~$1,238 USD</td></tr>
+    <tr><td>Effort</td><td class="num">132 hours</td></tr>
+    <tr><td>Timeline</td><td class="num">3–4 weeks</td></tr>
+    <tr><td>Resource</td><td>1 .NET Developer (dedicated)</td></tr>
+</table>
+<h3>Payment Milestones</h3>
+<table>
+    <tr><th>Milestone</th><th>%</th><th>INR</th><th>USD</th><th>Trigger</th></tr>
+    <tr><td>Project kickoff</td><td class="num">30%</td><td class="currency">₹35,640</td><td class="currency">$371</td><td>Upon acceptance</td></tr>
+    <tr><td>E2E pipeline functional</td><td class="num">40%</td><td class="currency">₹47,520</td><td class="currency">$495</td><td>End of Week 2</td></tr>
+    <tr><td>Deployment + hypercare</td><td class="num">30%</td><td class="currency">₹35,640</td><td class="currency">$371</td><td>End of Week 3–4</td></tr>
+    <tr class="total-row"><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="currency"><strong>₹1,18,800</strong></td><td class="currency"><strong>$1,238</strong></td><td></td></tr>
+</table>
+<h3>Tax & Remittance</h3>
+<table>
+    <tr><th>Remittance Mode</th><th>Tax</th><th>Total Payable</th></tr>
+    <tr><td><strong>USD remittance</strong> (international wire)</td><td>GST not applicable</td><td class="currency"><strong>$1,238</strong></td></tr>
+    <tr><td><strong>INR remittance</strong> (Indian entity)</td><td>GST @ 18%</td><td class="currency"><strong>₹1,40,184</strong></td></tr>
+</table>
+
+<h2>6. Terms & Conditions</h2>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Engagement type</td><td>Fixed Bid — Project Delivery</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from milestone invoice</td></tr>
+    <tr><td>Schedule variance</td><td>25–30% possible based on discovery; communicated after walkthrough. Does not affect fixed cost.</td></tr>
+    <tr><td>Change requests</td><td>Scope changes quoted separately</td></tr>
+    <tr><td>Validity</td><td>1 week from date of issue</td></tr>
+    <tr><td>Confidentiality</td><td>Both parties treat shared information as confidential</td></tr>
+    <tr><td>IP ownership</td><td>Delivered code owned by Sleek Options upon final payment</td></tr>
+</table>
+
+<h2>7. Pre-Conditions</h2>
+<ul>
+    <li>Codebase access and walkthrough before Day 1</li>
+    <li>IBKR API documentation and sandbox access</li>
+    <li>Sample payload from Sleek Options API</li>
+    <li>Azure environment access</li>
+    <li>Client feedback within 2 business days</li>
+</ul>
+
+<h2>8. Acceptance</h2>
+<div class="sig-block">
+    <div class="sig-col">
+        <p><strong>For Dias.Works</strong></p>
+        <div class="sig-line"></div>
+        <p>Name: Vinod Achanta</p>
+        <p>Title: CEO & Founder</p>
+        <p>Date: ___________________________</p>
+    </div>
+    <div class="sig-col">
+        <p><strong>For Sleek Options</strong></p>
+        <div class="sig-line"></div>
+        <p>Name: ___________________________</p>
+        <p>Title: ___________________________</p>
+        <p>Date: ___________________________</p>
+    </div>
+</div>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

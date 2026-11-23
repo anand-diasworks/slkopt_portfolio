@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Sleek Options — Scope and Plan | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'EB Garamond', Garamond, serif;
+            line-height: 1.5;
+            color: #212121;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 20px 30px 20px;
+            background: #ffffff;
+            font-size: 14px;
+        }
+        .topbar {
+            background: linear-gradient(90deg, #1a237e, #eb9e4c);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 -20px 0 -20px;
+        }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #ffffff; font-size: 0.9em; font-weight: 600; letter-spacing: 0.3px; }
+        .header { padding: 20px 0 16px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.6em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta { display: flex; gap: 28px; font-size: 0.82em; color: #616161; margin-top: 8px; flex-wrap: wrap; }
+        .meta div span:first-child { font-weight: 600; color: #212121; }
+        .gantt { width: 100%; border-collapse: collapse; font-size: 0.9em; margin: 16px 0; border-radius: 6px; overflow: hidden; }
+        .gantt th, .gantt td { border: 1px solid #e0e0e0; padding: 7px 5px; text-align: center; vertical-align: middle; }
+        .gantt th { background: #1a237e; color: #fff; font-weight: 600; }
+        .gantt th.left { text-align: left; }
+        .gantt td.left { text-align: left; padding-left: 10px; }
+        .gantt td.owner { font-size: 0.85em; font-weight: 500; }
+        /* Phase header rows */
+        .phase-row td { background: #f5f5f5; font-weight: 700; color: #1a237e; text-align: left !important; padding-left: 10px; }
+        .phase-row.t2 td { background: #e8f5e9; color: #276749; }
+
+        /* Gantt bar cells */
+        .bar-t1 { background: #1a237e; }
+        .bar-t1-light { background: #c5cae9; }
+        .bar-t1-wrap { background: #7986cb; }
+        .bar-t2 { background: #22c186; }
+        .bar-t2-light { background: #b2dfdb; }
+        .bar-cont { position: relative; }
+        .bar-cont::after { content: '→'; color: #fff; font-weight: 700; }
+        .bar-t1.bar-cont::after { color: #e8eaf6; }
+        .bar-t2.bar-cont::after { color: #e8f5e9; }
+
+        /* Symbols */
+        .sym { font-size: 1.1em; color: #ffffff; }
+        .bar-t1-light .sym, .bar-t2-light .sym { color: #212121; }
+        .badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 0.78em; font-weight: 600; }
+        .badge-t1 { background: #e8eaf6; color: #1a237e; }
+        .badge-t2 { background: #e8f5e9; color: #1b5e20; }
+        .badge-dw { background: #ede7f6; color: #4a148c; }
+        .badge-so { background: #fff3e0; color: #e65100; }
+        .badge-both { background: #f5f5f5; color: #424242; }
+
+        /* Legend */
+        .legend { margin: 20px 0; padding: 14px 18px; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 0.82em; }
+        .legend-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin: 4px 0; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-swatch { width: 20px; height: 14px; border-radius: 2px; display: inline-block; }
+
+        .footer { margin-top: 30px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .gantt th { background: #1a237e; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Sleek Options — Scope and Plan</span>
+</div>
+
+<div class="header">
+    <h1>Sleek Options — Scope and Plan</h1>
+    <p>Plan view of scope items across Track 1 (Maintenance) and Track 2 (Features)</p>
+    <div class="meta">
+        <div><span>Project:</span> SleekOptions Platform</div>
+        <div><span>Team Size:</span> 1 (.NET, C#)</div>
+        <div><span>Date:</span> August 2026</div>
+        <div><span>Sprint:</span> 2-week standard cadence</div>
+    </div>
+</div>
+
+<table class="gantt">
+    <thead>
+        <tr>
+            <th class="left" style="width:28%;">Scope Item</th>
+            <th style="width:6%;">Track</th>
+            <th style="width:10%;">Responsible</th>
+            <th style="width:7%;">M1</th>
+            <th style="width:7%;">M2</th>
+            <th style="width:7%;">M3</th>
+            <th style="width:7%;">M4</th>
+            <th style="width:7%;">M5</th>
+            <th style="width:7%;">M6</th>
+            <th style="width:7%;">M7+</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Phase 1 -->
+        <tr class="phase-row">
+            <td colspan="10">Phase 1 — Handoff & Knowledge Transition</td>
+        </tr>
+        <tr>
+            <td class="left">KT sessions (tech, domain, codebase)</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-so">Sleek Options</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td class="bar-t1-wrap"><span class="sym">◐</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">KT documentation delivery</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Environment access provisioning</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-so">Sleek Options</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Task backlog creation (existing tickets)</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-both">Both</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Shadow period</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Phase 2 -->
+        <tr class="phase-row">
+            <td colspan="10">Phase 2 — SOPs, SLAs & Access Transition</td>
+        </tr>
+        <tr>
+            <td class="left">SOP creation & SLA formalization</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Escalation matrix & support channels</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-both">Both</span></td>
+            <td></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Incident tracking setup</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Governance structure & review cadence</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-both">Both</span></td>
+            <td></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">Operational ownership sign-off</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-both">Both</span></td>
+            <td></td>
+            <td class="bar-t1" style="border:2px solid #1a365d;"><span class="sym">◆</span></td>
+            <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Phase 3 -->
+        <tr class="phase-row">
+            <td colspan="10">Phase 3 — Production Maintenance (Ongoing)</td>
+        </tr>
+        <tr>
+            <td class="left">Platform monitoring & incident resolution</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td class="bar-t1"><span class="sym">●</span></td>
+            <td class="bar-t1 bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">User login, auth & subscription support</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Database administration & maintenance</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Alerting & webhook operations</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Tradier & Stripe integration support</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Bug fixes & minor enhancements</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light"><span class="sym">●</span></td>
+            <td class="bar-t1-light bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Monthly operational health report</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td style="background:#e8eaf6;"><span class="sym">◆</span></td>
+            <td style="background:#e8eaf6;"><span class="sym">◆</span></td>
+            <td style="background:#e8eaf6;"><span class="sym">◆</span></td>
+            <td style="background:#e8eaf6;"><span class="sym">◆</span></td>
+            <td style="background:#e8eaf6;"><span class="sym">→</span></td>
+        </tr>
+        <tr>
+            <td class="left">Documentation maintenance</td>
+            <td><span class="badge badge-t1">T1</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t1-light"><span class="sym">░</span></td>
+            <td class="bar-t1-light"><span class="sym">░</span></td>
+            <td class="bar-t1-light"><span class="sym">░</span></td>
+            <td class="bar-t1-light"><span class="sym">░</span></td>
+            <td class="bar-t1-light bar-cont"></td>
+        </tr>
+
+        <!-- Track 2 -->
+        <tr class="phase-row t2">
+            <td colspan="10">Track 2 — Feature Development</td>
+        </tr>
+        <tr>
+            <td class="left">F4 — DB Performance Optimization</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t2"><span class="sym">●</span></td>
+            <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">F1 — Focus Symbol Signals via Tradier API</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td><td></td>
+            <td class="bar-t2"><span class="sym">●</span></td>
+            <td class="bar-t2"><span class="sym">●</span></td>
+            <td></td><td></td>
+        </tr>
+        <tr>
+            <td class="left">F2 — Legacy Website Migration & Decommission</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td><td></td><td></td>
+            <td></td>
+            <td class="bar-t2"><span class="sym">●</span></td>
+            <td class="bar-t2 bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">F3 — Infrastructure Migration <span style="color:#c53030; font-weight:600; font-size:0.85em;">[HIGH PRIORITY]</span></td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td><td></td><td></td><td></td><td></td>
+            <td class="bar-t2 bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Feature acceptance & sign-off</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-so">Sleek Options</span></td>
+            <td></td><td></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">→</span></td>
+        </tr>
+        <tr>
+            <td class="left">Sprint planning & review reports</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">◆</span></td>
+            <td style="background:#b2dfdb;"><span class="sym">→</span></td>
+        </tr>
+        <tr>
+            <td class="left">Feature documentation updates</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-dw">Dias.Works</span></td>
+            <td></td><td></td>
+            <td class="bar-t2-light"><span class="sym">░</span></td>
+            <td class="bar-t2-light"><span class="sym">░</span></td>
+            <td class="bar-t2-light"><span class="sym">░</span></td>
+            <td class="bar-t2-light"><span class="sym">░</span></td>
+            <td class="bar-t2-light bar-cont"></td>
+        </tr>
+        <tr>
+            <td class="left">Feature prioritization & backlog</td>
+            <td><span class="badge badge-t2">T2</span></td>
+            <td class="owner"><span class="badge badge-so">Sleek Options</span></td>
+            <td></td><td></td>
+            <td style="background:#e8f5e9;"><span class="sym">●</span></td>
+            <td style="background:#e8f5e9;"><span class="sym">●</span></td>
+            <td style="background:#e8f5e9;"><span class="sym">●</span></td>
+            <td style="background:#e8f5e9;"><span class="sym">●</span></td>
+            <td style="background:#e8f5e9;"><span class="sym">→</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="legend">
+    <strong>Legend</strong>
+    <div class="legend-row">
+        <div class="legend-item"><span class="legend-swatch" style="background:#1a237e;"></span> Track 1 — Active work</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#c5cae9;"></span> Track 1 — Ongoing/light</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#22c186;"></span> Track 2 — Active work</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#b2dfdb;"></span> Track 2 — Periodic/light</div>
+    </div>
+    <div class="legend-row">
+        <div class="legend-item"><strong>●</strong> Active work</div>
+        <div class="legend-item"><strong>◐</strong> Wrap-up</div>
+        <div class="legend-item"><strong>◆</strong> Milestone / periodic</div>
+        <div class="legend-item"><strong>░</strong> Low-effort ongoing</div>
+        <div class="legend-item"><strong>→</strong> Continues beyond</div>
+    </div>
+    <div class="legend-row">
+        <div class="legend-item"><span class="badge badge-dw">Dias.Works</span> Responsible for execution</div>
+        <div class="legend-item"><span class="badge badge-so">Sleek Options</span> Responsible for execution</div>
+        <div class="legend-item"><span class="badge badge-both">Both</span> Shared responsibility</div>
+        <div class="legend-item"><span class="badge badge-both"></span>M = Month from engagement start</div>
+    </div>
+    <div class="legend-row" style="margin-top:8px; padding-top:8px; border-top:1px solid #e2e8f0;">
+        <div class="legend-item"><em>Note: The timeline for Phase 3 and Track 2 could move left/right based on transition (Phase 1 &amp; 2) completion.</em></div>
+    </div>
+</div>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved. 
+</div>
+
+</body>
+</html>

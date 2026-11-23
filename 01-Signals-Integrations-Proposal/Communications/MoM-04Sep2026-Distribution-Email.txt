@@ -1,0 +1,38 @@
+To: [Bhargav email], [Shimming He email], shekar@sleekoptions.com
+Cc: anand@dwi.agency, prasanna@dwi.agency, dinesh@dwi.agency, vinod@dwi.agency
+From: prasanna@dwi.agency
+Subject: Minutes of Meeting - Signals Integration | Domain & Tech Introduction (04 Sep 2026)
+Attachment: Minutes-of-Meeting-04Sep2026.pdf
+
+---
+
+Hi all,
+
+Thank you for your time and inputs during today's Domain & Technical Introduction for the Signals Integration engagement. Please find the minutes of meeting attached (PDF).
+
+A quick summary:
+
+  - Introductions: Both teams and roles were established.
+  - Signal Alerts: A defined schema (beyond the current sample) is needed for an effective Discovery & Elaboration phase. Straddles confirmed as two contracts / two API calls per order. Start with Friends & Family and Primary alerts.
+  - IBKR Trigger: Dias.Works shared its research and probe-test findings; further detail is needed to establish an IBKR paper-trading account for the Dev & Test phases.
+  - SME recommendations: Confirm the API choice (Web API vs TWS) and relevant endpoint(s) with IBKR by email; a sandbox may not be available; paper-trading account setup and type to be confirmed by the client.
+  - Scope: Limited to Signal Alerts and their integration with IBKR (Sleek Options is a software provider, not an advisory organization).
+
+Key action items:
+
+  1. Provide a defined ingest alert schema for Discovery & Elaboration - Sleek Options
+  2. Email IBKR to confirm the suitable API and relevant endpoint(s) - Dias.Works
+  3. Explore alternatives if an IBKR sandbox is unavailable - Dias.Works
+  4. Confirm the available IBKR paper-trading account type (USD-to-USD or Forex) and whether it is dev/test or production - Shekar (Sleek Options); Prasanna to coordinate
+  5. Confirm scope starts with Friends & Family and Primary alerts - Both parties
+  6. Schedule Discovery & Elaboration sessions with SMEs (24-hour notice for Shimming He) - Prasanna
+
+Please review the attached minutes and let me know of any corrections or additions by [reply-by date]. If I do not hear back, we will consider these minutes as agreed.
+
+Thank you,
+
+Prasanna
+Project Manager - Signals Integration
+Dias.Works
+prasanna@dwi.agency
+www.dias.works

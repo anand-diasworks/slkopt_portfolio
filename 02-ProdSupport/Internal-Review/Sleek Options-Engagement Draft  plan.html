@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Executive Review — SleekOptions Engagement | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background: #ffffff;
+        }
+        .header { border-bottom: 3px solid #1a365d; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { font-size: 1.7em; color: #1a365d; margin-bottom: 5px; }
+        .header .subtitle { font-size: 1em; color: #718096; margin-bottom: 12px; }
+        .confidential { display: inline-block; background: #c53030; color: #fff; padding: 3px 10px; border-radius: 3px; font-size: 0.75em; font-weight: 600; letter-spacing: 0.5px; }
+        .meta-table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-top: 12px; }
+        .meta-table td { padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #4a5568; width: 180px; }
+        h2 { font-size: 1.35em; color: #1a365d; margin: 35px 0 12px 0; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+        h3 { font-size: 1.1em; color: #2c5282; margin: 22px 0 8px 0; }
+        p { margin: 6px 0 10px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 18px 0; font-size: 0.86em; }
+        th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+        th { background: #edf2f7; font-weight: 600; color: #1a365d; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #f7fafc; }
+        tr.total-row { background: #ebf8ff !important; font-weight: 600; }
+        tr.total-row td { border-top: 2px solid #2b6cb0; }
+        tr.discount-row { background: #f0fff4 !important; }
+        tr.premium-row { background: #fffff0 !important; }
+        .callout { border-left: 4px solid #2b6cb0; background: #ebf8ff; padding: 12px 16px; margin: 14px 0; font-size: 0.9em; }
+        .callout-warn { border-left-color: #c53030; background: #fff5f5; }
+        .callout-green { border-left-color: #276749; background: #f0fff4; }
+        .win { color: #276749; font-weight: 600; }
+        .loss { color: #c53030; font-weight: 600; }
+        .neutral { color: #975a16; font-weight: 600; }
+        .decision-box { border: 2px solid #1a365d; border-radius: 8px; padding: 18px 22px; margin: 24px 0; background: #f7fafc; }
+        .footer { margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; font-size: 0.85em; color: #718096; }
+        @media print { body { padding: 20px; } .confidential { border: 1px solid #c53030; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span class="confidential">INTERNAL — CONFIDENTIAL</span>
+    <h1>SleekOptions Engagement — Executive Review</h1>
+    <p class="subtitle">For approval before client proposal</p>
+    <table class="meta-table">
+        <tr><td>Prepared by</td><td>Anand Kasiraju</td></tr>
+        <tr><td>Reviewer</td><td>Vinod Achanta</td></tr>
+        <tr><td>Client</td><td>Sleek Options (Chandrasekhar Vinnakota)</td></tr>
+        <tr><td>Date</td><td>27 July 2026</td></tr>
+        <tr><td>Decision Required</td><td>Approve pricing model & discount strategy before client presentation</td></tr>
+    </table>
+</div>
+
+<h2>1. Scope Summary</h2>
+
+<table>
+    <tr><th>Track</th><th>Focus</th><th>Nature</th></tr>
+    <tr><td><strong>Track 1</strong> — Maintenance & Operations</td><td>Platform ops, monitoring, incident resolution, bug fixes, minor enhancements</td><td>Ongoing BAU</td></tr>
+    <tr><td><strong>Track 2</strong> — Feature Development</td><td>Planned features delivered via sprint cycles</td><td>Planned, sprint-driven</td></tr>
+</table>
+
+<h3>Track 1 Phases</h3>
+<table>
+    <tr><th>Phase</th><th>What</th><th>Duration</th><th>Type</th></tr>
+    <tr><td>Phase 1</td><td>Handoff & Knowledge Transition</td><td>2–3 weeks</td><td>One-time</td></tr>
+    <tr><td>Phase 2</td><td>SOPs, SLAs, Governance, Access Transition</td><td>1–2 weeks</td><td>One-time</td></tr>
+    <tr><td>Phase 3</td><td>Production Maintenance (monitoring, support, fixes, enhancements)</td><td>Continuous</td><td>Monthly recurring</td></tr>
+</table>
+
+<h3>Track 2 Features (from Client)</h3>
+<table>
+    <tr><th>#</th><th>Feature</th><th>Complexity</th></tr>
+    <tr><td>F1</td><td>Focus symbol signals to Tradier via API</td><td>Medium</td></tr>
+    <tr><td>F2</td><td>Migrate legacy pages to new website, decommission old</td><td>High</td></tr>
+    <tr><td>F3</td><td>Infrastructure migration to low-cost environment (away from Azure)</td><td>High</td></tr>
+    <tr><td>F4</td><td>DB performance optimization</td><td>Medium</td></tr>
+</table>
+
+<h2>2. Working Model</h2>
+
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Capacity model</td><td>Track 2 fills Track 1 idle time; Track 1 always takes priority</td></tr>
+    <tr><td>Resource</td><td>1 Full-Stack Developer (Kiro-augmented); DevOps part-time for F3</td></tr>
+    <tr><td>Client resource (Phase 1–2)</td><td>Sleek Options provides KT lead as primary during transition</td></tr>
+    <tr><td>Sprint cadence</td><td>2-week sprints for Track 2</td></tr>
+    <tr><td>Governance</td><td>Weekly sync + monthly operational review</td></tr>
+    <tr><td>Billing</td><td>Monthly; single rate; hours capped to budget</td></tr>
+    <tr><td>Delivery approach</td><td>Kiro-driven (AI-augmented) — 2× effective throughput</td></tr>
+</table>
+
+<h2>3. Deliverables</h2>
+
+<h3>Track 1</h3>
+<table>
+    <tr><th>#</th><th>Deliverable</th><th>Frequency</th></tr>
+    <tr><td>1</td><td>KT documentation package (6 documents)</td><td>Phase 1 (one-time)</td></tr>
+    <tr><td>2</td><td>SOPs, SLA matrix, governance plan</td><td>Phase 2 (one-time)</td></tr>
+    <tr><td>3</td><td>Prioritized task backlog (existing tickets)</td><td>Phase 1 (one-time)</td></tr>
+    <tr><td>4</td><td>Ongoing operational support & incident resolution</td><td>Continuous</td></tr>
+    <tr><td>5</td><td>Monthly operational health report</td><td>Monthly</td></tr>
+    <tr><td>6</td><td>Incident tracking & resolution reporting</td><td>Monthly</td></tr>
+    <tr><td>7</td><td>Updated technical & operational documentation</td><td>Ongoing</td></tr>
+</table>
+
+<h3>Track 2</h3>
+<table>
+    <tr><th>#</th><th>Deliverable</th><th>Frequency</th></tr>
+    <tr><td>1</td><td>Sprint planning output (backlog, committed items)</td><td>Per sprint</td></tr>
+    <tr><td>2</td><td>Working features deployed to production</td><td>Per sprint</td></tr>
+    <tr><td>3</td><td>Sprint review report</td><td>Per sprint</td></tr>
+    <tr><td>4</td><td>Updated documentation for delivered features</td><td>Per sprint</td></tr>
+</table>
+
+<h2>4. Cost Table — ₹50k Constraint with 15% Consideration</h2>
+
+<div class="callout">
+    <strong>Context:</strong> Client budget constraint is ₹50,000/month. We evaluate two presentation strategies:<br>
+    <strong>Column A:</strong> Quote at ₹57,500 (₹50k + 15%) — our standard rate, then offer 15% discount to land at ₹50k.<br>
+    <strong>Column B:</strong> Quote at ₹50,000 flat — absorb the 15% as goodwill/investment, no discount language.
+</div>
+
+<h3>Rate Comparison</h3>
+<table>
+    <tr><th>Parameter</th><th>Col A: Standard + 15% Discount</th><th>Col B: Flat ₹50k (15% absorbed)</th></tr>
+    <tr class="premium-row"><td>Listed rate (INR/hr)</td><td class="currency">₹750</td><td class="currency">₹650</td></tr>
+    <tr class="discount-row"><td>Discount applied</td><td class="num">15%</td><td class="num">—</td></tr>
+    <tr><td>Effective rate (INR/hr)</td><td class="currency">₹638</td><td class="currency">₹650</td></tr>
+    <tr><td>Monthly hours (at ₹50k)</td><td class="num">78 hrs</td><td class="num">76 hrs</td></tr>
+    <tr><td>Track 1 allocation</td><td class="num">37 hrs</td><td class="num">37 hrs</td></tr>
+    <tr><td>Track 2 allocation</td><td class="num">41 hrs</td><td class="num">39 hrs</td></tr>
+</table>
+
+<h3>Cost Breakdown — Column A (₹50k + 15%, discounted to ₹50k)</h3>
+<p><em>Client sees: "Our rate is ₹750/hr, with a 15% introductory discount for this engagement = ₹638/hr effective."</em></p>
+<table>
+    <tr><th>Component</th><th>Standard (INR)</th><th>After 15% Discount (INR)</th><th>After 15% Discount (USD)</th></tr>
+    <tr><td>Transition (Phase 1 + 2, 84 hrs)</td><td class="currency">₹63,000</td><td class="currency">₹53,550</td><td class="currency">$558</td></tr>
+    <tr><td>Monthly — Track 1 (37 hrs)</td><td class="currency">₹27,750</td><td class="currency">₹23,590</td><td class="currency">$246</td></tr>
+    <tr><td>Monthly — Track 2 (41 hrs)</td><td class="currency">₹30,750</td><td class="currency">₹26,140</td><td class="currency">$272</td></tr>
+    <tr class="total-row"><td><strong>Monthly Total</strong></td><td class="currency"><strong>₹58,500</strong></td><td class="currency"><strong>₹49,730</strong></td><td class="currency"><strong>$518</strong></td></tr>
+    <tr><td>Annual (12 months post-transition)</td><td class="currency">₹7,02,000</td><td class="currency">₹5,96,760</td><td class="currency">$6,216</td></tr>
+    <tr class="total-row"><td><strong>Year 1 Total (transition + 11 months)</strong></td><td class="currency">₹7,06,500</td><td class="currency">₹6,00,580</td><td class="currency">$6,256</td></tr>
+</table>
+
+<h3>Cost Breakdown — Column B (Flat ₹50k, 15% absorbed internally)</h3>
+<p><em>Client sees: "Our rate is ₹650/hr, monthly cap ₹50,000." (No discount language.)</em></p>
+<table>
+    <tr><th>Component</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Transition (Phase 1 + 2, 84 hrs @ ₹650)</td><td class="currency">₹54,600</td><td class="currency">$570</td></tr>
+    <tr><td>Monthly — Track 1 (37 hrs @ ₹650)</td><td class="currency">₹24,050</td><td class="currency">$250</td></tr>
+    <tr><td>Monthly — Track 2 (39 hrs @ ₹650)</td><td class="currency">₹25,350</td><td class="currency">$265</td></tr>
+    <tr class="total-row"><td><strong>Monthly Total</strong></td><td class="currency"><strong>₹49,400</strong></td><td class="currency"><strong>$515</strong></td></tr>
+    <tr><td>Annual (12 months post-transition)</td><td class="currency">₹5,92,800</td><td class="currency">$6,175</td></tr>
+    <tr class="total-row"><td><strong>Year 1 Total (transition + 11 months)</strong></td><td class="currency"><strong>₹5,97,600</strong></td><td class="currency"><strong>$6,225</strong></td></tr>
+</table>
+
+<h2>5. Wins & Losses — 15% Consideration Analysis</h2>
+
+<h3>Column A: Quote Higher + Offer 15% Discount</h3>
+
+<table>
+    <tr><th>Type</th><th>Factor</th><th>Detail</th></tr>
+    <tr><td class="win">WIN</td><td>Perceived value</td><td>Client perceives they're getting a ₹750/hr service at ₹638/hr — feels like a premium deal at a discount</td></tr>
+    <tr><td class="win">WIN</td><td>Rate anchor</td><td>Establishes ₹750/hr as the "real" rate; future work (Year 2, additional scope) can be billed at full rate</td></tr>
+    <tr><td class="win">WIN</td><td>Negotiation room</td><td>If client pushes for further reduction, we can adjust discount % rather than cutting base rate</td></tr>
+    <tr><td class="win">WIN</td><td>Renewal leverage</td><td>"Introductory discount" language creates natural renewal conversation point — discount review at 12 months</td></tr>
+    <tr><td class="loss">LOSS</td><td>Transparency risk</td><td>If client discovers the rate was inflated to offer a discount, trust is damaged</td></tr>
+    <tr><td class="loss">LOSS</td><td>Complexity</td><td>More complex billing; client may question why discount was needed if we're competitive</td></tr>
+    <tr><td class="loss">LOSS</td><td>Small client context</td><td>Discount language may feel over-engineered for a ₹50k/month engagement — feels "corporate" for a startup relationship</td></tr>
+    <tr><td class="neutral">NEUTRAL</td><td>Margin</td><td>Effective margin at ₹638/hr is ~17% (slightly below target 20%)</td></tr>
+</table>
+
+<h3>Column B: Flat Rate, Absorb 15% Internally</h3>
+
+<table>
+    <tr><th>Type</th><th>Factor</th><th>Detail</th></tr>
+    <tr><td class="win">WIN</td><td>Simplicity</td><td>Clean, transparent pricing. Client sees exactly what they pay. No hidden markups.</td></tr>
+    <tr><td class="win">WIN</td><td>Trust</td><td>Straightforward approach builds relationship trust — important for a long-term engagement</td></tr>
+    <tr><td class="win">WIN</td><td>Speed to close</td><td>No negotiation cycles on discount terms; faster to agreement</td></tr>
+    <tr><td class="win">WIN</td><td>Kiro margin advantage</td><td>With AI augmentation, our effective cost is lower than what ₹650/hr implies — real margin is ~30–35% (not the visible 20%)</td></tr>
+    <tr><td class="win">WIN</td><td>Relationship investment</td><td>15% goodwill builds stickiness for Phase 2 modernization work (higher-value future projects)</td></tr>
+    <tr><td class="loss">LOSS</td><td>No rate anchor</td><td>₹650/hr becomes the reference — harder to raise rates in Year 2 without justification</td></tr>
+    <tr><td class="loss">LOSS</td><td>No discount to remove</td><td>If we need to increase billing in future, no "discount expiry" mechanism available</td></tr>
+    <tr><td class="loss">LOSS</td><td>Perceived positioning</td><td>₹650/hr may be perceived as "cheap" rather than "competitive" — less premium positioning</td></tr>
+    <tr><td class="neutral">NEUTRAL</td><td>Margin (visible)</td><td>20% on paper — but Kiro-driven delivery brings effective margin to ~30–35%</td></tr>
+</table>
+
+<h2>6. Recommendation</h2>
+
+<div class="decision-box">
+    <h3>Recommended Approach: Column B (Flat ₹50k, 15% absorbed)</h3>
+    <p><strong>Rationale:</strong></p>
+    <table>
+        <tr><th>#</th><th>Reason</th></tr>
+        <tr><td>1</td><td>This is a relationship-building engagement — trust > perceived discount value</td></tr>
+        <tr><td>2</td><td>Kiro-driven delivery already gives us hidden margin (30–35% effective vs. visible 20%)</td></tr>
+        <tr><td>3</td><td>Client is a startup (Sleek Options) — simple pricing resonates better than corporate discount structures</td></tr>
+        <tr><td>4</td><td>The real upside is in Phase 2 modernization & B2B features — this engagement is the door-opener</td></tr>
+        <tr><td>5</td><td>Rate increase at Year 2 review can be justified by value delivered (features completed, platform stabilized) rather than "discount removed"</td></tr>
+    </table>
+    <br>
+    <p><strong>Alternative:</strong> If executive prefers rate anchoring for future leverage, go with Column A — but keep discount language as "partnership rate" rather than "introductory discount" to avoid expiry pressure.</p>
+</div>
+
+<h2>7. Margin Summary (Internal Only)</h2>
+
+<table>
+    <tr><th>Metric</th><th>Col A (₹750 discounted)</th><th>Col B (₹650 flat)</th></tr>
+    <tr><td>Client billing rate</td><td class="currency">₹638/hr effective</td><td class="currency">₹650/hr</td></tr>
+    <tr><td>Resource cost (₹3.75L ÷ 132 billable hrs/mo)</td><td class="currency">₹284/hr</td><td class="currency">₹284/hr</td></tr>
+    <tr><td>Overheads (PF, tools, infra) ~40% of salary</td><td class="currency">₹114/hr</td><td class="currency">₹114/hr</td></tr>
+    <tr><td>Fully loaded cost</td><td class="currency">₹398/hr</td><td class="currency">₹398/hr</td></tr>
+    <tr><td>Gross margin per hour</td><td class="currency">₹240/hr</td><td class="currency">₹252/hr</td></tr>
+    <tr><td><strong>Gross margin %</strong></td><td class="num"><strong>37.6%</strong></td><td class="num"><strong>38.8%</strong></td></tr>
+    <tr><td>Kiro cost (absorbed)</td><td class="currency">~₹1,500–2,000/mo</td><td class="currency">~₹1,500–2,000/mo</td></tr>
+    <tr><td><strong>Net margin (after Kiro)</strong></td><td class="num"><strong>~35%</strong></td><td class="num"><strong>~36%</strong></td></tr>
+</table>
+
+<div class="callout-green callout">
+    <strong>Key insight:</strong> Both columns deliver ~35–36% net margin because Kiro-augmented delivery means the resource operates at 2× throughput on a ₹3.5–4L salary. The visible client rate (₹650 or ₹638) doesn't reflect our true cost advantage. The 15% "absorbed" internally is not actually a loss — it's covered by the AI productivity gain.
+</div>
+
+<h2>8. Decision Points for Approval</h2>
+
+<div class="decision-box">
+    <table>
+        <tr><th>#</th><th>Decision</th><th>Options</th><th>Recommendation</th></tr>
+        <tr><td>1</td><td>Pricing approach</td><td>Column A (discount) vs. Column B (flat)</td><td>Column B</td></tr>
+        <tr><td>2</td><td>Transition billing</td><td>Lump sum Month 1 (₹54,600) vs. split over 2 months</td><td>Lump sum (keeps it clean)</td></tr>
+        <tr><td>3</td><td>Rate review clause</td><td>Annual review after 12 months?</td><td>Yes — include in SOW</td></tr>
+        <tr><td>4</td><td>Kiro disclosure to client</td><td>Mention AI-augmented approach?</td><td>Frame as "our delivery methodology" — no need to name tools</td></tr>
+        <tr><td>5</td><td>DevOps (F3) — quote now or later?</td><td>Include indicative rate now vs. quote when sprint approaches</td><td>Quote when F3 sprint approaches</td></tr>
+    </table>
+</div>
+
+<h2>9. Next Steps (Upon Approval)</h2>
+
+<table>
+    <tr><th>#</th><th>Action</th><th>Owner</th><th>Timeline</th></tr>
+    <tr><td>1</td><td>Vinod approves pricing model & approach</td><td>Vinod</td><td>This week</td></tr>
+    <tr><td>2</td><td>Anand prepares client-facing proposal (based on approved model)</td><td>Anand</td><td>Within 2 days of approval</td></tr>
+    <tr><td>3</td><td>Share proposal with Chandu</td><td>Anand</td><td>Following week</td></tr>
+    <tr><td>4</td><td>Discuss & finalize (call with Chandu)</td><td>Anand</td><td>Per Chandu's availability</td></tr>
+    <tr><td>5</td><td>Prepare formal Statement of Work for signature</td><td>Anand + Vinod</td><td>Upon agreement</td></tr>
+</table>
+
+<div class="footer">
+    <strong>INTERNAL DOCUMENT — NOT FOR CLIENT DISTRIBUTION</strong><br>
+    Prepared by Anand Kasiraju | Dias.Works | 27 July 2026
+</div>
+
+</body>
+</html>

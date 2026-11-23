@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Test Plan — Paper Trading Progression (Signals Integration)</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a237e; --green:#22c186; --amber:#eb9e4c; --amber-cta:#ff6f00;
+    --text:#212121; --muted:#616161; --light:#f5f5f5; --border:#e2e4ee; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'EB Garamond',Garamond,'Times New Roman',serif;color:var(--text);background:#eceef3;font-size:14px;line-height:1.6}
+  .page{max-width:900px;margin:24px auto;background:var(--white);box-shadow:0 2px 14px rgba(26,35,126,.10);border-radius:8px;overflow:hidden}
+  .topbar{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#1a237e,#eb9e4cff);padding:14px 28px;color:#fff}
+  .topbar img{height:40px;width:auto;display:block}
+  .topbar .ttl{font-size:15px;font-weight:700;letter-spacing:.3px;margin-left:auto;text-align:right}
+  .topbar .ttl small{display:block;font-weight:400;font-size:11.5px;opacity:.9}
+  .body{padding:30px 36px 20px}
+  h1{font-size:23px;color:var(--navy);margin:0 0 4px;font-weight:700;line-height:1.25}
+  .meta{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+  .meta b{color:var(--text)}
+  h2{font-size:17px;color:var(--navy);font-weight:700;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--amber)}
+  h2 .no{color:var(--amber);margin-right:8px}
+  h3{font-size:14.5px;color:var(--navy);font-weight:700;margin:18px 0 8px}
+  p{margin:9px 0}
+  ul{margin:8px 0 8px;padding-left:22px}
+  li{margin:5px 0}
+  code{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:Consolas,Menlo,monospace;font-size:12px;color:var(--navy)}
+  .mono{font-family:Consolas,Menlo,monospace}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:600;letter-spacing:.2px}
+  .badge.approved{background:rgba(34,193,134,.14);color:#148a5e;border:1px solid rgba(34,193,134,.4)}
+  .badge.status{background:rgba(26,35,126,.08);color:var(--navy);border:1px solid rgba(26,35,126,.25)}
+  .badge.date{background:var(--light);color:var(--muted);border:1px solid var(--border)}
+  .note{border-left:4px solid var(--navy);background:#f7f8fc;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-size:13px}
+  .note.key{border-left-color:var(--amber);background:#fff7ee}
+  .note.good{border-left-color:var(--green);background:#f1fbf7}
+  .note b{color:var(--navy)}
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;font-size:12.5px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  th,td{padding:8px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+  th{background:var(--navy);color:#fff;font-weight:600;font-size:11.5px;letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#fafbfd}
+  .pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10.5px;font-weight:700}
+  .pill.hi{background:rgba(255,111,0,.14);color:#b24e00}
+  .pill.med{background:rgba(235,158,76,.18);color:#9a6412}
+  .pill.lo{background:rgba(34,193,134,.14);color:#148a5e}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .card{border:1px solid var(--border);border-radius:8px;padding:14px 16px;background:#fff}
+  .card.a{border-top:3px solid var(--navy)}
+  .card.b{border-top:3px solid var(--green)}
+  .card h3{margin-top:0}
+  .flow{background:#0e1117;color:#e6edf3;border-radius:8px;padding:14px 16px;font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.7;white-space:pre;overflow-x:auto;margin:12px 0}
+  .flow .nv{color:#8ab4ff}.flow .gr{color:#56d6a0}.flow .am{color:#f0b060}
+  .chk{list-style:none;padding-left:0}
+  .chk li{padding-left:24px;position:relative;margin:6px 0}
+  .chk li::before{content:"\2610";position:absolute;left:0;top:0;color:var(--navy);font-size:15px}
+  .foot{margin-top:26px;padding:14px 36px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:var(--light)}
+  .closing{font-style:italic;color:var(--muted);font-size:12.5px;margin:18px 0 4px}
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;margin:0;max-width:none;border-radius:0}
+    h2{break-after:avoid} table,.note,.card,.flow{break-inside:avoid}
+    .topbar,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works" />
+    <div class="ttl">Signals Integration — Phase 1
+      <small>IBKR Integration · Test Plan &amp; Approach</small>
+    </div>
+  </div>
+
+  <div class="body">
+    <h1>Test Plan — Paper Trading Progression<br>In-House (Dev) &rarr; Real Customer Paper (Production)</h1>
+    <p class="meta">
+      <b>Project:</b> Signals Integration (IBKR) &nbsp;·&nbsp;
+      <b>Prepared by:</b> Dias.Works &nbsp;·&nbsp;
+      <b>As of:</b> 29 October 2026
+    </p>
+
+    <div class="badges">
+      <span class="badge approved">Production move approved - 28 Oct 2026</span>
+      <span class="badge status">Dev integration deployed · in-house paper testing in progress (~4 days) · high defects fixed</span>
+      <span class="badge date">Paper / virtual money only</span>
+    </div>
+
+    <div class="note key">
+      <b>What changed.</b> The move to <b>Production was approved on 28-Oct-2026</b>, prompted by the 26-Oct Dev-vs-Prod
+      webhook-reader contention. Further testing with a <b>real customer's paper trading account now runs on Production,
+      not Dev</b> - so placed orders will appear in the <b>customer's own IBKR Portal</b>. This remains
+      <b>paper / virtual money</b>; no real funds are involved.
+    </div>
+
+    <!-- 1 -->
+    <h2><span class="no">1</span>Current state</h2>
+    <ul>
+      <li>Integration pipeline (webhook reader &rarr; alert&rarr;IBKR mapping &rarr; IBKR Client Portal Gateway in Docker) <b>deployed on the Dev server</b>; in-house paper testing ongoing.</li>
+      <li>Testing against the <b>in-house IBKR paper account</b> (<code>DUR292360</code>) for ~4 days.</li>
+      <li><b>High-severity defects fixed</b> (contract-fidelity, duplicate order id, options-permission handling).</li>
+      <li><b>Production move approved 28-Oct-2026</b> - running on Production removes the dual-reader ambiguity and lets the real customer-paper cycle execute where it will ultimately live. <b>Cycle B therefore runs on Production</b>, so customer paper orders appear in their IBKR Portal.</li>
+      <li><b>Dev testing is being turned off in favour of Production.</b> With only the Production reader active, the webhook-reader contention (R1) is <b>void</b>; this also lowers the reconciliation-ambiguity (R8) and multi-account leakage (R4) exposures for the current cycle.</li>
+      <li>Open items: RCA-001 (exact-expiry contract match) verification; RCA-003 (exit mis-classified as entry - fix applied 27-Oct, observation WIP); options-permission on the paper account.</li>
+    </ul>
+
+    <!-- 2 -->
+    <h2><span class="no">2</span>Testing strategy - two parallel cycles</h2>
+    <p>The in-house cycle continues on <b>Dev</b> as a regression safety net while the progressive cycle runs a real customer's paper account on <b>Production</b>.</p>
+    <div class="two">
+      <div class="card a">
+        <h3>Cycle A - Ongoing (In-House Paper, Dev)</h3>
+        <ul>
+          <li><b>Environment:</b> Dev server</li>
+          <li><b>Account:</b> in-house paper <code>DUR292360</code></li>
+          <li><b>Orders appear:</b> in-house paper account</li>
+          <li><b>Purpose:</b> continuous regression, defect fixing, baseline metrics</li>
+          <li><b>Cadence:</b> every market day, ongoing</li>
+        </ul>
+      </div>
+      <div class="card b">
+        <h3>Cycle B - Progressive (Real Customer Paper, Production)</h3>
+        <ul>
+          <li><b>Environment:</b> <b>Production</b> (approved 28-Oct)</li>
+          <li><b>Account:</b> a real customer's IBKR paper account (with consent)</li>
+          <li><b>Orders appear:</b> <b>the customer's own IBKR Portal</b> (paper)</li>
+          <li><b>Purpose:</b> validate real customer config/credentials/alert mix on Prod</li>
+          <li><b>Cadence:</b> gated - starts only after Cycle A exit criteria</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <h2><span class="no">3</span>Recommended test cycles</h2>
+    <h3>Cycle A - Ongoing Test (In-House Paper, Dev)</h3>
+    <table>
+      <tr><th>Phase</th><th>Focus</th><th>Duration</th><th>Exit criteria</th></tr>
+      <tr><td><b>A1</b> Stabilisation (current)</td><td>Fix high defects; confirm end-to-end on single-leg + straddle, entry + staged exits</td><td>~4 days done</td><td>No open High defects; a full day with 0 critical failures</td></tr>
+      <tr><td><b>A2</b> Regression baseline</td><td>Daily run; capture per-alert outcome (SUCCESS / FAILED / NOT_EXECUTED / SKIPPED); reconcile vs SleekOptions portal</td><td>3-5 days</td><td>&ge; 2 consecutive clean days meeting the &sect;6 metrics; daily report</td></tr>
+      <tr><td><b>A3</b> Edge &amp; recovery</td><td>Market-closed + reconcile; duplicate-alert idempotency; contract-unavailable; session re-auth; gateway restart</td><td>2-3 days</td><td>All edge scenarios behave as designed and are logged</td></tr>
+      <tr><td><b>A4</b> Ongoing regression</td><td>Runs for the life of the engagement as the safety net behind Cycle B and prod</td><td>Continuous</td><td>Stays green; any regression pauses Cycle B</td></tr>
+    </table>
+
+    <h3>Cycle B - Progressive Test (Real Customer Paper, Production)</h3>
+    <table>
+      <tr><th>Phase</th><th>Focus</th><th>Duration</th><th>Exit criteria</th></tr>
+      <tr><td><b>B0</b> Pre-conditions (gate)</td><td><b>Production deployment verified healthy</b>; customer consent in writing; customer paper account provisioned; account&rarr;session mapping on Prod; <b>single webhook-reader path on Prod</b></td><td>Before any trade</td><td>Prod healthy; all &sect;4 dependencies met; sign-off to start</td></tr>
+      <tr><td><b>B1</b> Dry run (no execution)</td><td>Route customer alerts on Prod in <b>shadow mode</b>; compare intended orders vs the customer's portal alerts; no orders placed</td><td>1-2 days</td><td>Intended orders match the customer's portal alerts; 0 mis-maps</td></tr>
+      <tr><td><b>B2</b> Single-account live paper</td><td>Enable execution on the one real customer paper account on Prod; <b>orders appear in the customer's IBKR Portal</b>; monitor every alert; daily reconciliation</td><td>3-5 days</td><td>Meets &sect;6 metrics for &ge; 2 consecutive clean days; customer-portal orders reconcile</td></tr>
+      <tr><td><b>B3</b> Soak / scale readiness</td><td>Sustained Prod run; validate session stability, re-auth, reconciliation; (if trialled) a second account to prove isolation</td><td>3-5 days</td><td>Stable; no cross-account leakage; metrics hold</td></tr>
+    </table>
+    <div class="note">
+      <b>Orders visibility.</b> Because Cycle B runs on Production against the customer's paper account, placed orders are
+      <b>visible in the customer's IBKR Portal</b> (Orders / Trades). This is expected - it is still paper / virtual money.
+      Cycle A (Dev) keeps running as the regression safety net; a Cycle A regression <b>pauses</b> Cycle B.
+    </div>
+
+    <!-- 4 -->
+    <h2><span class="no">4</span>Dependencies</h2>
+    <h3>Access &amp; environment</h3>
+    <ul>
+      <li>NDA signed / provisional access confirmed (repo + dev-server + <b>production</b> + customer-account access).</li>
+      <li><b>Production environment access</b> for the integration (approved 28-Oct-2026).</li>
+      <li>Dev server for Cycle A; Docker + IBKR Gateway healthy and auto-login working in <b>both</b> Dev and Production.</li>
+      <li><b>Single webhook-reader path on Production</b> - exactly one reader consumes each alert (removes the 26-Oct dual-reader ambiguity).</li>
+      <li>Prod DB read access for alerts (read-only) continues to function.</li>
+    </ul>
+    <h3>Customer-specific (Cycle B)</h3>
+    <ul>
+      <li>Written customer <b>consent</b> to use their paper account (acknowledging orders appear in their IBKR Portal).</li>
+      <li>Customer IBKR <b>paper account</b> provisioned with virtual money.</li>
+      <li><b>Options trading permission</b> enabled (else the utility falls back to STOCK mode - a known constraint).</li>
+      <li>Account&rarr;gateway/session mapping configured on Production for the customer <code>accountId</code>.</li>
+      <li>Customer <b>symbol allow-list, algo-type, and quantity rule (3/1/1/1)</b> confirmed and loaded.</li>
+    </ul>
+    <h3>People, process &amp; tooling</h3>
+    <ul>
+      <li>Dinesh (integration/execution), Vardhan (logs), SleekOptions (Chandu/Bhargav) for customer coordination and sign-off.</li>
+      <li>Daily reconciliation owner; shared log/evidence location; agreed defect-severity definitions and go/no-go checkpoints.</li>
+      <li>Daily test report + alert-log&rarr;CSV conversion (<code>Convert-AlertLog-ToCsv.ps1</code>) for reconciliation evidence.</li>
+    </ul>
+
+    <!-- 5 -->
+    <h2><span class="no">5</span>Risks &amp; mitigations</h2>
+    <table>
+      <tr><th>#</th><th>Risk</th><th>L</th><th>I</th><th>Mitigation</th></tr>
+      <tr style="opacity:.7"><td>R1</td><td><s>Webhook-reader contention (Dev vs Prod) misses a customer alert (as in STX 26-Oct)</s></td><td><span class="pill lo">VOID</span></td><td>&mdash;</td><td><b>VOID / Closed.</b> Dev testing is being turned <b>off</b> in favour of Production. With only the Production reader running there is <b>no dual-reader contention</b> - the risk no longer applies. Retained as a record; superseded by the single-environment approach</td></tr>
+      <tr><td>R2</td><td>Real customer account mis-config places unintended paper orders visible in the customer's Portal</td><td><span class="pill med">Med</span></td><td><span class="pill med">Med</span></td><td>B1 shadow-mode first; confirm customer config; paper-only; customer informed orders appear in their Portal</td></tr>
+      <tr><td>R10</td><td>Production on a customer-visible account - a bug now shows in the customer's IBKR Portal, affecting confidence</td><td><span class="pill med">Med</span></td><td><span class="pill med">Med</span></td><td>Shadow-mode B1 before execution; stop-trading switch; daily reconciliation + prompt comms on any anomaly</td></tr>
+      <tr><td>R3</td><td>Options permission off on customer paper account &rarr; falls back to STK, not representative</td><td><span class="pill med">Med</span></td><td><span class="pill med">Med</span></td><td>Confirm permission in B0; if unavailable, document STK-mode scope and flag to client</td></tr>
+      <tr><td>R4</td><td>Cross-account leakage when more than one account is active</td><td><span class="pill lo">Low</span></td><td><span class="pill hi">High</span></td><td><b>Lower exposure under the single-environment approach</b> - testing is <b>single-account on Production</b> for now (multi-account deferred per 26-Oct MoM), so no cross-account path during the current cycle. Keep as a <b>design gate for when multi-account is enabled</b>: per-account session mapping, isolation test, never share credentials, least-privilege. Re-rate on a second account/gateway</td></tr>
+      <tr><td>R5</td><td>Session expiry / gateway restart mid-session drops orders</td><td><span class="pill med">Med</span></td><td><span class="pill med">Med</span></td><td>Auto re-auth (~30-min check); reconcile endpoint picks up deferred fills; restart runbook</td></tr>
+      <tr><td>R6</td><td>Customer data handling (account data in a provider environment)</td><td><span class="pill lo">Low</span></td><td><span class="pill med">Med</span></td><td><b>Clarified:</b> all logs live in <b>Production, accessed via the VM</b> - <b>no local downloads</b>, working data <b>discarded after use</b>. Paper account only. See the data-handling / DPA posture below</td></tr>
+      <tr><td>R7</td><td>Regression from ongoing fixes breaks a previously-passing scenario</td><td><span class="pill med">Med</span></td><td><span class="pill med">Med</span></td><td>Cycle A regression daily; pause Cycle B on regression; change log</td></tr>
+      <tr><td>R8</td><td>Reconciliation ambiguity - a "missing" trade is actually a reader/config artifact</td><td><span class="pill lo">Low</span></td><td><span class="pill lo">Low</span></td><td><b>Reduced under the single-environment approach</b> - one Production reader + one log location (VM) removes the Dev-vs-Prod ambiguity. Residual low risk handled by the daily automated reconciliation report</td></tr>
+      <tr><td>R9</td><td>Scope creep to real money before readiness</td><td><span class="pill lo">Low</span></td><td><span class="pill hi">High</span></td><td>This plan is paper-only; real-money is a separate decision after the &sect;7 Go + client sign-off</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:12px">Note: following the 28-Oct Production move and turning Dev testing off, <b>R1 is VOID</b> (no dual-reader), and <b>R4 / R8 exposures are reduced</b> under the single-environment, single-account approach (R4 remains a design gate for future multi-account).</p>
+
+    <div class="note">
+      <b>Data handling &amp; DPA posture (developer vs client).</b> All logs/working data stay in <b>Production and are accessed via the VM only</b> - no local downloads, discard-after-use; testing on a <b>paper account (virtual money)</b>.
+      Recommended posture: Dias.Works acts as a <b>data processor</b> on client instructions, <b>VM-only / no local copies</b>, data stays in the client's environment. Because nothing personal leaves the client's control, a <b>full DPA is not strictly triggered yet</b> - formalise a one-paragraph data-handling statement now, and <b>sign a short DPA only if/when a real customer's personal data comes into scope</b> (as NDA &sect;5.3 requires). This keeps the developer unblocked while giving the client processor assurances.
+    </div>
+
+    <!-- 6 -->
+    <h2><span class="no">6</span>Test performance measurement criteria</h2>
+    <p>Measured per trading day from the alert logs + IBKR portal + SleekOptions portal reconciliation.</p>
+    <table>
+      <tr><th>Metric</th><th>Definition</th><th>Target</th></tr>
+      <tr><td>Alert capture rate</td><td>Alerts received by the integration &divide; alerts shown on SleekOptions portal (in-scope symbols)</td><td><b>100%</b></td></tr>
+      <tr><td>Mapping accuracy</td><td>Orders whose symbol/side/right/strike/expiry/qty match the intended alert &divide; total mapped</td><td><b>100%</b></td></tr>
+      <tr><td>Execution success rate</td><td>SUCCESS &divide; total eligible (excluding legitimate NOT_EXECUTED / SKIPPED)</td><td><b>&ge; 98%</b></td></tr>
+      <tr><td>Legitimate-skip correctness</td><td>SKIPPED / NOT_EXECUTED cases correctly skipped (&lt;$5 guard, straddle-disabled, no prior entry, contract unavailable)</td><td><b>100%</b></td></tr>
+      <tr><td>Reconciliation match</td><td>Integration outcomes reconciling with SleekOptions portal + the customer IBKR portal</td><td><b>100%</b> daily</td></tr>
+      <tr><td>Order latency</td><td>Alert received &rarr; order submitted to IBKR</td><td><b>&le; 60s</b> typical (p50/p95)</td></tr>
+      <tr><td>Idempotency</td><td>Duplicate/re-sent alerts that do not create duplicate orders</td><td><b>100%</b></td></tr>
+      <tr><td>Session availability</td><td>Gateway authenticated/connected during market hours</td><td><b>&ge; 99%</b></td></tr>
+      <tr><td>Defect counts</td><td>Open High / Medium / Low at end of day</td><td><b>0 High</b>, Medium&rarr;0</td></tr>
+      <tr><td>Clean-day streak</td><td>Consecutive trading days meeting all above</td><td><b>&ge; 2</b> per phase; <b>&ge; 3-5</b> for Go</td></tr>
+    </table>
+
+    <!-- 7 -->
+    <h2><span class="no">7</span>Criteria for Production Go</h2>
+    <div class="note good">
+      <b>The Production environment move was approved on 28-Oct-2026.</b> This Go is the sign-off to <b>enable live execution
+      on a real customer's paper account on Production</b> (Cycle B2 onward) - still virtual money.
+    </div>
+    <h3>Quality gates</h3>
+    <ul class="chk">
+      <li><b>0 open High-severity defects</b>; no open Medium defects affecting order correctness.</li>
+      <li><b>&ge; 3-5 consecutive clean trading days</b> meeting all &sect;6 metrics - across Cycle A (Dev) and Cycle B B1 (customer shadow-mode on Prod).</li>
+      <li><b>100% alert capture</b> and <b>100% reconciliation</b> sustained (R1 closed via the Prod single-reader path).</li>
+      <li>RCA-001 (exact-expiry contract match) <b>verified closed</b> with evidence.</li>
+    </ul>
+    <h3>Environment &amp; operations</h3>
+    <ul class="chk">
+      <li><b>Production pipeline deployed and healthy</b> with a single, owned webhook-reader path (no Dev/Prod contention).</li>
+      <li>Per-account <b>session mapping</b> proven without leakage (R4 closed).</li>
+      <li><b>Session auto-re-auth</b> and <b>reconcile</b> verified under market-closed and restart conditions.</li>
+      <li>Daily <b>reconciliation report</b> automated; logs in a single agreed location.</li>
+      <li><b>Rollback / stop-trading switch</b> in place - important now that orders are visible in the customer's IBKR Portal.</li>
+    </ul>
+    <h3>Governance &amp; sign-off</h3>
+    <ul class="chk">
+      <li><b>Customer consent</b> on record for each real account, acknowledging paper orders appear in their IBKR Portal.</li>
+      <li><b>Options permission</b> state documented per account (OPT vs STK-mode scope agreed).</li>
+      <li>NDA/SOW in force; named personnel and access approvals current.</li>
+      <li><b>Client (Chandu/Bhargav) go/no-go sign-off</b> recorded.</li>
+      <li><b>Real-money</b> go-live is a <b>separate, explicit decision</b> after a successful production paper period - not covered by this Go.</li>
+    </ul>
+
+    <!-- 8 -->
+    <h2><span class="no">8</span>Indicative timeline (paper-only)</h2>
+    <div class="flow"><span class="am">Production move: approved 28-Oct-2026</span>
+
+ Cycle A (<span class="nv">Dev</span>):  A1 -> A2 -> A3 -> A4 (continuous regression) ----------->
+ Cycle B (<span class="gr">Prod</span>):          B0 gate -> B1(shadow) -> [Go] -> B2 -> B3 ----->
+</div>
+    <ul>
+      <li>Cycle A A1-A3 (Dev): ~1-1.5 weeks of trading days (A2 overlaps with current work).</li>
+      <li>Cycle B B0-B3 (Prod): ~1.5-2 weeks of trading days, gated on A exit criteria; B1 is shadow-mode, B2 enables live customer-paper execution after the &sect;7 Go.</li>
+      <li>Production Go (&sect;7): after &ge; 3-5 clean days + client sign-off - this is the go to <b>execute</b> on the customer paper account; the environment is already approved.</li>
+    </ul>
+
+    <p class="closing">
+      Prepared by Dias.Works. All cycles use IBKR paper accounts (virtual money); no real-money trading is in scope.
+      Cycle B runs on Production (approved 28-Oct-2026) so customer paper orders appear in the customer's IBKR Portal.
+      Real-money go-live is a separate decision.
+    </p>
+  </div>
+
+  <div class="foot">
+    <span>www.dias.works</span>
+    <span>Copyright &copy; 2026 Dias.Works. All rights reserved.</span>
+  </div>
+
+</div>
+</body>
+</html>

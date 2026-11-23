@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBKR Gateway — Docker VM Cost, Setup &amp; Access Request</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;line-height:1.55;max-width:1000px;margin:24px auto;padding:0 18px;color:#1b1b1b}
+  h1{font-size:26px;border-bottom:3px solid #0a6;padding-bottom:8px}
+  h2{font-size:20px;margin-top:32px;background:#0a6;color:#fff;padding:8px 12px;border-radius:6px}
+  h3{font-size:16px;margin-top:20px;color:#064}
+  code{background:#eef3f0;padding:2px 5px;border-radius:4px;color:#084}
+  pre{background:#0f1720;color:#e6edf3;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:14px 0}
+  th,td{border:1px solid #cdd;padding:8px 10px;text-align:left;font-size:14px;vertical-align:top}
+  th{background:#eef3f0}
+  .ok{background:#e7f5ec;border-left:4px solid #0a6;padding:10px 14px;margin:14px 0;border-radius:4px}
+  .note{background:#fff8e1;border-left:4px solid #f5a623;padding:10px 14px;margin:14px 0;border-radius:4px}
+  ol li{margin:6px 0}
+</style>
+</head>
+<body>
+
+<h1>IBKR Gateway on a Docker VM — Cost, Setup &amp; Access Request</h1>
+<p>This document gives the client (a) a cost comparison, (b) simple manual steps to
+create a Linux VM in the Azure Portal, and (c) exactly what access we need so we can
+deploy and run the gateway container.</p>
+
+<div class="note">
+<strong>Why a VM.</strong> On the current Azure Container Instances (ACI) setup, every
+code update requires deleting and recreating the container group, environment variables
+are not editable, and a clean no-port HTTPS URL is hard. A small Docker VM removes all
+of that: updates become a one-line pull, config lives in files, and a trusted no-port
+HTTPS URL is straightforward.
+</div>
+
+<h2>1. Cost comparison (East US, approximate)</h2>
+<table>
+<tr><th>Option</th><th>Spec</th><th>Approx. monthly (always-on)</th><th>Notes</th></tr>
+<tr>
+  <td><strong>Docker VM — B2s</strong></td>
+  <td>2 vCPU / 4 GB</td>
+  <td><strong>~$30 / month</strong></td>
+  <td>Fits 1–2 gateways. Good default.</td>
+</tr>
+<tr>
+  <td><strong>Docker VM — B2ms</strong></td>
+  <td>2 vCPU / 8 GB</td>
+  <td><strong>~$61 / month</strong></td>
+  <td>More headroom / 2–3 gateways.</td>
+</tr>
+<tr>
+  <td>Current ACI (1 vCPU / ~1.5–3 GB)</td>
+  <td>per-second billing, runs 24/7</td>
+  <td><strong>~$35–55 / month</strong></td>
+  <td>Similar cost when always-on; harder to update.</td>
+</tr>
+<tr>
+  <td>Azure Container Apps (alt)</td>
+  <td>consumption</td>
+  <td><strong>~$0–40 / month</strong></td>
+  <td>Generous free tier; free managed trusted cert.</td>
+</tr>
+</table>
+<p style="font-size:13px;color:#555">
+Figures are estimates for comparison only, East US, Linux, as of late 2026. Actual
+cost depends on region, disk, bandwidth, and agreement.
+Sources:
+<a href="https://www.economize.cloud/resources/azure/pricing/virtual-machine/b2s/">B2s</a>,
+<a href="https://www.economize.cloud/resources/azure/pricing/virtual-machine/b2ms/">B2ms</a>,
+<a href="https://azure.microsoft.com/en-us/pricing/details/container-instances/">ACI</a>,
+<a href="https://azure.microsoft.com/en-us/pricing/details/container-apps/">Container Apps</a>.
+Content was rephrased for compliance with licensing restrictions.
+</p>
+
+<div class="ok">
+<strong>Recommendation:</strong> a <strong>B2s (2 vCPU / 4 GB) Linux VM</strong> — about
+the same monthly cost as the current ACI, but far easier to update and operate, with a
+clean trusted HTTPS URL.
+</div>
+
+<h2>2. Create the VM in the Azure Portal (manual, step by step)</h2>
+<p>The client (or anyone with Contributor) does this once. No command line needed.</p>
+
+<ol>
+<li>Go to <a href="https://portal.azure.com">portal.azure.com</a> → search <strong>Virtual machines</strong> → <strong>Create</strong> → <strong>Azure virtual machine</strong>.</li>
+<li><strong>Basics tab:</strong>
+  <ul>
+    <li>Subscription: <em>Microsoft Azure Sponsorship</em> (or chosen)</li>
+    <li>Resource group: <code>sodev</code> (or a new one)</li>
+    <li>Virtual machine name: <code>ibkr-gateway-vm</code></li>
+    <li>Region: <strong>East US</strong> (same as current)</li>
+    <li>Image: <strong>Ubuntu Server 22.04 LTS</strong></li>
+    <li>Size: <strong>Standard_B2s (2 vCPU, 4 GB)</strong></li>
+    <li>Authentication type: <strong>SSH public key</strong> (recommended) or Password</li>
+    <li>Username: <code>azureuser</code></li>
+    <li>SSH key: let Azure generate one and <strong>download the private key</strong> (share it securely with us), or paste our public key</li>
+  </ul>
+</li>
+<li><strong>Disks tab:</strong> default (Standard SSD, 30 GB) is fine.</li>
+<li><strong>Networking tab:</strong>
+  <ul>
+    <li>Public IP: <strong>Create new</strong> (so we get a reachable address). For a stable address, set it to <strong>Static</strong>.</li>
+    <li>NIC network security group: <strong>Basic</strong></li>
+    <li>Public inbound ports: <strong>Allow selected ports</strong> → tick <strong>SSH (22)</strong> and <strong>HTTPS (443)</strong></li>
+    <li>(We will add ports 80 and 5000 after — see step 5.)</li>
+  </ul>
+</li>
+<li><strong>Review + create</strong> → <strong>Create</strong>. Download the SSH key when prompted.</li>
+<li>After it deploys, open the VM → <strong>Networking</strong> → <strong>Add inbound port rule</strong> and add:
+  <ul>
+    <li><strong>80</strong> (TCP) — for certificate issuance (Let's Encrypt)</li>
+    <li><strong>5000</strong> (TCP) — optional, direct gateway access</li>
+  </ul>
+  (443 and 22 were added during create.)
+</li>
+</ol>
+
+<h2>3. What we need from the client (access request)</h2>
+<p>To deploy and run the gateway on the VM, please provide:</p>
+<ol>
+<li><strong>SSH access</strong> to the VM:
+  <ul>
+    <li>Public IP (or DNS name) of <code>ibkr-gateway-vm</code></li>
+    <li>Username (<code>azureuser</code>) and the <strong>SSH private key</strong> (or add our public key), shared securely</li>
+  </ul>
+</li>
+<li><strong>Inbound NSG ports open:</strong> 22 (SSH), 443 (HTTPS), 80 (cert issuance), 5000 (optional direct gateway).</li>
+<li><strong>Registry pull access</strong> so the VM can pull our image:
+  <ul>
+    <li>Grant the VM/identity the <strong>AcrPull</strong> role on <code>sleekoptionsibkrgateway</code>, <em>or</em></li>
+    <li>Share the ACR admin username + password.</li>
+  </ul>
+</li>
+<li><strong>(Optional, for trusted no-port HTTPS)</strong> a custom domain (e.g. <code>gateway.sleekoptions.com</code>) with a DNS <strong>A record</strong> pointed at the VM's public IP. Without this, HTTPS still works but shows a self-signed warning.</li>
+</ol>
+
+<h2>4. What we (the dev) do once we have access</h2>
+<p>After the client provides SSH + pull access, we handle the rest. For reference:</p>
+<pre># connect
+ssh azureuser@&lt;vm-public-ip&gt;
+
+# install docker (one time)
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker azureuser   # then re-login
+
+# log in to the registry and pull the image
+az acr login --name sleekoptionsIbkrGateway        # or docker login with ACR creds
+docker pull sleekoptionsibkrgateway.azurecr.io/ibkr-gateway:latest
+
+# run the gateway (ports: 443 via Caddy no-port URL, 5000 direct, 80 for cert)
+docker run -d --name ibkr-gateway \
+  -p 443:443 -p 80:80 -p 5000:5000 \
+  --restart unless-stopped \
+  --env-file .env \
+  sleekoptionsibkrgateway.azurecr.io/ibkr-gateway:latest
+
+# verify
+docker ps
+docker logs -f ibkr-gateway</pre>
+
+<h3>Daily operations (simple)</h3>
+<pre>docker restart ibkr-gateway      # daily IBKR re-login (schedule via cron)
+docker logs -f ibkr-gateway      # view logs
+docker stop ibkr-gateway         # stop
+docker start ibkr-gateway        # start</pre>
+
+<h3>Updating to a new build (no recreate needed)</h3>
+<pre>docker pull sleekoptionsibkrgateway.azurecr.io/ibkr-gateway:latest
+docker stop ibkr-gateway && docker rm ibkr-gateway
+docker run -d --name ibkr-gateway -p 443:443 -p 80:80 -p 5000:5000 \
+  --restart unless-stopped --env-file .env \
+  sleekoptionsibkrgateway.azurecr.io/ibkr-gateway:latest</pre>
+
+<h2>5. Summary for the client</h2>
+<ul>
+<li><strong>Cost:</strong> ~$30/month (B2s) — comparable to the current ACI.</li>
+<li><strong>Benefit:</strong> one-line updates, editable config, clean trusted HTTPS (no <code>:5000</code>), full logs/debugging.</li>
+<li><strong>We need:</strong> a B2s Ubuntu VM, SSH access, NSG ports (22/80/443/5000), ACR pull access, and optionally a custom domain.</li>
+<li><strong>We do:</strong> install Docker, pull the image, start the container, set the daily restart.</li>
+</ul>
+
+</body>
+</html>

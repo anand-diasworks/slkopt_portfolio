@@ -1,0 +1,44 @@
+To: shekar@sleekoptions.com
+Cc: vinod@dwi.agency
+From: anand@dwi.agency
+Subject: Sleek Options - Dias Works | Signals Integration - Formal Sign-Off Request
+Attachment: SignOff_SleekOptions_DiasWorks.zip
+
+---
+
+Dear Chandu,
+
+Thank you for the continued collaboration and the productive discussions across the Signals Integration engagement.
+
+Following our review cycles and the incorporation of your feedback, we are pleased to share the finalized project documents for the Signals Integration (Phase 1) - Data Sync Layer & IBKR Integration, and to formally request sign-off.
+
+Enclosed (attached as a single zip - SignOff_SleekOptions_DiasWorks.zip) are the following documents:
+
+  1. Scope & Deliverables
+  2. Project Schedule
+  3. Communication Plan
+  4. Pricing & Sign-Off
+  5. Statement of Work
+
+Commercial summary for your reference:
+  - Engagement type: Fixed Bid - Project Delivery
+  - Fixed price: USD 1,238 (settled in USD via international wire)
+  - Tax: GST not applicable (software export)
+  - Timeline: ~4 weeks development + 1 week go-live, relative to the sign-off/kickoff date
+
+To proceed to kickoff, we kindly request:
+  1. Your review and confirmation of the enclosed documents.
+  2. Sign-off on the Statement of Work and Pricing & Sign-Off documents by the authorized signatories:
+       - For Sleek Options: Shekar Gupta Vinnakota Chandra (Authorized Signatory)
+       - For Dias Works: Vinod Achanta (Authorized Signatory)
+
+Once signed, we will confirm the kickoff date (T) and begin the pre-kickoff formalities (technical introduction, SME deep-dive scheduling, and the outstanding pre-conditions noted in the Project Schedule).
+
+Please let us know if you have any questions or would like a brief call to walk through the documents. We look forward to getting started.
+
+Warm regards,
+
+Anand Kasiraju
+Dias.Works
+anand@dwi.agency
+www.dias.works

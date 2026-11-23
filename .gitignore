@@ -1,0 +1,70 @@
+# ============================================================
+# Secrets & credentials — NEVER commit
+# ============================================================
+# IBKR test/paper account credentials (plaintext)
+**/ibkr-test-ac.txt
+**/IBKR Test Account.txt
+# Generic credential/secret patterns
+*.secret
+*.secrets
+*secret*
+*credential*
+*password*
+.env
+.env.*
+*.pem
+*.key
+
+# ============================================================
+# IBKR Client Portal Gateway (downloaded locally, do not commit)
+# ============================================================
+**/clientportal.gw/
+**/clientportal*.zip
+**/gateway/
+**/*gw*/dist/
+
+# ============================================================
+# Java (runtime/build artifacts)
+# ============================================================
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+
+# ============================================================
+# .NET / build artifacts (future spike code)
+# ============================================================
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# ============================================================
+# Node / tooling (if used)
+# ============================================================
+node_modules/
+
+# ============================================================
+# API tool exports that may capture live tokens/session
+# ============================================================
+# Keep collections, but ignore environment files that may hold session cookies/tokens
+**/*postman_environment*.json
+**/*.bru.local
+
+# ============================================================
+# OS / editor noise
+# ============================================================
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+~$*
+
+# ============================================================
+# Project deliverables kept out of git
+# ============================================================
+# Signals Integrations project docs folder (all content)
+01-Signals-Integrations-Proposal/Deliverables/ProjectDocs/

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Daily Trade Report 10 November 2026 | Dias.Works</title>
+<style>  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.5; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 40px; }
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+  .header { padding: 18px 0 12px; margin-bottom: 14px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.45em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 8px 0 2px; width: auto; }
+  .meta-table td { border: none; padding: 1px 12px 1px 0; font-size: 0.88em; background: none !important; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 130px; }
+  h2 { font-size: 1.08em; color: #1a237e; margin: 22px 0 8px; padding: 6px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .stat { flex: 1; min-width: 130px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 12px; text-align: center; background: #fcfcfd; }
+  .stat .n { font-size: 1.6em; font-weight: 700; }
+  .stat .s { font-size: 0.72em; color: #616161; }
+  .stat .l { font-size: 0.74em; color: #616161; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  .blue { color: #1a237e; } .green { color: #12805c; } .amber { color: #c65200; } .red { color: #c62828; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.86em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 7px 8px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 6px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  tr.sub td { background: #f4f6fc; color: #424242; }
+  .raw { font-size: 0.82em; color: #757575; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.8em; font-weight: 700; white-space: nowrap; }
+  .p-done { background: #e7f7ef; color: #12805c; }
+  .p-prog { background: #fff3e0; color: #c65200; }
+  .p-block { background: #fde8e8; color: #c62828; }
+  .p-pending { background: #e8eef9; color: #1a237e; }
+  ul { margin: 4px 0 10px 20px; }
+  li { margin: 3px 0; font-size: 0.88em; }
+  .footer { margin-top: 28px; padding: 12px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+  @media print {
+    .topbar, th, .pill, .stat, tr.sub td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; }
+  }</style></head><body><div class="wrap">
+<div class="topbar"><img src="../../../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works"><span class="doc-title">Signals Integration &mdash; Daily Trade Report</span></div>
+<div class="header"><h1>Daily Trade Report</h1><p>Alerts received and orders placed at Interactive Brokers (IBKR)</p>
+<table class="meta-table">
+<tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+<tr><td>IBKR account</td><td>DUR337741 (paper trading &mdash; virtual funds)</td></tr>
+<tr><td>Trading day</td><td>Tuesday, 10 November 2026</td></tr>
+<tr><td>Prepared by</td><td>Dias.Works</td></tr>
+<tr><td>Time zone</td><td>US Eastern Time (ET), as shown on the Sleek Options website</td></tr>
+</table></div>
+<h2>1. Summary</h2>
+<div class="stats">
+<div class="stat"><div class="n blue">12</div><div class="l">Alerts received</div><div class="s">8 single &middot; 4 straddle</div></div>
+<div class="stat"><div class="n blue">13</div><div class="l">Orders placed at IBKR</div><div class="s">11 entry &middot; 2 exit</div></div>
+<div class="stat"><div class="n green">6</div><div class="l">Filled</div></div>
+<div class="stat"><div class="n amber">7</div><div class="l">Open at IBKR</div><div class="s">accepted, awaiting fill</div></div>
+<div class="stat"><div class="n red">1</div><div class="l">Not executed</div></div>
+</div>
+<h2>2. Alerts received and orders placed</h2>
+<table><tr><th>#</th><th>Alert posted (ET)</th><th>Symbol</th><th>Contract</th><th>Type</th><th>Alert price</th><th>Order sent (ET)</th><th>Order</th><th>IBKR status</th><th>Fill price</th></tr>
+<tr><td>1</td><td>9:46 AM</td><td><b>FOXA</b></td><td>Nov-20 65 Puts</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$1.78</td><td>9:31 AM</td><td>BUY 3</td><td><span class="pill p-done">Filled</span></td><td>$3.05</td></tr>
+<tr><td>2</td><td>9:47 AM</td><td><b>MOH</b></td><td>Nov-20 230 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$1.00</td><td>9:32 AM</td><td>BUY 3</td><td><span class="pill p-prog">Open</span><br><span class="raw">Submitted</span></td><td>&mdash;</td></tr>
+<tr><td>3</td><td>9:49 AM</td><td><b>ADM</b></td><td>Nov-20 72.5 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$0.43</td><td>9:34 AM</td><td>BUY 3</td><td><span class="pill p-done">Filled</span></td><td>$0.65</td></tr>
+<tr><td>4</td><td>10:05 AM</td><td><b>ALB</b></td><td>Nov-20 100 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$1.85</td><td>9:51 AM</td><td>BUY 3</td><td><span class="pill p-done">Filled</span></td><td>$1.85</td></tr>
+<tr><td>5</td><td>10:08 AM</td><td><b>UPWK</b></td><td>Nov-20 10 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$0.20</td><td>9:53 AM</td><td>BUY 3</td><td><span class="pill p-prog">Open</span><br><span class="raw">PendingSubmit</span></td><td>&mdash;</td></tr>
+<tr><td>6</td><td>10:36 AM</td><td><b>REAL</b></td><td>Nov-20 15 Calls</td><td>Straddle<br><span class="raw">Primary / Scalp Algo</span></td><td>$0.50</td><td>10:21 AM</td><td>BUY 3</td><td><span class="pill p-done">Filled</span></td><td>$0.65</td></tr>
+<tr class="sub"><td></td><td></td><td>&#8627;</td><td>Exit 1</td><td></td><td>$0.80</td><td>3:54 PM</td><td>SELL 1</td><td><span class="pill p-prog">Open</span><br><span class="raw">PendingSubmit</span></td><td>&mdash;</td></tr>
+<tr class="sub"><td></td><td></td><td>&#8627;</td><td>Exit 2</td><td></td><td>$0.50</td><td>3:55 PM</td><td>SELL 1</td><td><span class="pill p-prog">Open</span><br><span class="raw">PendingSubmit</span></td><td>&mdash;</td></tr>
+<tr><td>7</td><td>11:07 AM</td><td><b>XYL</b></td><td>Nov-20 100 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$1.60</td><td>10:52 AM</td><td>BUY 3</td><td><span class="pill p-prog">Open</span><br><span class="raw">PreSubmitted</span></td><td>&mdash;</td></tr>
+<tr><td>8</td><td>11:16 AM</td><td><b>MRK</b></td><td>Nov-13 148 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$1.56</td><td>11:02 AM</td><td>BUY 3</td><td><span class="pill p-prog">Open</span><br><span class="raw">PreSubmitted</span></td><td>&mdash;</td></tr>
+<tr><td>9</td><td>1:18 PM</td><td><b>RY</b></td><td>Nov-20 200 Puts</td><td>Straddle<br><span class="raw">Primary / Scalp Algo</span></td><td>$1.80</td><td>1:03 PM</td><td>BUY 3</td><td><span class="pill p-block">Not executed</span><br><span class="raw">See section 3</span></td><td>&mdash;</td></tr>
+<tr><td>10</td><td>2:28 PM</td><td><b>EXC</b></td><td>Nov-20 45 Puts</td><td>Straddle<br><span class="raw">Scalp Algo</span></td><td>$0.36</td><td>2:13 PM</td><td>BUY 3</td><td><span class="pill p-prog">Open</span><br><span class="raw">Submitted</span></td><td>&mdash;</td></tr>
+<tr><td>11</td><td>2:29 PM</td><td><b>EXC</b></td><td>Dec-18 45 Puts</td><td>Straddle<br><span class="raw">Primary / Swing Algo</span></td><td>$0.87</td><td>2:14 PM</td><td>BUY 3</td><td><span class="pill p-done">Filled</span></td><td>$0.95</td></tr>
+<tr><td>12</td><td>3:29 PM</td><td><b>FVRR</b></td><td>Nov-20 9 Calls</td><td>Single<br><span class="raw">Scalp Algo</span></td><td>$0.08</td><td>3:14 PM</td><td>BUY 3</td><td><span class="pill p-done">Filled</span></td><td>$0.10</td></tr>
+
+</table>
+<h2>3. Not traded</h2>
+<table><tr><th>Symbol</th><th>Time (ET)</th><th>Result</th><th>Detail</th></tr>
+<tr><td><b>RY</b></td><td>1:03 PM</td><td>Order not executed</td><td>IBKR had no matching option contract (RY 200 Put exp 20261120).</td></tr>
+<tr><td><b>EXC</b></td><td>2:29 PM</td><td>Straddle (both-legs listing) not traded</td><td>Dec-18 45 Puts | Nov-20 46 Calls (exp) &mdash; Phase 1 trades single-leg alerts only.</td></tr>
+<tr><td><b>EXC</b></td><td>2:28 PM</td><td>Straddle (both-legs listing) not traded</td><td>Nov-20 45 Puts | Nov-20 46 Calls (exp) &mdash; Phase 1 trades single-leg alerts only.</td></tr>
+<tr><td><b>RY</b></td><td>1:19 PM</td><td>Straddle (both-legs listing) not traded</td><td>Nov-20 200 Puts | Nov-20 210 Calls (exp) &mdash; Phase 1 trades single-leg alerts only.</td></tr>
+<tr><td><b>REAL</b></td><td>10:36 AM</td><td>Straddle (both-legs listing) not traded</td><td>Nov-20 15 Calls | Nov-20 14 Puts (exp) &mdash; Phase 1 trades single-leg alerts only.</td></tr>
+
+</table>
+<h2>4. Notes</h2><ul>
+<li>Alerts are counted once. The website lists each straddle as two rows: a both-legs row and a single-leg row. Orders are placed for the single-leg row only.</li>
+<li>IBKR status is as at the time IBKR first responded to each order. <b>Open</b> means the order was accepted (Submitted, PreSubmitted or PendingSubmit) and is not yet confirmed filled. The final status of open orders is confirmed from the IBKR order report.</li>
+<li>Fill price is the price reported by IBKR for the order; a dash means no fill was reported at the time.</li>
+<li>In today&#8217;s data the website lists each alert about 14 minutes after the order time shown here.</li>
+</ul>
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>Daily Trade Report &middot; 10 November 2026 &middot; Account DUR337741 &middot; Client-facing &middot; Paper trading &mdash; no real-money exposure</div>
+</div></body></html>

@@ -1,0 +1,29 @@
+SLEEK OPTIONS Scope of Work
+
+Feedback on following sections:
+1.1 Platform Monitoring
+- Need to discuss the frequency of monitoring
+- Action events to be outlined
+
+1.2 User Login & Authentication Support
+- SLAs to be outlined in the next level documentation
+- Customer communication to be outlined for Support issues (how does user connect with support personnel for issue resolutions such as email, call etc)
+
+
+2.3 Customer Onboarding
+- Need the user manual or platform onboarding training material for knowledge transition
+
+4.1 Symbol Onboarding
+- Symbol updates sourcing, data provisioning and ownership/accountability to be clarified.
+
+6.2 Billing Issue Resolution
+
+7. System Maintenance & Continuous Improvement
+- This requires SOPs if available.
+
+Questions
+- What is the past volume of support issues?
+- What would be the hand-off process and provisioning required materials?
+- What is the Governance plan, perf monitoring & reporting structure?
+
+

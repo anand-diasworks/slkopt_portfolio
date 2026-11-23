@@ -1,0 +1,15 @@
+=== IBKR Gateway Probe via curl (08/31/2026 16:57:56) ===
+
+[1 tickle] POST /tickle
+{"session":"d6512e0f9e8464c89318b46c843bb60b","ssoExpires":10187,"collission":false,"userId":195247344,"hmds":{"error":"no bridge"},"iserver":{"authStatus":{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:74:27:82:1F:11","serverInfo":{"serverName":"JifS02065","serverVersion":"Build 10.46.2d, Aug 12, 2026 4:15:29 PM"},"hardware_info":"d47eadaf|06:74:27:82:1F:11"}}}
+HTTP 200
+
+[2 auth-status] POST /iserver/auth/status
+{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:74:27:82:1F:11","serverInfo":{"serverName":"JifS02065","serverVersion":"Build 10.46.2d, Aug 12, 2026 4:15:29 PM"},"hardware_info":"d47eadaf|06:74:27:82:1F:11","fail":""}
+HTTP 200
+
+[3 accounts] GET /iserver/accounts
+{"accounts":["DUR996658"],"acctProps":{"DUR996658":{"hasChildAccounts":false,"supportsCashQty":true,"liteUnderPro":false,"noFXConv":false,"isProp":false,"supportsFractions":true,"allowCustomerTime":false,"autoFx":false}},"aliases":{"DUR996658":"DUR996658"},"allowFeatures":{"showGFIS":true,"showEUCostReport":false,"allowEventContract":true,"allowFXConv":true,"allowFinancialLens":false,"allowMTA":true,"allowTypeAhead":true,"allowEventTrading":true,"snapshotRefreshTimeout":30,"liteUser":false,"showWebNews":true,"research":true,"debugPnl":true,"showTaxOpt":true,"showImpactDashboard":false,"allowDynAccount":false,"allowCrypto":false,"allowFA":false,"allowLiteUnderPro":false,"allowedAssetTypes":"STK,CFD,OPT,FOP,WAR,FUT,BAG,PDC,CASH,IND,BOND,BILL,FUND,SLB,News,CMDTY,IOPT,ICU,ICS,PHYSS,CRYPTO","restrictTradeSubscription":false,"showUkUserLabels":false,"sideBySide":true},"chartPeriods":{"STK":["*"],"CFD":["*"],"OPT":["2h","1d","2d","1w","1m"],"FOP":["2h","1d","2d","1w","1m"],"WAR":["*"],"IOPT":["*"],"FUT":["*"],"CASH":["*"],"IND":["*"],"BOND":["*"],"FUND":["*"],"CMDTY":["*"],"PHYSS":["*"],"CRYPTO":["*"]},"groups":[],"profiles":[],"selectedAccount":"DUR996658","serverInfo":{"serverName":"JifS02065","serverVersion":"Build 10.46.2d, Aug 12, 2026 4:15:29 PM"},"sessionId":"6a949b17.00000003","isFT":true,"isPaper":true}
+HTTP 200
+
+=== done ===

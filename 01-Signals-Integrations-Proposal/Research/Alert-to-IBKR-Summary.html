@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Alert → IBKR — Summary of Observations | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 5px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.86em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.ctr, th.ctr { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        code { background: #f5f5f5; padding: 1px 5px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 0.9em; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; border-radius: 0 4px 4px 0; }
+        .callout-warn { border-left-color: #ff6f00; background: #fff3e0; }
+        .callout-ok { border-left-color: #22c186; background: #e6f7f0; }
+        .badge { display: inline-block; font-size: 0.72em; font-weight: 700; padding: 2px 9px; border-radius: 10px; color: #fff; }
+        .b-high { background: #c62828; } .b-med { background: #ff6f00; } .b-low { background: #22c186; } .b-info { background: #1a237e; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Alert → IBKR — Summary of Observations</span>
+</div>
+<div class="header">
+    <h1>Alert &rarr; IBKR — Summary of Observations</h1>
+    <p>Signals Integration &mdash; high-level summary of the Alert&rarr;IBKR mapping analysis</p>
+    <table class="meta-table">
+        <tr><td>Project</td><td>Signals Integration (#SignalsIntegration)</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Full analysis</td><td>Alert-to-IBKR-Mapping-Analysis (companion document)</td></tr>
+        <tr><td>Date</td><td>4 September 2026</td></tr>
+    </table>
+</div>
+
+<div class="callout">
+    One-line takeaway: <strong>an upstream alert is a trading <em>intent</em>, not a ready-to-send IBKR order.</strong> Each alert must be resolved to an option contract, enriched with parameters it does not carry, and may expand into several IBKR requests.
+</div>
+
+<h2>1. Major Highlights</h2>
+<ul>
+    <li><strong>All alerts are options</strong> (calls / puts / straddles), not plain stock — so orders require full option-contract resolution, not a simple ticker order.</li>
+    <li><strong>Two alert families:</strong> <em>entry</em> alerts (open a position) and <em>exit</em> alerts (close an existing one, in stages).</li>
+    <li><strong>One alert &ne; one request.</strong> A single entry = contract resolution + 1 order; a <strong>straddle = 2 legs</strong>; a <strong>staged exit = one order per triggered stage</strong>.</li>
+    <li><strong>Order submission is multi-step</strong> — resolve contract &rarr; submit &rarr; reply/confirm — consistent with the earlier IBKR probe findings.</li>
+    <li><strong>Exits are stateful</strong> — they must correlate to the original entry (via <code>parent_id</code>/<code>alert_id</code>) and know the remaining quantity after earlier partial exits.</li>
+    <li><strong>Mapping is partly feasible today:</strong> exit alerts ~70&ndash;75% and entry alerts ~55&ndash;60% of available fields map with confidence; a <strong>fully submittable order is ~0%</strong> without enrichment.</li>
+    <li><strong>A semantic ingest schema is the biggest single lever</strong> — it lifts entry-alert mapping confidence from ~55% to ~90%+.</li>
+</ul>
+
+<h2>2. Major Gaps — from the IBKR Standpoint</h2>
+<p>What IBKR needs to place an option order, but the alert does not (or cannot reliably) provide:</p>
+<table>
+    <tr><th>Gap</th><th class="ctr">Severity</th><th>Detail</th></tr>
+    <tr><td>Specific option <code>conid</code> absent</td><td class="ctr"><span class="badge b-high">High</span></td><td>IBKR needs a resolved option contract; alert has none. Requires a multi-step lookup (<code>secdef/search &rarr; strikes &rarr; info</code>).</td></tr>
+    <tr><td>Option-right data conflict</td><td class="ctr"><span class="badge b-high">High</span></td><td><code>optionType</code> vs the trailing <code>C</code>/<code>P</code> in <code>strikeDesc</code> <strong>disagree</strong>. A wrong right is a material trading error.</td></tr>
+    <tr><td>No quantity / position size</td><td class="ctr"><span class="badge b-high">High</span></td><td>IBKR requires a quantity; alert carries none. Needs a sizing policy — cannot be inferred.</td></tr>
+    <tr><td>No order type / tif / limit semantics</td><td class="ctr"><span class="badge b-med">Medium</span></td><td>MKT vs LMT not stated; <code>alertPrice</code>/<code>exit.price</code> meaning (reference vs execution limit) unclear.</td></tr>
+    <tr><td>Side inferred, not stated</td><td class="ctr"><span class="badge b-med">Medium</span></td><td>Entry&rarr;BUY-to-open, exit&rarr;SELL-to-close is an assumption to confirm.</td></tr>
+    <tr><td>Straddle = multi-leg</td><td class="ctr"><span class="badge b-med">Medium</span></td><td>One alert must fan out into two IBKR orders (call + put); atomic-vs-independent behaviour to define.</td></tr>
+    <tr><td>Exit needs position state</td><td class="ctr"><span class="badge b-med">Medium</span></td><td>IBKR sells against a held position; the system must track it and the staged-exit remaining quantity.</td></tr>
+    <tr><td>Inconsistent entry/exit schema</td><td class="ctr"><span class="badge b-med">Medium</span></td><td>Entries use free-text <code>strikeDesc</code> (parse-required); exits use a clean <code>strikePrice</code>. Two parse paths.</td></tr>
+    <tr><td>No idempotency key mapping</td><td class="ctr"><span class="badge b-low">Low</span></td><td>Map <code>alert_id</code> &rarr; client order id (<code>cOID</code>) to prevent duplicate orders on retry.</td></tr>
+</table>
+
+<div class="callout callout-warn">
+    <strong>Root causes (two, not many):</strong> the gaps reduce to (1) <strong>alert incompleteness</strong> — it omits fields IBKR requires (conid, quantity, order type, side, account), most of which are business <em>policy</em>, not data; and (2) one <strong>data-integrity conflict</strong> — the option-right ambiguity. Everything else follows from these.
+</div>
+
+<h2>3. Bottom Line</h2>
+<div class="callout callout-ok">
+    <p><strong>A single upstream alert does not map one-to-one to a single IBKR request.</strong> Each alert requires an <strong>option contract-resolution sequence</strong>, <strong>enrichment</strong> with parameters the alert does not carry (quantity, side, order type, tif, account), and potentially <strong>multiple submissions</strong> (straddle legs, staged exits) with <strong>stateful position/parent correlation</strong> for exits.</p>
+    <p style="margin-top:8px;">The Data Sync Layer / DataMapper is therefore <strong>non-trivial and stateful</strong> — more than field renaming. Feasibility is not in question; the outcome depends on two client/SME inputs: a <strong>defined semantic ingest schema</strong> and <strong>confirmed auto-trading policies</strong> (sizing, order type, straddle &amp; staged-exit behaviour). With those, mapping confidence rises to ~90%+; without them, entry-alert mapping stays around ~55%.</p>
+</div>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

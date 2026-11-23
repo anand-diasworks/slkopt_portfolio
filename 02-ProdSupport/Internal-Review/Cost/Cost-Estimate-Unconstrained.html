@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Estimate — Unconstrained Model | SleekOptions Internal Review</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 36px 28px;
+            background: #ffffff;
+        }
+        .header { border-bottom: 3px solid #1a365d; padding-bottom: 18px; margin-bottom: 28px; }
+        .header h1 { font-size: 1.7em; color: #1a365d; margin-bottom: 4px; }
+        .header .subtitle { font-size: 0.92em; color: #718096; }
+        .confidential { display: inline-block; background: #c53030; color: #fff; padding: 3px 10px; border-radius: 3px; font-size: 0.72em; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .meta-table { width: 100%; border-collapse: collapse; font-size: 0.88em; margin-top: 10px; }
+        .meta-table td { padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #4a5568; width: 200px; }
+        h2 { font-size: 1.3em; color: #1a365d; margin: 32px 0 12px 0; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+        h3 { font-size: 1.08em; color: #2c5282; margin: 22px 0 8px 0; }
+        h4 { font-size: 0.95em; color: #2d3748; margin: 16px 0 6px 0; }
+        p { margin: 6px 0 10px 0; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 18px 0; font-size: 0.84em; }
+        th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+        th { background: #edf2f7; font-weight: 600; color: #1a365d; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #f7fafc; }
+        tr.total-row { background: #ebf8ff !important; font-weight: 600; }
+        tr.total-row td { border-top: 2px solid #2b6cb0; }
+        .option-box { border: 2px solid #2b6cb0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; background: #fafcff; }
+        .option-box.alt { border-color: #276749; background: #fafffc; }
+        .option-label { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.82em; font-weight: 600; margin-bottom: 8px; }
+        .label-1 { background: #ebf8ff; color: #2b6cb0; }
+        .label-2 { background: #f0fff4; color: #276749; }
+        .callout { border-left: 4px solid #2b6cb0; background: #ebf8ff; padding: 12px 16px; margin: 14px 0; font-size: 0.88em; }
+        .callout-note { border-left-color: #ecc94b; background: #fffff0; }
+        .footer { margin-top: 40px; padding-top: 14px; border-top: 2px solid #e2e8f0; font-size: 0.82em; color: #718096; }
+        @media print { body { padding: 18px; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span class="confidential">INTERNAL — CONFIDENTIAL</span>
+    <h1>Cost Estimate Model — No Budget Constraint</h1>
+    <p class="subtitle">Full-capacity pricing for internal review before client negotiation</p>
+    <table class="meta-table">
+        <tr><td>Project</td><td>SleekOptions Platform Operations, Support & Maintenance</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>27 July 2026</td></tr>
+        <tr><td>Billing Frequency</td><td>Monthly</td></tr>
+        <tr><td>Exchange Rate</td><td>₹96 / USD (July 2026)</td></tr>
+        <tr><td>Budget Constraint</td><td><strong>None</strong> — full capacity model</td></tr>
+    </table>
+</div>
+
+<h2>1. Rate Derivation</h2>
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Resource salary (annual)</td><td>₹3.50L – ₹4.00L</td></tr>
+    <tr><td>Midpoint salary</td><td>₹3.75L (₹31,250/month)</td></tr>
+    <tr><td>Working days/month</td><td class="num">22</td></tr>
+    <tr><td>Working hours/month</td><td class="num">176</td></tr>
+    <tr><td>Billable hours/month (75% utilization)</td><td class="num">132</td></tr>
+</table>
+
+<h3>Cost Build-Up</h3>
+<table>
+    <tr><th>Component</th><th>Description</th><th>% of Rate</th></tr>
+    <tr><td>Base salary</td><td>Resource compensation</td><td class="num">40%</td></tr>
+    <tr><td>Employer overheads</td><td>PF, insurance, compliance, tools, infra</td><td class="num">15–18%</td></tr>
+    <tr><td>Non-billable time</td><td>Admin, learning, coordination</td><td class="num">12–15%</td></tr>
+    <tr><td>Management overhead</td><td>Governance, reporting, QA</td><td class="num">8–10%</td></tr>
+    <tr><td>Profit margin</td><td>Net margin to Dias.Works</td><td class="num">20–30%</td></tr>
+</table>
+
+<h2>2. Pricing Options</h2>
+
+<div class="option-box">
+    <span class="option-label label-1">Option 1 — Uniform Rate (2.5×, 20% Profit)</span>
+    <p>Single rate across all tracks. Competitive positioning for relationship building.</p>
+    <table>
+        <tr><th>Parameter</th><th>Value</th></tr>
+        <tr><td>Multiplier</td><td>2.5× on salary</td></tr>
+        <tr><td>Profit margin</td><td>20%</td></tr>
+        <tr><td><strong>Billing rate</strong></td><td><strong>₹650/hr (~$6.75/hr)</strong></td></tr>
+    </table>
+
+    <h4>One-Time — Transition (Month 1)</h4>
+    <table>
+        <tr><th>Phase</th><th>Effort (hrs)</th><th>Rate</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+        <tr><td>Phase 1: Handoff & KT</td><td class="num">80</td><td class="num">₹650</td><td class="currency">₹52,000</td><td class="currency">$540</td></tr>
+        <tr><td>Phase 2: SOPs & Transition</td><td class="num">48</td><td class="num">₹650</td><td class="currency">₹31,200</td><td class="currency">$325</td></tr>
+        <tr class="total-row"><td><strong>Total One-Time</strong></td><td class="num"><strong>128</strong></td><td></td><td class="currency"><strong>₹83,200</strong></td><td class="currency"><strong>$865</strong></td></tr>
+    </table>
+
+    <h4>Monthly Recurring — Full Capacity (Month 2 onward)</h4>
+    <table>
+        <tr><th>Component</th><th>Hrs/Month</th><th>Rate</th><th>Cost/Month (INR)</th><th>Cost/Month (USD)</th></tr>
+        <tr><td>Track 1 — Maintenance</td><td class="num">55</td><td class="num">₹650</td><td class="currency">₹35,750</td><td class="currency">$370</td></tr>
+        <tr><td>Track 2 — Feature Development</td><td class="num">77</td><td class="num">₹650</td><td class="currency">₹50,050</td><td class="currency">$520</td></tr>
+        <tr class="total-row"><td><strong>Total Monthly</strong></td><td class="num"><strong>132</strong></td><td></td><td class="currency"><strong>₹85,800</strong></td><td class="currency"><strong>$895</strong></td></tr>
+        <tr><td><em>Track 1 only (maintenance months)</em></td><td class="num">55</td><td class="num">₹650</td><td class="currency">₹35,750</td><td class="currency">$370</td></tr>
+    </table>
+
+    <h4>Annual Projection</h4>
+    <table>
+        <tr><th>Scenario</th><th>Annual (INR)</th><th>Annual (USD)</th></tr>
+        <tr><td>Track 1 only</td><td class="currency">₹4,29,000</td><td class="currency">$4,470</td></tr>
+        <tr><td>Track 1 + Track 2 (full capacity)</td><td class="currency">₹10,29,600</td><td class="currency">$10,725</td></tr>
+    </table>
+
+    <h4>Year 1 Total (Transition + 11 months full capacity)</h4>
+    <table>
+        <tr><th>Scenario</th><th>Year 1 (INR)</th><th>Year 1 (USD)</th></tr>
+        <tr><td>Track 1 only</td><td class="currency">₹4,76,450</td><td class="currency">$4,963</td></tr>
+        <tr class="total-row"><td><strong>Track 1 + Track 2</strong></td><td class="currency"><strong>₹10,27,000</strong></td><td class="currency"><strong>$10,698</strong></td></tr>
+    </table>
+</div>
+
+<div class="option-box alt">
+    <span class="option-label label-2">Option 2 — Blended Rate (2.8×, 30% Profit)</span>
+    <p>Single blended rate accounting for higher complexity in feature development. Sustainable margin.</p>
+    <table>
+        <tr><th>Parameter</th><th>Value</th></tr>
+        <tr><td>Track 1 multiplier</td><td>2.5×</td></tr>
+        <tr><td>Track 2 multiplier</td><td>3.0×</td></tr>
+        <tr><td>Blended multiplier (weighted 40:60)</td><td>2.8×</td></tr>
+        <tr><td>Profit margin</td><td>30%</td></tr>
+        <tr><td><strong>Billing rate</strong></td><td><strong>₹780/hr (~$8.15/hr)</strong></td></tr>
+    </table>
+
+    <h4>One-Time — Transition (Month 1)</h4>
+    <table>
+        <tr><th>Phase</th><th>Effort (hrs)</th><th>Rate</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+        <tr><td>Phase 1: Handoff & KT</td><td class="num">80</td><td class="num">₹780</td><td class="currency">₹62,400</td><td class="currency">$650</td></tr>
+        <tr><td>Phase 2: SOPs & Transition</td><td class="num">48</td><td class="num">₹780</td><td class="currency">₹37,440</td><td class="currency">$390</td></tr>
+        <tr class="total-row"><td><strong>Total One-Time</strong></td><td class="num"><strong>128</strong></td><td></td><td class="currency"><strong>₹99,840</strong></td><td class="currency"><strong>$1,040</strong></td></tr>
+    </table>
+
+    <h4>Monthly Recurring — Full Capacity (Month 2 onward)</h4>
+    <table>
+        <tr><th>Component</th><th>Hrs/Month</th><th>Rate</th><th>Cost/Month (INR)</th><th>Cost/Month (USD)</th></tr>
+        <tr><td>Track 1 — Maintenance</td><td class="num">55</td><td class="num">₹780</td><td class="currency">₹42,900</td><td class="currency">$445</td></tr>
+        <tr><td>Track 2 — Feature Development</td><td class="num">77</td><td class="num">₹780</td><td class="currency">₹60,060</td><td class="currency">$625</td></tr>
+        <tr class="total-row"><td><strong>Total Monthly</strong></td><td class="num"><strong>132</strong></td><td></td><td class="currency"><strong>₹1,02,960</strong></td><td class="currency"><strong>$1,070</strong></td></tr>
+        <tr><td><em>Track 1 only (maintenance months)</em></td><td class="num">55</td><td class="num">₹780</td><td class="currency">₹42,900</td><td class="currency">$445</td></tr>
+    </table>
+
+    <h4>Annual Projection</h4>
+    <table>
+        <tr><th>Scenario</th><th>Annual (INR)</th><th>Annual (USD)</th></tr>
+        <tr><td>Track 1 only</td><td class="currency">₹5,14,800</td><td class="currency">$5,360</td></tr>
+        <tr><td>Track 1 + Track 2 (full capacity)</td><td class="currency">₹12,35,520</td><td class="currency">$12,870</td></tr>
+    </table>
+
+    <h4>Year 1 Total (Transition + 11 months full capacity)</h4>
+    <table>
+        <tr><th>Scenario</th><th>Year 1 (INR)</th><th>Year 1 (USD)</th></tr>
+        <tr><td>Track 1 only</td><td class="currency">₹5,71,740</td><td class="currency">$5,956</td></tr>
+        <tr class="total-row"><td><strong>Track 1 + Track 2</strong></td><td class="currency"><strong>₹12,32,400</strong></td><td class="currency"><strong>$12,838</strong></td></tr>
+    </table>
+</div>
+
+<h2>3. Options Comparison</h2>
+<table>
+    <tr><th>Parameter</th><th>Option 1 (₹650/hr)</th><th>Option 2 (₹780/hr)</th></tr>
+    <tr><td>Profit margin</td><td class="num">20%</td><td class="num">30%</td></tr>
+    <tr><td>Transition (one-time)</td><td class="currency">₹83,200</td><td class="currency">₹99,840</td></tr>
+    <tr><td>Monthly (full capacity)</td><td class="currency">₹85,800</td><td class="currency">₹1,02,960</td></tr>
+    <tr><td>Monthly (Track 1 only)</td><td class="currency">₹35,750</td><td class="currency">₹42,900</td></tr>
+    <tr><td>Year 1 total (T1+T2)</td><td class="currency">₹10,27,000</td><td class="currency">₹12,32,400</td></tr>
+    <tr><td>Annual recurring (T1+T2)</td><td class="currency">₹10,29,600</td><td class="currency">₹12,35,520</td></tr>
+    <tr><td>Feature delivery timeline</td><td class="num">~10 months</td><td class="num">~10 months</td></tr>
+    <tr><td>Positioning</td><td>Competitive / relationship</td><td>Sustainable / standard</td></tr>
+</table>
+
+<h2>4. Effort Assumptions</h2>
+
+<h3>Phase 1: Handoff & KT — 80 hours</h3>
+<table>
+    <tr><th>#</th><th>Activity</th><th>Hours</th></tr>
+    <tr><td>1.1</td><td>Technology stack walkthrough</td><td class="num">8</td></tr>
+    <tr><td>1.2</td><td>Business domain knowledge transfer</td><td class="num">16</td></tr>
+    <tr><td>1.3</td><td>Codebase handover & architecture review</td><td class="num">16</td></tr>
+    <tr><td>1.4</td><td>Environment access provisioning</td><td class="num">4</td></tr>
+    <tr><td>1.5</td><td>Existing documentation review</td><td class="num">8</td></tr>
+    <tr><td>1.6</td><td>Shadow period</td><td class="num">12</td></tr>
+    <tr><td>1.7</td><td>KT documentation delivery</td><td class="num">12</td></tr>
+    <tr><td>1.8</td><td>Task backlog creation</td><td class="num">4</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>80</strong></td></tr>
+</table>
+
+<h3>Phase 2: SOPs & Transition — 48 hours</h3>
+<table>
+    <tr><th>#</th><th>Activity</th><th>Hours</th></tr>
+    <tr><td>2.1</td><td>SOP creation</td><td class="num">16</td></tr>
+    <tr><td>2.2</td><td>SLA formalization</td><td class="num">4</td></tr>
+    <tr><td>2.3</td><td>Support channels & escalation matrix</td><td class="num">8</td></tr>
+    <tr><td>2.4</td><td>Incident tracking & reporting setup</td><td class="num">8</td></tr>
+    <tr><td>2.5</td><td>Governance structure definition</td><td class="num">4</td></tr>
+    <tr><td>2.6</td><td>Operational ownership transition</td><td class="num">8</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>48</strong></td></tr>
+</table>
+
+<h3>Phase 3: Monthly Maintenance — 55 hours/month</h3>
+<table>
+    <tr><th>#</th><th>Activity Area</th><th>Hrs/Month</th></tr>
+    <tr><td>3.1</td><td>Platform Monitoring & Incident Management</td><td class="num">10</td></tr>
+    <tr><td>3.2</td><td>User Login & Authentication Support</td><td class="num">4</td></tr>
+    <tr><td>3.3</td><td>Database Administration & Support</td><td class="num">6</td></tr>
+    <tr><td>3.4</td><td>Subscription & Customer Account Management</td><td class="num">4</td></tr>
+    <tr><td>3.5</td><td>Alerting System Operations</td><td class="num">6</td></tr>
+    <tr><td>3.6</td><td>Tradier Integration Support</td><td class="num">4</td></tr>
+    <tr><td>3.7</td><td>Payment Processing & Billing (Stripe)</td><td class="num">4</td></tr>
+    <tr><td>3.8</td><td>Symbol Onboarding & Market Support</td><td class="num">4</td></tr>
+    <tr><td>3.9</td><td>System Maintenance</td><td class="num">4</td></tr>
+    <tr><td>3.10</td><td>Bug Fixes</td><td class="num">4</td></tr>
+    <tr><td>3.11</td><td>Minor Enhancements</td><td class="num">3</td></tr>
+    <tr><td>3.12</td><td>Documentation</td><td class="num">2</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>55</strong></td></tr>
+</table>
+
+<h3>Track 2: Feature Development — 77 hours/month</h3>
+<table>
+    <tr><th>#</th><th>Feature</th><th>Est. Hours</th><th>Sprints (2-wk)</th></tr>
+    <tr><td>F4</td><td>DB Performance Optimization</td><td class="num">60</td><td class="num">1–2</td></tr>
+    <tr><td>F1</td><td>Focus Symbol Signals via Tradier API</td><td class="num">120</td><td class="num">2–3</td></tr>
+    <tr><td>F2</td><td>Legacy Website Migration & Decommission</td><td class="num">280</td><td class="num">5–7</td></tr>
+    <tr><td>F3</td><td>Infrastructure Migration</td><td class="num">300</td><td class="num">6–8</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>760</strong></td><td class="num"><strong>~14–20</strong></td></tr>
+</table>
+
+<div class="callout-note callout">
+    <strong>Note:</strong> At 77 hrs/month Track 2 capacity, all features complete in ~10 months. Track 2 estimates are indicative; final sizing post-KT.
+</div>
+
+<h2>5. Feature Delivery Timeline (Full Capacity)</h2>
+<table>
+    <tr><th>#</th><th>Feature</th><th>Hours</th><th>Months @ 77 hrs/mo</th><th>Cumulative</th></tr>
+    <tr><td>F4</td><td>DB Performance Optimization</td><td class="num">60</td><td class="num">~1</td><td class="num">Month 3</td></tr>
+    <tr><td>F1</td><td>Focus Symbol Signals via Tradier API</td><td class="num">120</td><td class="num">~1.5</td><td class="num">Month 4–5</td></tr>
+    <tr><td>F2</td><td>Legacy Website Migration</td><td class="num">280</td><td class="num">~3.5</td><td class="num">Month 5–8</td></tr>
+    <tr><td>F3</td><td>Infrastructure Migration</td><td class="num">300</td><td class="num">~4</td><td class="num">Month 8–12</td></tr>
+    <tr class="total-row"><td></td><td><strong>All features complete</strong></td><td class="num"><strong>760</strong></td><td class="num"><strong>~10</strong></td><td class="num"><strong>Month 12</strong></td></tr>
+</table>
+
+<h2>6. Margin Analysis (Internal Only)</h2>
+<table>
+    <tr><th>Metric</th><th>Option 1 (₹650)</th><th>Option 2 (₹780)</th></tr>
+    <tr><td>Billing rate</td><td class="currency">₹650/hr</td><td class="currency">₹780/hr</td></tr>
+    <tr><td>Resource cost (salary ÷ 132 billable hrs)</td><td class="currency">₹284/hr</td><td class="currency">₹284/hr</td></tr>
+    <tr><td>Overheads (~40% of salary)</td><td class="currency">₹114/hr</td><td class="currency">₹114/hr</td></tr>
+    <tr><td>Fully loaded cost</td><td class="currency">₹398/hr</td><td class="currency">₹398/hr</td></tr>
+    <tr><td>Gross margin/hr</td><td class="currency">₹252/hr</td><td class="currency">₹382/hr</td></tr>
+    <tr><td><strong>Gross margin %</strong></td><td class="num"><strong>38.8%</strong></td><td class="num"><strong>49.0%</strong></td></tr>
+    <tr><td>Kiro cost (absorbed, ~₹2,000/mo)</td><td class="currency">₹15/hr</td><td class="currency">₹15/hr</td></tr>
+    <tr><td><strong>Net margin % (after Kiro)</strong></td><td class="num"><strong>~36%</strong></td><td class="num"><strong>~47%</strong></td></tr>
+</table>
+
+<div class="callout">
+    <strong>Key insight:</strong> Without budget constraint, both options are highly profitable due to the Kiro-driven delivery model. The visible profit margin (20% or 30%) is the floor — actual margin is significantly higher because the AI-augmented approach reduces real effort while billing at full rate.
+</div>
+
+<h2>7. Billing Schedule</h2>
+<table>
+    <tr><th>Month</th><th>Option 1 Invoice (INR)</th><th>Option 2 Invoice (INR)</th><th>Components</th></tr>
+    <tr><td>Month 1</td><td class="currency">₹83,200</td><td class="currency">₹99,840</td><td>Transition (Phase 1 + 2)</td></tr>
+    <tr><td>Month 2</td><td class="currency">₹85,800</td><td class="currency">₹1,02,960</td><td>Maintenance + Features (full capacity)</td></tr>
+    <tr><td>Month 3–12</td><td class="currency">₹85,800/mo</td><td class="currency">₹1,02,960/mo</td><td>Maintenance + Features (full capacity)</td></tr>
+</table>
+
+<h3>Billing Terms</h3>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Invoice frequency</td><td>Monthly</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from invoice date</td></tr>
+    <tr><td>Currency</td><td>INR (primary) with USD equivalent noted</td></tr>
+    <tr><td>Exchange rate</td><td>₹96/USD (fixed or applied at invoicing)</td></tr>
+    <tr><td>Track 2 billing</td><td>Billed for completed sprint work</td></tr>
+    <tr><td>Effort variance</td><td>>10% overage communicated and approved before billing</td></tr>
+    <tr><td>Taxes</td><td>All costs exclusive of GST / applicable taxes</td></tr>
+</table>
+
+<h2>8. Rate Card</h2>
+<table>
+    <tr><th>Option</th><th>Role</th><th>Rate (INR/hr)</th><th>Rate (USD/hr)</th></tr>
+    <tr><td>Option 1</td><td>Development & Operations</td><td class="num">₹650</td><td class="num">$6.75</td></tr>
+    <tr><td>Option 2</td><td>Development & Operations</td><td class="num">₹780</td><td class="num">$8.15</td></tr>
+</table>
+
+<h2>9. Notes</h2>
+<table>
+    <tr><th>#</th><th>Note</th></tr>
+    <tr><td>1</td><td>All costs exclusive of GST / applicable taxes.</td></tr>
+    <tr><td>2</td><td>Track 2 estimates indicative; final sizing post-KT.</td></tr>
+    <tr><td>3</td><td>Monthly maintenance assumes low ticket volume (~40% capacity). If higher, Track 2 pace adjusts.</td></tr>
+    <tr><td>4</td><td>Rate card effective 12 months; annual review thereafter.</td></tr>
+    <tr><td>5</td><td>DevOps/Infra specialist (F3) quoted separately when sprint approaches.</td></tr>
+    <tr><td>6</td><td>This model assumes no budget cap — full 132 hrs/month billable capacity utilized.</td></tr>
+    <tr><td>7</td><td>Kiro AI tooling cost absorbed by Dias.Works; not passed to client.</td></tr>
+</table>
+
+<div class="footer">
+    <strong>INTERNAL DOCUMENT — NOT FOR CLIENT DISTRIBUTION</strong><br>
+    Dias.Works | July 2026
+</div>
+
+</body>
+</html>

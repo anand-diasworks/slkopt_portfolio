@@ -1,0 +1,21 @@
+ID,Risk,Likelihood,Impact,Linked Item,Mitigation,Owner
+RK1,"Live-account TOTP cannot be automated reliably, so live users need manual re-authentication",High,High,"R1; plan 5 and 19","Run the time-boxed spike first; fallbacks: manual re-auth with alerting, or paper-only until solved; assess OAuth in parallel if the gateway route fails",Dinesh
+RK2,"A human login with the same username ends the container session (or the reverse)",High,Medium,"R4; plan 20","Alias user for the trader; user guidance in onboarding; alert on unexpected session loss",Anand
+RK3,"Customer credentials and 2FA secrets are exposed or mishandled",Medium,High,"Plan 10","Secret store, least privilege, access logging, rotation; written consent and credential-custody terms before any customer is enabled",Dinesh and Anand
+RK4,"Orders or alerts of one user reach another user's account",Low,High,"Plan 16 and 27","One account per container; every lookup scoped by account; isolation soak test; code review of shared paths",Dinesh
+RK5,"Alerts are lost while a gateway is down",Medium,High,"R9; plan 18","Queue and replay with duplicate protection; stale-alert rule agreed with Sleek Options; downtime alert to the team",Dinesh
+RK6,"Replay creates duplicate orders",Medium,High,"Plan 18","Existing duplicate guard plus client order ids; replay only after status check",Dinesh
+RK7,"Exit sent before the entry is filled, rejected by IBKR (seen on 04-Nov and 16-Nov); effect multiplies across containers",High,Medium,"OBS-Nov-2 and OBS-Nov-6; plan 15","Release the exit-gating fix first; treat the both-sides reject as retryable; per-account sequencing",Dinesh
+RK8,"0.5 CPU / 1 GiB is too small for a gateway container",Medium,Medium,"R5; plan 7","Measure in the spike; set thresholds and alerts; size up if needed",Dinesh
+RK9,"Logs fill the container",Medium,Medium,"R6; plan 21","Scheduled archive and cleanup; size limit; send logs to a central place",Dinesh
+RK10,"Running cost grows with the number of users (pay-as-you-go)",Medium,Medium,"R11; plan 1 and 2","Agree user-count assumptions; cost per user model; stop idle containers; revisit the approach if cost exceeds the plan",Anand
+RK11,"Cold start (launch plus login) delays the first order, which matters for Scalp alerts",Medium,Medium,"Plan 14","Keep active users' containers warm during market hours; health-gate routing with a short retry",Dinesh
+RK12,"IBKR changes its login page or flow and breaks headless login (automated login is not officially supported)",Medium,High,"R1; plan 19","Pin tool versions; alert on login failures; keep a manual fallback; retest after IBKR announcements",Dinesh
+RK13,"Access delays (Owner rights, RDP, test accounts)",Medium,Medium,"Plan 3 and 4","Request on day 1; escalate through Chandu; start with research that needs no access",Anand
+RK14,"Testing is limited by US market hours and holidays (26-Nov, 25-Dec, 1-Jan, 18-Jan)",High,Low,"Plan 27 to 29","Schedule order tests on trading days; test authentication and failure cases outside market hours",Anand
+RK15,"Key knowledge sits with one developer",Medium,Medium,"Whole plan","Documentation task 30; walk-through with a second person; code in GitHub",Anand
+RK16,"Multi-user work starts before the change is agreed with Sleek Options",Medium,Medium,"Plan 1","Raise the change request first; limit work to research until agreed; record the reason for the change",Anand
+RK17,"Paper-to-live transition causes confusion (username, history, logs)",Medium,Medium,"R3; plan 20","Written answer from IBKR; keep paper and live logs separate; add to the runbook",Anand
+RK18,"NFRs stay undefined, so sizing and cost are guesses",High,Medium,"Plan 1; R11","State assumptions in the plan; review them with Chandu at the go / no-go (task 8)",Anand
+RK19,"IBKR limits the number of concurrent logins or requests from one host",Low,Medium,"R12","Per-account queue and throttling; test with 2 to 4 containers before scaling",Dinesh
+RK20,"Alias user is not possible for some accounts",Low,Medium,"R4","IBKR support confirmation; fallback: a dedicated automation login created for each user",Anand

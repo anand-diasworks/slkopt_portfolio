@@ -1,0 +1,6 @@
+=== IBKR FX Pair Lookup (08/31/2026 15:37:14) ===
+
+[A] GET /iserver/secdef/search?symbol=USD&secType=CASH
+[{"conid":"42292708","companyHeader":"United States dollar - IDEALPRO","companyName":"United States dollar","symbol":"USD","description":"IDEALPRO","restricted":null,"sections":[{"secType":"CASH"},{"secType":"IOPT"},{"secType":"CFD","showPrips":true}]},{"conid":"42808834","companyHeader":"PROSHARES ULTRA SEMICONDUCT - ARCA","companyName":"PROSHARES ULTRA SEMICONDUCT","symbol":"USD","description":"ARCA","restricted":null,"sections":[{"secType":"STK"},{"secType":"OPT","months":"SEP26;OCT26;NOV26;FEB27","exchange":"SMART;AMEX;BATS;BOX;CBOE;EDGX;EMERALD;IBUSOPT;ISE;MEMX;MERCURY;MIAX;NASDAQOM;PEARL;PHLX;PSE;SAPPHIRE"}]},{"conid":"83595075","companyHeader":"BETASHARES US DOLLAR ETF - ASX","companyName":"BETASHARES US DOLLAR ETF","symbol":"USD","description":"ASX","restricted":null,"sections":[{"secType":"STK"}]}]
+
+=== done ===

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Signals Integration — Status Report | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 150px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  p { margin: 6px 0 10px; font-size: 0.92em; }
+  ul { margin: 4px 0 12px 20px; }
+  li { margin: 4px 0; font-size: 0.9em; }
+
+  .flow { text-align: center; margin: 14px 0; font-size: 0.88em; }
+  .flow .node { display: inline-block; padding: 8px 14px; border-radius: 6px; font-weight: 700; margin: 2px; }
+  .flow .n1 { background: #dbe3f7; color: #1a237e; }
+  .flow .n2 { background: #d6f3e6; color: #12805c; }
+  .flow .n3 { background: #ffe4b3; color: #a35400; }
+  .flow .arrow { color: #1a237e; font-weight: 700; margin: 0 3px; }
+
+  .callout { border-left: 4px solid #22c186; background: #f0fbf6; padding: 10px 14px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.9em; }
+  .callout.info { border-left-color: #1a237e; background: #f4f6fc; }
+  .callout.warn { border-left-color: #ff6f00; background: #fff8f0; }
+  .callout b { display: block; margin-bottom: 2px; color: #12805c; }
+  .callout.info b { color: #1a237e; }
+  .callout.warn b { color: #c65200; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.87em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.76em; font-weight: 700; white-space: nowrap; }
+  .p-done    { background: #e7f7ef; color: #12805c; }
+  .p-prog    { background: #fff3e0; color: #c65200; }
+  .p-pending { background: #e8eef9; color: #1a237e; }
+  .p-block   { background: #fde8e8; color: #c62828; }
+  .p-next    { background: #ede7f6; color: #5e35b1; }
+
+  .step-list { counter-reset: step; list-style: none; margin: 8px 0 14px; padding: 0; }
+  .step-list li { counter-increment: step; position: relative; padding: 6px 0 6px 34px; font-size: 0.9em; border-bottom: 1px solid #f0f0f0; }
+  .step-list li::before { content: counter(step); position: absolute; left: 0; top: 5px; width: 22px; height: 22px; background: #1a237e; color: #fff; border-radius: 50%; text-align: center; font-size: 0.78em; font-weight: 700; line-height: 22px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 14px; font-size: 0.8em; align-items: center; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, th, .callout, .pill, .flow .node, .step-list li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Signals Integration — Status Report</span>
+</div>
+
+<div class="header">
+  <h1>Signals Integration (Phase 1) — Status Report</h1>
+  <p>IBKR Connectivity · Alert-to-Order Pipeline · Integration &amp; Live-Test Readiness</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>Report date</td><td>15 October 2026</td></tr>
+    <tr><td>Covers</td><td>Working sessions 14–15 Oct 2026 and current status</td></tr>
+  </table>
+</div>
+
+<!-- 1 OVERVIEW -->
+<h2>1. Executive Summary</h2>
+<p>The IBKR integration has moved materially forward over the 14–15 October working sessions. The integration code is in place, the Docker environment blocker has been resolved, and the Docker setup is complete. The project is now positioned to begin end-to-end validation using live Sleek Options alerts against an IBKR paper trading account, ahead of a scheduled live test.</p>
+
+<div class="flow">
+  <span class="node n1">Sleek Options Alert</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n2">Integration Layer (IBKR Gateway, Docker)</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n3">IBKR Order</span>
+</div>
+<p style="text-align:center;color:#616161;font-size:0.85em;">Phase 1 scope: entry (BUY) and staged exits (SELL — exit 1 / 2 / 3, including emergency exit). Straddles and multi-account/multi-gateway support are deferred to a later phase.</p>
+
+<!-- 2 DEVELOPMENTS -->
+<h2>2. Key Developments This Week</h2>
+<div class="callout">
+  <b>Progress highlights</b>
+  <ul style="margin:4px 0 0 18px;">
+    <li><strong>Docker access issue resolved</strong> — the Docker engine access issue encountered on 15 Oct was resolved by Dinesh (Dias.Works).</li>
+    <li><strong>Docker Compose setup complete</strong> — the containerised environment (docker-compose) for the IBKR gateway is in place. Deployment onto the dev instance is in progress and will follow once Vardhan completes local testing.</li>
+    <li><strong>Integration code changes complete — pending testing</strong> — Vardhan (Sleek Options) has completed the code changes for the integration; final integration remains to be completed after local Docker testing.</li>
+    <li><strong>Webhook service files updated</strong> — the webhook service has been updated with the shared integration code.</li>
+    <li><strong>Database prepared</strong> — the three request/response tables are created.</li>
+  </ul>
+</div>
+
+<p>Supporting progress from the sessions:</p>
+<ul>
+  <li>Integration architecture confirmed as a three-layer design: webhook → utility/integration layer (IBKR gateway, Java 17, running continuously) → order execution via the gateway, with responses persisted into three dedicated tables.</li>
+  <li>Testing approach agreed: validate against a <strong>paper trading account</strong> (no real money) using live alerts, observing logs and confirming the tables populate correctly.</li>
+  <li>Gateway to run as a <strong>Docker instance</strong> — keeps dependencies contained and eases the later move to Azure.</li>
+  <li>Dev instance connects to the production database in <strong>read-only</strong> mode, with write access limited to the three new tables only.</li>
+</ul>
+
+<!-- 3 NEXT STEPS -->
+<h2>3. Next Steps — Toward Live Testing</h2>
+
+<p><strong>Dias.Works</strong></p>
+<ol class="step-list">
+  <li>Vardhan to complete local Docker testing of the integration.</li>
+  <li>Create a container from the Docker image once local testing is complete.</li>
+  <li>Dinesh to test end-to-end with <strong>live Sleek Options alerts + IBKR paper account</strong>, and verify/confirm the log files and table persistence.</li>
+</ol>
+
+<p><strong>Sleek Options — preparation for live testing</strong></p>
+<ol class="step-list">
+  <li>Select one or two symbols for the live test.</li>
+  <li>Add the minimum quantity and the necessary funds to the account.</li>
+  <li>Execute the test trade.</li>
+  <li>Observe the trade result and the log files.</li>
+  <li>Confirm readiness and fix the live testing date.</li>
+</ol>
+
+<div class="callout info">
+  <b>Definition of a successful test</b>
+  The payload reaches IBKR and returns a <strong>200 response with valid values</strong>, and both <strong>persistence and logging</strong> complete correctly — verified first on the paper account before any live trade.
+</div>
+
+<!-- 4 ACTION ITEMS -->
+<h2>4. Action Items — Status</h2>
+<div class="legend">
+  <span><span class="pill p-done">Closed</span></span>
+  <span><span class="pill p-prog">In Progress</span></span>
+  <span><span class="pill p-pending">Pending</span></span>
+</div>
+
+<table>
+  <tr><th style="width:5%;">#</th><th style="width:52%;">Action</th><th style="width:20%;">Owner</th><th style="width:23%;">Status</th></tr>
+  <tr>
+    <td>1</td><td>NDA for sign-off — shared with Sleek Options</td><td>Dias.Works / Sleek Options</td>
+    <td><span class="pill p-prog">Shared — awaiting signature</span></td>
+  </tr>
+  <tr>
+    <td>2</td><td>Repository access</td><td>Sleek Options (Shekar)</td>
+    <td><span class="pill p-pending">Pending NDA signing</span></td>
+  </tr>
+  <tr>
+    <td>3</td><td>Docker setup — access issue resolved and Docker Compose complete; deployment on the dev instance</td><td>Dinesh / Vardhan</td>
+    <td><span class="pill p-prog">WIP — after local testing</span></td>
+  </tr>
+  <tr>
+    <td>4</td><td>Set up the gateway Docker instance</td><td>Dinesh</td>
+    <td><span class="pill p-done">Guide provided by Dinesh</span></td>
+  </tr>
+  <tr>
+    <td>5</td><td>Update webhook service files</td><td>Vardhan</td>
+    <td><span class="pill p-done">Done</span></td>
+  </tr>
+  <tr>
+    <td>6</td><td>Grant write permission to only the 3 required tables</td><td>Sleek Options (Shekar)</td>
+    <td><span class="pill p-pending">Pending NDA &amp; dev instance</span></td>
+  </tr>
+  <tr>
+    <td>7</td><td>Share IBKR account details to be inserted into config / DB</td><td>Dias.Works</td>
+    <td><span class="pill p-done">Done</span></td>
+  </tr>
+  <tr>
+    <td>8</td><td>Confirm where account configuration goes</td><td>Vardhan / Dinesh</td>
+    <td><span class="pill p-done">Done</span></td>
+  </tr>
+  <tr>
+    <td>9</td><td>Follow the deployment guide to run the IBKR client-portal gateway (auto-login) as an Azure Container Instance</td><td>Vardhan (with Shekar)</td>
+    <td><span class="pill p-prog">Guide shared with Vardhan</span></td>
+  </tr>
+  <tr>
+    <td>10</td><td>Validate end-to-end using the paper trading account during market hours (observe logs)</td><td>Dinesh</td>
+    <td><span class="pill p-pending">Post integration &amp; dev-instance deployment</span></td>
+  </tr>
+</table>
+
+<!-- 5 DEPENDENCIES -->
+<h2>5. Dependencies &amp; Client Actions</h2>
+<div class="callout warn">
+  <b>On the critical path</b>
+  The following gate progress to live testing. Early turnaround keeps the live-test date on track.
+</div>
+<ul>
+  <li><strong>NDA signature</strong> — unlocks repository access (Action #2).</li>
+  <li><strong>Write permission to the three tables</strong> on the dev instance (Action #6).</li>
+  <li><strong>Live-test preparation</strong> — symbol selection, minimum quantity, and funding of the account (Section 3).</li>
+  <li><strong>Live-test date</strong> — to be confirmed once paper-account validation is complete.</li>
+</ul>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Signals Integration (Phase 1) — Status Report · 15 October 2026 · Client-facing
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+Primary Alert: {
+"information": {
+"alert_id": "6be9d3ba-9ffa-4f60-aa79-c1f05656dbd6",
+"alertType": "entryAlert",
+"symbol": "SYF",
+"optionType": "Calls",
+"riskLevel": "Primary",
+"strikeDesc": "Dec-19 75 Calls P",
+"alertPrice": 2.4000,
+"expiryDate": "2025-12-19",
+"alertDate": "2025-11-17 11:23:51"
+}
+}
+
+
+Primary Alert (Straddle): { "information":{ "alert_id":"a71ddeac-19bf-4d13-8b79-8efa91ada77e", "alertType":"entryAlert", "symbol":"SYF", "optionType":"Straddles", "riskLevel":"Primary", "strikeDesc":"Dec-19 75 Calls C", "alertPrice":2.4000, "expiryDate":"2025-12-19", "alertDate":"2025-11-17 11:23:51", "parent_id":"6be9d3ba-9ffa-4f60-aa79-c1f05656dbd6" } }
+
+
+
+Dip-Alert: { "information":{ "alert_id":"5B9D0E48-04FE-421E-87D6-D545F3063484", "alertType":"entryAlert", "symbol":"HOOD", "optionType":"Calls", "riskLevel":"Dip-70", "strikeDesc":"Mar-20 83 Calls C", "alertPrice":1.4000, "expiryDate":"2026-03-20", "alertDate":"2026-03-11 12:20:05", "parent_id":"02aef102-a76f-4fb5-89b9-86f806bcc03a" } }
+
+
+
+Exit-1: {
+"information":{
+"alert_id":"53071f07-0114-46f5-a0e4-437f56042541",
+"alertType":"exitAlert",
+"symbol":"CCJ",
+"expiryDate":"2026-03-13",
+"optionType":"Puts",
+"strikePrice":"120.000",
+"exit1":{
+"price":"3.84",
+"date":"2026-03-11 12:19:03",
+"reason":"\u003E=50% from alert price"
+}
+}
+}
+
+
+Exit-3: {
+"information":{
+"alert_id":"fe41a794-2c6a-4bbb-a8df-8631fa8e74e3",
+"alertType":"exitAlert",
+"symbol":"ENPH",
+"expiryDate":"2026-03-20",
+"optionType":"Puts",
+"strikePrice":"40.000",
+"exit3":{
+"price":"0.75",
+"date":"2026-03-11 12:19:42",
+"reason":"Emergency Exit (-60% from entry)"
+},
+"exit1Triggered":true,
+"exit2Triggered":true
+}
+}
+

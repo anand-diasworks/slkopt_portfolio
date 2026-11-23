@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>IBKR Connectivity Options — Technical Document | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 940px; margin: 0 auto; padding: 0 24px 40px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #424242; margin: 18px 0 6px 0; }
+        p, li { font-size: 0.92em; }
+        p { margin: 4px 0 8px 0; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; }
+        code { font-family: Consolas, monospace; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 1px 5px; font-size: 0.9em; color: #1a237e; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        tr:nth-child(even) { background: #fafafa; }
+        .meta-table { border: none; margin: 8px 0 16px 0; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+        .callout { background: #f5f5f5; border-left: 4px solid #1a237e; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+        .callout.warn { border-left-color: #ff6f00; background: #fff7ef; }
+        .callout.ok { border-left-color: #22c186; background: #f0fbf6; }
+        .pill { display: inline-block; font-size: 0.78em; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+        .pill.rec { background: #e7f7ef; color: #12805c; }
+        .pill.alt { background: #fff3e0; color: #b25f00; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h2 { page-break-after: avoid; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Technical Document</span>
+</div>
+
+<div class="header">
+    <h1>IBKR Connectivity Options — Technical Document</h1>
+    <p>Signals Integration (Phase 1) · Captured from the "IBKR Connectivity with TWS" discussion (Shimming He, SME)</p>
+    <table class="meta-table">
+        <tr><td>Purpose</td><td>Capture the connectivity options, authentication mechanics, and architecture considerations for integrating with IBKR</td></tr>
+        <tr><td>Audience</td><td>Dias.Works delivery team (design/build) — internal</td></tr>
+        <tr><td>Status</td><td>Working document</td></tr>
+    </table>
+</div>
+
+<h2>1. Background</h2>
+<p>IBKR offers a paid <strong>API Solutions</strong> track (third-party OAuth) which requires a significant upfront fee (indicatively ~USD 20K + 20K, optional further 20K; one-time). To avoid that cost initially, the team evaluated connecting via the <strong>TWS / IB Gateway</strong> route. This document records the technical findings from the SME (Shimming He) discussion.</p>
+
+<h2>2. The two connectivity paths</h2>
+<table>
+    <tr><th></th><th>TWS API (via IB Gateway) <span class="pill rec">chosen to start</span></th><th>Client Portal Web API + third-party OAuth <span class="pill alt">fallback</span></th></tr>
+    <tr><td>Transport</td><td>Socket / TCP (custom messaging)</td><td>REST over HTTPS</td></tr>
+    <tr><td>Runtime</td><td>IB Gateway (headless, stripped-down TWS) runs as a socket server; app talks to it via the TWS API</td><td>Signed requests direct to IBKR (no gateway); OAuth (v1.0a)</td></tr>
+    <tr><td>Auth</td><td>Client's <strong>username + password + second-factor private key</strong> (TOTP). No API key.</td><td>Third-party OAuth grant (issued by IBKR after paid onboarding)</td></tr>
+    <tr><td>Cost</td><td>No upfront IBKR fee</td><td>Upfront paid subscription (~20K + 20K, optional 20K)</td></tr>
+    <tr><td>Data structures</td><td>TWS-specific (contract search, order, etc.)</td><td>REST JSON — <strong>different</strong> shapes/endpoints</td></tr>
+    <tr><td>Switchability</td><td colspan="2"><strong>Not interchangeable</strong> — TWS API and Web API/OAuth are separate builds; moving between them is a rewrite (contract search, order, payloads, data structures all differ).</td></tr>
+</table>
+
+<div class="callout warn">
+<strong>Key risk:</strong> choosing TWS API now means a <strong>potential throwaway</strong> if the project later moves to third-party OAuth — the two are not a config switch. This was explicitly acknowledged and accepted to start (paper trading, no upfront cost).
+</div>
+
+<h2>3. IB Gateway &amp; the TWS API</h2>
+<ul>
+    <li><strong>IB Gateway</strong> = a headless, stripped-down Trader Workstation. No trading UI; it exists to provide connectivity (the TWS socket API).</li>
+    <li>It runs on the caller's machine/server as a <strong>socket server</strong>; the integration program uses the TWS API to search contracts, place/update orders, and track positions.</li>
+    <li>It can run <strong>in the cloud / in a container</strong> (Shimming runs multiple in Docker on a single server) — this is what enables a headless, unattended setup.</li>
+</ul>
+
+<h2>4. Authentication — the deciding factor</h2>
+<p>Authentication is the foundation and the main constraint. For TWS API against a client account:</p>
+<ul>
+    <li>Requires the client's <strong>username</strong>, <strong>password</strong>, and a <strong>second-factor private key</strong> (mobile authenticator / TOTP — a 6-digit code source that must be extracted from the private key).</li>
+    <li><strong>Paper trading:</strong> second factor is <strong>not</strong> enforced → username + password suffice.</li>
+    <li><strong>Live trading:</strong> second factor <strong>is mandatory</strong> — no bypass. Username + password + private key required.</li>
+    <li><strong>No API key</strong> in TWS — unlike brokers such as Tradier. So the account holder must surrender sensitive credentials for the integration to log in on their behalf.</li>
+    <li><strong>One login / one active session</strong> per account (competing session): while the integration is logged in, the client cannot use the same login concurrently (Shimming works around this with a separate advisor/client login pair — not universally available).</li>
+    <li>The private key can be extracted from the username/password by the provider (client need not do it), but this is sensitive and requires client trust/consent.</li>
+</ul>
+
+<div class="callout">
+<strong>Business gate:</strong> the technical build is "a piece of cake" once auth is settled. The blocker is whether clients will provide credentials + second factor with consent. If not → third-party OAuth (paid).
+</div>
+
+<h2>5. Paper vs Live — environments</h2>
+<ul>
+    <li>The IB Gateway is the same for paper and live; the difference is <strong>which login/tab</strong> (paper vs live) and the credentials entered. <strong>No separate sandbox / virtual environment.</strong></li>
+    <li>IBKR's promise: what works on the paper account API works on the live account API (same API surface).</li>
+    <li>Implication: build/test on paper (no second factor), switch to live by account/login configuration (adds mandatory second factor).</li>
+</ul>
+
+<h2>6. Endpoint / URL behaviour (dev observation)</h2>
+<ul>
+    <li>The dev gateway (local) exposes <code>https://localhost:5000/v1/api</code> and, per <code>conf.yaml</code>, proxies to IBKR (e.g. <code>api.ibkr.com</code> / <code>api.interactivebrokers.com</code>), region <code>us</code>. The listening port is 5000 on localhost.</li>
+    <li><strong>Open item:</strong> when running <strong>multiple containers</strong> (one per session), the per-session URL/port may <strong>not be stable/unique</strong> across logins — this affects how sessions are addressed. To be verified against Shimming's setup (does he keep the same URL or vary it?).</li>
+</ul>
+
+<h2>7. Multi-client architecture</h2>
+<p>A single loop cannot serve multiple accounts; each account needs its own session (same API endpoint, separate session id). Two candidate approaches:</p>
+<table>
+    <tr><th>Approach</th><th>How</th><th>Considerations</th></tr>
+    <tr><td>A — Container per session (Docker)</td><td>Run an IB Gateway container per account/session; scale containers by number of users/alerts</td><td>Clean isolation; Shimming's proven model. Watch per-container URL/port uniqueness; server footprint grows with users.</td></tr>
+    <tr><td>B — DB-persisted sessions (multi-tenant)</td><td>Persist/manage sessions in the database; keep sessions alive (tickle), map order → account/session</td><td>Central session management &amp; reconnect logic; needs session-active checks + re-auth; watch DB load (consider cache).</td></tr>
+</table>
+<ul>
+    <li><strong>Session lifetime:</strong> browser-based session; it can be kept alive (tickle) — roughly hours max. On drop, re-login is needed (and for live, second factor again).</li>
+    <li><strong>Session health:</strong> logic should check "is the session active?"; if not, re-authenticate or alert the user to log in again.</li>
+    <li><strong>Scalability target:</strong> design for growth (e.g. 100–200 users) — factor this into the A vs B decision.</li>
+</ul>
+
+<h2>8. Impact on the existing design</h2>
+<ul>
+    <li>The overall integration design (alert → mapping → order → response) <strong>does not change</strong>.</li>
+    <li>What must be incorporated: <strong>credential handling</strong> (username/password, and private key for live) and <strong>second-factor</strong>, plus <strong>client consent</strong>.</li>
+    <li>Options trading must be <strong>enabled on the account</strong> (paper account currently rejects options orders).</li>
+</ul>
+
+<h2>9. Open items / to verify</h2>
+<ul>
+    <li>Per-container session URL stability (unique vs changeable) — decides whether A needs a session-mapping table.</li>
+    <li>Production endpoint/URL + how live is provisioned (vs the local proxy dev setup).</li>
+    <li>Client consent model for surrendering credentials (live).</li>
+    <li>Whether to phase: get paper working first, add multi-session (A or B) as an incremental step; keep OAuth as the documented fallback.</li>
+</ul>
+
+<h2>10. Summary</h2>
+<div class="callout ok">
+The <strong>TWS API via a headless IB Gateway (containerized)</strong> is viable and avoids the upfront OAuth cost. Feasibility hinges on <strong>authentication/consent</strong>, not code. Start on <strong>paper</strong>, prove <strong>multi-session</strong> (Docker vs DB-persisted) with scalability in mind, and treat <strong>third-party OAuth</strong> as a separate, paid fallback (non-switchable). Enable options on the account and obtain representative alert samples to progress order construction.
+</div>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved. — INTERNAL TECHNICAL DOCUMENT
+</div>
+
+</body>
+</html>

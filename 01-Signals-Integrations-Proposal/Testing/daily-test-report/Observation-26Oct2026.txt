@@ -1,0 +1,24 @@
+Today, 26-Oct: 
+Problem: Missing STX entry in Dev logs and IBKR Portal Orders
+
+Observations
+- STX made an Entry ON 26-OCT NOT FOUND IN IBKR PORTAL - REASON BELOW:
+- Since the Integration code is running in Dev placing the orders using paper trading. 
+- Usually, the Webhook reader for Dev is actively reading. 
+- In today's scenario, log investigations suggest the Prod webhook reader picked up the STX trade, that is why we dont see the STX in paper trading account.
+
+The end result is: 
+- SleekOptions portal display STX traded an Entry and Exit 1 + Exit 2 both 
+- The STX symbol did not reflect in Dev Instance (paper trading account logs) or IBKR Portal's Orders/Trades.
+ 
+- This has taken nearly 20-30 mins to find the facts by searching up Dev logs, Dev DB entries, IBKR Portal and finally PROD logs show up facts. 
+- Since this testing is done using "Paper Trading Account", it is a proposition/approach to move this to PROD along with "Paper Trading account" so we dont loose time in searching for facts between Dev and Prod.
+
+Recommendation: Recommended to move to PROD with Paper Trading Account (no Real money). Chandu was notiefied, and Vardhan is a logs investigator both proposed Yes to PROD .
+
+Refer screenshot attached that shows STX entry: D:\DiasWorks\SleekOptions\01-Signals-Integrations-Proposal\alerts\daily-test-report
+
+Create:
+Issue, Root Cause and Impact Analysis document
+Email draft to formally notify stakeholders: Request Proposal for PROD deployment support as discussed with Chandu 26-Oct-2026; Access to Dinesh, Logs access if permitted and any other questions
+ 

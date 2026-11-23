@@ -1,0 +1,44 @@
+5. Deployment Architecture
+
+### 5.1 Azure App Service path (evidence: `.deployment`, `.vscode/settings.json`)
+
+```mermaid
+flowchart LR
+    DEV["Developer machine<br/>VS Code + Azure App Service extension"]
+    ZIP["Deploy zip<br/>excludes __pycache__, venvs, .env, .vscode"]
+    subgraph AZ["Azure subscription"]
+        subgraph RG["Resource group: sodev"]
+            KUDU["Kudu / SCM<br/>SCM_DO_BUILD_DURING_DEPLOYMENT=true<br/>pip install -r requirements.txt"]
+            WEB["Web App: sleekrankingapi-dev<br/>Python runtime"]
+            START{{"Startup command<br/>NOT IN REPO"}}:::unknown
+        end
+    end
+    CLIENT[["Caller (unknown)"]]:::unknown
+
+    DEV --> ZIP --> KUDU --> WEB
+    START -.-> WEB
+    CLIENT -- HTTPS --> WEB
+
+    classDef unknown stroke-dasharray: 5 5,fill:#fff7e6,stroke:#d48806;
+```
+
+`model.pkl` goes into the zip only if it is in the folder at deploy time. The Python version used by the Web App is not in the repo. The Dockerfile uses 3.11 and the `__pycache__` files are 3.11.
+
+### 5.2 Docker path (evidence: `Dockerfile`)
+
+```mermaid
+flowchart LR
+    BASE["python:3.11-slim"] --> WD["WORKDIR /app"]
+    WD --> REQ["COPY requirements.txt<br/>pip install"]
+    REQ --> SRC["COPY . .<br/>main.py, utils.py, schemas.py, model.pkl"]
+    SRC --> RUN["CMD uvicorn main:app<br/>0.0.0.0:8000"]
+    RUN --> PORT(["Port 8000"])
+    REG[("Image registry / host<br/>NOT IN REPO")]:::unknown
+    SRC -.-> REG
+
+    classDef unknown stroke-dasharray: 5 5,fill:#fff7e6,stroke:#d48806;
+```
+
+No evidence in the repo that the Docker image is built or deployed anywhere.
+
+---

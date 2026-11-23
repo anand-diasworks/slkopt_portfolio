@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Technical Solution — Signals Pipeline Integration | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 160px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        tr:nth-child(even) { background: #fafafa; }
+        .arch-box { border: 2px solid #1a237e; border-radius: 8px; padding: 14px 18px; margin: 12px 0; background: #f5f5f5; text-align: center; }
+        .arch-flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+        .arch-node { background: #1a237e; color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 600; font-size: 0.85em; }
+        .arch-node.ext { background: #ff6f00; }
+        .arch-node.plat { background: #22c186; }
+        .arch-arrow { font-size: 1.4em; color: #616161; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Technical Solution — Signals Pipeline</span>
+</div>
+
+<div class="header">
+    <h1>Technical Solution</h1>
+    <p>Signals Pipeline Integration — Stock Alerts Platform to IBKR</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Type</td><td>Fixed Bid — Project Delivery</td></tr>
+    </table>
+</div>
+
+<h2>1. Solution Overview</h2>
+
+<p>The solution implements a signals processing pipeline that receives upstream trading signals, processes them through the existing Stock Alerts platform, generates option recommendations, and pushes synchronized data to Interactive Brokers (IBKR) via their public API.</p>
+
+<div class="arch-flow">
+    <span class="arch-node ext">Upstream Provider<br><small>(Polygon/Webhook)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node">Signal Ingestion<br><small>(Webhook Receiver)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node plat">Stock Alerts Platform<br><small>(Processing & Recommendations)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node">Data Sync Layer<br><small>(Payload Builder)</small></span>
+    <span class="arch-arrow">→</span>
+    <span class="arch-node ext">IBKR<br><small>(Public API)</small></span>
+</div>
+
+<h2>2. Architecture Components</h2>
+
+<table>
+    <tr><th>#</th><th>Component</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>1</td><td>Webhook Receiver</td><td>ASP.NET Web API (.NET/C#)</td><td>Receive and validate incoming signals from upstream provider</td></tr>
+    <tr><td>2</td><td>Signal Processor</td><td>.NET Service Layer</td><td>Parse, normalize, deduplicate, and store raw signals</td></tr>
+    <tr><td>3</td><td>User Validator</td><td>.NET / SQL Server</td><td>Verify user eligibility and IBKR mapping pre-conditions</td></tr>
+    <tr><td>4</td><td>Recommendation Engine</td><td>Existing Platform Logic (.NET)</td><td>Generate option recommendations from signal data</td></tr>
+    <tr><td>5</td><td>Data Sync Builder</td><td>.NET Service Layer</td><td>Construct combined payload (signals + recommendations)</td></tr>
+    <tr><td>6</td><td>IBKR API Client</td><td>.NET HTTP Client</td><td>Push data to IBKR public API with auth, retry, error handling</td></tr>
+    <tr><td>7</td><td>Audit & Logging</td><td>SQL Server + Application Logs</td><td>Track all processing steps, API calls, and outcomes</td></tr>
+    <tr><td>8</td><td>Data Store</td><td>SQL Server (existing)</td><td>Persist signals, recommendations, sync status, audit trails</td></tr>
+</table>
+
+<h2>3. Data Flow</h2>
+
+<h3>3.1 Signal Ingestion Flow</h3>
+<table>
+    <tr><th>Step</th><th>Action</th><th>Component</th></tr>
+    <tr><td>1</td><td>Upstream sends signal via webhook (HTTP POST)</td><td>Webhook Receiver</td></tr>
+    <tr><td>2</td><td>Authenticate webhook source (signature/token validation)</td><td>Webhook Receiver</td></tr>
+    <tr><td>3</td><td>Validate payload structure</td><td>Signal Processor</td></tr>
+    <tr><td>4</td><td>Check for duplicate (idempotency key)</td><td>Signal Processor</td></tr>
+    <tr><td>5</td><td>Store raw signal in database</td><td>Data Store</td></tr>
+    <tr><td>6</td><td>Normalize into platform data model</td><td>Signal Processor</td></tr>
+    <tr><td>7</td><td>Log processing event</td><td>Audit & Logging</td></tr>
+</table>
+
+<h3>3.2 Processing & Recommendation Flow</h3>
+<table>
+    <tr><th>Step</th><th>Action</th><th>Component</th></tr>
+    <tr><td>8</td><td>Validate user eligibility and IBKR mapping</td><td>User Validator</td></tr>
+    <tr><td>9</td><td>Invoke platform recommendation logic</td><td>Recommendation Engine</td></tr>
+    <tr><td>10</td><td>Generate option recommendation record</td><td>Recommendation Engine</td></tr>
+    <tr><td>11</td><td>Store recommendation in database</td><td>Data Store</td></tr>
+</table>
+
+<h3>3.3 IBKR Push Flow</h3>
+<table>
+    <tr><th>Step</th><th>Action</th><th>Component</th></tr>
+    <tr><td>12</td><td>Build sync payload (raw signal + recommendation)</td><td>Data Sync Builder</td></tr>
+    <tr><td>13</td><td>Authenticate with IBKR API (API Key)</td><td>IBKR API Client</td></tr>
+    <tr><td>14</td><td>Push payload to IBKR endpoint(s)</td><td>IBKR API Client</td></tr>
+    <tr><td>15</td><td>Capture response and update sync status</td><td>IBKR API Client</td></tr>
+    <tr><td>16</td><td>Handle errors / queue for retry if failed</td><td>IBKR API Client</td></tr>
+    <tr><td>17</td><td>Log API interaction</td><td>Audit & Logging</td></tr>
+</table>
+
+<h2>4. Database Design (Additions)</h2>
+
+<p>New tables/entities to be added to the existing SQL Server database:</p>
+
+<table>
+    <tr><th>Table</th><th>Purpose</th><th>Key Fields</th></tr>
+    <tr><td>RawSignals</td><td>Store incoming signal payloads</td><td>SignalId, Symbol, SignalType, Price, Timestamp, ProviderId, RawPayload, Status</td></tr>
+    <tr><td>SignalRecommendations</td><td>Store generated option recommendations</td><td>RecommendationId, SignalId, UserId, OptionType, StrikePrice, Expiry, Action</td></tr>
+    <tr><td>IBKRSyncLog</td><td>Track push status to IBKR</td><td>SyncId, SignalId, RecommendationId, Status, RequestPayload, ResponsePayload, Timestamp, RetryCount</td></tr>
+    <tr><td>ProcessingAudit</td><td>Audit trail for all processing steps</td><td>AuditId, SignalId, Step, Status, Message, Timestamp</td></tr>
+    <tr><td>UserIBKRMapping</td><td>Map platform users to IBKR accounts</td><td>UserId, IBKRAccountId, Status, CreatedDate</td></tr>
+</table>
+
+<h2>5. IBKR Integration Approach</h2>
+
+<table>
+    <tr><th>Aspect</th><th>Approach</th></tr>
+    <tr><td>Authentication</td><td>API Key-based (per IBKR public API documentation)</td></tr>
+    <tr><td>Transport</td><td>HTTPS REST API calls</td></tr>
+    <tr><td>Payload format</td><td>JSON (aligned to IBKR API schema)</td></tr>
+    <tr><td>Error handling</td><td>Exponential backoff retry (3 attempts); dead-letter queue for persistent failures</td></tr>
+    <tr><td>Rate limiting</td><td>Respect IBKR API rate limits; queue-based throttling if needed</td></tr>
+    <tr><td>Multiple endpoints</td><td>May require multiple IBKR API calls per signal (to be confirmed during discovery)</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Scope boundary:</strong> Dias.Works pushes data to IBKR via their public API for ingestion. Auto-trade execution behavior on the IBKR side is managed by IBKR's platform — not built or controlled by Dias.Works.
+</div>
+
+<h2>6. Security</h2>
+
+<table>
+    <tr><th>Concern</th><th>Mitigation</th></tr>
+    <tr><td>Webhook authentication</td><td>Signature verification / shared secret validation on incoming webhooks</td></tr>
+    <tr><td>IBKR API credentials</td><td>Stored encrypted; never in source code; environment-based configuration</td></tr>
+    <tr><td>Data in transit</td><td>All external communication over HTTPS/TLS</td></tr>
+    <tr><td>Data at rest</td><td>SQL Server encryption for sensitive fields (API keys, account mappings)</td></tr>
+    <tr><td>Access control</td><td>User validation before signal processing; role-based access to admin functions</td></tr>
+</table>
+
+<h2>7. Monitoring & Operations</h2>
+
+<table>
+    <tr><th>Capability</th><th>Implementation</th></tr>
+    <tr><td>Signal processing status</td><td>Dashboard view of daily signal counts, success/failure rates</td></tr>
+    <tr><td>IBKR sync status</td><td>Real-time sync log with status indicators (success/pending/failed)</td></tr>
+    <tr><td>Error alerting</td><td>Notification on persistent failures (email or configured channel)</td></tr>
+    <tr><td>Audit trail</td><td>Full processing audit log — searchable by signal, user, date</td></tr>
+    <tr><td>Retry management</td><td>Admin view to manually retry failed sync items</td></tr>
+</table>
+
+<h2>8. Technology Stack Summary</h2>
+
+<table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Backend</td><td>.NET / C# (aligned with existing platform)</td></tr>
+    <tr><td>Web API</td><td>ASP.NET Web API</td></tr>
+    <tr><td>Database</td><td>SQL Server (existing instance)</td></tr>
+    <tr><td>External APIs</td><td>Upstream webhook (Polygon), IBKR Public REST API</td></tr>
+    <tr><td>Hosting</td><td>GoDaddy (existing infrastructure)</td></tr>
+    <tr><td>Security</td><td>HTTPS, API Key auth, encrypted storage</td></tr>
+</table>
+
+<h2>9. Assumptions & Constraints</h2>
+
+<ul>
+    <li>Solution builds on existing .NET/C#/SQL Server stack — no new technology introduction</li>
+    <li>Existing platform's recommendation logic is reused (not rebuilt)</li>
+    <li>IBKR API documentation is publicly available and sufficient for integration</li>
+    <li>Signal volume: 50–100 signals/day (does not require message queue infrastructure)</li>
+    <li>GoDaddy hosting supports ASP.NET Web API endpoints for webhook reception</li>
+    <li>No UI redesign in scope — monitoring via database views or simple admin page</li>
+</ul>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+2026-10-23 13:50:12Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DELL","right":"P","side":"BUY","strike":455,"expiry":"20261030","quantity":3,"alertId":"C2AF2111-F545-42B2-9440-0E4263AC0B4D"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":923032702,"side":"BUY","orderId":"1663758608","orderStatus":"PreSubmitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:50:48Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"IT","right":"P","side":"BUY","strike":190,"expiry":"20261120","quantity":3,"alertId":"309B9FAB-1675-4F04-8289-A36A7580ADEB"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":925161786,"side":"BUY","orderId":"1663758616","orderStatus":"PreSubmitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:51:00Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"KRE","right":"P","side":"BUY","strike":68,"expiry":"20261030","quantity":3,"alertId":"D9994706-3363-4499-88BD-41C1A0D092C8"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922474605,"side":"BUY","orderId":"1663758688","orderStatus":"Filled","fillPrice":0.33,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:51:20Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"OKTA","right":"C","side":"SELL","strike":190,"expiry":"20261023","quantity":1,"alertId":"bb3cf19d-c46c-498a-85dd-18e05dcd1d00"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920272619,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 13:51:44Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SNPS","right":"P","side":"SELL","strike":450,"expiry":"20261030","quantity":1,"alertId":"c087b3ac-246b-4900-b2fc-edfc02f25c13"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922560582,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 13:52:04Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"STLD","right":"P","side":"SELL","strike":240,"expiry":"20261120","quantity":1,"alertId":"b09aa122-3675-4572-b1bb-7d12eeaf691c"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":866292835,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 13:52:06Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"STX","right":"C","side":"BUY","strike":705,"expiry":"20261106","quantity":3,"alertId":"F6A0914D-3AE2-4F11-8711-F97F0E326538"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for STX 705 Call exp 20261106).","attemptedContract":"STX 705 Call exp 20261106"}
+---------------------------------------------
+2026-10-23 13:52:20Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SVXY","right":"C","side":"BUY","strike":65,"expiry":"20261120","quantity":3,"alertId":"DB5D5948-8385-4642-95DF-34D9EDF139BA"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":925409798,"side":"BUY","orderId":"1663758693","orderStatus":"PreSubmitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:52:30Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"C","side":"BUY","strike":160,"expiry":"20261030","quantity":3,"alertId":"ADF6A644-9076-4996-93E2-172B81DD5477"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922590924,"side":"BUY","orderId":"1663758695","orderStatus":"Filled","fillPrice":2.75,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:52:44Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"UPWK","right":"C","side":"SELL","strike":10,"expiry":"20261120","quantity":1,"alertId":"edc35eac-3ac5-4673-9f86-2dca5037d380"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":925488239,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 13:53:18Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SMMT","right":"P","side":"BUY","strike":15,"expiry":"20261030","quantity":3,"alertId":"6B10459C-D9D8-43C9-BECD-5FA20F9B7C41"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922466563,"side":"BUY","orderId":"1663758698","orderStatus":"Filled","fillPrice":1.10,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:53:34Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"P","side":"SELL","strike":11.5,"expiry":"20261106","quantity":1,"alertId":"a26f8391-c028-4aa7-9645-3848ae99fed3"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":927714735,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 13:53:42Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ACN","right":"P","side":"BUY","strike":235,"expiry":"20261106","quantity":3,"alertId":"4D29859B-A84D-451D-BA57-67CF008AA9F9"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930891652,"side":"BUY","orderId":"1663758701","orderStatus":"PreSubmitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 13:54:10Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SPY","right":"P","side":"SELL","strike":770,"expiry":"20261029","quantity":1,"alertId":"66538e7a-f501-4f75-9ce5-78fd053a84f0"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":935211765,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:00:43Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"UPST","right":"C","side":"SELL","strike":25,"expiry":"20261023","quantity":1,"alertId":"F1452BAA-D54E-431C-9934-90C007E79A65"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920255916,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:02:58Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"T","right":"C","side":"SELL","strike":24,"expiry":"20261030","quantity":3,"alertId":"05369f06-a017-45a8-9a38-ab51cf3c0f31"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for T 24 Call exp 20261030).","attemptedContract":"T 24 Call exp 20261030"}
+---------------------------------------------
+2026-10-23 14:03:27Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"C","side":"SELL","strike":160,"expiry":"20261023","quantity":1,"alertId":"192d00e0-8f62-45ff-8c00-6735e38849ce"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":920289009,"side":"SELL","orderId":"1663758872","orderStatus":"Filled","fillPrice":0.05,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 14:05:40Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AMD","right":"C","side":"SELL","strike":600,"expiry":"20261030","quantity":1,"alertId":"F743C276-4C00-4F1E-8252-94F262DD33DC"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":923012327,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:09:25Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"KRE","right":"P","side":"SELL","strike":68,"expiry":"20261030","quantity":3,"alertId":"b7d2be9b-c81c-4db6-bfc3-156643871750"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922474605,"side":"SELL","orderId":"1663758911","orderStatus":"Filled","fillPrice":0.09,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 14:09:56Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"MRVL","right":"C","side":"SELL","strike":240,"expiry":"20261023","quantity":3,"alertId":"0a752c92-54d6-4476-b294-aa6d6699a1af"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920231427,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:12:21Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"T","right":"C","side":"SELL","strike":22.5,"expiry":"20261023","quantity":1,"alertId":"365d7d4a-8911-4fa4-b268-26a99e86291d"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for T 22.5 Call exp 20261023).","attemptedContract":"T 22.5 Call exp 20261023"}
+---------------------------------------------
+2026-10-23 14:12:56Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DECK","right":"C","side":"SELL","strike":89,"expiry":"20261023","quantity":3,"alertId":"dd07719b-e444-4a0f-b839-babf27b5c8db"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920182580,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:28:49Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ACN","right":"C","side":"SELL","strike":240,"expiry":"20261030","quantity":1,"alertId":"98de80cc-c12d-491b-8162-e2cf1a550e9c"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":923005870,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:32:38Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"STLD","right":"P","side":"SELL","strike":240,"expiry":"20261120","quantity":1,"alertId":"b09aa122-3675-4572-b1bb-7d12eeaf691c"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":866292835,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:32:51Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"C","side":"SELL","strike":160,"expiry":"20261030","quantity":3,"alertId":"82cae9dc-c5a0-4f02-8b31-b0d8fadfc1d6"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922590924,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:37:29Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"T","right":"P","side":"SELL","strike":22,"expiry":"20261030","quantity":1,"alertId":"FDB49CFA-8963-4A0C-AE38-60FEAED8934B"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for T 22 Put exp 20261030).","attemptedContract":"T 22 Put exp 20261030"}
+---------------------------------------------
+2026-10-23 14:38:06Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"RH","right":"P","side":"SELL","strike":110,"expiry":"20261030","quantity":3,"alertId":"c4bdfec1-1c63-4bee-9bda-f8fd344c5d81"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922487775,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:38:38Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"P","side":"SELL","strike":155,"expiry":"20261030","quantity":1,"alertId":"56F55241-D0D3-4663-9A24-ABBA467CEE5E"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922591037,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:41:46Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"P","side":"SELL","strike":157.5,"expiry":"20261023","quantity":1,"alertId":"faad2471-6753-4af5-9478-7beccbeb071f"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":931268851,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:42:36Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"STX","right":"P","side":"SELL","strike":700,"expiry":"20261030","quantity":1,"alertId":"8eaae834-b7ec-4387-8486-3efcb97818cf"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for STX 700 Put exp 20261030).","attemptedContract":"STX 700 Put exp 20261030"}
+---------------------------------------------
+2026-10-23 14:46:16Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SMMT","right":"C","side":"SELL","strike":15.5,"expiry":"20261023","quantity":3,"alertId":"d0659232-d5c2-4dfc-bb81-346bcedc47d6"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920311241,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:48:10Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"P","side":"SELL","strike":155,"expiry":"20261030","quantity":1,"alertId":"56F55241-D0D3-4663-9A24-ABBA467CEE5E"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922591037,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:51:40Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"HPQ","right":"P","side":"SELL","strike":29,"expiry":"20261030","quantity":3,"alertId":"3690acc7-5853-457c-8617-6b6b81149885"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922476649,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:52:49Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SPY","right":"P","side":"SELL","strike":770,"expiry":"20261029","quantity":1,"alertId":"66538e7a-f501-4f75-9ce5-78fd053a84f0"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":935211765,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 14:56:50Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"IT","right":"P","side":"SELL","strike":190,"expiry":"20261120","quantity":3,"alertId":"6F5928BF-9864-42D0-9E7F-E0FAAA382219"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":925161786,"side":"SELL","orderId":"1663759875","orderStatus":"Filled","fillPrice":1.25,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 15:20:07Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"C","side":"BUY","strike":160,"expiry":"20261030","quantity":3,"alertId":"F05FF852-DC03-4A01-8A69-F32BE0330207"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922590924,"side":"BUY","orderId":"1663759956","orderStatus":"Filled","fillPrice":2.05,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 15:27:53Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ZS","right":"P","side":"SELL","strike":205,"expiry":"20261030","quantity":3,"alertId":"ea437c56-7c00-40de-85ab-b213dbbea0c3"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for ZS 205 Put exp 20261030).","attemptedContract":"ZS 205 Put exp 20261030"}
+---------------------------------------------
+2026-10-23 15:29:18Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TTD","right":"P","side":"SELL","strike":12,"expiry":"20261023","quantity":3,"alertId":"955b4d6d-ad2d-4c38-9653-8de5828e2479"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920262740,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 15:35:33Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SVXY","right":"C","side":"SELL","strike":65,"expiry":"20261120","quantity":3,"alertId":"c436c0d7-7e5c-4132-922b-d3e8c086757d"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":925409798,"side":"SELL","orderId":"1663760131","orderStatus":"Filled","fillPrice":0.45,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 15:47:14Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"HPE","right":"P","side":"SELL","strike":58,"expiry":"20261023","quantity":1,"alertId":"176f4a42-6076-42a6-a7ed-e7511b26f913"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920224347,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 15:52:46Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"FTNT","right":"P","side":"SELL","strike":180,"expiry":"20261023","quantity":1,"alertId":"fd3831a4-28a3-423a-a3b3-ec06f748f5b4"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920196871,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 16:09:42Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"P","side":"SELL","strike":11.5,"expiry":"20261106","quantity":1,"alertId":"0aaf58f8-56b4-480d-9e6f-e398d1c50337"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":927714735,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 16:15:26Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TLRY","right":"P","side":"SELL","strike":3.5,"expiry":"20270115","quantity":1,"alertId":"a587c50f-e049-4200-a97a-ea9aef39438d"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":907859240,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 16:42:57Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TWLO","right":"P","side":"SELL","strike":242.5,"expiry":"20261023","quantity":3,"alertId":"330c8359-e0b8-4365-ac60-65a5f5978ec4"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":932620611,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 18:00:41Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AIG","right":"P","side":"BUY","strike":81,"expiry":"20261030","quantity":3,"alertId":"0eb7101e-2f87-417d-9e36-e7310c64be62"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922320080,"side":"BUY","orderId":"1663761134","orderStatus":"Filled","fillPrice":0.95,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 18:04:35Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AEP","right":"C","side":"SELL","strike":130,"expiry":"20261120","quantity":1,"alertId":"879ce427-c83f-402a-8e1b-dfb42391d014"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":865293373,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 18:44:52Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"P","side":"BUY","strike":90,"expiry":"20261030","quantity":3,"alertId":"d73c8cce-e570-444c-b73e-acbd8d5ec656"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":923006305,"side":"BUY","orderId":"1663761147","orderStatus":"Filled","fillPrice":2.05,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 18:45:54Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"C","side":"BUY","strike":91,"expiry":"20261113","quantity":3,"alertId":"b2912052-10e3-49c2-8776-3f2d356dd33a"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":932494003,"side":"BUY","orderId":"1663761148","orderStatus":"Filled","fillPrice":9.20,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 19:00:05Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ZS","right":"C","side":"SELL","strike":207.5,"expiry":"20261023","quantity":1,"alertId":"3e5c64fd-264a-4ca3-ac7f-9af6bb9641bd"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for ZS 207.5 Call exp 20261023).","attemptedContract":"ZS 207.5 Call exp 20261023"}
+---------------------------------------------
+2026-10-23 19:00:12Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"UPWK","right":"C","side":"SELL","strike":10,"expiry":"20261120","quantity":1,"alertId":"edc35eac-3ac5-4673-9f86-2dca5037d380"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":925488239,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:00:18Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SNPS","right":"P","side":"SELL","strike":450,"expiry":"20261030","quantity":1,"alertId":"c087b3ac-246b-4900-b2fc-edfc02f25c13"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922560582,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:00:25Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TLRY","right":"P","side":"SELL","strike":3.5,"expiry":"20270115","quantity":1,"alertId":"a587c50f-e049-4200-a97a-ea9aef39438d"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":907859240,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:00:31Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"CSCO","right":"P","side":"SELL","strike":115,"expiry":"20261023","quantity":1,"alertId":"40b1f046-f2d6-4f70-93f6-9f663f610f29"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920196417,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:00:34Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ZS","right":"C","side":"SELL","strike":207.5,"expiry":"20261023","quantity":1,"alertId":"d8f219e1-943e-4596-846d-7ded63d02956"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for ZS 207.5 Call exp 20261023).","attemptedContract":"ZS 207.5 Call exp 20261023"}
+---------------------------------------------
+2026-10-23 19:00:36Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"T","right":"P","side":"SELL","strike":23.5,"expiry":"20261023","quantity":1,"alertId":"f6461a7e-74a4-4c18-bbde-b75057849996"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for T 23.5 Put exp 20261023).","attemptedContract":"T 23.5 Put exp 20261023"}
+---------------------------------------------
+2026-10-23 19:00:42Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SOXL","right":"P","side":"SELL","strike":139,"expiry":"20261023","quantity":1,"alertId":"c1cd8011-5bc8-4415-a45f-6ff7d76413d5"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922589658,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:00:49Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"INTC","right":"P","side":"SELL","strike":115,"expiry":"20261023","quantity":1,"alertId":"7c24781f-a820-47a4-92b5-b406fe459c8e"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920625030,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:00:55Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"BBWI","right":"C","side":"SELL","strike":18,"expiry":"20261023","quantity":1,"alertId":"0B965ACA-F77D-465A-BC25-BFAA8577CD1F"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920165930,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:01:02Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AMD","right":"P","side":"SELL","strike":545,"expiry":"20261023","quantity":1,"alertId":"52132dd6-f814-47e4-8f7c-75e263a8541d"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920603939,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:01:08Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"PCG","right":"P","side":"SELL","strike":13,"expiry":"20261023","quantity":3,"alertId":"22e7938e-271a-4865-bf72-71adb9be44f2"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920243958,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:01:15Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"KRE","right":"C","side":"SELL","strike":68.5,"expiry":"20261023","quantity":3,"alertId":"2da655e5-2fc0-4cfd-9a5a-0a2c06147ccf"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920198407,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------
+2026-10-23 19:01:23Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ACN","right":"P","side":"SELL","strike":235,"expiry":"20261023","quantity":3,"alertId":"a28cc8b4-ce9d-4111-821b-f7533b44e43c"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930889184,"side":"SELL","orderId":"1663761226","orderStatus":"Submitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-23 19:01:29Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"KRE","right":"P","side":"SELL","strike":68,"expiry":"20261023","quantity":3,"alertId":"06E32E83-9091-4488-AB94-543163DF3FC0"}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":920640198,"side":"SELL","orderId":null,"orderStatus":null,"fillPrice":null,"realizedPnl":null,"rejectReason":"no order id returned"}
+---------------------------------------------

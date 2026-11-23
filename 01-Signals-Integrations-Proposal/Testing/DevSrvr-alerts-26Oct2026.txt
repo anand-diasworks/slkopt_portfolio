@@ -1,0 +1,52 @@
+2026-10-26 14:00:22Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TMUS","right":"C","side":"SELL","strike":160,"expiry":"20261030","quantity":3,"alertId":"ADF6A644-9076-4996-93E2-172B81DD5477","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922590924,"side":"SELL","orderId":"253826157","orderStatus":"Filled","fillPrice":0.45,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 14:12:18Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"KRE","right":"P","side":"SELL","strike":68,"expiry":"20261030","quantity":3,"alertId":"D9994706-3363-4499-88BD-41C1A0D092C8","parentId":null}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":922474605,"side":"SELL","orderId":null,"orderStatus":"Rejected","fillPrice":null,"realizedPnl":null,"rejectReason":"\u0022SELL 3 KRE OCT 30 \u002726 68 Put\u0022\nYou are not able to submit this order because you do not have trading permissions for this options strategy."}
+---------------------------------------------
+2026-10-26 14:41:44Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"P","side":"BUY","strike":90,"expiry":"20261030","quantity":3,"alertId":"09778ABB-2F98-4DFC-8C56-31547861326D","parentId":"d73c8cce-e570-444c-b73e-acbd8d5ec656"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":923006305,"side":"BUY","orderId":"253826165","orderStatus":"Filled","fillPrice":1.00,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 14:44:26Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SMMT","right":"P","side":"SELL","strike":15,"expiry":"20261030","quantity":1,"alertId":"6B10459C-D9D8-43C9-BECD-5FA20F9B7C41","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922466563,"side":"SELL","orderId":"253826167","orderStatus":"Submitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 15:07:48Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AMAT","right":"P","side":"BUY","strike":380,"expiry":"20261030","quantity":3,"alertId":"6F7FB956-8F29-4C36-A0A6-4D0DB5E76C79","parentId":"2acb2ee4-a3dc-4242-930d-ecfc9bbf257e"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":923010299,"side":"BUY","orderId":"253826192","orderStatus":"Filled","fillPrice":7.85,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 15:43:38Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"P","side":"BUY","strike":90,"expiry":"20261030","quantity":3,"alertId":"58FBB515-A2D8-48FC-A3E9-33E24FB5C488","parentId":"d73c8cce-e570-444c-b73e-acbd8d5ec656"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":923006305,"side":"BUY","orderId":"253826310","orderStatus":"Filled","fillPrice":0.60,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 16:03:42Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"CSCO","right":"C","side":"BUY","strike":110,"expiry":"20261113","quantity":3,"alertId":"c3344cc8-004a-4f86-8200-f77182173855","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930295649,"side":"BUY","orderId":"253826312","orderStatus":"Filled","fillPrice":5.35,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 16:36:00Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AMAT","right":"C","side":"BUY","strike":395,"expiry":"20261113","quantity":3,"alertId":"4de2c7c1-25e5-433c-a922-c84cf2c80af5","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930885875,"side":"BUY","orderId":"253826528","orderStatus":"Filled","fillPrice":20.10,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 17:39:03Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ZS","right":"C","side":"BUY","strike":260,"expiry":"20261113","quantity":3,"alertId":"a48642ab-6c89-40a7-bc6f-37bbd5940c30","parentId":""}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for ZS 260 Call exp 20261113).","attemptedContract":"ZS 260 Call exp 20261113"}
+---------------------------------------------
+2026-10-26 17:39:49Z |Status: 422 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ZS","right":"C","side":"BUY","strike":260,"expiry":"20261030","quantity":3,"alertId":"38f35ade-57f8-49e3-8bc2-698114ac2bab","parentId":""}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for ZS 260 Call exp 20261030).","attemptedContract":"ZS 260 Call exp 20261030"}
+---------------------------------------------
+2026-10-26 18:39:35Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"EWZ","right":"P","side":"BUY","strike":33.5,"expiry":"20261030","quantity":3,"alertId":"096b64e5-f4fb-4fc0-afca-eb1337579576","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922395794,"side":"BUY","orderId":"253826834","orderStatus":"Filled","fillPrice":0.67,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 19:00:18Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SMMT","right":"P","side":"SELL","strike":15,"expiry":"20261030","quantity":1,"alertId":"6B10459C-D9D8-43C9-BECD-5FA20F9B7C41","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922466563,"side":"SELL","orderId":"253826949","orderStatus":"Filled","fillPrice":0.90,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-10-26 19:21:50Z |Status: 200 | url: https://localhost:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"MDB","right":"C","side":"BUY","strike":390,"expiry":"20261030","quantity":3,"alertId":"19adb3a8-47fc-4650-82db-a0f08c006a44","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":922433038,"side":"BUY","orderId":"253826950","orderStatus":"Filled","fillPrice":12.45,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------

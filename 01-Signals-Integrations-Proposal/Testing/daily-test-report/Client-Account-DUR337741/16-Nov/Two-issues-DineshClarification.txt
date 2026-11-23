@@ -1,0 +1,22 @@
+Questions from Bhargav
+
+[5:44 pm, 17/11/2026] Bhargav Sleek Options: Morgan Stanley can you check on yahoo finance or MSN  or google and ask IBKR why this contract is missing
+[5:45 pm, 17/11/2026] Bhargav Sleek Options: Is IBKR paper trading and live accounting will provide same option contract data ?
+[5:46 pm, 17/11/2026] Bhargav Sleek Options: If an exception happens .. what is your solution ? What does AI recommend
+[6:17 pm, 17/11/2026] Bhargav Sleek Options: Can you explain this [Anand context: This is regarding the two symbols AMD and TAP]
+Please provide more details of what is accepted and what is rejected .. what is both sides ? You mean a call and a put ? What does IBKR recommend?
+
+
+
+Dinesh's analysis / clarification 17/11/2026
+
+Quick clarification on the two rejects (AMD Nov-27 575 Call, TAP Dec-18 37.5 Put) with the message "Cannot have open orders on both sides of the same US Option contract."
+ 
+What "both sides" means: it's a BUY and a SELL open at the same time on the exact same contract (same symbol, strike, expiry, right) — not a call vs a put. IBKR won't allow a working BUY and a working SELL on one identical contract simultaneously.
+ 
+What happened: in both cases the exit SELL arrived while the entry BUY for the same contract was still working (not yet Filled). Proof: the same TAP put sold fine at 15:06 (BUY already filled), but the SELL at 15:21 was rejected (a fresh BUY still working) — same contract, only the timing differed.
+ 
+So it's a timing/sequencing issue on our side — not a permissions problem, not contract-not-found, not call-vs-put.
+ 
+Fix: gate the exit on the entry being Filled (not just "exists") using our existing fill-poll; if the BUY is still working, hold/queue the SELL and send it once the BUY fills. Treat this specific reject as retryable rather than a terminal failure.
+ 

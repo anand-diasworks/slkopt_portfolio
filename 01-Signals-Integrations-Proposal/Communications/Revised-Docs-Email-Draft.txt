@@ -1,0 +1,55 @@
+To: shekar@sleekoptions.com
+Cc: vinod@dwi.agency
+From: anand@dwi.agency
+Subject: Sleek Options - Dias Works | Signals Integration - Updated Project Documents (V1)
+Attachment: [to attach - updated PDFs / SignOff_SleekOptions_DiasWorks.zip]
+
+---
+
+Dear Chandu,
+
+Thank you for your continued inputs on the Signals Integration engagement.
+
+Following our recent reviews, we have updated the project documents to incorporate your feedback and a few clarifications for the avoidance of doubt.
+
+The updated set (V1) is enclosed attached zip file:
+
+Scope & Deliverables
+Project Schedule
+Communication Plan
+Pricing & Sign-Off
+Statement of Work
+
+Summary of the changes in this version:
+
+  1. Service provider legal entity
+Our legal entity name is stated as "Dotweb Ideas LLP" across the documents, including on the sign-off/signature blocks. "Dias Works" and "DWI Agency" are our trading names and refer to the same legal entity (a note to this effect is included in the documents).
+
+  2. Statement of Work: Inclusion of Scope clarifications 
+A new section "9a. Scope Clarifications" has been added to confirm the responsibility boundary and integration scope already discussed. These clarify the shared understanding and do not change the fixed price, schedule, or deliverables.
+Minor wording refinements
+Retry handling actions (ex: notifications) not in phase 1;
+A note that minor Communication Plan / Schedule adjustments not materially affecting scope or cost are handled via the Project Team's working decisions, with material changes raised for Change Request review & approval (by both parties).
+
+  3. Sign-off terms
+The sign-off documents now note that digital signatures are acceptable for both parties.
+
+Request your review and confirmation of the updated documents. On your confirmation, we will proceed with sign-off by the authorized signatories:
+For Sleek Options: Shekar Gupta Vinnakota Chandra (Authorized Signatory)
+For Dotweb Ideas LLP: Vinod Achanta (Authorized Signatory)
+
+Note: Purchase Order draft review & feedback does not affect these sign-off documents, which is communicated via WhatsApp for your updates. 
+
+Key Next Steps: Unaffected
+Sign Off by both parties
+Raise Purchase Order - Sleek Options
+
+
+Please let us know if you have any questions.
+
+Warm regards,
+
+Anand Kasiraju
+Dias.Works
+anand@dwi.agency
+www.dias.works

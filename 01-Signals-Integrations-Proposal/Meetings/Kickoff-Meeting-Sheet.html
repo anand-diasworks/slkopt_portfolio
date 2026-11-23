@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signals Integration — Kickoff Meeting</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2430; line-height: 1.5; background: #fff; }
+  .topbar { background: #1a237e; color: #fff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar .brand { font-weight: 700; letter-spacing: 1px; font-size: 20px; }
+  .topbar .doc { font-size: 14px; opacity: 0.9; }
+  .meta { background: #eef2ff; padding: 10px 40px; font-size: 13px; color: #333; display: flex; justify-content: space-between; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 40px 60px; }
+  h1 { font-size: 22px; color: #1a237e; margin-bottom: 4px; }
+  .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+  h2 { font-size: 17px; color: #1a237e; margin: 26px 0 10px; padding: 6px 0 6px 12px; border-left: 4px solid #1a237e; background: #f4f6f8; }
+  h3 { font-size: 14px; color: #303f9f; margin: 14px 0 6px; }
+  p, li { font-size: 14.5px; }
+  ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 5px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #d0d5dd; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f4f6f8; font-weight: 600; }
+  .agenda { background: #f4f6f8; border-radius: 6px; padding: 12px 18px; margin: 14px 0; }
+  .agenda ol { padding-left: 20px; }
+  .agenda li { font-weight: 600; color: #1a237e; }
+  .hl { font-weight: 700; color: #1a237e; }
+  .callout { border: 1px solid #c5cae9; background: #f5f6ff; border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+  .ok { color: #2e7d32; font-weight: 600; }
+  .footer { text-align: center; font-size: 12px; color: #888; margin-top: 40px; border-top: 1px solid #ddd; padding-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">DIAS WORKS</span>
+  <span class="doc">Signals Integration — Project Kickoff</span>
+</div>
+<div class="meta">
+  <span>Sleek Options &amp; Dias Works</span>
+  <span>Phase 1 — Data Sync Layer + IBKR Integration</span>
+</div>
+
+<div class="wrap">
+
+  <h1>Project Kickoff</h1>
+  <p class="sub">Signals Integration (Phase 1) — a shared view of where we are and what starts the build.</p>
+
+  <div class="agenda">
+    <strong>Agenda</strong>
+    <ol>
+      <li>IBKR Research — updates</li>
+      <li>Proof-of-Concept — results</li>
+      <li>Schedule &amp; dependencies</li>
+      <li>Next steps &amp; actions</li>
+    </ol>
+  </div>
+
+  <h2>1. IBKR Research — Updates</h2>
+  <p>We evaluated how best to integrate with Interactive Brokers and validated the approach.</p>
+  <ul>
+    <li><span class="hl">Chosen integration:</span> IBKR Client Portal Web API (REST) — the most direct path for the order and data calls this project needs.</li>
+    <li><span class="hl">How order placement works:</span> a short sequence — authenticate &rarr; resolve the exact contract &rarr; submit &rarr; confirm any prompt &rarr; check status.</li>
+    <li><span class="hl">Instrument resolution:</span> a single ticker can map to multiple listings; we select the correct one (exchange &amp; type).</li>
+    <li><span class="hl">Currency approach:</span> trade in the account's funded currency (USD account &rarr; US instruments) — keeps Phase 1 clean, no conversion complexity.</li>
+  </ul>
+
+  <h2>2. Proof-of-Concept — Results</h2>
+  <p>We ran a live proof-of-concept against IBKR using the sample alert data and a test (paper) account.</p>
+
+  <h3>What we demonstrated</h3>
+  <ul>
+    <li><span class="ok">&#10003;</span> Live, authenticated connection to IBKR.</li>
+    <li><span class="ok">&#10003;</span> Resolved the correct contracts for your alert instruments (SYF, HOOD, CCJ, ENPH).</li>
+    <li><span class="ok">&#10003;</span> Pulled live market data (last / bid / ask / volume) for those instruments.</li>
+    <li><span class="ok">&#10003;</span> Submitted an order that IBKR accepted and assigned an order id — the end-to-end submission path works.</li>
+  </ul>
+
+  <h3>What this means</h3>
+  <div class="callout">
+    The <span class="hl">integration mechanics are proven</span> — connect, resolve, request data, submit orders. The remaining validation (a full trade fill in the live trading currency) depends on a properly provisioned trading account.
+  </div>
+
+  <h3>One dependency this surfaced</h3>
+  <ul>
+    <li>To validate real US-dollar trades and the full set of trade-response scenarios, a <span class="hl">USD-funded, US-market-permissioned test account</span> is needed — a setup step, not a technical limitation.</li>
+  </ul>
+
+  <h2>3. Schedule &amp; Dependencies</h2>
+  <p>Approximately <span class="hl">4 weeks development + 1 week go-live</span>, measured from <span class="hl">T</span> (the kickoff / sign-off date).</p>
+
+  <h3>Timeline (relative to T)</h3>
+  <table>
+    <tr><th>Week</th><th>Focus</th></tr>
+    <tr><td>Week 1</td><td>Discovery &amp; Design — codebase walkthrough, SME session(s), confirm alert schema, IBKR elaboration</td></tr>
+    <tr><td>Weeks 2–3</td><td>Build — Data Mapper, IBKR integration, response handling, logging</td></tr>
+    <tr><td>Week 4</td><td>Testing — trade-response scenarios + end-to-end validation</td></tr>
+    <tr><td>Week 5</td><td>Go-live — deployment + hypercare</td></tr>
+  </table>
+
+  <h3>What we need from Sleek Options</h3>
+  <table>
+    <tr><th>#</th><th>Item</th><th>Needed by</th></tr>
+    <tr><td>1</td><td>Read-only code repository access + codebase walkthrough</td><td>T (Week 1 start)</td></tr>
+    <tr><td>2</td><td>SME deep-dive session(s)</td><td>Week 1</td></tr>
+    <tr><td>3</td><td>Sample request/response data for the Sleek Options API</td><td>T (Week 1 start)</td></tr>
+    <tr><td>4</td><td><span class="hl">Defined alert schema</span> (field meanings: option right, side, price, strike/expiry, straddle &amp; staged-exit)</td><td>Week 1</td></tr>
+    <tr><td>5</td><td>IBKR API access (sandbox / paper)</td><td>Week 1</td></tr>
+    <tr><td>6</td><td><span class="hl">USD-funded / permissioned IBKR account</span></td><td>Week 3</td></tr>
+    <tr><td>7</td><td>Azure environment access (deployment + logging)</td><td>Week 4</td></tr>
+    <tr><td>8</td><td>Timely feedback on design decisions</td><td>within 2 business days</td></tr>
+  </table>
+
+  <h3>Two items that most influence the timeline</h3>
+  <ul>
+    <li><span class="hl">The alert schema</span> — clear, agreed field meanings let us map alerts to orders accurately and quickly.</li>
+    <li><span class="hl">The USD-funded account</span> — required to validate live trades before go-live.</li>
+  </ul>
+
+  <div class="callout">
+    A timeline variance of ~25–30% may apply based on discovery findings; we'll flag any change before build. <span class="ok">The fixed price is unaffected.</span> Delays in the items above shift dependent milestones accordingly.
+  </div>
+
+  <h2>4. Next Steps &amp; Actions</h2>
+  <ul>
+    <li>Confirm <span class="hl">T</span> (kickoff / sign-off date), or the path to it.</li>
+    <li>Assign owners &amp; target dates for each dependency above.</li>
+    <li>Schedule the SME deep-dive and codebase walkthrough (Week 1).</li>
+    <li>Confirm platform details (e.g. .NET version) and trading policy (position sizing, order type).</li>
+  </ul>
+
+  <div class="footer">
+    Dias Works &mdash; Signals Integration Kickoff.<br>
+    &ldquo;Dias Works&rdquo; and &ldquo;DWI Agency&rdquo; are trading names referring to the legal entity Dotweb Ideas LLP.
+  </div>
+
+</div>
+</body>
+</html>

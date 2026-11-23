@@ -1,0 +1,35 @@
+﻿ID,Task Description,Priority,Category,Decision,Owner,Start,End,Dependency,Effort (Person Hours)
+1,[Setup] Confirm multi-user scope as a change request with Sleek Options; record NFR assumptions (users now / 1 month / 6 months; max containers). Owner: Anand with Chandu,HIGH,Setup,Mostly CR or Covered in Monthly retainer,Prasanna / Vinod,23-11-2026,23-11-2026,None,4
+2,[Setup] Hosting architecture decision for per-user containers (Container Apps / ACI / Docker VM); closes follow-ups N7 and I2. Owner: Architect,HIGH,Setup,Service: Container Apps,Prasanna / Vinod,23-11-2026,25-11-2026,None,8
+3,[Setup] Environment access: Owner access on Resource Group SODev; RDP to SoDevServer; rights to push images. Owner: Anand with Sleek Options,HIGH,Setup,Confirmed,Anand / Chandu,23-11-2026,25-11-2026,None,4
+4,[Setup] Test accounts: live account for TOTP test (sleek2025 or sleek2026); alias portal login for the human trader; 2 paper accounts. Owner: Sleek Options,HIGH,Setup,Accounts available,Dinesh,23-11-2026,25-11-2026,None,3
+5,[Research - BLACKBOX] R1 Spike: can the live-account TOTP be generated and passed in dynamically for headless login? Time-boxed; outcome decides ID 19. Owner: Dinesh,HIGH,Research,Confirmed,Dinesh,26-11-2026,27-11-2026,3;4,16
+6,"[Research] R3 and R4 Spike: paper-to-live transition (which username, what happens to paper logs) and the alias-user approach; confirm answers with IBKR support. Owner: Anand with Dinesh",MEDIUM,Research,Confirmed,Dinesh,26-11-2026,30-11-2026,4,8
+7,"[Research] R5 and R6 Spike: run the gateway container at 0.5 CPU / 1 GiB; measure memory, CPU and log growth; define scale-up thresholds. Owner: Dinesh",HIGH,Research,Confirmed,Dinesh,30-11-2026,01-12-2026,3,12
+8,"[Setup] Review research results (IDs 2, 5, 6, 7); go / no-go and re-baseline this plan with Chandu. Owner: Anand and Dinesh",HIGH,Setup,Confirmed,Chandu / Dinesh,02-12-2026,02-12-2026,"2;5;6;7
+Dev Completion",4
+9,"[Build] Parameterise the gateway image: account id, credential reference, port, mode (paper / live) via environment settings. Owner: Dinesh",HIGH,Development,Confirmed,Dinesh,03-12-2026,04-12-2026,8,12
+10,"[Build] Per-container credential and secret injection (secret store, no secrets in images or config files). Owner: Dinesh",MEDIUM,Development,Confirmed,,07-12-2026,08-12-2026,9,12
+11,"[Build] Extend gateway_sessions table: container name, endpoint, status, last authentication time, mode; migration script. Owner: Dinesh",MEDIUM,Development,Confirmed,Dinesh,08-12-2026,09-12-2026,9,8
+12,[Build] Router: resolve the container endpoint by accountId; clear handling for unknown or disabled accounts. Owner: Dinesh,HIGH,Development,Confirmed,Dinesh,09-12-2026,10-12-2026,11,12
+13,"[Build] Launcher service: start, stop and health-check a user's container on demand (Azure or Docker API). Owner: Dinesh",MEDIUM,Development,Confirmed,Dinesh,10-12-2026,15-12-2026,9;10;12,24
+14,"[Build] Auto-launch flow: alert arrives, ensure container is up and authenticated, then route the order. Owner: Dinesh",MEDIUM,Development,Confirmed,,15-12-2026,16-12-2026,13,12
+15,"[Build] Exit gating across containers: hold the exit until its entry is Filled; treat the both-sides reject as retryable (integrates the OBS-Nov-6 fix, which must be released first). Owner: Dinesh",HIGH,Development,Confirmed,Dinesh,17-12-2026,17-12-2026,14,8
+16,[Build] Isolation controls: every lookup and order scoped to one account; no shared state between users. Owner: Dinesh,LOW,Revisit,Confirmed,Dinesh,18-12-2026,18-12-2026,15,8
+17,"[Build] Health checks, downtime detection and email notification for a failed gateway. Owner: Dinesh",LOW,Revisit,Confirmed,Dinesh,21-12-2026,22-12-2026,14,12
+18,[Build] Missed-alert recovery: queue alerts during downtime and reprocess with duplicate protection and a stale-alert rule. Owner: Dinesh,LOW,Revisit,Confirmed,Dinesh,22-12-2026,28-12-2026,14;17,24
+19,"[Build - BLACKBOX dependent] Live-account authentication in the container (TOTP and re-authentication), based on the result of ID 5. Re-plan if ID 5 fails. Owner: Dinesh",HIGH,Development,Confirmed,Anand / Chandu,28-12-2026,30-12-2026,5;9;10;18,20
+20,[Build] Live-user handling: alias login for the human trader and switch procedure from paper to live user. Owner: Dinesh and Anand,MEDIUM,Development,Confirmed,Dinesh,31-12-2026,31-12-2026,6;19,6
+21,[Build] Log archival and cleanup job (scheduled) with a size limit per container. Owner: Dinesh,LOW,Development,Confirmed,Dinesh,04-01-2027,04-01-2027,7;9,8
+22,"[Test] Test plan and test data: 2 containers first, then 3 or 4; paper accounts first; isolation cases. Owner: Anand",MEDIUM,Development,Confirmed,Dinesh,04-01-2027,05-01-2027,16,8
+23,"[Build] Monitoring and scale-up triggers (CPU, memory, restarts, login failures) with alerts. Owner: Dinesh",LOW,Development,Confirmed,Dinesh,05-01-2027,06-01-2027,7;17,12
+24,"[Build] Customer onboarding: runbook and script to create a container, register the account, record consent, smoke test. Owner: Dinesh and Anand",LOW,Training,Confirmed,Prasanna,07-01-2027,08-01-2027,14;21,16
+25,"[Build] Customer offboarding and replacement: stop container, archive logs, remove credentials, release capacity. Owner: Dinesh",LOW,Training,Confirmed,Prasanna,11-01-2027,11-01-2027,24,8
+26,"[Build] Release process: build and push new image versions, rollout and rollback steps, merge to GitHub. Owner: Dinesh and Anand",MEDIUM,Development,Confirmed,Dinesh,11-01-2027,11-01-2027,13,8
+27,[Test] Integration test with 2 paper containers: isolation soak during market hours. Owner: Dinesh and Anand,LOW,Development,Confirmed,Dinesh,12-01-2027,13-01-2027,16;22;24,16
+28,"[Test] Failure tests: kill a container, gateway downtime, measure recovery time, replay of missed alerts. Owner: Dinesh and Anand",LOW,Development,Confirmed,Dinesh,14-01-2027,15-01-2027,18;23;27,12
+29,[Test] Controlled live-account test including the TOTP re-authentication cycle (24 hours); also records the re-authentication frequency (R2). Owner: Dinesh and Anand,HIGH,Development,Confirmed,Dinesh,19-01-2027,22-01-2027,19;20;28,16
+30,"[Docs] Architecture, runbook, onboarding and operations guide. Owner: Anand",LOW,Training,Confirmed,Prasanna,20-01-2027,27-01-2027,25;26,16
+31,[Test] Defect fixing and retest. Owner: Dinesh,HIGH,Development,Confirmed,Dinesh,25-01-2027,26-01-2027,27;28;29,16
+32,[Close] UAT with Sleek Options and sign-off. Owner: Anand,MEDIUM,Process,Confirmed,Anand / Chandu,27-01-2027,28-01-2027,30;31,8
+33,[Close] Shut down extra test containers; handover; close the change record. Owner: Anand and Dinesh,HIGH,Process,Confirmed,Anand / Chandu,29-01-2027,29-01-2027,32,4

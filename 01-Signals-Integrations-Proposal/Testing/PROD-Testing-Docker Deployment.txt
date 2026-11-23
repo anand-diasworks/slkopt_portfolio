@@ -1,0 +1,19 @@
+Docker Deployment Tasks
+------------------------
+1. Docker Image created and pushed into ACR
+2. Create a Container 
+3. Deploy the Image
+	a. Client Test Account configuration - prior to  image deployment
+	b. Process for switching between Sleek Paper and Client Paper trading accounts
+	c. How to re-deploy? Who would have access?
+4. IBKR Gateway Connectivity
+	a. Run the java gateway
+	b. Uses Gateway URL http://localhost:5000/v1/api - This is an entry per session in the database
+
+Questions
+1. Can the "Gateway URL" in the sessions database be pointed to Production IP or Domain?
+2. Can a Domain Name be setup for Production "Gateway URL" instead of IP, so it is not exposed?
+3. Does the Container in PROD needs a restart (start/stop) every day Market and Off-Market Hours?
+4. From Prod Testing standpoint, the IBKR Account credentials need to be switched between SO and Client as required. Since the container would be packaged with the credentials How to re-deploy the container after credentials change? Who would have the necessary access?
+
+

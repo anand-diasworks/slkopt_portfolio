@@ -1,0 +1,17 @@
+Row,Type,AlertPostedOn,Symbol,Option,Strategy,PriceAlerted,PricePeakDayMid,PeakProfitPctAlertedToPeak,TimeToPeakSinceAlerted,PL_40PctDipToPeak,PL_70PctDipToPeak,PL_PostedToLatest,ExitAlert1,ExitAlert2,ExitAlert3
+1,Single,"11/10/26, 3:29 PM",FVRR,Nov-20 9 Calls,Scalp Algo,$0.08,$0.08,0.00%,,Never Dipped 40%,Never Dipped 70%,-25.00% ($0.08 to $0.03 in 1 min),N/A,N/A,N/A
+2,Straddle,"11/10/26, 2:29 PM",EXC,Dec-18 45 Puts | Nov-20 46 Calls (exp),Primary / Swing Algo,$0.67,$0.95,9.20%,in 75 mins,Never Dipped 40%,Never Dipped 70%,9.20% ($0.67 to $0.55 in 85 mins),N/A,N/A,N/A
+3,Straddle,"11/10/26, 2:29 PM",EXC,Dec-18 45 Puts,Primary / Swing Algo,$0.87,$0.95,9.20%,in 75 mins,Never Dipped 40%,Never Dipped 70%,9.20% ($0.87 to $0.95 in 85 mins),N/A,N/A,N/A
+4,Straddle,"11/10/26, 2:28 PM",EXC,Nov-20 45 Puts | Nov-20 46 Calls (exp),Scalp Algo,$0.36,$0.36,0.00%,,Never Dipped 40%,Never Dipped 70%,-22.22% ($0.36 to $0.28 in 31 mins),N/A,N/A,N/A
+5,Straddle,"11/10/26, 2:28 PM",EXC,Nov-20 45 Puts,Scalp Algo,$0.36,$0.36,0.00%,,Never Dipped 40%,Never Dipped 70%,-22.22% ($0.36 to $0.28 in 31 mins),N/A,N/A,N/A
+6,Straddle,"11/10/26, 1:19 PM",RY,Nov-20 200 Puts | Nov-20 210 Calls (exp),Primary / Scalp Algo,$1.80,$1.80,0.00%,,Never Dipped 40%,Never Dipped 70%,0.00% ($1.80 to $1.80 in 0 mins),N/A,N/A,N/A
+7,Straddle,"11/10/26, 1:18 PM",RY,Nov-20 200 Puts,Primary / Scalp Algo,$1.80,$1.00,0.00%,,Never Dipped 40%,Never Dipped 70%,0.00% ($1.80 to $1.80 in 0 mins),N/A,N/A,N/A
+8,Single,"11/10/26, 11:16 AM",MRK,Nov-13 148 Calls,Scalp Algo,$1.56,$1.63,4.49%,in 249 mins,Never Dipped 40%,Never Dipped 70%,4.49% ($1.56 to $1.63 in 250 mins),N/A,N/A,N/A
+9,Single,"11/10/26, 11:07 AM",XYL,Nov-20 100 Calls,Scalp Algo,$1.60,$1.60,0.00%,,Never Dipped 40%,Never Dipped 70%,-38.75% ($1.60 to $0.98 in 250 mins),N/A,N/A,N/A
+10,Straddle,"11/10/26, 10:36 AM",REAL,Nov-20 15 Calls | Nov-20 14 Puts (exp),Scalp Algo,$0.50,$0.80,60.00%,in 333 mins,Never Dipped 40%,Never Dipped 70%,60.00% ($0.50 to $0.80 in 333 mins),$0.80 (Profit 60.00% in 5.5 hrs),$0.50 (Profit 0.00% in 5.5 hrs),N/A
+11,Straddle,"11/10/26, 10:36 AM",REAL,Nov-20 15 Calls,Primary / Scalp Algo,$0.50,$0.80,60.00%,in 333 mins,Never Dipped 40%,Never Dipped 70%,60.00% ($0.50 to $0.80 in 333 mins),$0.80 (Profit 60.00% in 5.5 hrs),$0.50 (Profit 0.00% in 5.5 hrs),N/A
+12,Single,"11/10/26, 10:08 AM",UPWK,Nov-20 10 Calls,Scalp Algo,$0.20,$0.25,25.00%,in 12 mins,Never Dipped 40%,Never Dipped 70%,10.00% ($0.20 to $0.22 in 333 mins),N/A,N/A,N/A
+13,Single,"11/10/26, 10:05 AM",ALB,Nov-20 100 Calls,Scalp Algo,$1.85,$2.00,8.11%,in 24 mins,Never Dipped 40%,Never Dipped 70%,-10.27% ($1.85 to $1.66 in 322 mins),N/A,N/A,N/A
+14,Single,"11/10/26, 9:49 AM",ADM,Nov-20 72.5 Calls,Scalp Algo,$0.43,$0.50,16.28%,in 195 mins,Never Dipped 40%,Never Dipped 70%,-23.26% ($0.43 to $0.33 in 369 mins),N/A,N/A,N/A
+15,Single,"11/10/26, 9:47 AM",MOH,Nov-20 230 Calls,Scalp Algo,$1.00,$1.02,2.00%,in 78 mins,Never Dipped 40%,Never Dipped 70%,-20.00% ($1.00 to $0.80 in 339 mins),N/A,N/A,N/A
+16,Single,"11/10/26, 9:46 AM",FOXA,Nov-20 65 Puts,Scalp Algo,$1.78,$1.78,0.00%,,Never Dipped 40%,Never Dipped 70%,-47.19% ($1.78 to $0.94 in 340 mins),N/A,N/A,N/A

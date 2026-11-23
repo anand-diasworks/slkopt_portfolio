@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sleek Options → IBKR — Test Run Report (for Team)</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#30363d;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#58a6ff;
+    --ok:#3fb950; --okbg:#0f2417; --err:#f85149; --errbg:#2a1416;
+    --warn:#d29922; --warnbg:#2a2213; --code:#0b1020;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 22px 80px;}
+  header.top{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:26px;}
+  h1{font-size:26px;margin:0 0 6px;}
+  h2{font-size:20px;margin:38px 0 12px;border-left:4px solid var(--accent);padding-left:10px;}
+  h3{font-size:16px;margin:22px 0 8px;color:#cdd9e5;}
+  .sub{color:var(--muted);font-size:14px;}
+  .grid{display:grid;gap:14px;}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;}
+  .card .n{font-size:30px;font-weight:700;}
+  .card.ok .n{color:var(--ok)} .card.err .n{color:var(--err)} .card.tot .n{color:var(--accent)}
+  .card .l{color:var(--muted);font-size:13px;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:13.5px;}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:var(--panel2);color:#cdd9e5;font-weight:600;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;}
+  .pill.ok{background:var(--okbg);color:var(--ok);border:1px solid #1f4d2b;}
+  .pill.err{background:var(--errbg);color:var(--err);border:1px solid #63232a;}
+  .pill.warn{background:var(--warnbg);color:var(--warn);border:1px solid #5c4a17;}
+  .pill.buy{background:#0f2417;color:var(--ok);border:1px solid #1f4d2b;}
+  .pill.sell{background:#2a1416;color:#ff8a80;border:1px solid #63232a;}
+  .pill.ask{background:#3d1418;color:#ff6b6b;border:1px solid #7a2630;letter-spacing:.03em;text-transform:uppercase;}
+  .st{white-space:nowrap;}
+  .st.derived{color:#8b98a5;} .st.config{color:#8b98a5;} .st.policy{color:#c9d1d9;}
+  .ex{font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px;color:#f0b429;}
+  code,pre{font-family:"Cascadia Code",Consolas,monospace;}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;overflow:auto;font-size:12.5px;color:#c9d1d9;}
+  .run{background:var(--panel);border:1px solid var(--border);border-radius:10px;margin:16px 0;overflow:hidden;}
+  .run>summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;flex-wrap:wrap;
+    gap:10px;align-items:center;background:var(--panel2);}
+  .run>summary::-webkit-details-marker{display:none}
+  .run[open]>summary{border-bottom:1px solid var(--border);}
+  .run .body{padding:6px 16px 16px;}
+  .mono{font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px;color:var(--muted);}
+  .kv{color:var(--muted);}
+  .note{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--warn);
+    border-radius:8px;padding:14px 16px;margin:14px 0;}
+  .note.crit{border-left-color:var(--err);}
+  .note.good{border-left-color:var(--ok);}
+  .arrow{color:var(--accent);font-weight:700;}
+  ul.tight{margin:6px 0;padding-left:20px;} ul.tight li{margin:3px 0;}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:8px 0 0;}
+  footer{margin-top:50px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:12.5px;}
+  .apitag{font-family:"Cascadia Code",Consolas,monospace;font-size:12px;background:#0b1020;
+    border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:#9ecbff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Sleek Options → IBKR Utility — Test Run Report</h1>
+  <div class="sub">Generated from the actual per-request traces in <code>ibkr-client-machine/output/</code> ·
+  Paper account <b>DUT132444</b> (<span class="pill ok">isPaper: true</span>) · IBKR Client Portal Gateway (local Docker)</div>
+</header>
+
+<h2>1. Summary</h2>
+<div class="grid cards">
+  <div class="card tot"><div class="n">9</div><div class="l">Total runs captured</div></div>
+  <div class="card ok"><div class="n">5</div><div class="l">SUCCESS</div></div>
+  <div class="card err"><div class="n">4</div><div class="l">FAILED (error handling)</div></div>
+  <div class="card"><div class="n">5</div><div class="l">Alert types exercised</div></div>
+</div>
+<p class="sub" style="margin-top:14px">
+Every alert now completes end to end against the live gateway. The 4 failures below are earlier runs kept
+on purpose — they document the error-handling path (contract-resolution failure, options-permission rejection,
+and duplicate order id) and the fixes that were applied.
+</p>
+
+<div class="note good">
+  <b>Bottom line for the team:</b> the utility receives a Sleek Options webhook, maps it to an IBKR order,
+  places it, auto-confirms IBKR's warning prompts, polls the order status, and returns a clean JSON result.
+  Two things need the <b>client's</b> confirmation before this is "real": (1) <b>enable OPTIONS trading permission</b> on the
+  IBKR account, and (2) confirm the <b>payload → order field mapping</b>. Details in Section 5 & 6.
+</div>
+
+<h2>2. Runs — SUCCESS vs ERROR</h2>
+<div class="legend">
+  <span><span class="pill ok">SUCCESS</span> order placed &amp; confirmed</span>
+  <span><span class="pill err">FAILED</span> rejected / could not place</span>
+  <span><span class="pill buy">BUY</span> entry</span>
+  <span><span class="pill sell">SELL</span> exit</span>
+</div>
+<table>
+  <thead><tr>
+    <th>Time (UTC)</th><th>Alert type</th><th>Symbol</th><th>Side</th>
+    <th>Result</th><th>IBKR order</th><th>What happened</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td class="mono">18:54:53</td><td>Entry · Primary Call</td><td>SYF</td><td><span class="pill buy">BUY</span></td>
+      <td><span class="pill err">FAILED</span></td><td class="mono">—</td>
+      <td>Contract not found: expiry was <code>2025-12-19</code> (expired) → <span class="apitag">secdef/info</span> returned <i>"No Contracts retrieved"</i>.</td>
+    </tr>
+    <tr>
+      <td class="mono">18:58:20</td><td>Entry · Call</td><td>SYF</td><td><span class="pill buy">BUY</span></td>
+      <td><span class="pill err">FAILED</span></td><td class="mono">option rejected</td>
+      <td>Contract resolved (OPT conid), order sent, IBKR asked to confirm, reply sent → <b>rejected: "you do not have trading permissions for this options strategy"</b>.</td>
+    </tr>
+    <tr>
+      <td class="mono">19:13:20</td><td>Entry · Primary Call</td><td>SYF</td><td><span class="pill buy">BUY</span></td>
+      <td><span class="pill ok">SUCCESS</span></td><td class="mono">592110461</td>
+      <td>Switched to STOCK mode. Order Submitted (market closed → left for reconcile).</td>
+    </tr>
+    <tr>
+      <td class="mono">19:25:25</td><td>Entry · Call</td><td>SYF</td><td><span class="pill buy">BUY</span></td>
+      <td><span class="pill err">FAILED</span></td><td class="mono">—</td>
+      <td>Duplicate: <code>cOID</code> reused → <i>"Local order ID … is already registered"</i>. Fixed by adding a timestamp to cOID.</td>
+    </tr>
+    <tr>
+      <td class="mono">19:34:13</td><td>Entry · Primary Call</td><td>SYF</td><td><span class="pill buy">BUY</span></td>
+      <td><span class="pill ok">SUCCESS</span></td><td class="mono">592110484</td>
+      <td>MKT order, unique cOID → <b>Filled</b> @ 74.24. Full happy path.</td>
+    </tr>
+    <tr>
+      <td class="mono">19:41:35</td><td>Entry · Straddle</td><td>SYF</td><td><span class="pill buy">BUY</span> ×2</td>
+      <td><span class="pill ok">SUCCESS</span></td><td class="mono">…503 / …504</td>
+      <td>Fanned out to 2 legs (Call + Put), both <b>Filled</b>. Linked by parent_id.</td>
+    </tr>
+    <tr>
+      <td class="mono">19:41:57</td><td>Entry · Dip-70 Call</td><td>HOOD</td><td><span class="pill buy">BUY</span></td>
+      <td><span class="pill ok">SUCCESS</span></td><td class="mono">592110507</td>
+      <td>No confirm prompt this time; <b>Filled</b> @ 103.24.</td>
+    </tr>
+    <tr>
+      <td class="mono">19:42:14</td><td>Exit-1 · Put</td><td>CCJ</td><td><span class="pill sell">SELL</span></td>
+      <td><span class="pill ok">SUCCESS</span></td><td class="mono">592110508</td>
+      <td>P&amp;L read (exit only), SELL <b>Filled</b> @ 90.28, sell time recorded.</td>
+    </tr>
+    <tr>
+      <td class="mono">19:42:35</td><td>Exit-3 · Emergency Put</td><td>ENPH</td><td><span class="pill sell">SELL</span></td>
+      <td><span class="pill ok">SUCCESS</span></td><td class="mono">592110510</td>
+      <td>P&amp;L read returned a position (upl −4.88), SELL <b>Filled</b> @ 35.31.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Which IBKR APIs we call, by alert type</h2>
+<p class="sub">All calls go to the gateway base <code>https://localhost:5000/v1/api</code>. Order of calls per alert:</p>
+<table>
+  <thead><tr><th>Step</th><th>API</th><th>Entry (BUY)</th><th>Exit (SELL)</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="apitag">GET iserver/auth/status</td><td>✓</td><td>✓</td><td>Is the session logged in / connected?</td></tr>
+    <tr><td>2</td><td class="apitag">GET iserver/accounts</td><td>✓</td><td>✓</td><td>Which account + <code>isPaper</code> safety check.</td></tr>
+    <tr><td>3</td><td class="apitag">GET iserver/secdef/search?symbol=…</td><td>✓</td><td>✓</td><td>Resolve the symbol → conid.</td></tr>
+    <tr><td>3b</td><td class="apitag">GET iserver/secdef/info?conid=…&amp;secType=OPT&amp;strike=…&amp;right=…&amp;month=…</td><td>(OPTIONS mode)</td><td>(OPTIONS mode)</td><td>Resolve the exact option contract. Only when trading the option, not in STOCK mode.</td></tr>
+    <tr><td>4</td><td class="apitag">GET iserver/account/pnl/partitioned</td><td>—</td><td>✓</td><td>P&amp;L — <b>exits only</b> (a BUY entry has no position yet).</td></tr>
+    <tr><td>5</td><td class="apitag">POST iserver/account/{acct}/orders</td><td>✓</td><td>✓</td><td>Place the order (MKT, qty = base 3 × webhook).</td></tr>
+    <tr><td>6</td><td class="apitag">POST iserver/reply/{id}</td><td>if prompted</td><td>if prompted</td><td>Auto-confirm IBKR warning prompts (price band, "no market data").</td></tr>
+    <tr><td>7</td><td class="apitag">GET iserver/account/orders</td><td>✓ (poll ×2)</td><td>✓ (poll ×2)</td><td>Poll status, stop early on Filled. If still open (market closed) → reconcile later.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Data mapping — payload &amp; client confirmation</h2>
+
+<h3>4.1 Inbound alert payload (Sleek Options → utility)</h3>
+<p class="sub">How the utility reads each field from the webhook <code>information</code> block, and whether the value is derived, config, a policy decision, or needs the client to decide.</p>
+<table>
+  <thead><tr><th>Field</th><th>Example</th><th>Source / meaning</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>symbol</code></td><td class="ex">SYF</td><td>Underlying ticker → resolved to conid</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>alertType</code></td><td class="ex">entryAlert / exitAlert</td><td>Drives side: entry = BUY, exit = SELL</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>optionType</code></td><td class="ex">Calls / Puts / Straddles</td><td>Right (C/P); Straddles → 2 legs (Call + Put)</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>strikeDesc</code> <span class="kv">(entry)</span></td><td class="ex">Dec-19 75 Calls C</td><td>Free text parsed → strike (75) + trailing right (C)</td><td><span class="pill ask">ask client</span></td></tr>
+    <tr><td><code>strikePrice</code> <span class="kv">(exit)</span></td><td class="ex">120.000</td><td>Clean strike on exits (no strikeDesc present)</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>alertPrice</code> <span class="kv">(entry)</span></td><td class="ex">2.40</td><td>Reference price — limit vs reference?</td><td><span class="pill ask">ask client</span></td></tr>
+    <tr><td><code>exitN.price</code> <span class="kv">(exit)</span></td><td class="ex">3.84</td><td>Triggered exit stage price (exit1/2/3)</td><td><span class="pill ask">ask client</span></td></tr>
+    <tr><td><code>expiryDate</code></td><td class="ex">2026-12-19</td><td>Option contract month (must be a future date)</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>quantity</code> <span class="kv">(optional)</span></td><td class="ex">3 (or 3 × webhook)</td><td>base 3 × webhook quantity</td><td class="st policy">Policy ✓ (confirm base=3)</td></tr>
+    <tr><td><code>exit1Triggered</code> / <code>exit2Triggered</code></td><td class="ex">true</td><td>Indicates prior exit stages already fired</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>parent_id</code></td><td class="ex">6be9d3ba-…</td><td>Links an exit/child alert to its entry</td><td class="st derived">Derived ✓ (tracking)</td></tr>
+    <tr><td><code>alert_id</code></td><td class="ex">6be9d3ba-…</td><td>Used to build the unique client order id</td><td class="st derived">Derived ✓</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 Outbound IBKR order payload (utility → IBKR)</h3>
+<p class="sub">Exactly what the utility puts in the <code>POST /iserver/account/{acct}/orders</code> body, where each field comes from, and which fields are <b>policy decisions the alert does not carry</b> — to confirm with the client.</p>
+<table>
+  <thead><tr><th>Field</th><th>Example</th><th>Source</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>conid</code></td><td class="ex">708509016</td><td>resolved via secdef/search + info</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>side</code></td><td class="ex">BUY / SELL</td><td>from <code>alertType</code> (entry=BUY, exit=SELL)</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>quantity</code></td><td class="ex">3 (or 3 × webhook)</td><td>base 3 × webhook quantity</td><td class="st policy">Policy ✓ (confirm base=3)</td></tr>
+    <tr><td><code>orderType</code></td><td class="ex">LMT / MKT ?</td><td>NOT in the alert (currently sending MKT)</td><td><span class="pill ask">ask client</span></td></tr>
+    <tr><td><code>price</code> <span class="kv">(limit)</span></td><td class="ex">2.40 ?</td><td>we pass <code>alertPrice</code> as the limit — execution limit or reference?</td><td><span class="pill ask">ask client</span></td></tr>
+    <tr><td><code>tif</code></td><td class="ex">DAY / GTC ?</td><td>NOT in the alert (currently sending DAY)</td><td><span class="pill ask">ask client</span></td></tr>
+    <tr><td><code>cOID</code></td><td class="ex">{alert_id}-{leg}-{HHmmss}</td><td>we generate (idempotency / unique per attempt)</td><td class="st derived">Derived ✓</td></tr>
+    <tr><td><code>account</code></td><td class="ex">DUT132444</td><td>from <code>/iserver/accounts</code></td><td class="st config">Config ✓</td></tr>
+    <tr><td><code>secType</code></td><td class="ex">STK / OPT ?</td><td>STK today (account has no OPTIONS permission)</td><td><span class="pill ask">ask client</span></td></tr>
+  </tbody>
+</table>
+<div class="legend">
+  <span><span class="st derived">Derived ✓</span> computed from the alert / gateway</span>
+  <span><span class="st config">Config ✓</span> fixed setting</span>
+  <span><span class="st policy">Policy ✓</span> our default, confirm the value</span>
+  <span><span class="pill ask">ask client</span> not in the alert — client must decide</span>
+</div>
+
+<h2>5. Questions for the client</h2>
+<div class="note crit">
+  <b>Q1 — OPTIONS trading permission (blocker for real options).</b>
+  The paper account <code>DUT132444</code> can trade <b>stocks</b> but IBKR rejects <b>option</b> orders with:
+  <br><i>"You are not able to submit this order because you do not have trading permissions for this options strategy."</i>
+  <br>To trade the actual option contracts, the client must <b>enable Options trading permission</b> on the account
+  (IBKR Client Portal → Settings → Account Configuration → Trading Permissions → Options).
+  Until then, the utility runs in <b>STOCK mode</b> (trades the underlying stock) so the end-to-end flow can be demonstrated.
+</div>
+<div class="note">
+  <b>Q2 — Data mapping sign-off (see Section 4).</b> Please confirm:
+  <ul class="tight">
+    <li>Order size rule: base <b>3</b> × webhook quantity — correct?</li>
+    <li>Order type: <b>MKT</b> (fills at open, no price) vs <b>LMT</b> at the alert/exit price?</li>
+    <li>Straddle handling: two legs (Call + Put), both bought on entry / sold on exit — correct?</li>
+    <li>When <code>optionType</code> and the trailing letter in <code>strikeDesc</code> disagree (e.g. "Calls" vs "…P"), which wins? We currently flag and do not guess.</li>
+    <li>Idempotency: should the same <code>alert_id</code> ever be re-processed? We now make each order id unique so retries don't collide.</li>
+  </ul>
+</div>
+
+<h2>6. Evidence — raw traces per run</h2>
+<p class="sub">Each block is straight from the output text file (IBKR responses shown verbatim). Expand to read.</p>
+
+<details class="run">
+  <summary><span class="pill err">FAILED</span> <b>SYF · Entry Call</b> <span class="mono">18:54:53Z</span> — contract not found (expired expiry)</summary>
+  <div class="body">
+    <h3>Mapping</h3>
+    <pre>entryAlert · Calls → 1 leg  BUY  strike=75 right=C expiry=20251219  qty=3</pre>
+    <h3>API calls</h3>
+    <pre>#1 GET secdef/search?symbol=SYF                → 200  (conid 162231797)
+#2 GET secdef/info?conid=162231797&amp;secType=OPT&amp;strike=75&amp;right=C&amp;month=<b>DEC25</b>
+                                               → 500  {"error":"No Contracts retrieved "}</pre>
+    <div class="note"><b>Cause:</b> <code>DEC25</code> is in the past. <b>Fix:</b> use a live expiry (the working runs use <code>DEC26</code>).</div>
+  </div>
+</details>
+
+<details class="run">
+  <summary><span class="pill err">FAILED</span> <b>SYF · Entry Call</b> <span class="mono">18:58:20Z</span> — options permission rejected</summary>
+  <div class="body">
+    <h3>Order sent (option contract)</h3>
+    <pre>POST orders  { conid:715984130, side:BUY, qty:3, orderType:LMT, price:2.40, cOID:test-syf-dec26-SINGLE }
+→ IBKR: "price exceeds the Percentage constraint of 3%. Are you sure…?"  [Yes/No]
+POST reply { confirmed:true }
+→ IBKR: "You are not able to submit this order because you do not have
+         trading permissions for this options strategy."   (sec_type: OPT)</pre>
+    <div class="note crit"><b>This is Q1.</b> The code and the contract are correct — the account simply lacks OPTIONS permission.</div>
+  </div>
+</details>
+
+<details class="run">
+  <summary><span class="pill err">FAILED</span> <b>SYF · Entry Call</b> <span class="mono">19:25:25Z</span> — duplicate order id</summary>
+  <div class="body">
+    <pre>POST orders { conid:162231797, side:BUY, qty:3, orderType:MKT, cOID:6be9d3ba-…-SINGLE }
+→ IBKR: "Order couldn't be submitted: Local order ID=6be9d3ba-…-SINGLE is already registered."</pre>
+    <div class="note"><b>Fix applied:</b> cOID is now <code>{alert_id}-{leg}-{HHmmss}</code> so repeats are unique. Verified in the 19:34 run.</div>
+  </div>
+</details>
+
+<details class="run" open>
+  <summary><span class="pill ok">SUCCESS</span> <b>SYF · Entry Call</b> <span class="mono">19:34:13Z</span> — full happy path (Filled)</summary>
+  <div class="body">
+    <h3>Mapping</h3>
+    <pre>entryAlert · Calls → 1 leg  BUY  strike=75 right=C expiry=20261219  qty=3   (STOCK mode)</pre>
+    <h3>API calls</h3>
+    <pre>#1 GET auth/status         → authenticated:true connected:true
+#2 GET accounts            → DUT132444  isPaper:true
+#3 GET secdef/search?SYF   → conid 162231797
+#4 POST orders (MKT, cOID …-SINGLE-193409)
+   → "submitting an order without market data … Are you sure?"  [Yes/No]
+#5 POST reply {confirmed:true}
+   → { order_id:592110484, order_status:"Submitted" }
+#6 GET account/orders      → order 592110484  status:<b>Filled</b>  avgPrice 74.24  filled 3/3</pre>
+    <h3>Returned to Sleek Options</h3>
+    <pre>{ "status":"SUCCESS",
+  "legs":[{ "leg":"SINGLE","conid":162231797,"right":"C","action":"BUY_TO_OPEN",
+    "order":{ "placed":true,"side":"BUY","orderId":"592110484",
+              "orderStatus":"Filled","filledQty":3.0,"quantity":3 }}],
+  "warnings":[ "Quantity = base 3 (no webhook quantity).",
+               "Trading the underlying STOCK, not the option — account has no OPTIONS permission yet." ],
+  "errors":[] }</pre>
+  </div>
+</details>
+
+<details class="run">
+  <summary><span class="pill ok">SUCCESS</span> <b>SYF · Straddle</b> <span class="mono">19:41:35Z</span> — 2 legs, both Filled</summary>
+  <div class="body">
+    <pre>entryAlert · Straddles → 2 legs
+  CALL  BUY  conid 162231797  cOID …-CALL-194127  → order 592110503  Filled @ 74.41
+  PUT   BUY  conid 162231797  cOID …-PUT-194131   → order 592110504  Filled @ 74.41
+parent_id linked: 6be9d3ba-…-c1f05656dbd6</pre>
+  </div>
+</details>
+
+<details class="run">
+  <summary><span class="pill ok">SUCCESS</span> <b>HOOD · Dip-70 Call</b> <span class="mono">19:41:57Z</span> — Filled (no prompt)</summary>
+  <div class="body">
+    <pre>#1 GET secdef/search?HOOD  → conid 504546674
+#2 POST orders (MKT, cOID …-SINGLE-194154) → order 592110507  Submitted (no confirm prompt)
+#3 GET account/orders      → 592110507  <b>Filled</b>  avgPrice 103.24</pre>
+  </div>
+</details>
+
+<details class="run">
+  <summary><span class="pill ok">SUCCESS</span> <b>CCJ · Exit-1 Put</b> <span class="mono">19:42:14Z</span> — SELL + P&amp;L read</summary>
+  <div class="body">
+    <pre>exitAlert · Puts → 1 leg  SELL  strike=120 right=P
+#4 GET account/pnl/partitioned  → {"upnl":{}}  (no open position → realized 0)
+#5 POST orders (MKT, SELL, cOID …-SINGLE-194209)
+#6 POST reply {confirmed:true} → order 592110508  PreSubmitted
+#7 GET account/orders          → 592110508  <b>Filled</b>  SELL  avgPrice 90.28
+sellTime recorded: 2026-09-16T19:42:13Z</pre>
+  </div>
+</details>
+
+<details class="run">
+  <summary><span class="pill ok">SUCCESS</span> <b>ENPH · Exit-3 Emergency Put</b> <span class="mono">19:42:35Z</span> — SELL, P&amp;L had a position</summary>
+  <div class="body">
+    <pre>exitAlert · Puts (exit1Triggered &amp; exit2Triggered = true) → 1 leg  SELL  strike=40
+#2 GET account/pnl/partitioned → upl −4.88, mv 708.2  (position present)
+#3 POST orders (MKT, SELL) → prompt → reply {confirmed:true} → order 592110510
+#5 GET account/orders      → 592110510  <b>Filled</b>  SELL  avgPrice 35.31</pre>
+  </div>
+</details>
+
+<h2>7. Notes for the team</h2>
+<ul class="tight">
+  <li><b>Account is paper</b> (<code>DUT132444</code>, DU-prefix, <code>isPaper:true</code>) — balance shows ~1,000,000 test USD. No real money moves.</li>
+  <li><b>STOCK vs OPTION:</b> every run currently trades the <i>underlying stock</i> because options permission is off. Once the client enables it, the same flow adds the <span class="apitag">secdef/info</span> option-resolution call and sends <code>secType:OPT</code>.</li>
+  <li><b>Order type is MKT</b> — fills at market regardless of the alert price. Switchable to LMT via config if the client prefers.</li>
+  <li><b>Warning prompts are auto-answered</b> (price-band, no-market-data) via <span class="apitag">POST iserver/reply</span> with <code>{"confirmed":true}</code>.</li>
+  <li><b>Market-closed orders</b> return <code>Submitted</code> and are picked up later by <span class="apitag">POST /api/orders/reconcile</span> after the open.</li>
+  <li>Full raw traces live in <code>ibkr-client-machine/output/*.txt</code>; the same data is stored in SQL Server (<code>ibkr_log</code>).</li>
+</ul>
+
+<footer>
+  Sleek Options — IBKR integration · report built from live gateway test traces on the paper account.
+  For questions on the mapping or to enable options permission, see Section 5.
+</footer>
+
+</div>
+</body>
+</html>

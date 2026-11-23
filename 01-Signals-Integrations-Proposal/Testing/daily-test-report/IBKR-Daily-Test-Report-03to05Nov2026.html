@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IBKR Daily Test Report — 03–05 Nov 2026</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2d333b;
+    --text:#e6edf3; --muted:#9aa5b1; --accent:#58a6ff; --green:#3fb950;
+    --red:#f85149; --amber:#d29922; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--accent)}
+  .day{font-size:22px;margin:48px 0 2px;padding:10px 14px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .cards{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+  .card{flex:1 1 150px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .card .n{font-size:28px;font-weight:700}
+  .card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  .g{color:var(--green)} .r{color:var(--red)} .a{color:var(--amber)} .p{color:var(--purple)} .b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:12.5px}
+  th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.3px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  .pill.ok{background:rgba(63,185,80,.15);color:var(--green)}
+  .pill.fail{background:rgba(248,81,73,.15);color:var(--red)}
+  .pill.ne{background:rgba(210,153,34,.15);color:var(--amber)}
+  .pill.skip{background:rgba(188,140,255,.15);color:var(--purple)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .warn{border-left-color:var(--amber)} .good{border-left-color:var(--green)} .bad{border-left-color:var(--red)}
+  code{background:#0b0f14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12px}
+  ul{margin:8px 0 8px 2px;padding-left:20px} li{margin:4px 0}
+  .mono{font-family:Consolas,Menlo,monospace}
+  .foot{color:var(--muted);font-size:12px;margin-top:40px;border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>IBKR Options — Daily Test Report</h1>
+  <p class="sub">Paper account <strong>DUR292360</strong> · Gateway <span class="mono">https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api</span> · Trading dates <strong>03–05 Nov 2026</strong></p>
+
+  <!-- ============================================================= -->
+  <h2>Window summary</h2>
+  <div class="cards">
+    <div class="card"><div class="n b">386</div><div class="l">Alerts received</div></div>
+    <div class="card"><div class="n g">159</div><div class="l">Succeeded (orders placed)</div></div>
+    <div class="card"><div class="n r">3</div><div class="l">Failed (reject)</div></div>
+    <div class="card"><div class="n a">4</div><div class="l">Not executed (contract n/a)</div></div>
+    <div class="card"><div class="n p">220</div><div class="l">Skipped</div></div>
+  </div>
+  <div class="panel">
+    <strong>Per-day rollup</strong> — authoritative source <span class="mono">today-webhook-logs-upto-05-11-2026.csv</span> (ibkr_webhook_log id 232–617), cross-checked with <span class="mono">todayupto05-11-2026.csv</span> (ibkr_orders id 102–259) and <span class="mono">webhook_900_log.txt</span> (gateway log).
+    <table>
+      <tr><th>Date</th><th>Alerts</th><th>Success</th><th>Failed</th><th>Not exec</th><th>Skipped</th><th>Webhook ids</th><th>Order ids</th></tr>
+      <tr><td><a href="#d3" style="color:var(--accent);text-decoration:none">03 Nov 2026</a></td><td>146</td><td>52</td><td>2</td><td>1</td><td>91</td><td>232–377</td><td>102–160</td></tr>
+      <tr><td><a href="#d4" style="color:var(--accent);text-decoration:none">04 Nov 2026</a></td><td>149</td><td>58</td><td>1</td><td>1</td><td>89</td><td>378–526</td><td>161–222</td></tr>
+      <tr><td><a href="#d5" style="color:var(--accent);text-decoration:none">05 Nov 2026</a></td><td>91</td><td>49</td><td>0</td><td>2</td><td>40</td><td>527–617</td><td>223–259</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>386</strong></td><td><strong>159</strong></td><td><strong>3</strong></td><td><strong>4</strong></td><td><strong>220</strong></td><td>232–617</td><td>102–259</td></tr>
+    </table>
+  </div>
+  <div class="note warn">
+    <strong>Window watch item:</strong> Nov&nbsp;3–4 filled normally, but almost every order placed on <strong>Nov&nbsp;5 stayed at PreSubmitted / PendingSubmit</strong>. Gateway accepted all (HTTP 200), so routing is fine — this points at IBKR paper market-data / fill simulation on the dev box, not the integration.
+  </div>
+
+  <!-- ============================================================= -->
+  <h2>0 · Alerts grouped by Alert ID — whole window (entry + its exits)</h2>
+  <p class="sub">One row per alert_id. The entry and all its exit alerts (exit1 / exit2 / exit3) share the <strong>same alert_id</strong>, so they group together — mirroring the Sleek Options dashboard. Exit-only rows (entry opened on a prior day / different session) show the exits without a same-day entry. This is a representative cross-section of the 180+ distinct alert_ids across the three days; full day-by-day groupings follow in each day's Section 0.</p>
+  <table>
+    <tr>
+      <th>Symbol</th><th>Entry / Option</th><th>Entry outcome</th>
+      <th>Exit Alert 1</th><th>Exit Alert 2</th><th>Exit Alert 3</th>
+    </tr>
+    <!-- multi-day round trips -->
+    <tr><td>AAL</td><td>Call 13 · Nov-06<br><span class="mono">702EA3A0…</span></td><td>BUY 3 · 0.50 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit1 · 0.46 <span class="pill ok">Filled</span></td><td>exit2 · 0.20 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>AAL</td><td>Put 12.5 · Nov-06<br><span class="mono">AE75D503…</span></td><td>BUY 3 · 0.09 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit1 · 0.13 <span class="pill ok">Filled</span></td><td>exit2 · 0.12 <span class="pill ok">Filled</span></td><td>exit3 · 0.10 <span class="pill ok">Filled</span> (5 Nov)</td></tr>
+    <tr><td>OKTA</td><td>Call 222.5 · Nov-13<br><span class="mono">DCF3ADC9…</span></td><td>BUY 3 · 1.75 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit1 · 0.58 <span class="pill ok">Filled</span></td><td>exit2 · 1.16 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>MRK</td><td>Put 143 · Nov-06<br><span class="mono">C0FD5A45…</span></td><td>BUY 3 · 1.30 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit1 · 0.87 <span class="pill ok">Filled</span></td><td>exit2 · 1.40 <span class="pill ok">Filled</span></td><td>exit3 · 0.24 <span class="pill fail">Rejected (both-sides, 4 Nov)</span></td></tr>
+    <tr><td>MRK</td><td>Call 148 · Nov-13<br><span class="mono">6279FC67…</span></td><td>BUY 3 · 2.83 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit1 · 4.20 <span class="pill ok">Filled</span></td><td>exit2 · 4.20 <span class="pill ok">Filled</span> (4 Nov)</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Call 420 · Nov-13<br><span class="mono">dcc38632…</span></td><td>BUY 3 · 9.55 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit3 · 6.80 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>FSLY</td><td>Put 20.5 · Nov-06<br><span class="mono">881ba87b…</span></td><td>BUY 3 · 1.80 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit1 · 3.80 <span class="pill ok">Filled</span></td><td>exit2 · 5.20 <span class="pill ok">Filled</span> (5 Nov)</td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Call 110 · Nov-13<br><span class="mono">c3344cc8…</span></td><td>BUY 3 · 2.60 <span class="pill ok">Filled</span> (3 Nov)</td><td>exit3 · 2.05 <span class="pill ok">Filled</span> (4 Nov)</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Put 390 · Nov-20<br><span class="mono">61AA4B27…</span></td><td>BUY 3 · 10.70 <span class="pill ok">Filled</span> (4 Nov)</td><td>exit1 · 19.37 <span class="pill ok">Filled</span></td><td>exit2 · 19.00 <span class="pill ok">PreSub</span> (5 Nov)</td><td>N/A</td></tr>
+    <tr><td>UBER</td><td>Put 67.5 · Nov-20<br><span class="mono">d60b63fe…</span></td><td>BUY 3 · 1.00 <span class="pill ok">Filled</span> (4 Nov)</td><td>exit1 · 1.58 <span class="pill ok">Filled</span></td><td>exit2 · 1.77 <span class="pill ok">PreSub</span> (5 Nov)</td><td>N/A</td></tr>
+    <!-- FAILED / NOT_EXECUTED entries -->
+    <tr><td>IT</td><td>Put 190 · Nov-20<br><span class="mono">309B9FAB…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 8.54 <span class="pill fail">Rejected (permission)</span></td><td>exit2 · 3.96 <span class="pill fail">Rejected (permission)</span></td><td>N/A</td></tr>
+    <tr><td>ZS</td><td>Call 260 · Nov-13<br><span class="mono">563A50DC…</span></td><td><span class="pill ne">NOT_EXECUTED</span> (contract n/a)</td><td>N/A</td><td>N/A</td><td>exit3 · 1.50 <span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>MS</td><td>Call 192.5 · Nov-20<br><span class="mono">07a35b05…</span></td><td><span class="pill ne">NOT_EXECUTED</span> (contract n/a)</td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <!-- straddle entry-only -->
+    <tr><td>DDOG</td><td>Straddle · Nov-20 225 Call<br><span class="mono">3dc1a842…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>UBER</td><td>Straddle · Nov-20 67.5 Put<br><span class="mono">d5f98c35…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <!-- exit-only, no prior entry -->
+    <tr><td>NTAP</td><td>Put 200 · Nov-20<br><span class="mono">F2E477C2…</span></td><td><span class="pill skip">no prior entry</span></td><td>N/A</td><td>exit2 · 15.10 <span class="pill skip">SKIPPED</span></td><td>N/A</td></tr>
+    <tr><td>TSLA</td><td>Put 400 · Nov-04<br><span class="mono">c6b9282e…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 23.50 <span class="pill skip">SKIPPED</span></td><td>exit2 · 17.25 <span class="pill skip">SKIPPED</span></td><td>exit3 · 10.50 <span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>GT</td><td>Call 5 · Nov-20<br><span class="mono">6E835EFC…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 0.15 <span class="pill skip">SKIPPED</span></td><td>exit2 · 0.13 <span class="pill skip">SKIPPED</span></td><td>exit3 · 0.15 <span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>OPEN</td><td>Put 2 · Jan-15<br><span class="mono">d74ade17…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 0.50 <span class="pill skip">SKIPPED</span></td><td>exit2 · 0.46 <span class="pill skip">SKIPPED</span></td><td>N/A</td></tr>
+  </table>
+  <p class="sub">Exit cells show <code>exitN · price · status</code>. "N/A" means that exit slot was not sent for the alert_id. The complete grouping for every alert_id is listed under each day's Section 0 below.</p>
+
+
+  <!-- ####################################################################### -->
+  <!-- DAY 1 : 03 NOV -->
+  <!-- ####################################################################### -->
+  <h2 class="day" id="d3">03 November 2026</h2>
+  <p class="sub">Webhook ids 232–377 · order rows 102–160</p>
+
+  <div class="cards">
+    <div class="card"><div class="n b">146</div><div class="l">Alerts received</div></div>
+    <div class="card"><div class="n g">52</div><div class="l">Succeeded</div></div>
+    <div class="card"><div class="n r">2</div><div class="l">Failed (IT permission)</div></div>
+    <div class="card"><div class="n a">1</div><div class="l">Not executed (ZS)</div></div>
+    <div class="card"><div class="n p">91</div><div class="l">Skipped</div></div>
+  </div>
+  <div class="panel"><strong>Totals reconcile:</strong> 52 + 2 + 1 + 91 = <strong>146</strong>. Healthiest fill day of the window.</div>
+
+  <h3>0 · Alerts grouped by Alert ID (entry + its exits)</h3>
+  <p class="sub">One row per alert_id for 03 Nov. Entry and its exit1/exit2/exit3 share the same alert_id.</p>
+  <table>
+    <tr><th>Symbol</th><th>Entry / Option</th><th>Entry outcome</th><th>Exit Alert 1</th><th>Exit Alert 2</th><th>Exit Alert 3</th></tr>
+    <tr><td>AAL</td><td>Call 13 · Nov-06<br><span class="mono">702EA3A0…</span></td><td>BUY 3 · 0.50 <span class="pill ok">Filled</span></td><td>exit1 · 0.46 <span class="pill ok">Filled</span></td><td>exit2 · 0.20 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>AAL</td><td>Put 12.5 · Nov-06<br><span class="mono">AE75D503…</span></td><td>BUY 3 · 0.09 <span class="pill ok">Filled</span></td><td>exit1 · 0.13 <span class="pill ok">Filled</span></td><td>exit2 · 0.12 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>AKAM</td><td>Put 85 · Nov-06<br><span class="mono">F10DDFAA…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 3.70 <span class="pill ok">Filled</span></td><td>exit2 · 4.60 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Call 420 · Nov-13<br><span class="mono">2C8E5355…</span></td><td>BUY 3 · 9.55 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Call 110 · Nov-13<br><span class="mono">6264A3CA…</span></td><td>BUY 3 · 2.60 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>DELL</td><td>Call 490 · Nov-13<br><span class="mono">CF8F79C7…</span></td><td>BUY 3 · 2.36 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>exit3 · 2.49 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>MRK</td><td>Put 143 · Nov-06<br><span class="mono">C0FD5A45…</span></td><td>BUY 3 · 1.30 <span class="pill ok">Filled</span></td><td>exit1 · 0.87 <span class="pill ok">Filled</span></td><td>exit2 · 1.40 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>OKTA</td><td>Call 222.5 · Nov-13<br><span class="mono">4434A121…</span></td><td>BUY 3 · 1.75 <span class="pill ok">Filled</span></td><td>exit1 · 1.16 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>OKTA</td><td>Call 222.5 · Nov-13<br><span class="mono">DCF3ADC9…</span></td><td>BUY 3 · 1.75 <span class="pill ok">Filled</span></td><td>exit1 · 0.58 <span class="pill ok">Filled</span></td><td>exit2 · 1.16 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>QQQ</td><td>Call 724 · Nov-13<br><span class="mono">126BCBD5…</span></td><td>BUY 3 · 1.90 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>exit3 · 1.28 <span class="pill ok">Filled</span> (4 Nov)</td></tr>
+    <tr><td>QQQ</td><td>Put 713 · Nov-06<br><span class="mono">23c7ccc5…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 28.63 <span class="pill ok">Filled</span></td><td>exit2 · 29.33 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>SNOW</td><td>Call 330 · Nov-06<br><span class="mono">27527F7C…</span></td><td>BUY 3 · 0.60 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.52 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>SBUX</td><td>Call 105 · Nov-06<br><span class="mono">ED0FA453…</span></td><td>BUY 3 · 1.36 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.76 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>SPY</td><td>Call 774 · Nov-06<br><span class="mono">F4ACFC67…</span></td><td>BUY 3 · 0.45 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.42 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>NVDA</td><td>Put 210 · Nov-13<br><span class="mono">20a3042f…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 6.85 <span class="pill ok">Filled</span></td><td>exit2 · — <span class="pill ok">Submitted</span></td><td>N/A</td></tr>
+    <tr><td>SVXY</td><td>Call 64 · Nov-20<br><span class="mono">ED27CEDC…</span></td><td>BUY 3 · 1.05 <span class="pill ok">Filled</span></td><td>exit1 · 1.50 <span class="pill ok">Filled</span> (4 Nov)</td><td>exit2 · 1.55 <span class="pill ok">Filled</span> (4 Nov)</td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Put 380 · Nov-20<br><span class="mono">d6a4464c…</span></td><td>BUY 3 · 12.20 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Put 390 · Nov-20<br><span class="mono">0a7baee3…</span></td><td>BUY 3 · 15.30 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MRK</td><td>Call 148 · Nov-13<br><span class="mono">6279FC67…</span></td><td>BUY 3 · 2.83 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AKAM</td><td>Call 91 · Nov-13<br><span class="mono">F8E4234F…</span></td><td>BUY 3 · 4.40 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>JKS</td><td>Call 10 · Nov-20<br><span class="mono">720a7040…</span></td><td>BUY 3 · 0.70 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>DDOG</td><td>Call 225 · Nov-20<br><span class="mono">60a5a872…</span></td><td>BUY 3 · 18.75 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>DELL</td><td>Put 407.5 · Nov-06<br><span class="mono">cc4dbbc6…</span></td><td>BUY 3 · 16.45 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>TEAM</td><td>Call 190 · Nov-20<br><span class="mono">977c0260…</span></td><td>BUY 3 · 16.80 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>IT</td><td>Put 190 · Nov-20<br><span class="mono">309B9FAB…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 8.54 <span class="pill fail">Rejected</span></td><td>exit2 · 3.96 <span class="pill fail">Rejected</span></td><td>N/A</td></tr>
+    <tr><td>ZS</td><td>Call 260 · Nov-13<br><span class="mono">563A50DC…</span></td><td><span class="pill ne">NOT_EXECUTED</span></td><td>N/A</td><td>N/A</td><td>exit3 · 1.50 <span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>FSLY</td><td>Straddle · Nov-06 20.5 Put<br><span class="mono">097ae761…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Straddle · Nov-20 380 Put<br><span class="mono">32bbdd19…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>DDOG</td><td>Straddle · Nov-20 225 Call<br><span class="mono">3dc1a842…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>TEAM</td><td>Straddle · Nov-20 190 Call<br><span class="mono">5d70d15b…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>NTAP</td><td>Put 200 · Nov-20<br><span class="mono">F2E477C2…</span></td><td><span class="pill skip">no prior entry</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ILMN</td><td>Put 260 · Nov-20<br><span class="mono">f79a203a…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 32.00 <span class="pill skip">SKIPPED</span></td><td>exit2 · 27.60 <span class="pill skip">SKIPPED</span></td><td>N/A</td></tr>
+    <tr><td>STX</td><td>Call 705 · Nov-06<br><span class="mono">F6A0914D…</span></td><td><span class="pill skip">no prior entry</span></td><td>N/A</td><td>N/A</td><td>exit3 · 2.50 <span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>VLO</td><td>Call 400 · Nov-06<br><span class="mono">f0116ba3…</span></td><td><span class="pill skip">no prior entry</span></td><td>N/A</td><td>N/A</td><td>exit3 · 3.90 <span class="pill skip">SKIPPED</span></td></tr>
+  </table>
+  <p class="sub">Representative set of 03 Nov alert_ids (33 shown). Remaining skipped exit-only alert_ids follow the same pattern — listed in Section 5.</p>
+
+  <h3>1 · Orders placed at IBKR — SUCCESS (sample of the 52)</h3>
+  <table>
+    <tr><th>Row</th><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Qty</th><th>Fill</th><th>IBKR status</th></tr>
+    <tr><td>102</td><td>14:31:30</td><td>AAL</td><td>BUY</td><td>Call</td><td>13</td><td>2026-11-06</td><td>3</td><td>0.50</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>106</td><td>14:33:29</td><td>AMAT</td><td>BUY</td><td>Call</td><td>420</td><td>2026-11-13</td><td>3</td><td>9.55</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>115</td><td>14:35:11</td><td>QQQ</td><td>SELL</td><td>Put</td><td>713</td><td>2026-11-06</td><td>1</td><td>28.63</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>127</td><td>14:38:41</td><td>NVDA</td><td>SELL</td><td>Put</td><td>210</td><td>2026-11-13</td><td>1</td><td>6.85</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>130</td><td>14:56:36</td><td>RL</td><td>BUY</td><td>Put</td><td>380</td><td>2026-11-20</td><td>3</td><td>12.20</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>146</td><td>15:33:26</td><td>MRK</td><td>BUY</td><td>Call</td><td>148</td><td>2026-11-13</td><td>3</td><td>2.83</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>152</td><td>18:01:09</td><td>DDOG</td><td>BUY</td><td>Call</td><td>225</td><td>2026-11-20</td><td>3</td><td>18.75</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>160</td><td>20:17:05</td><td>TEAM</td><td>BUY</td><td>Call</td><td>190</td><td>2026-11-20</td><td>3</td><td>16.80</td><td><span class="pill ok">Filled</span></td></tr>
+  </table>
+  <p class="sub">Full day = 52 placed orders (rows 102–160). One (row 129, NVDA SELL) ended <span class="mono">Submitted</span>, rest Filled.</p>
+
+  <h3>2 · Failed — permission rejects (2)</h3>
+  <div class="note bad"><strong>IT 190 Put rejected twice</strong> (14:37 and retried 20:00). Account <span class="mono">DUR292360</span> lacks the permission tier for this strategy — account issue, not integration.</div>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Reject reason</th></tr>
+    <tr><td>14:37:15</td><td>IT</td><td>SELL</td><td>Put</td><td>190</td><td>2026-11-20</td><td>no trading permissions for this options strategy</td></tr>
+    <tr><td>20:00:16</td><td>IT</td><td>SELL</td><td>Put</td><td>190</td><td>2026-11-20</td><td>no trading permissions for this options strategy (retry)</td></tr>
+  </table>
+
+  <h3>3 · Not Executed — exact contract not available (1)</h3>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Reason</th></tr>
+    <tr><td>14:37:11</td><td>ZS</td><td>BUY</td><td>Call</td><td>260</td><td>2026-11-13</td><td>no contracts returned for ZS 260 Call exp 20261113</td></tr>
+  </table>
+
+  <h3>4 · Straddles — entry (all skipped by design)</h3>
+  <table>
+    <tr><th>Symbol</th><th>strikeDesc</th><th>Expiry</th><th>Outcome</th></tr>
+    <tr><td>RL</td><td>Nov-20 380 Puts</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>FSLY</td><td>Nov-06 20.5 Puts</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>DDOG</td><td>Nov-20 225 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>TEAM</td><td>Nov-20 190 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>DELL</td><td>Nov-06 407.5 Puts</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span></td></tr>
+  </table>
+
+  <h3>5 · Exits with no prior entry — SKIPPED (sample)</h3>
+  <table>
+    <tr><th>Symbol</th><th>Exit</th><th>Logged reason (message)</th></tr>
+    <tr><td>AEM</td><td>exit1 · 6.56</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>AKAM</td><td>exit1 · 4.43</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>AMAT</td><td>exit1 · 39.93</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>CSCO</td><td>exit1 · 7.18</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>ILMN</td><td>exit1 · 32.00</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>NTAP</td><td>exit1 · 19.10</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>STX</td><td>exit3 · 2.50</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>VLO</td><td>exit3 · 3.90</td><td>no prior BUY entry … on account DUR292360</td></tr>
+  </table>
+
+
+  <!-- ####################################################################### -->
+  <!-- DAY 2 : 04 NOV -->
+  <!-- ####################################################################### -->
+  <h2 class="day" id="d4">04 November 2026</h2>
+  <p class="sub">Webhook ids 378–526 · order rows 161–222</p>
+
+  <div class="cards">
+    <div class="card"><div class="n b">149</div><div class="l">Alerts received</div></div>
+    <div class="card"><div class="n g">58</div><div class="l">Succeeded</div></div>
+    <div class="card"><div class="n r">1</div><div class="l">Failed (MRK both-sides)</div></div>
+    <div class="card"><div class="n a">1</div><div class="l">Not executed (MS)</div></div>
+    <div class="card"><div class="n p">89</div><div class="l">Skipped</div></div>
+  </div>
+  <div class="panel"><strong>Totals reconcile:</strong> 58 + 1 + 1 + 89 = <strong>149</strong>. Busiest day of the window.</div>
+
+  <h3>0 · Alerts grouped by Alert ID (entry + its exits)</h3>
+  <table>
+    <tr><th>Symbol</th><th>Entry / Option</th><th>Entry outcome</th><th>Exit Alert 1</th><th>Exit Alert 2</th><th>Exit Alert 3</th></tr>
+    <tr><td>FSLY</td><td>Put 20.5 · Nov-06<br><span class="mono">CED268B1…</span></td><td>BUY 3 · 1.93 <span class="pill ok">Filled</span></td><td>exit1 · 3.50 <span class="pill ok">Filled</span> (5 Nov)</td><td>exit2 · 5.20 <span class="pill ok">PreSub</span> (5 Nov)</td><td>N/A</td></tr>
+    <tr><td>FSLY</td><td>Put 20.5 · Nov-06<br><span class="mono">27E29683…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>exit1 · 3.80 <span class="pill ok">Filled</span> (5 Nov)</td><td>exit2 · 5.20 <span class="pill ok">PendingSubmit</span> (5 Nov)</td><td>N/A</td></tr>
+    <tr><td>DDOG</td><td>Call 225 · Nov-20<br><span class="mono">E52B1448…</span></td><td>BUY 3 · 5.85 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>DDOG</td><td>Call 225 · Nov-20<br><span class="mono">5C39B8F6…</span></td><td>BUY 3 · 5.85 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AAL</td><td>Call 13 · Nov-06<br><span class="mono">bfb2119e…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 0.58 <span class="pill ok">Filled</span></td><td>exit2 · 0.49 <span class="pill ok">Filled</span></td><td>exit3 · 0.63 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>AAL</td><td>Put 12.5 · Nov-06<br><span class="mono">F62EB9A0…</span></td><td>BUY 3 · 0.03 <span class="pill ok">Filled</span></td><td>exit1 · 0.03 <span class="pill ok">Filled</span></td><td>exit2 · 0.04 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>JKS</td><td>Call 10 · Nov-20<br><span class="mono">720a7040…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 1.20 <span class="pill ok">Filled</span></td><td>exit2 · 1.40 <span class="pill ok">Filled</span></td><td>exit3 · 1.25 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>DELL</td><td>Put 407.5 · Nov-06<br><span class="mono">cc4dbbc6…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 27.95 <span class="pill ok">Filled</span></td><td>exit2 · 38.85 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>SBUX</td><td>Call 105 · Nov-06<br><span class="mono">C78E5707…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 1.84 <span class="pill ok">Filled</span></td><td>exit2 · 3.35 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>SWKS</td><td>Call 82.5 · Nov-20<br><span class="mono">E5C024CC…</span></td><td>BUY 3 · 1.75 <span class="pill ok">Filled</span></td><td>exit1 · 3.55 <span class="pill ok">Filled</span></td><td>exit2 · 3.80 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Call 420 · Nov-13<br><span class="mono">BF91F91C…</span></td><td>BUY 3 · 5.95 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Put 380 · Nov-20<br><span class="mono">36343422…</span></td><td>BUY 3 · — <span class="pill ok">Submitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AEP</td><td>Call 130 · Nov-20<br><span class="mono">134DBAA7…</span></td><td>BUY 3 · 0.65 <span class="pill ok">Filled</span></td><td>exit1 · 1.22 <span class="pill ok">Filled</span></td><td>exit2 · 1.80 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>PINS</td><td>Put 20 · Nov-13<br><span class="mono">7D9AA4A0…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>exit1 · 0.92 <span class="pill ok">Filled</span> (5 Nov)</td><td>exit2 · 0.79 <span class="pill ok">Filled</span> (5 Nov)</td><td>N/A</td></tr>
+    <tr><td>NOW</td><td>Put 110 · Nov-13<br><span class="mono">4A4B759F…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>exit1 · 4.35 <span class="pill ok">Filled</span></td><td>exit2 · 3.65 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>SRE</td><td>Call 85 · Nov-20<br><span class="mono">BA12FB06…</span></td><td>BUY 3 · 1.25 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MOH</td><td>Call 230 · Nov-20<br><span class="mono">fd40f475…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>exit1 · 5.30 <span class="pill ok">Filled</span></td><td>exit2 · 9.00 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>XYL</td><td>Call 100 · Nov-20<br><span class="mono">0fc2c10c…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MRK</td><td>Put 143 · Nov-06<br><span class="mono">84667DA8…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.24 <span class="pill fail">Rejected (both-sides)</span></td></tr>
+    <tr><td>MRK</td><td>Call 148 · Nov-13<br><span class="mono">6279FC67…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 4.20 <span class="pill ok">Filled</span></td><td>exit2 · 4.20 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>AEM</td><td>Put 170 · Nov-13<br><span class="mono">379DF9E7…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RMBS</td><td>Call 95 · Nov-20<br><span class="mono">380ACFEE…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.95 <span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>STZ</td><td>Call 150 · Nov-20<br><span class="mono">b58b4a96…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>CFA293D3</td><td>NOW Call 115 · Nov-06<br><span class="mono">CFA293D3…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 1.14 <span class="pill ok">Filled</span></td><td>exit2 · 0.56 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Call 110 · Nov-13<br><span class="mono">c3344cc8…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 2.05 <span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>SVXY</td><td>Call 64 · Nov-20<br><span class="mono">ED27CEDC…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 1.50 <span class="pill ok">PreSubmitted</span></td><td>exit2 · 1.55 <span class="pill ok">Filled</span></td><td>N/A</td></tr>
+    <tr><td>ORLY</td><td>Call 92.5 · Nov-20<br><span class="mono">a7e756e8…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>A</td><td>Call 180 · Nov-20<br><span class="mono">a2e88c91…</span></td><td>BUY 3 · 5.80 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ORCL</td><td>Call 125 · Nov-13<br><span class="mono">1f0c60f0…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RRC</td><td>Call 55 · Nov-20<br><span class="mono">5068EC25…</span></td><td>BUY 3 · 0.95 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RRC</td><td>Call 55 · Nov-20<br><span class="mono">B6189666…</span></td><td>BUY 3 · 1.00 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MKC</td><td>Call 50 · Nov-20<br><span class="mono">8094ea17…</span></td><td>BUY 3 · 2.05 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>UBER</td><td>Put 67.5 · Nov-20<br><span class="mono">d60b63fe…</span></td><td>BUY 3 · 1.00 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>UBER</td><td>Call 68 · Nov-20<br><span class="mono">9b7db626…</span></td><td>BUY 3 · 3.75 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Put 390 · Nov-20<br><span class="mono">61AA4B27…</span></td><td>BUY 3 · 10.70 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MS</td><td>Call 192.5 · Nov-20<br><span class="mono">07a35b05…</span></td><td><span class="pill ne">NOT_EXECUTED</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>TSLA</td><td>Put 400 · Nov-04<br><span class="mono">c6b9282e…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 23.50 <span class="pill skip">SKIPPED</span></td><td>exit2 · 17.25 <span class="pill skip">SKIPPED</span></td><td>exit3 · 10.50 <span class="pill skip">SKIPPED</span></td></tr>
+  </table>
+  <p class="sub">Representative set of 04 Nov alert_ids (37 shown). Straddles and remaining exit-only alert_ids are in Sections 4 and 5.</p>
+
+  <h3>1 · Orders placed at IBKR — SUCCESS (sample of the 58)</h3>
+  <table>
+    <tr><th>Row</th><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Qty</th><th>Fill</th><th>IBKR status</th></tr>
+    <tr><td>161</td><td>14:30:58</td><td>FSLY</td><td>BUY</td><td>Put</td><td>20.5</td><td>2026-11-06</td><td>3</td><td>1.93</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>168</td><td>14:34:38</td><td>DELL</td><td>SELL</td><td>Put</td><td>407.5</td><td>2026-11-06</td><td>1</td><td>27.95</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>202</td><td>17:20:09</td><td>AMAT</td><td>BUY</td><td>Call</td><td>395</td><td>2026-11-13</td><td>3</td><td>9.55</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>204</td><td>18:19:18</td><td>A</td><td>BUY</td><td>Call</td><td>180</td><td>2026-11-20</td><td>3</td><td>5.80</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>220</td><td>20:23:02</td><td>RL</td><td>BUY</td><td>Put</td><td>390</td><td>2026-11-20</td><td>3</td><td>10.70</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>221</td><td>20:43:04</td><td>MRK</td><td>SELL</td><td>Call</td><td>148</td><td>2026-11-13</td><td>1</td><td>4.20</td><td><span class="pill ok">Filled</span></td></tr>
+  </table>
+  <p class="sub">Full day = 58 placed orders (rows 161–222). Several ended at PreSubmitted/PendingSubmit (RL, PINS, NOW, MOH, SWKS, XYL, AMAT, AEP, RMBS, STZ, CSCO, SVXY, ORLY, ORCL).</p>
+
+  <h3>2 · Failed — both-sides reject (1)</h3>
+  <div class="note bad"><strong>MRK 143 Put.</strong> Fresh Dip-70 BUY (<span class="mono">84667DA8…</span>) PreSubmitted at 15:49, emergency-exit SELL on the same contract arrived at 15:52 while the BUY was still open → IBKR blocked it. Hold the exit until the entry resolves.</div>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Reject reason</th></tr>
+    <tr><td>15:52:23</td><td>MRK</td><td>SELL</td><td>Put</td><td>143</td><td>2026-11-06</td><td>cannot have open orders on both sides of the same US option contract</td></tr>
+  </table>
+
+  <h3>3 · Not Executed — exact contract not available (1)</h3>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Reason</th></tr>
+    <tr><td>17:08:22</td><td>MS</td><td>BUY</td><td>Call</td><td>192.5</td><td>2026-11-20</td><td>no contracts returned for MS 192.5 Call exp 20261120</td></tr>
+  </table>
+
+  <h3>4 · Straddles — entry (all skipped by design)</h3>
+  <table>
+    <tr><th>Symbol</th><th>strikeDesc</th><th>Expiry</th><th>Outcome</th></tr>
+    <tr><td>MOH</td><td>Nov-20 230 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>XYL</td><td>Nov-20 100 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>STZ</td><td>Nov-20 150 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>MS</td><td>Nov-20 192.5 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>ORLY</td><td>Nov-20 92.5 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>A</td><td>Nov-20 180 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>ORCL</td><td>Nov-13 125 Calls</td><td>2026-11-13</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>MKC</td><td>Nov-20 50 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>UBER</td><td>Nov-20 67.5 Puts</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+  </table>
+
+  <h3>5 · Exits with no prior entry — SKIPPED (sample)</h3>
+  <table>
+    <tr><th>Symbol</th><th>Exit</th><th>Logged reason (message)</th></tr>
+    <tr><td>GT</td><td>exit1 · 0.15</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>DDOG</td><td>exit1 · 26.75</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>SRE</td><td>exit3 · 0.75</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>TSLA</td><td>exit1 · 23.50</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>SLB</td><td>exit1 · 2.95</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>MDB</td><td>exit1 · 60.73</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>AVY</td><td>exit1 · 14.42</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>MRK</td><td>exit3 · 0.95</td><td>no prior BUY entry … on account DUR292360</td></tr>
+  </table>
+
+
+  <!-- ####################################################################### -->
+  <!-- DAY 3 : 05 NOV -->
+  <!-- ####################################################################### -->
+  <h2 class="day" id="d5">05 November 2026</h2>
+  <p class="sub">Webhook ids 527–617 · order rows 223–259</p>
+
+  <div class="cards">
+    <div class="card"><div class="n b">91</div><div class="l">Alerts received</div></div>
+    <div class="card"><div class="n g">49</div><div class="l">Succeeded</div></div>
+    <div class="card"><div class="n r">0</div><div class="l">Failed</div></div>
+    <div class="card"><div class="n a">2</div><div class="l">Not executed (ZS, MS)</div></div>
+    <div class="card"><div class="n p">40</div><div class="l">Skipped</div></div>
+  </div>
+  <div class="panel"><strong>Totals reconcile:</strong> 49 + 0 + 2 + 40 = <strong>91</strong>.</div>
+
+  <div class="note warn"><strong>Fill anomaly.</strong> Order rows 223–259 are dominated by <span class="mono">PreSubmitted</span> / <span class="mono">PendingSubmit</span> with very few <span class="mono">Filled</span>. Gateway returned HTTP 200 for all — points at IBKR paper market-data / fill simulation on the dev box, not the integration.</div>
+
+  <h3>0 · Alerts grouped by Alert ID (entry + its exits)</h3>
+  <table>
+    <tr><th>Symbol</th><th>Entry / Option</th><th>Entry outcome</th><th>Exit Alert 1</th><th>Exit Alert 2</th><th>Exit Alert 3</th></tr>
+    <tr><td>CSCO</td><td>Call 110 · Nov-13<br><span class="mono">D6B1D795…</span></td><td>BUY 3 · 1.97 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>FSLY</td><td>Put 20.5 · Nov-06<br><span class="mono">CED268B1…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 3.50 <span class="pill ok">Filled</span></td><td>exit2 · 5.20 <span class="pill ok">PreSubmitted</span></td><td>N/A</td></tr>
+    <tr><td>FSLY</td><td>Put 20.5 · Nov-06<br><span class="mono">881ba87b…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 3.80 <span class="pill ok">PendingSubmit</span></td><td>exit2 · 5.20 <span class="pill ok">PreSubmitted</span></td><td>N/A</td></tr>
+    <tr><td>ORCL</td><td>Call 125 · Nov-13<br><span class="mono">72FF7D99…</span></td><td>BUY 3 · 3.15 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ORCL</td><td>Call 125 · Nov-13<br><span class="mono">213B5590…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Call 395 · Nov-13<br><span class="mono">B59E713D…</span></td><td>BUY 3 · 5.05 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Call 395 · Nov-13<br><span class="mono">4de2c7c1…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 3.49 <span class="pill ok">Filled</span></td></tr>
+    <tr><td>NUE</td><td>Call 270 · Nov-20<br><span class="mono">2D3EE0A6…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>NUE</td><td>Call 270 · Nov-20<br><span class="mono">050D1F31…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>UBER</td><td>Put 67.5 · Nov-20<br><span class="mono">d60b63fe…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 1.58 <span class="pill ok">Filled</span></td><td>exit2 · 1.77 <span class="pill ok">PreSubmitted</span></td><td>N/A</td></tr>
+    <tr><td>UBER</td><td>Call 68 · Nov-20<br><span class="mono">B296087B…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Call 110 · Nov-13<br><span class="mono">6264A3CA…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 1.25 <span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>AAL</td><td>Put 12.5 · Nov-06<br><span class="mono">F62EB9A0…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.04 <span class="pill ok">PendingSubmit</span></td></tr>
+    <tr><td>AAL</td><td>Put 12.5 · Nov-06<br><span class="mono">AE75D503…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.10 <span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>NOW</td><td>Call 115 · Nov-06<br><span class="mono">CFA293D3…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.06 <span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>STLD</td><td>Call 250 · Nov-20<br><span class="mono">B15CFD19…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>PINS</td><td>Put 20 · Nov-13<br><span class="mono">21C7DA29…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 0.56 <span class="pill ok">PreSubmitted</span></td><td>exit2 · 0.79 <span class="pill ok">PendingSubmit</span></td><td>N/A</td></tr>
+    <tr><td>PINS</td><td>Put 20 · Nov-13<br><span class="mono">7D9AA4A0…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 0.92 <span class="pill ok">PendingSubmit</span></td><td>exit2 · 0.79 <span class="pill ok">PendingSubmit</span></td><td>N/A</td></tr>
+    <tr><td>RL</td><td>Put 390 · Nov-20<br><span class="mono">61AA4B27…</span></td><td><span class="pill skip">entry prior day</span></td><td>exit1 · 19.37 <span class="pill ok">PreSubmitted</span></td><td>exit2 · 19.00 <span class="pill ok">PreSubmitted</span></td><td>N/A</td></tr>
+    <tr><td>ACN</td><td>Call 270 · Nov-13<br><span class="mono">0f347a2c…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ADBE</td><td>Put 247.5 · Nov-20<br><span class="mono">6395649e…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ADI</td><td>Put 387.5 · Nov-20<br><span class="mono">48b97609…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ADM</td><td>Call 72.5 · Nov-20<br><span class="mono">bd8e3bce…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>SVXY</td><td>Call 65 · Nov-20<br><span class="mono">DB5D5948…</span></td><td><span class="pill skip">entry prior day</span></td><td>N/A</td><td>N/A</td><td>exit3 · 0.30 <span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>AEM</td><td>Call 187.5 · Nov-20<br><span class="mono">41c402ee…</span></td><td>BUY 3 · — <span class="pill ok">PendingSubmit</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>STZ</td><td>Call 150 · Nov-20<br><span class="mono">5EC4A622…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>SRE</td><td>Call 85 · Nov-20<br><span class="mono">74046826…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ALB</td><td>Call 100 · Nov-20<br><span class="mono">3868dc1f…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Put 340 · Nov-20<br><span class="mono">2c50b066…</span></td><td>BUY 3 · — <span class="pill ok">PreSubmitted</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ZS</td><td>Call 207.5 · Nov-06<br><span class="mono">81AF6B71…</span></td><td><span class="pill ne">NOT_EXECUTED</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MS</td><td>Call 192.5 · Nov-20<br><span class="mono">61F0E1CC…</span></td><td><span class="pill ne">NOT_EXECUTED</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>OPEN</td><td>Put 2 · Jan-15<br><span class="mono">d74ade17…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 0.50 <span class="pill skip">SKIPPED</span></td><td>exit2 · 0.46 <span class="pill skip">SKIPPED</span></td><td>N/A</td></tr>
+  </table>
+  <p class="sub">Representative set of 05 Nov alert_ids (32 shown). Note the heavy PreSubmitted/PendingSubmit statuses — see the fill-anomaly note above.</p>
+
+  <h3>1 · Orders placed at IBKR — SUCCESS (sample of the 49)</h3>
+  <table>
+    <tr><th>Row</th><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Qty</th><th>Fill</th><th>IBKR status</th></tr>
+    <tr><td>223</td><td>14:32:51</td><td>CSCO</td><td>BUY</td><td>Call</td><td>110</td><td>2026-11-13</td><td>3</td><td>1.97</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>225</td><td>14:35:06</td><td>FSLY</td><td>SELL</td><td>Put</td><td>20.5</td><td>2026-11-06</td><td>1</td><td>3.50</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>228</td><td>14:35:59</td><td>AMAT</td><td>BUY</td><td>Call</td><td>395</td><td>2026-11-13</td><td>3</td><td>5.05</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>230</td><td>14:56:00</td><td>UBER</td><td>SELL</td><td>Put</td><td>67.5</td><td>2026-11-20</td><td>1</td><td>1.58</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>237</td><td>15:13:33</td><td>STLD</td><td>BUY</td><td>Call</td><td>250</td><td>2026-11-20</td><td>3</td><td>—</td><td><span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>242</td><td>16:15:09</td><td>ADBE</td><td>BUY</td><td>Put</td><td>247.5</td><td>2026-11-20</td><td>3</td><td>—</td><td><span class="pill ok">PreSubmitted</span></td></tr>
+    <tr><td>259</td><td>20:34:50</td><td>AMAT</td><td>BUY</td><td>Put</td><td>340</td><td>2026-11-20</td><td>3</td><td>—</td><td><span class="pill ok">PreSubmitted</span></td></tr>
+  </table>
+  <p class="sub">Full day = 49 placed orders (rows 223–259). Early fills (CSCO, FSLY, ORCL, AMAT, UBER) Filled; most afternoon entries stay PreSubmitted/PendingSubmit.</p>
+
+  <h3>2 · Failed — rejects (0)</h3>
+  <div class="note good"><strong>No rejects today.</strong> Every SELL that reached the gateway closed an existing long and was accepted.</div>
+
+  <h3>3 · Not Executed — exact contract not available (2)</h3>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Reason</th></tr>
+    <tr><td>14:34:10</td><td>ZS</td><td>BUY</td><td>Call</td><td>207.5</td><td>2026-11-06</td><td>no contracts returned for ZS 207.5 Call exp 20261106</td></tr>
+    <tr><td>15:52:35</td><td>MS</td><td>BUY</td><td>Call</td><td>192.5</td><td>2026-11-20</td><td>no contracts returned for MS 192.5 Call exp 20261120</td></tr>
+  </table>
+
+  <h3>4 · Straddles — entry (all skipped by design)</h3>
+  <table>
+    <tr><th>Symbol</th><th>strikeDesc</th><th>Expiry</th><th>Outcome</th></tr>
+    <tr><td>ACN</td><td>Nov-13 270 Calls</td><td>2026-11-13</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>ADBE</td><td>Nov-20 247.5 Puts</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>ADI</td><td>Nov-20 387.5 Puts</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>ADM</td><td>Nov-20 72.5 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>AEM</td><td>Nov-20 187.5 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>ALB</td><td>Nov-20 100 Calls</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>AMAT</td><td>Nov-20 340 Puts</td><td>2026-11-20</td><td><span class="pill skip">SKIPPED</span></td></tr>
+  </table>
+
+  <h3>5 · Exits with no prior entry — SKIPPED (sample)</h3>
+  <table>
+    <tr><th>Symbol</th><th>Exit</th><th>Logged reason (message)</th></tr>
+    <tr><td>ORCL</td><td>exit1 · 7.87</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>UBER</td><td>exit1 · 0.74</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>AKAM</td><td>exit1 · 10.16</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>GT</td><td>exit3 · 0.04</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>NUE</td><td>exit3 · 3.50</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>STLD</td><td>exit3 · 3.00</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>RMBS</td><td>exit1 · 24.00</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>NOW</td><td>exit1 · 7.00</td><td>no prior BUY entry … on account DUR292360</td></tr>
+    <tr><td>LB</td><td>exit1 · 13.85</td><td>no prior BUY entry … on account DUR292360</td></tr>
+  </table>
+
+
+  <!-- ============================================================= -->
+  <h2>Why orders were / were not created in <span class="mono">ibkr_orders</span></h2>
+  <div class="note">
+    A row is written <strong>only when an order is actually attempted at the gateway</strong> (<span class="mono">SendIbkrAsync → SaveIbkrOrder</span>):
+    <ul>
+      <li><strong>SUCCESS (159)</strong> → order rows created (id 102–259) with <code>parent_id</code> where supplied.</li>
+      <li><strong>FAILED (3: IT×2, MRK)</strong> → row written with <span class="mono">order_status = Rejected</span> and the reject reason; no fill.</li>
+      <li><strong>NOT_EXECUTED (4: ZS×2, MS×2)</strong> → contract unresolved → logged in <span class="mono">ibkr_webhook_log</span> only, no order row.</li>
+      <li><strong>SKIPPED (220)</strong> → no leg built (straddle-disabled or no-prior-entry) → <span class="mono">SaveIbkrOrder</span> never called → no order row. Expected.</li>
+    </ul>
+    Every alert still gets a row in <span class="mono">ibkr_webhook_log</span> (386 total, id 232–617) with account, URL and the precise reason.
+  </div>
+
+  <div class="foot">
+    Generated for the IBKR options integration test · Paper trading only · Account DUR292360 · 03–05 Nov 2026.
+    Counts derived from <span class="mono">today-webhook-logs-upto-05-11-2026.csv</span> (ibkr_webhook_log id 232–617),
+    <span class="mono">todayupto05-11-2026.csv</span> (ibkr_orders id 102–259) and
+    <span class="mono">webhook_900_log.txt</span> (gateway log). Grouped tables are keyed by alert_id; order and skip tables show representative samples where the full set is large.
+  </div>
+
+</div>
+</body>
+</html>

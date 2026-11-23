@@ -1,0 +1,78 @@
+PS D:\DiasWorks\SleekOptions\Signals-Integrations-Proposal\Research\probe-scripts> .\probe-curl.ps1 ; .\probe-order-usd.ps1 -Symbol HOOD
+=== IBKR Gateway Probe via curl (09/15/2026 21:52:17) ===
+Writing to: D:\DiasWorks\SleekOptions\Signals-Integrations-Proposal\Research\probe-scripts\probe-output.txt
+
+[1 tickle] POST /tickle
+{"session":"9a9391e8f5c6edc5319b28ea33ef788a","ssoExpires":510571,"collission":false,"userId":197093463,"hmds":{"error":"no bridge"},"iserver":{"authStatus":{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:64:47:E3:72:8A","serverInfo":{"serverName":"JifS04109","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"hardware_info":"a59fa390|06:64:47:E3:72:8A"}}}
+HTTP 200
+
+[2 auth-status] POST /iserver/auth/status
+{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:64:47:E3:72:8A","serverInfo":{"serverName":"JifS04109","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"hardware_info":"a59fa390|06:64:47:E3:72:8A","fail":""}
+HTTP 200
+
+[3 accounts] GET /iserver/accounts
+{"accounts":["DUT132444"],"acctProps":{"DUT132444":{"hasChildAccounts":false,"supportsCashQty":true,"liteUnderPro":false,"noFXConv":false,"isProp":false,"supportsFractions":true,"allowCustomerTime":false,"autoFx":false}},"aliases":{"DUT132444":"DUT132444"},"allowFeatures":{"showGFIS":true,"showEUCostReport":false,"allowEventContract":true,"allowFXConv":true,"allowFinancialLens":false,"allowMTA":true,"allowTypeAhead":true,"allowEventTrading":true,"snapshotRefreshTimeout":30,"liteUser":false,"showWebNews":true,"research":true,"debugPnl":true,"showTaxOpt":true,"showImpactDashboard":true,"allowDynAccount":false,"allowCrypto":true,"allowFA":false,"allowLiteUnderPro":false,"allowedAssetTypes":"STK,CFD,OPT,FOP,WAR,FUT,BAG,PDC,CASH,IND,BOND,BILL,FUND,SLB,News,CMDTY,IOPT,ICU,ICS,PHYSS,CRYPTO","restrictTradeSubscription":false,"showUkUserLabels":false,"sideBySide":true},"chartPeriods":{"STK":["*"],"CFD":["*"],"OPT":["2h","1d","2d","1w","1m"],"FOP":["2h","1d","2d","1w","1m"],"WAR":["*"],"IOPT":["*"],"FUT":["*"],"CASH":["*"],"IND":["*"],"BOND":["*"],"FUND":["*"],"CMDTY":["*"],"PHYSS":["*"],"CRYPTO":["*"]},"groups":[],"profiles":[],"selectedAccount":"DUT132444","serverInfo":{"serverName":"JifS04109","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"sessionId":"6aa8c73b.00000016","isFT":false,"isPaper":true}
+HTTP 200
+
+=== done (09/15/2026 21:52:17) ===
+=== IBKR USD Order Probe (HOOD) (09/15/2026 21:52:19) ===
+>> Account: DUT132444
+
+[1] GET /iserver/secdef/search?symbol=HOOD
+[{"conid":"504546674","companyHeader":"ROBINHOOD MARKETS INC - A - NASDAQ","companyName":"ROBINHOOD MARKETS INC - A","symbol":"HOOD","description":"NASDAQ","restricted":null,"sections":[{"secType":"STK"},{"secType":"OPT","months":"SEP26;OCT26;NOV26;DEC26;JAN27;FEB27;MAR27;APR27;MAY27;JUN27;SEP27;DEC27;JAN28;DEC28;JAN29","exchange":"SMART;AMEX;BATS;BOX;CBOE;CBOE2;EDGX;EMERALD;GEMINI;IBUSOPT;ISE;MEMX;MERCURY;MIAX;NASDAQBX;NASDAQOM;PEARL;PHLX;PSE;SAPPHIRE"},{"secType":"WAR","months":"AUG26;SEP26;OCT26;NOV26;DEC26;JAN27;FEB27;MAR27;APR27;MAY27;JUN27;SEP27;DEC27;JAN28;MAR28;JUN28;SEP28;DEC28;JAN29","exchange":"BVME;EBS;FWB;GETTEX;SWB"},{"secType":"IOPT"},{"secType":"CFD","exchange":"SMART","conid":"519075894"},{"secType":"BAG"}]},{"conid":"823773365","companyHeader":"ROBINHOOD MARKETS INC - TSE","companyName":"ROBINHOOD MARKETS INC","symbol":"HOOD","description":"TSE","restricted":null,"sections":[{"secType":"STK"}]}]
+
+-> Resolved HOOD conid = 504546674
+   (VERIFY this is the intended US STK listing.)
+
+[2] POST /iserver/account/DUT132444/orders   (cOID = poc-usd-20260915-215221)
+REQUEST BODY:
+{
+  "orders": [
+    {
+      "conid": 504546674,
+      "orderType": "MKT",
+      "side": "BUY",
+      "quantity": 1,
+      "tif": "DAY",
+      "cOID": "poc-usd-20260915-215221"
+    }
+  ]
+}
+RESPONSE:
+[{"order_id":"533186142","local_order_id":"poc-usd-20260915-215221","order_status":"Submitted","encrypt_message":"1"}]
+
+[4] Poll GET /iserver/account/orders (status)
+  -- poll 1 --
+{"orders":[],"snapshot":false}
+  -- poll 2 --
+{"orders":[{"acct":"DUT132444","conidex":"504546674","conid":504546674,"account":"DUT132444","orderId":533186142,"cashCcy":"USD","sizeAndFills":"1","orderDesc":"Bought 1 HOOD Market, Day","description1":"HOOD","ticker":"HOOD","secType":"STK","listingExchange":"NASDAQ.NMS","remainingQuantity":0.0,"filledQuantity":1.0,"totalSize":1.0,"companyName":"ROBINHOOD MARKETS INC - A","status":"Filled","order_ccp_status":"Filled","avgPrice":"111.99","origOrderType":"MARKET","supportsTaxOpt":"1","lastExecutionTime":"260915162222","orderType":"Market","bgColor":"#FFFFFF","fgColor":"#000000","order_ref":"poc-usd-20260915-215221","isEventTrading":"0","price":"","timeInForce":"CLOSE","lastExecutionTime_r":1789489342000,"side":"BUY"}],"snapshot":true}
+  -- poll 3 --
+{"orders":[{"acct":"DUT132444","conidex":"504546674","conid":504546674,"account":"DUT132444","orderId":533186142,"cashCcy":"USD","sizeAndFills":"1","orderDesc":"Bought 1 HOOD Market, Day","description1":"HOOD","ticker":"HOOD","secType":"STK","listingExchange":"NASDAQ.NMS","remainingQuantity":0.0,"filledQuantity":1.0,"totalSize":1.0,"companyName":"ROBINHOOD MARKETS INC - A","status":"Filled","order_ccp_status":"Filled","avgPrice":"111.99","origOrderType":"MARKET","supportsTaxOpt":"1","lastExecutionTime":"260915162222","orderType":"Market","bgColor":"#FFFFFF","fgColor":"#000000","order_ref":"poc-usd-20260915-215221","isEventTrading":"0","price":"","timeInForce":"CLOSE","lastExecutionTime_r":1789489342000,"side":"BUY"}],"snapshot":true}
+
+[5] GET /portfolio/DUT132444/positions/0
+[{"acctId":"DUT132444","conid":504546674,"contractDesc":"HOOD","position":1.0,"mktPrice":111.9664078,"mktValue":111.97,"currency":"USD","avgCost":112.990003,"avgPrice":112.990003,"realizedPnl":0.0,"unrealizedPnl":-1.02,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""},{"acctId":"DUT132444","conid":162231797,"contractDesc":"SYF","position":1.0,"mktPrice":74.6860962,"mktValue":74.69,"currency":"USD","avgCost":76.399403,"avgPrice":76.399403,"realizedPnl":0.0,"unrealizedPnl":-1.71,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""}]
+
+=== done (09/15/2026 21:52:19) ===
+
+USD order probe complete. See order-usd-output.txt
+>> If market is closed, expect 'Submitted' now; re-check status after US open to see the fill.
+
+
+Order Status request
+
+.\probe-order-status.ps1
+=== IBKR Order Status Check (09/15/2026 21:57:30) ===
+>> Account: DUT132444
+
+[1] GET /iserver/account/orders (all orders + status)
+{"orders":[{"acct":"DUT132444","conidex":"504546674","conid":504546674,"account":"DUT132444","orderId":533186142,"cashCcy":"USD","sizeAndFills":"1","orderDesc":"Bought 1 HOOD Market, Day","description1":"HOOD","ticker":"HOOD","secType":"STK","listingExchange":"NASDAQ.NMS","remainingQuantity":0.0,"filledQuantity":1.0,"totalSize":1.0,"companyName":"ROBINHOOD MARKETS INC - A","status":"Filled","order_ccp_status":"Filled","avgPrice":"111.99","origOrderType":"MARKET","supportsTaxOpt":"1","lastExecutionTime":"260915162222","orderType":"Market","bgColor":"#FFFFFF","fgColor":"#000000","order_ref":"poc-usd-20260915-215221","isEventTrading":"0","price":"","timeInForce":"CLOSE","lastExecutionTime_r":1789489342000,"side":"BUY"}],"snapshot":true}
+
+[2] GET /portfolio/accounts (prime)
+[{"id":"DUT132444","PrepaidCrypto-Z":false,"PrepaidCrypto-P":false,"brokerageAccess":true,"accountId":"DUT132444","accountVan":"DUT132444","accountTitle":"Mallikarjun Kandula","displayName":"Mallikarjun Kandula","accountAlias":null,"accountStatus":1789401600000,"currency":"USD","type":"DEMO","tradingType":"STKNOPT","businessType":"INDEPENDENT","category":"","ibEntity":"IBLLC-US","faclient":false,"clearingStatus":"O","covestor":false,"noClientTrading":false,"trackVirtualFXPortfolio":false,"acctCustType":"INDIVIDUAL","parent":{"mmc":[],"accountId":"","isMParent":false,"isMChild":false,"isMultiplex":false},"desc":"DUT132444"}]
+
+[3] GET /portfolio/DUT132444/positions/0 (positions)
+[{"acctId":"DUT132444","conid":504546674,"contractDesc":"HOOD","position":1.0,"mktPrice":111.8899994,"mktValue":111.89,"currency":"USD","avgCost":112.990003,"avgPrice":112.990003,"realizedPnl":0.0,"unrealizedPnl":-1.1,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""},{"acctId":"DUT132444","conid":162231797,"contractDesc":"SYF","position":1.0,"mktPrice":74.77200315,"mktValue":74.77,"currency":"USD","avgCost":76.399403,"avgPrice":76.399403,"realizedPnl":0.0,"unrealizedPnl":-1.63,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""}]
+
+=== done (09/15/2026 21:57:30) ===
+
+Status check complete. See order-status-output.txt

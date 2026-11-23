@@ -1,0 +1,42 @@
+To: shekar@sleekoptions.com
+Cc: vinod@dwi.agency
+From: anand@dwi.agency
+Subject: Sleek Options – Dias Works | Signals Integration – Status Update (05 Nov 2026)
+Attachments: Signals-Integration-Status-Report-05Nov2026.html, Test-Summary-03to05Nov2026.html
+
+---
+
+Sharing a status update on the Signals Integration — the Sleek Options alert to IBKR order pipeline.
+
+Production go-live and 3-day test window (03–05 Nov 2026)
+- Integration deployed to Azure Production on 03-Nov as a Docker container; IBKR Gateway running on the Dev instance during market hours.
+- 159 orders placed across 3 trading days; entries, staged exits (exit 1 / 2 / 3), and multi-day round trips all working as expected.
+- All 3 earlier defects (RCA-001 to RCA-003) confirmed closed through this live window.
+- One watch item: most orders on 05-Nov stayed at "PreSubmitted" — this points to an IBKR paper account market-data effect, not an integration issue. We are monitoring and the orders are expected to resolve.
+
+Key notes for Sleek Options
+- Options trading permission: IT Put orders were rejected (03-Nov) due to a missing permission tier on the paper account. Recommended level is Level 3 or 4 — please check and enable. (Action: Anand & Bhargav to confirm.)
+- Customer paper account is provisioned — targeting 09-Nov as the start date for the customer observation cycle, pending your confirmation.
+- Nov 5 fill-status: please confirm from the account side whether paper account DUR292360 had healthy market-data on 05-Nov afternoon and whether the pending orders have since filled.
+
+In progress / next
+- Customer paper trading observation: once the 09-Nov start is confirmed, Dias Works will monitor daily, reconcile alerts against the customer IBKR portal, and report observations for about a week.
+- Scoring Model: team is working with test symbols on a 2-week daily-meeting cadence — model deployment and DB/API integration in progress.
+- Production Operations handover from Vardhan: planned within the same 2-week sprint.
+- Integration improvement: entry-confirmation wait before exit (to prevent the both-sides rejection seen with MRK on 04-Nov) to be implemented in the next iteration.
+
+What we need from Sleek Options
+- Confirm 09-Nov as the customer paper trading start date — this gates the next test cycle.
+- Check and enable the options trading level (Level 3 / 4) on the customer account.
+- NDA sign-off — Dias Works has shared the recommended counter-markup; adopting it will convert provisional access to permanent and enable contractual formalisation.
+- Jira setup — to track defects, improvements, and backlog across the integration and scoring streams.
+- Scoring Model and Production Operations SoWs — scope to be agreed and signed off.
+
+Detailed action items for both sides are listed in the attached status report.
+
+Warm regards,
+
+Anand Kasiraju
+Dias.Works
+anand@dwi.agency
+www.dias.works

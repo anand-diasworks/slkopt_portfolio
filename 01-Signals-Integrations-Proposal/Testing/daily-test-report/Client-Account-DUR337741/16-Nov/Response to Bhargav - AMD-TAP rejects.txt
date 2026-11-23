@@ -1,0 +1,31 @@
+1) AMD / TAP rejects (16-Nov)
+- "Both sides" = a BUY and a SELL open at the same time on the same exact contract. It is not a call vs a put.
+- Our exit SELL went out while the entry BUY was still working (not yet filled). IBKR blocks this.
+- Same TAP put sold fine at 15:06 (BUY already filled). The 15:21 SELL was rejected (new BUY still working). Same contract, only timing differed.
+- Not a permission or contract issue. It is a sequencing issue on our side.
+- Fix: send the exit only after the BUY is filled. If the BUY is still working, hold the SELL and send it once filled. This reject will be retried, not dropped.
+- Ready for the next release. We are checking the two affected positions.
+
+2) MS missing contract
+- IBKR returned no contract for MS 180 Put Nov-27 (11-Nov), if you are asking about this one.
+- We'll check if that strike/expiry is listed (Yahoo/Google/IBKR) and ask IBKR if it is.
+
+3) Paper vs live contract data
+- Contract listings should be the same. Fills and market data can differ in paper.
+-Can you please confirm this in writing with IBKR?
+
+4) If an exception happens
+- We never swap strike or expiry on our own.
+- The order is marked "Not executed" with the exact contract and reason, and reported the same day.
+- Temporary issues (like the above) are retried.
+- Any substitution rule only with your approval.
+
+Orders showing Pending/PreSubmitted are still working at IBKR. We'll update their final status in the next release.
+
+=========================================================================================================================================
+
+Check before sending
+Fix status: Dinesh's note describes the fix, but only the "Two issues" HTML says it is built. Confirm with him that it is ready and has a release date, then add the date.
+Position check: ask Dinesh what happened to the AMD and TAP positions after the rejects. If they were closed later, say so.
+MS: confirm Bhargav means MS 180 Put Nov-27. If he means the older MS 192.5 Call Nov-20 (N10), change the line.
+Q2: the paper-versus-live answer is a hedge. IBKR India told us the paper account inherits the live account's settings (earlier call notes), but contract data hasn't been confirmed in writing.

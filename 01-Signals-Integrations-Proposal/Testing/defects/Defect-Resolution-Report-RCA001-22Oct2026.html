@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Defect Resolution Report — RCA-001 | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 130px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  p { margin: 6px 0 10px; font-size: 0.92em; }
+  ul { margin: 4px 0 12px 20px; }
+  li { margin: 4px 0; font-size: 0.9em; }
+  code { background: #f5f5f5; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.85em; color: #1a237e; }
+
+  .exec { border: 1px solid #ffe0b2; background: #fff8f0; border-radius: 8px; padding: 14px 18px; margin: 10px 0 18px; }
+  .exec h3 { color: #c65200; font-size: 1.05em; margin-bottom: 6px; }
+  .exec p { font-size: 0.92em; }
+  .exec .lead { font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.87em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.78em; font-weight: 700; white-space: nowrap; }
+  .p-skip    { background: #fff3e0; color: #c65200; }
+  .p-applied { background: #e7f7ef; color: #12805c; }
+  .p-pending { background: #fff3e0; color: #c65200; }
+  .p-none    { background: #eceff1; color: #455a64; }
+  .p-ok      { background: #e7f7ef; color: #12805c; }
+
+  .callout { border-left: 4px solid #1a237e; background: #f4f6fc; padding: 9px 13px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.9em; }
+  .callout.warn { border-left-color: #ff6f00; background: #fff8f0; }
+  .callout.ok { border-left-color: #22c186; background: #f0fbf6; }
+  .callout b { display: block; margin-bottom: 2px; color: #1a237e; }
+  .callout.warn b { color: #c65200; }
+  .callout.ok b { color: #12805c; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, th, .exec, .callout, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Defect Resolution Report — RCA-001</span>
+</div>
+
+<div class="header">
+  <h1>Defect Resolution Report — RCA-001 (Expiry Contract Matching)</h1>
+  <p>Verification of the expiry-matching fix against 22-Oct-2026 alert activity</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>Report date</td><td>22 October 2026</td></tr>
+    <tr><td>Scope</td><td>Alerts dated 22-Oct-2026 (US EST), IBKR paper account</td></tr>
+  </table>
+</div>
+
+<!-- EXEC SUMMARY -->
+<div class="exec">
+  <h3>Executive Summary</h3>
+  <p class="lead">No orders were placed or filled on 22-Oct-2026 — and this is expected, not a defect.</p>
+  <p>Every alert received on 22-Oct was a <b>straddle-type</b> alert (straight-straddle, protective-straddle, or straddle-primary), which the integration <b>intentionally skips</b> (straddles are deferred to a later phase). There was <b>no plain single-leg Primary entry</b> in the batch comparable to the 21-Oct SNPS order.</p>
+  <p><b>Consequence for RCA-001:</b> because no order went through the ordering path, the <b>expiry-matching fix could not be exercised</b> on 22-Oct. The fix remains <b>applied but not yet re-verified</b> — the retest is still pending and requires a <b>single-leg (non-straddle) Primary alert</b> during market hours. The 22-Oct data neither confirms nor contradicts the fix.</p>
+  <p><b>Positive note:</b> the inbound alert data carried correct, exact expiries (Oct-30, Nov-06, Nov-20), and the integration correctly <b>recognised and skipped</b> all straddle alerts — consistent with current deferral rules and 21-Oct behaviour.</p>
+</div>
+
+<!-- 1 -->
+<h2>1. What Was Received on 22-Oct</h2>
+<p>Ten alerts were received, all for straddle strategies, grouped into three straddle sets:</p>
+<table>
+  <tr><th>Group</th><th>Symbol</th><th>Legs (from alert)</th><th>Alert types</th><th>Expiry (inbound)</th></tr>
+  <tr><td>1</td><td>AMAT</td><td>Put 380 + Call 385</td><td><code>strad-</code>, <code>straight-strad-base-</code>, <code>protective-strad-</code></td><td>Both legs Oct-30</td></tr>
+  <tr><td>2</td><td>AAL</td><td>Put 11.5 + Call 12</td><td><code>strad-</code>, <code>straight-strad-base-</code>, <code>protective-strad-</code></td><td>Put <b>Nov-06</b>, Call <b>Oct-30</b> (mismatched — see §4)</td></tr>
+  <tr><td>3</td><td>A</td><td>Put 175 (×4 strategy variants)</td><td><code>strad-</code>, <code>straight-strad-base-</code></td><td>All Nov-20</td></tr>
+</table>
+<p>Every row's <code>alert_type</code> contains <b>"strad"</b> and the <code>display_alert_catg</code> values are straddle / protective-straddle variants. No single-leg plain Primary entry (the category that trades today) is present.</p>
+
+<!-- 2 -->
+<h2>2. What Traded</h2>
+<p><b>Nothing.</b> All 22-Oct alerts fall into the <b>deferred straddle category</b> and would have been <b>skipped by design</b> — the same behaviour demonstrated on 21-Oct, where straddle / protective / covered-call alerts were correctly filtered out and only the single-leg SNPS Primary Put was placed.</p>
+<table>
+  <tr><th>Symbol</th><th>Alert category</th><th>Expected outcome</th><th>Reason</th></tr>
+  <tr><td>AMAT</td><td>Straddle / straight-straddle / protective-straddle</td><td><span class="pill p-skip">Skipped</span></td><td>Straddle — deferred feature</td></tr>
+  <tr><td>AAL</td><td>Straddle / straight-straddle / protective-straddle</td><td><span class="pill p-skip">Skipped</span></td><td>Straddle — deferred feature</td></tr>
+  <tr><td>A</td><td>Straddle / straight-straddle (×4)</td><td><span class="pill p-skip">Skipped</span></td><td>Straddle — deferred feature</td></tr>
+</table>
+
+<!-- 3 -->
+<h2>3. Does This Verify the RCA-001 Fix?</h2>
+<div class="callout warn">
+  <b>No — the fix was not exercised, so it is neither confirmed nor refuted by 22-Oct data.</b>
+</div>
+<ul>
+  <li>The <b>RCA-001 fix</b> lives in the IBKR contract-resolution step (<code>ResolveConidAsync</code>), which runs <b>only when an order is actually placed</b>.</li>
+  <li>Because every 22-Oct alert was skipped (straddle, deferred), the ordering path — and therefore the expiry-resolution logic — <b>did not run</b>.</li>
+  <li>The expiry values in the 22-Oct alerts (Oct-30, Nov-06, Nov-20) are <b>inbound alert data from Sleek Options</b>, not the result of IBKR contract resolution. They confirm the alert feed is correct, but do <b>not</b> test the fix.</li>
+</ul>
+<div class="callout">
+  <b>To verify RCA-001, the retest still needs:</b> a <b>single-leg, non-straddle Primary</b> alert (Call or Put) during market hours, then confirmation that the <b>IBKR Orders &amp; Trades expiry matches the alert's exact expiry</b> (and that, if no exact-date contract exists, the order is not placed).
+</div>
+
+<!-- 4 -->
+<h2>4. Additional Observation (not a defect)</h2>
+<p>The <b>AAL straddle has mismatched leg expiries</b> in the inbound alert — the Put leg is <b>Nov-06</b> while the Call (straddle) leg is <b>Oct-30</b>. This is a characteristic of the inbound alert data, not an integration issue. It is flagged here because it will matter for <b>straddle handling</b> when that feature is built: the two legs of a straddle may not always share an expiry, so leg-level expiry resolution (now fixed for single legs via RCA-001) will need to apply <b>independently to each straddle leg</b>.</p>
+
+<!-- 5 -->
+<h2>5. Status &amp; Next Step</h2>
+<table>
+  <tr><th>Item</th><th>Status</th></tr>
+  <tr><td>RCA-001 fix (exact-expiry matching)</td><td><span class="pill p-applied">Applied</span></td></tr>
+  <tr><td>RCA-001 retest / verification</td><td><span class="pill p-pending">Still pending</span> — not possible on 22-Oct (no qualifying order)</td></tr>
+  <tr><td>22-Oct order activity</td><td><span class="pill p-none">None</span> — all straddles skipped by design</td></tr>
+  <tr><td>Straddle alert recognition / skip</td><td><span class="pill p-ok">Working as designed</span></td></tr>
+</table>
+<div class="callout ok">
+  <b>Next step</b>
+  Carry the RCA-001 retest to the next market-hours window that produces a <b>single-leg Primary alert</b>, and confirm the traded contract's expiry matches the alert. Until then, RCA-001 remains <b>Fix applied — retest pending</b> in the defect log.
+</div>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Defect Resolution Report — RCA-001 · Prepared from DevSrvr-alerts-22Oct2026 · Paper-account activity only; no live trading
+</div>
+
+</div>
+</body>
+</html>

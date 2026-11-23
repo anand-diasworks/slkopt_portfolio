@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Two issues — explanation & fix (next release)</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--border:#2d333b;--text:#e6edf3;--muted:#9aa5b1;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--navy:#2a3b66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 22px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+h3{font-size:13.5px;margin:14px 0 5px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 16px}
+code{background:#0b0f14;border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:Consolas,monospace;font-size:12px}
+ol,ul{margin:6px 0 6px 18px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--navy);color:#dfe8ff}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.pill.fixed{background:rgba(63,185,80,.18);color:var(--green)}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.good{border-left-color:var(--green)}.bad{border-left-color:var(--red)}.warn{border-left-color:var(--amber)}
+.g{color:var(--green)}.r{color:var(--red)}.mono{font-family:Consolas,monospace}
+.foot{color:var(--muted);font-size:11.5px;margin-top:28px;border-top:1px solid var(--border);padding-top:12px}
+</style></head><body><div class=wrap>
+<h1>Two issues — explanation &amp; fix</h1>
+<p class=sub>Plain explanation of the two issues seen in testing, split by <b>our side</b> vs <b>IBKR side</b>, the fix approach, and status. Both are addressed <b>from the next release</b>.</p>
+
+<!-- ISSUE 1 -->
+<h2>Issue 1 — "Cannot have open orders on both sides of the same US Option contract" <span class="pill fixed">Fixed next release</span></h2>
+<p class=sub>Seen on 16 Nov: AMD (Nov-27 575 Call) and TAP (Dec-18 37.5 Put) exit SELLs were rejected with this message.</p>
+
+<h3>What it means</h3>
+<p class=sub><b>"Both sides" = a BUY and a SELL open at the same time on the exact same contract</b> (same symbol, strike, expiry and right — the same call, or the same put). It is <b>not</b> a call-vs-put conflict. IBKR will not allow a working BUY and a working SELL on one identical contract at once.</p>
+
+<h3>Our side (root cause)</h3>
+<ul>
+<li>The exit (SELL) was sent while the entry (BUY) for the <b>same contract</b> was still <b>working</b> (not yet Filled — e.g. PreSubmitted/Submitted).</li>
+<li>Our exit check confirmed a matching BUY <b>existed</b>, but not that it had <b>finished filling</b>. During fast entry→exit sequences (seconds apart) the SELL raced the still-open BUY.</li>
+<li><b>Proof from the logs:</b> the same TAP put <b>sold successfully at 15:06</b> (its BUY had already Filled) but a SELL <b>at 15:21 was rejected</b> (a fresh BUY was still working). Same contract — only the timing differed.</li>
+</ul>
+
+<h3>IBKR side</h3>
+<ul>
+<li>IBKR intentionally blocks opposing (BUY + SELL) <b>open orders on the same contract</b>. Their guidance: let one order reach a final state before submitting the opposite.</li>
+<li>This is expected IBKR behaviour, not an error or a permission problem.</li>
+</ul>
+
+<h3>Fix approach</h3>
+<ul>
+<li><b>Gate the exit on the entry being Filled</b> (not merely "exists") — if the BUY is still working, hold the SELL until it fills, then send it.</li>
+<li><b>Classify this reject as retryable</b> and re-submit after a short wait, instead of marking it a terminal failure. (Implemented: <code>ClassifyIbkrFailure</code> → <code>RETRYABLE</code>.)</li>
+<li>No duplicate risk — the duplicate guard checks for an existing order before any replay.</li>
+</ul>
+<div class=note good><b>Outcome:</b> from the next release the exit waits for its entry to fill before selling, so this reject does not occur in the normal flow; if it ever does, it is retried safely rather than dropped.</div>
+
+<!-- ISSUE 2 -->
+<h2>Issue 2 — orders showing "PendingSubmit / PreSubmitted" (not filled) <span class="pill fixed">Fixed next release</span></h2>
+<p class=sub>Several orders (MU, MO, SLV, ALB, FOXA, TAP) were recorded as <code>PendingSubmit</code> / <code>PreSubmitted</code> with no fill price, during market hours.</p>
+
+<h3>What these statuses mean</h3>
+<ul>
+<li><b>PreSubmitted</b> — accepted by IBKR and <b>working</b>, waiting for a tradable market.</li>
+<li><b>PendingSubmit</b> — transmitted, <b>not yet confirmed</b> at the exchange (an in-transit step). Neither is a rejection.</li>
+</ul>
+
+<h3>Our side (root cause — mainly a reporting-window gap)</h3>
+<ul>
+<li>We polled the order status at 5s/10s/15s and then <b>stopped and recorded whatever we saw</b>. If the order hadn't flipped to Filled by the 15-second mark, our record <b>froze</b> at the interim status.</li>
+<li>The order almost always <b>filled seconds/minutes later at IBKR</b>, but we never re-checked — so our stored status was a <b>15-second snapshot</b>, not the final outcome. It looked "not filled" in our data while it actually filled at IBKR.</li>
+<li>Separately, the old 15-second wait <b>blocked the request</b>, which is a problem when alerts arrive every few seconds.</li>
+</ul>
+
+<h3>IBKR side</h3>
+<ul>
+<li>A market order on an <b>illiquid option</b> (wide/empty spread, momentary no quote) legitimately <b>rests</b> as PreSubmitted until a tradable quote appears — IBKR holds it rather than filling at a bad price.</li>
+<li>This is normal market behaviour; the contract fills when liquidity/quote is available.</li>
+</ul>
+
+<h3>Fix approach</h3>
+<ul>
+<li><b>Non-blocking placement:</b> place the order, take one quick status read, persist it, and return immediately — so a slow/illiquid order never holds up the next alert. (Implemented: <code>IbkrNonBlockingFill</code>.)</li>
+<li><b>Background reconciliation:</b> a scheduled job re-reads IBKR order status after the initial window and <b>updates our record to the eventual Filled/Rejected + fill price</b>. (Implemented: <code>ReconcileOpenOrdersAsync</code>.)</li>
+<li><b>Read-only &amp; duplicate-safe:</b> reconciliation only updates our stored status; it never re-places an order.</li>
+</ul>
+<div class=note good><b>Outcome:</b> from the next release our records reflect the <b>true final status</b> (not the 15-second snapshot), and order placement no longer blocks other incoming alerts.</div>
+
+<!-- NOTE on MS -->
+<div class=note warn>
+<b>Separate note (MS "no contract"):</b> the <span class=mono>MS 180 Put exp 2026-11-27</span> case is a <b>different</b> issue — IBKR returned <b>no contract</b> for that exact strike/expiry (Nov-27 is not a listed MS monthly expiry; monthlies are the 3rd Friday = Nov-20). That is a data mismatch in the alert, not a system fault — we correctly mark it "Not executed" and never substitute a different expiry. To be confirmed with the alert provider.
+</div>
+
+<h2>Summary</h2>
+<table>
+<tr><th>Issue</th><th>Our side</th><th>IBKR side</th><th>Status</th></tr>
+<tr><td>"Both sides" reject</td><td>Exit sent before entry finished filling (timing)</td><td>Blocks opposing open orders on same contract (by design)</td><td class=g>Fixed next release — wait-for-fill + retry</td></tr>
+<tr><td>PendingSubmit / PreSubmitted not filled</td><td>Status frozen at 15s snapshot; blocking poll</td><td>Illiquid option rests until a tradable quote</td><td class=g>Fixed next release — non-blocking + reconciliation</td></tr>
+</table>
+
+<div class=foot>Two issues · "both sides" timing reject + interim order status · root cause split our-side / IBKR-side · fixes implemented, delivered from the next release · evidence: orders.csv, wehook.csv, webhook_900_log.txt.</div>
+</div></body></html>

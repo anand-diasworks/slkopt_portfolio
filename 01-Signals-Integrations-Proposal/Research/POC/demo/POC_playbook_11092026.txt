@@ -1,0 +1,140 @@
+IBKR POC:
+
+What we tried with IBKR. 
+1) Get a connection. Through the Client Portal gateway, one time browser login. This is the only way to connect for a test.
+2) Conducted probe tests to baseline connectivity, request snapshot, try to place an order
+3) The order was accepted by IBKR's system, which is a good note: it can be o. However, the trade hit 
+4) 
+
+1. Set Execution policy: Allows to bypass policy and run scripts
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+
+
+
+2. Probe-curl.ps1: Probe and get connection token:
+=== IBKR Gateway Probe via curl (09/11/2026 15:19:38) ===
+Writing to: D:\DiasWorks\SleekOptions\Signals-Integrations-Proposal\Research\probe-scripts\probe-output.txt
+
+[1 tickle] POST /tickle
+{"session":"944b9d2ef8d43e6d7aae356c7ca11efd","ssoExpires":249060,"collission":false,"userId":195247344,"hmds":{"error":"no bridge"},"iserver":{"authStatus":{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:74:27:82:1F:11","serverInfo":{"serverName":"JifS01118","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"hardware_info":"d47eadaf|06:74:27:82:1F:11"}}}
+HTTP 200
+
+[2 auth-status] POST /iserver/auth/status
+{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:74:27:82:1F:11","serverInfo":{"serverName":"JifS01118","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"hardware_info":"d47eadaf|06:74:27:82:1F:11","fail":""}
+HTTP 200
+
+[3 accounts] GET /iserver/accounts
+{"accounts":["DUR996658"],"acctProps":{"DUR996658":{"hasChildAccounts":false,"supportsCashQty":true,"liteUnderPro":false,"noFXConv":false,"isProp":false,"supportsFractions":true,"allowCustomerTime":false,"autoFx":false}},"aliases":{"DUR996658":"DUR996658"},"allowFeatures":{"showGFIS":true,"showEUCostReport":false,"allowEventContract":true,"allowFXConv":true,"allowFinancialLens":false,"allowMTA":true,"allowTypeAhead":true,"allowEventTrading":true,"snapshotRefreshTimeout":30,"liteUser":false,"showWebNews":true,"research":true,"debugPnl":true,"showTaxOpt":true,"showImpactDashboard":false,"allowDynAccount":false,"allowCrypto":false,"allowFA":false,"allowLiteUnderPro":false,"allowedAssetTypes":"STK,CFD,OPT,FOP,WAR,FUT,BAG,PDC,CASH,IND,BOND,BILL,FUND,SLB,News,CMDTY,IOPT,ICU,ICS,PHYSS,CRYPTO","restrictTradeSubscription":false,"showUkUserLabels":false,"sideBySide":true},"chartPeriods":{"STK":["*"],"CFD":["*"],"OPT":["2h","1d","2d","1w","1m"],"FOP":["2h","1d","2d","1w","1m"],"WAR":["*"],"IOPT":["*"],"FUT":["*"],"CASH":["*"],"IND":["*"],"BOND":["*"],"FUND":["*"],"CMDTY":["*"],"PHYSS":["*"],"CRYPTO":["*"]},"groups":[],"profiles":[],"selectedAccount":"DUR996658","serverInfo":{"serverName":"JifS01118","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"sessionId":"6aa31b98.00000011","isFT":true,"isPaper":true}
+HTTP 200
+
+==============================================================================================================================================================
+
+
+3. probe-snapshot.ps1: Gets Market-Data for 3 symbols 
+We requested for open/close 7295 / 2296 but could  not run them yet due to paper account limitations, may be.
+What we receive here is 6509 - DB - only the Last, Bid, Ask, Volume are available with this account setup for the POC.
+Need more probe into scenarios after discovery and elaboration.
+
+
+=== IBKR Market-Data Snapshot Probe (09/11/2026 15:23:46) ===
+Writing to: D:\DiasWorks\SleekOptions\Signals-Integrations-Proposal\Research\probe-scripts\snapshot-output.txt
+
+[0] POST /iserver/auth/status
+{"authenticated":true,"established":true,"competing":false,"connected":true,"message":"","MAC":"06:74:27:82:1F:11","serverInfo":{"serverName":"JifS01118","serverVersion":"Build 10.49.1b, Sep 1, 2026 5:34:20 PM"},"hardware_info":"d47eadaf|06:74:27:82:1F:11","fail":""}
+
+---------------------------------------------
+[SYF] resolve conid
+-> SYF conid = 162231797
+[SYF] GET /iserver/marketdata/snapshot (call 1 - priming)
+[{"conidEx":"162231797","conid":162231797}]
+[SYF] GET /iserver/marketdata/snapshot (call 2 - data)
+[{"6509":"DB","conidEx":"162231797","conid":162231797,"_updated":1789120429665,"6119":"q0","87_raw":290.0,"server_id":"q0","84":"74.64","86":"77.75","31":"75.95","87":"290"}]
+
+---------------------------------------------
+[HOOD] resolve conid
+-> HOOD conid = 504546674
+[HOOD] GET /iserver/marketdata/snapshot (call 1 - priming)
+[{"conidEx":"504546674","conid":504546674}]
+[HOOD] GET /iserver/marketdata/snapshot (call 2 - data)
+[{"6509":"DB","conidEx":"504546674","conid":504546674,"_updated":1789120432827,"6119":"q1","87_raw":214000.0,"server_id":"q1","84":"112.31","86":"112.55","31":"112.40","87":"214K"}]
+
+---------------------------------------------
+[CCJ] resolve conid
+-> CCJ conid = 1447060
+[CCJ] GET /iserver/marketdata/snapshot (call 1 - priming)
+[{"conidEx":"1447060","conid":1447060}]
+[CCJ] GET /iserver/marketdata/snapshot (call 2 - data)
+[{"6509":"DB","conidEx":"1447060","conid":1447060,"_updated":1789120435896,"6119":"q2","87_raw":1340.0,"server_id":"q2","84":"97.86","86":"98.50","31":"97.51","87":"1.34K"}]
+
+---------------------------------------------
+[ENPH] resolve conid
+-> ENPH conid = 105368327
+[ENPH] GET /iserver/marketdata/snapshot (call 1 - priming)
+[{"conidEx":"105368327","conid":105368327}]
+[ENPH] GET /iserver/marketdata/snapshot (call 2 - data)
+[{"conidEx":"105368327","_updated":1789120439405,"87_raw":6220.0,"server_id":"q3","6509":"DB","conid":105368327,"6119":"q3","84":"36.83","86":"37.25","31":"37.18","6508":"&serviceID1=122&serviceID2=123&serviceID3=203&serviceID4=775&serviceID5=204&serviceID6=206&serviceID7=108&serviceID8=109","87":"6.22K"}]
+
+=== done (09/11/2026 15:23:46) ===
+
+Snapshot probe complete. See snapshot-output.txt
+
+
+What it means by data? To be interpreted with SME help.
+
+Symbol	conid		Last (31)	Bid (84)	Ask (86)	Volume (87)
+SYF	162231797	75.95		74.64		77.75		290
+HOOD	504546674	112.40		112.31		112.55		214K
+CCJ	1447060		97.51		97.86		98.50		1.34K
+ENPH	105368327	37.18		36.83		37.25		6.22K
+==============================================================================================================================================================
+
+
+
+
+
+4. probe-order-inr.ps1 -Symbol INFY: places a paper trade (submits an order)
+
+NO real money, NO real trade. It's a paper (simulated) account'
+Order is submitted, well-formed and accepted
+Its a REAL API, TRADE is SIMULATED
+Since we don't have a test account setup with USD currency and virtual cash, we fell back to INR test with NSE.
+Does INFY resolve to an NSE (INR) YES
+Does it fill, or return a reply prompt, or reject? No, it did not fill. It accepted the Order gets an ORDER_ID, but did not give a reply-confirmation loop as it was not market hours. This is fine, as the Order was accepted. We need to prove the reply from IBKR and Confirm loop. 
+
+=== IBKR INR Order Probe (INFY) (09/11/2026 15:41:40) ===
+Writing to: D:\DiasWorks\SleekOptions\Signals-Integrations-Proposal\Research\probe-scripts\order-inr-output.txt
+
+[1] GET /iserver/secdef/search?symbol=INFY
+[{"conid":"4813460","companyHeader":"INFOSYS LTD-SP ADR - NYSE","companyName":"INFOSYS LTD-SP ADR","symbol":"INFY","description":"NYSE","restricted":null,"sections":[{"secType":"STK"},{"secType":"OPT","months":"SEP26;OCT26;NOV26;DEC26;JAN27;APR27;JAN28","exchange":"SMART;AMEX;BATS;BOX;CBOE;CBOE2;EDGX;EMERALD;GEMINI;IBUSOPT;ISE;MEMX;MERCURY;MIAX;NASDAQBX;NASDAQOM;PEARL;PHLX;PSE;SAPPHIRE"},{"secType":"IOPT"},{"secType":"CFD","exchange":"SMART","conid":"150045573"},{"secType":"BAG"}]},{"conid":"44652017","companyHeader":"INFOSYS LTD - NSE","companyName":"INFOSYS LTD","symbol":"INFY","description":"NSE","restricted":null,"sections":[{"secType":"STK","exchange":"NSE;"},{"secType":"FUT","months":"SEP26;OCT26;NOV26","exchange":"NSE;SGX","showPrips":true},{"secType":"OPT","months":"SEP26;OCT26;NOV26","exchange":"NSE"},{"secType":"BAG","exchange":"NSE;SGX","legSecType":"FUT"},{"secType":"BAG","exchange":"NSE","legSecType":"OPT"}]}]
+
+-> Resolved INFY conid = 44652017
+   (VERIFY this is the NSE/INR listing before trusting a fill.)
+
+[2] POST /iserver/account/DUR996658/orders
+REQUEST BODY:
+{
+  "orders": [
+    {
+      "conid": 44652017,
+      "orderType": "MKT",
+      "side": "BUY",
+      "quantity": 1,
+      "tif": "DAY",
+      "cOID": "poc-inr-001"
+    }
+  ]
+}
+RESPONSE:
+[{"order_id":"1878854370","local_order_id":"poc-inr-001","order_status":"Submitted","encrypt_message":"1"}]
+
+[4] GET /iserver/account/orders
+{"orders":[],"snapshot":false}
+
+[5] GET /portfolio/DUR996658/positions/0
+[{"acctId":"DUR996658","conid":265598,"contractDesc":"AAPL","position":10.0,"mktPrice":325.75,"mktValue":3257.5,"currency":"USD","avgCost":319.7,"avgPrice":319.7,"realizedPnl":0.0,"unrealizedPnl":60.5,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""}]
+
+=== done (09/11/2026 15:41:40) ===
+
+Order submission probe is complete and minimal requirements known. However, whether it works for USD would be an assumption until proven. This requires a USD funded/permissioned IBKR account for dev / test.  
+
+Order payload level gaps to be researched with the Sleek options schema and elaboration with SME.

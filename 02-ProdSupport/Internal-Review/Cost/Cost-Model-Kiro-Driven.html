@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Model — Kiro-Driven Approach | SleekOptions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background: #f7fafc;
+        }
+        .header { border-bottom: 3px solid #553c9a; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { font-size: 1.8em; color: #322659; margin-bottom: 10px; }
+        .meta-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .meta-table td { padding: 4px 12px 4px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #4a5568; width: 200px; }
+        h2 { font-size: 1.4em; color: #322659; margin: 35px 0 15px 0; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+        h3 { font-size: 1.15em; color: #553c9a; margin: 25px 0 10px 0; }
+        h4 { font-size: 1em; color: #2d3748; margin: 20px 0 8px 0; }
+        p { margin: 8px 0 12px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 20px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+        th { background: #f3e8ff; font-weight: 600; color: #322659; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #faf5ff; }
+        tr:hover { background: #f3e8ff; }
+        tr.total-row { background: #e9d8fd !important; font-weight: 600; }
+        tr.total-row td { border-top: 2px solid #553c9a; }
+        .kiro-box { background: #faf5ff; border: 2px solid #553c9a; border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+        .kiro-box strong { color: #553c9a; }
+        .comparison-box { background: #f0fff4; border: 2px solid #276749; border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+        .comparison-box strong { color: #276749; }
+        .highlight { background: #fffff0; border-left: 4px solid #ecc94b; padding: 12px 16px; margin: 15px 0; font-size: 0.9em; }
+        .savings { color: #276749; font-weight: 600; }
+        .footer { margin-top: 50px; padding-top: 20px; border-top: 2px solid #e2e8f0; font-size: 0.95em; }
+        .footer strong { color: #322659; }
+        @media print { body { padding: 20px; background: white; } .header { border-bottom-color: #000; } tr:hover { background: inherit; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Cost Model — Kiro-Driven Approach</h1>
+    <table class="meta-table">
+        <tr><td>Project</td><td>SleekOptions Platform Operations, Support & Maintenance</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>27 July 2026</td></tr>
+        <tr><td>Version</td><td>1.0 — Explorative Draft</td></tr>
+        <tr><td>Approach</td><td>AI-Augmented Development (Kiro IDE)</td></tr>
+        <tr><td>Budget Constraint</td><td>₹50,000/month</td></tr>
+    </table>
+</div>
+
+<h2>1. The Kiro-Driven Advantage</h2>
+
+<div class="kiro-box">
+    <strong>What is the Kiro-Driven Approach?</strong>
+    <p>Kiro is an AI-powered development environment that accelerates software delivery by augmenting developer capability. It handles structured requirements, design, code generation, testing, and documentation — allowing a single developer to deliver at 2–3× the throughput of traditional development.</p>
+    <p>This model explores how AI-augmented delivery changes the cost-to-value equation for the SleekOptions engagement.</p>
+</div>
+
+<h3>Productivity Multiplier</h3>
+<table>
+    <tr><th>Activity</th><th>Traditional (Manual)</th><th>Kiro-Augmented</th><th>Multiplier</th></tr>
+    <tr><td>Code generation & implementation</td><td class="num">1×</td><td class="num">2.5–3×</td><td class="num">2.5×</td></tr>
+    <tr><td>Documentation & KT artifacts</td><td class="num">1×</td><td class="num">3–4×</td><td class="num">3×</td></tr>
+    <tr><td>Bug investigation & root cause</td><td class="num">1×</td><td class="num">1.5–2×</td><td class="num">1.5×</td></tr>
+    <tr><td>Testing & validation</td><td class="num">1×</td><td class="num">2–3×</td><td class="num">2×</td></tr>
+    <tr><td>Architecture & design</td><td class="num">1×</td><td class="num">1.5×</td><td class="num">1.5×</td></tr>
+    <tr><td>Monitoring & ops (human judgment)</td><td class="num">1×</td><td class="num">1.2×</td><td class="num">1.2×</td></tr>
+    <tr class="total-row"><td><strong>Blended average</strong></td><td class="num">1×</td><td class="num">2–2.5×</td><td class="num"><strong>2×</strong></td></tr>
+</table>
+
+<div class="highlight">
+    <strong>Conservative assumption:</strong> This model uses a <strong>2× effective productivity multiplier</strong> — meaning 1 hour of Kiro-augmented work delivers what traditionally takes 2 hours. This is conservative; for code-heavy Track 2 work, the actual gain is likely higher.
+</div>
+
+<h2>2. Impact on Effort Estimates</h2>
+
+<h3>Track 1 — Maintenance (Kiro-adjusted)</h3>
+<table>
+    <tr><th>#</th><th>Activity Area</th><th>Traditional (hrs/mo)</th><th>Kiro Multiplier</th><th>Kiro-Adjusted (hrs/mo)</th></tr>
+    <tr><td>3.1</td><td>Platform Monitoring & Incident Mgmt</td><td class="num">10</td><td class="num">1.2×</td><td class="num">8</td></tr>
+    <tr><td>3.2</td><td>User Login & Auth Support</td><td class="num">4</td><td class="num">1.5×</td><td class="num">3</td></tr>
+    <tr><td>3.3</td><td>Database Administration</td><td class="num">6</td><td class="num">1.5×</td><td class="num">4</td></tr>
+    <tr><td>3.4</td><td>Subscription & Account Mgmt</td><td class="num">4</td><td class="num">1.5×</td><td class="num">3</td></tr>
+    <tr><td>3.5</td><td>Alerting System Operations</td><td class="num">6</td><td class="num">1.5×</td><td class="num">4</td></tr>
+    <tr><td>3.6</td><td>Tradier Integration Support</td><td class="num">4</td><td class="num">1.5×</td><td class="num">3</td></tr>
+    <tr><td>3.7</td><td>Payment Processing (Stripe)</td><td class="num">4</td><td class="num">1.5×</td><td class="num">3</td></tr>
+    <tr><td>3.8</td><td>Symbol Onboarding</td><td class="num">4</td><td class="num">2×</td><td class="num">2</td></tr>
+    <tr><td>3.9</td><td>System Maintenance</td><td class="num">4</td><td class="num">1.5×</td><td class="num">3</td></tr>
+    <tr><td>3.10</td><td>Bug Fixes</td><td class="num">4</td><td class="num">2×</td><td class="num">2</td></tr>
+    <tr><td>3.11</td><td>Minor Enhancements</td><td class="num">3</td><td class="num">2.5×</td><td class="num">1</td></tr>
+    <tr><td>3.12</td><td>Documentation</td><td class="num">2</td><td class="num">3×</td><td class="num">1</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>55</strong></td><td></td><td class="num"><strong>37</strong></td></tr>
+</table>
+
+<p><span class="savings">Track 1 savings: 18 hrs/month freed up → flows into Track 2</span></p>
+
+<h3>Track 2 — Feature Development (Kiro-adjusted)</h3>
+<table>
+    <tr><th>#</th><th>Feature</th><th>Traditional (hrs)</th><th>Kiro Multiplier</th><th>Kiro-Adjusted (hrs)</th></tr>
+    <tr><td>F4</td><td>DB Performance Optimization</td><td class="num">60</td><td class="num">1.5×</td><td class="num">40</td></tr>
+    <tr><td>F1</td><td>Focus Symbol Signals via Tradier API</td><td class="num">120</td><td class="num">2.5×</td><td class="num">48</td></tr>
+    <tr><td>F2</td><td>Legacy Website Migration & Decommission</td><td class="num">280</td><td class="num">2×</td><td class="num">140</td></tr>
+    <tr><td>F3</td><td>Infrastructure Migration</td><td class="num">300</td><td class="num">1.5×</td><td class="num">200</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>760</strong></td><td></td><td class="num"><strong>428</strong></td></tr>
+</table>
+
+<p><span class="savings">Track 2 savings: 332 hours saved (~44% reduction in delivery effort)</span></p>
+
+<div class="highlight">
+    <strong>Why different multipliers per feature?</strong><br>
+    • F4 (DB Perf): Requires human analysis/profiling — AI assists with query optimization suggestions but judgment-heavy.<br>
+    • F1 (Tradier API): Code-heavy integration work — Kiro excels at API scaffolding, test generation, and boilerplate.<br>
+    • F2 (Website Migration): Mix of code gen (high AI gain) and content/DNS work (manual).<br>
+    • F3 (Infra Migration): Architecture decisions are human-driven; execution benefits moderately from AI.
+</div>
+
+<h2>3. Budget Allocation — Kiro Model</h2>
+
+<h3>Monthly Capacity at ₹50k</h3>
+<table>
+    <tr><th>Parameter</th><th>Traditional Model</th><th>Kiro-Driven Model</th></tr>
+    <tr><td>Rate</td><td class="num">₹650/hr</td><td class="num">₹650/hr</td></tr>
+    <tr><td>Monthly budget</td><td class="currency">₹50,000</td><td class="currency">₹50,000</td></tr>
+    <tr><td>Billable hours/month</td><td class="num">76</td><td class="num">76</td></tr>
+    <tr><td>Track 1 hours needed</td><td class="num">55</td><td class="num">37</td></tr>
+    <tr><td><strong>Track 2 hours available</strong></td><td class="num"><strong>21</strong></td><td class="num"><strong>39</strong></td></tr>
+    <tr><td>Track 2 effective output (value delivered)</td><td class="num">21 hrs worth</td><td class="num">~78 hrs worth (39 × 2× multiplier)</td></tr>
+</table>
+
+<div class="kiro-box">
+    <strong>Key insight:</strong> Same ₹50k budget, but Kiro-driven model delivers <strong>39 hours/month</strong> of Track 2 capacity (vs. 21 traditional) — and each hour produces ~2× the output. Net effective Track 2 throughput: <strong>~78 hrs equivalent/month</strong> vs. 21 hrs traditional. That's a <strong>3.7× improvement</strong> in feature delivery speed within the same budget.
+</div>
+
+<h2>4. Feature Timeline Comparison</h2>
+
+<table>
+    <tr><th>#</th><th>Feature</th><th>Traditional @ 21 hrs/mo</th><th>Kiro @ 39 hrs/mo</th><th>Time Saved</th></tr>
+    <tr><td>F4</td><td>DB Performance Optimization</td><td class="num">~3 months</td><td class="num">~1 month</td><td class="savings">2 months</td></tr>
+    <tr><td>F1</td><td>Tradier API Signals</td><td class="num">~6 months</td><td class="num">~1.5 months</td><td class="savings">4.5 months</td></tr>
+    <tr><td>F2</td><td>Website Migration</td><td class="num">~13 months</td><td class="num">~4 months</td><td class="savings">9 months</td></tr>
+    <tr><td>F3</td><td>Infrastructure Migration</td><td class="num">~14 months</td><td class="num">~5 months</td><td class="savings">9 months</td></tr>
+    <tr class="total-row"><td></td><td><strong>All features (sequential)</strong></td><td class="num"><strong>~36 months</strong></td><td class="num"><strong>~11.5 months</strong></td><td class="savings"><strong>~24.5 months</strong></td></tr>
+</table>
+
+<div class="comparison-box">
+    <strong>Bottom line:</strong> All 4 features delivered in <strong>~12 months</strong> (Kiro) vs. <strong>~36 months</strong> (traditional) — same ₹50k/month budget. The client gets full feature delivery within Year 1 instead of Year 3.
+</div>
+
+<h2>5. Cost Breakdown — Kiro Model</h2>
+
+<h3>One-Time: Transition (Month 1)</h3>
+<table>
+    <tr><th>Phase</th><th>Traditional (hrs)</th><th>Kiro-Adjusted (hrs)</th><th>Rate (INR/hr)</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Phase 1: Handoff & KT</td><td class="num">80</td><td class="num">56</td><td class="num">650</td><td class="currency">₹36,400</td><td class="currency">$380</td></tr>
+    <tr><td>Phase 2: SOPs & Transition</td><td class="num">48</td><td class="num">28</td><td class="num">650</td><td class="currency">₹18,200</td><td class="currency">$190</td></tr>
+    <tr class="total-row"><td><strong>Total Transition</strong></td><td class="num"><strong>128</strong></td><td class="num"><strong>84</strong></td><td></td><td class="currency"><strong>₹54,600</strong></td><td class="currency"><strong>$570</strong></td></tr>
+</table>
+
+<div class="highlight">
+    <strong>Transition savings:</strong> ₹83,200 (traditional) → ₹54,600 (Kiro) = <span class="savings">₹28,600 saved (34% reduction)</span><br>
+    Kiro accelerates documentation creation, SOP drafting, and backlog structuring — the knowledge absorption itself still requires human time with Sleek Options.
+</div>
+
+<h3>Monthly Recurring (Month 2 onward)</h3>
+<table>
+    <tr><th>Component</th><th>Hours/Month</th><th>Rate (INR/hr)</th><th>Cost/Month (INR)</th><th>Cost/Month (USD)</th></tr>
+    <tr><td>Track 1 — Maintenance (Kiro-optimized)</td><td class="num">37</td><td class="num">650</td><td class="currency">₹24,050</td><td class="currency">$250</td></tr>
+    <tr><td>Track 2 — Feature Development</td><td class="num">39</td><td class="num">650</td><td class="currency">₹25,350</td><td class="currency">$265</td></tr>
+    <tr class="total-row"><td><strong>Monthly Total</strong></td><td class="num"><strong>76</strong></td><td></td><td class="currency"><strong>₹49,400</strong></td><td class="currency"><strong>$515</strong></td></tr>
+</table>
+
+<h3>Annual Projection</h3>
+<table>
+    <tr><th>Period</th><th>Components</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Month 1</td><td>Transition (one-time)</td><td class="currency">₹54,600</td><td class="currency">$570</td></tr>
+    <tr><td>Month 2–12 (11 months)</td><td>Maintenance + Features @ ₹50k/mo</td><td class="currency">₹5,50,000</td><td class="currency">$5,730</td></tr>
+    <tr class="total-row"><td><strong>Year 1 Total</strong></td><td></td><td class="currency"><strong>₹6,04,600</strong></td><td class="currency"><strong>$6,300</strong></td></tr>
+</table>
+
+<h2>6. Value Comparison — Traditional vs. Kiro</h2>
+
+<table>
+    <tr><th>Parameter</th><th>Traditional (₹50k/mo)</th><th>Kiro-Driven (₹50k/mo)</th><th>Advantage</th></tr>
+    <tr><td>Transition cost</td><td class="currency">₹83,200</td><td class="currency">₹54,600</td><td class="savings">₹28,600 saved</td></tr>
+    <tr><td>Track 1 hours/month</td><td class="num">55 hrs</td><td class="num">37 hrs</td><td class="savings">18 hrs freed</td></tr>
+    <tr><td>Track 2 hours/month</td><td class="num">21 hrs</td><td class="num">39 hrs</td><td class="savings">+86% capacity</td></tr>
+    <tr><td>Effective Track 2 output</td><td class="num">21 hrs worth</td><td class="num">~78 hrs worth</td><td class="savings">3.7× throughput</td></tr>
+    <tr><td>All features delivered in</td><td class="num">~36 months</td><td class="num">~12 months</td><td class="savings">24 months faster</td></tr>
+    <tr><td>Year 1 cost</td><td class="currency">₹6,33,200</td><td class="currency">₹6,04,600</td><td class="savings">₹28,600 saved</td></tr>
+    <tr><td>Total cost for all features</td><td class="currency">₹18,83,200</td><td class="currency">₹6,04,600</td><td class="savings">₹12,78,600 saved</td></tr>
+</table>
+
+<div class="comparison-box">
+    <strong>Summary:</strong> Same monthly spend, but the Kiro-driven approach delivers all features within Year 1, saving the client ~₹12.8L in total engagement cost (because features don't stretch into Year 2 and 3). The client realizes business value 2 years earlier.
+</div>
+
+<h2>7. How Kiro Applies Across the Engagement</h2>
+
+<table>
+    <tr><th>Phase / Track</th><th>Kiro Contribution</th><th>Human-Led (Unchanged)</th></tr>
+    <tr><td>Phase 1: KT</td><td>Generates KT documentation from sessions, structures notes into deliverables, creates architecture diagrams from descriptions</td><td>KT sessions with Sleek Options, domain absorption, relationship building</td></tr>
+    <tr><td>Phase 2: SOPs</td><td>Drafts SOPs, SLA documents, escalation matrices, governance templates from guidelines</td><td>Review, approval, stakeholder alignment</td></tr>
+    <tr><td>Track 1: Bug Fixes</td><td>Rapid root cause analysis, fix generation, test creation</td><td>Incident triage, customer communication, judgment calls</td></tr>
+    <tr><td>Track 1: Monitoring</td><td>Alert configuration, dashboard setup, log analysis</td><td>Decision-making, escalation, business-context response</td></tr>
+    <tr><td>Track 2: F1 (Tradier API)</td><td>API integration scaffolding, endpoint generation, test suites, documentation</td><td>Business logic decisions, Tradier coordination, testing with live data</td></tr>
+    <tr><td>Track 2: F2 (Website)</td><td>Page generation, component migration, redirect mapping, SEO configuration</td><td>Content decisions, design review, DNS cutover, stakeholder sign-off</td></tr>
+    <tr><td>Track 2: F3 (Infra)</td><td>IaC generation, migration scripts, configuration templates</td><td>Architecture decisions, platform selection, risk assessment, data migration oversight</td></tr>
+    <tr><td>Track 2: F4 (DB Perf)</td><td>Query analysis, index recommendations, script generation</td><td>Schema decisions, production execution, performance validation</td></tr>
+</table>
+
+<h2>8. Risk & Considerations</h2>
+
+<table>
+    <tr><th>#</th><th>Consideration</th><th>Mitigation</th></tr>
+    <tr><td>1</td><td>AI productivity gain varies by task — 2× is conservative average, not guaranteed per activity</td><td>Multipliers applied per activity type, not blanket; buffers built in</td></tr>
+    <tr><td>2</td><td>Complex domain logic may require more human reasoning than AI can shortcut</td><td>KT phase ensures domain understanding; AI augments, doesn't replace judgment</td></tr>
+    <tr><td>3</td><td>AI-generated code requires review and validation</td><td>Code review and testing time included in Kiro-adjusted estimates</td></tr>
+    <tr><td>4</td><td>Client may question AI involvement in their codebase</td><td>Transparent communication; all code reviewed by human developer; quality assured</td></tr>
+    <tr><td>5</td><td>Kiro tooling cost (IDE subscription)</td><td>Absorbed by Dias.Works as operational cost — not passed to client</td></tr>
+    <tr><td>6</td><td>Dependency on AI tooling availability</td><td>Traditional fallback always available; estimates revert to standard model if needed</td></tr>
+</table>
+
+<h2>9. Billing Schedule</h2>
+
+<table>
+    <tr><th>Month</th><th>Invoice (INR)</th><th>Invoice (USD)</th><th>Components</th></tr>
+    <tr><td>Month 1</td><td class="currency">₹54,600</td><td class="currency">$570</td><td>Transition (Phase 1 + Phase 2, Kiro-accelerated)</td></tr>
+    <tr><td>Month 2–12</td><td class="currency">₹50,000/mo</td><td class="currency">$520/mo</td><td>Maintenance + Feature Development</td></tr>
+</table>
+
+<h3>Billing Terms</h3>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Invoice frequency</td><td>Monthly</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from invoice date</td></tr>
+    <tr><td>Monthly cap</td><td>₹50,000 (76 hrs @ ₹650/hr)</td></tr>
+    <tr><td>Transition cost</td><td>₹54,600 one-time (Month 1)</td></tr>
+    <tr><td>Taxes</td><td>All costs exclusive of GST / applicable taxes</td></tr>
+    <tr><td>AI tooling cost</td><td>Borne by Dias.Works — not billed to client</td></tr>
+    <tr><td>Quality guarantee</td><td>All deliverables human-reviewed regardless of AI assistance</td></tr>
+</table>
+
+<h2>10. Recommendation</h2>
+
+<div class="kiro-box">
+    <strong>For the client:</strong> The Kiro-driven model delivers identical outcomes at the same monthly budget — but significantly faster. All 4 requested features can be completed within ~12 months instead of ~36 months. The client realizes business value from their feature investments 2 years earlier.
+    <br><br>
+    <strong>For Dias.Works:</strong> The model maintains the same billing rate (₹650/hr) and monthly revenue. Profit margin improves because effective cost per delivered unit decreases with AI augmentation. The engagement completes faster, freeing capacity for other work or deepening the relationship with additional features.
+    <br><br>
+    <strong>Positioning:</strong> Present this as "our delivery approach leverages AI-augmented development to accelerate your roadmap within your budget" — focus on the outcome (faster delivery) rather than the mechanism (AI tooling).
+</div>
+
+<div class="footer">
+    <strong>Dias.Works</strong>
+</div>
+
+</body>
+</html>

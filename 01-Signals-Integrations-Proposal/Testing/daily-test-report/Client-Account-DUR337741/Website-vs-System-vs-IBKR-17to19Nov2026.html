@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Reconciliation — Website vs System vs IBKR (17–19 Nov 2026)</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--border:#2d333b;--text:#e6edf3;--muted:#9aa5b1;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--purple:#bc8cff;--navy:#2a3b66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55}
+.wrap{max-width:1050px;margin:0 auto;padding:30px 22px 60px}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+h3{font-size:15px;margin:22px 0 6px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 16px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.card{flex:1 1 130px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px}
+.card .n{font-size:22px;font-weight:700}.card .l{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+.b{color:var(--accent)}.g{color:var(--green)}.a{color:var(--amber)}.p{color:var(--purple)}.r{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+th,td{border:1px solid var(--border);padding:6px 9px;text-align:left}th{background:var(--navy);color:#dfe8ff}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.pill.ok{background:rgba(63,185,80,.15);color:var(--green)}
+.pill.ne{background:rgba(210,153,34,.15);color:var(--amber)}
+.pill.sk{background:rgba(188,140,255,.15);color:var(--purple)}
+.pill.rj{background:rgba(248,81,73,.15);color:var(--red)}
+.mono{font-family:Consolas,monospace}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.good{border-left-color:var(--green)}.bad{border-left-color:var(--red)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.nav a{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:7px 14px;color:var(--accent);text-decoration:none;font-weight:600}
+.nav a:hover{border-color:var(--accent)}
+.daybar{background:var(--navy);color:#dfe8ff;padding:8px 14px;border-radius:7px;margin:34px 0 6px;font-size:16px;font-weight:700}
+.foot{color:var(--muted);font-size:11.5px;margin-top:30px;border-top:1px solid var(--border);padding-top:12px}
+</style>
+</head><body><div class=wrap>
+<h1>Reconciliation — Sleek Options website vs System vs IBKR</h1>
+<p class=sub>Trading days <b>17, 18, 19 Nov 2026</b> · account <b>DUR337741</b> · sources: website dashboards (<span class=mono>Website-Alerts-17/18/19Nov2026.csv</span>), DB webhook log (<span class=mono>webhooks-logs-16-19.csv</span>), DB orders (<span class=mono>orders16-19.csv</span>), file log (<span class=mono>webhook_900_log.txt</span>). All counts derived from the logs and grouped by alert ID. Times shown in ET (logs are UTC−5).</p>
+<div class=note><b>Status rule for this report:</b>. The raw split is shown per day as “Filled + working”.</div>
+<div class=nav><a href='#overview'>Overview</a><a href='#d17'>17 Nov</a><a href='#d18'>18 Nov</a><a href='#d19'>19 Nov</a><a href='#web'>Website ↔ System</a></div>
+<h2 id=overview>Cross-day overview</h2><table><tr><th>Day</th><th>Website alerts</th><th>System webhooks</th><th class=g>SUCCESS</th><th class=p>SKIPPED</th><th class=a>NOT_EXEC</th><th class=r>FAILED</th><th>IBKR orders</th><th>Buy / Sell</th><th class=g>Filled*</th><th class=r>Rejects</th></tr>
+<tr><td><b>Tue 11/17</b></td><td>30</td><td>122</td><td class=g>56</td><td class=p>66</td><td class=a>0</td><td class=r>0</td><td>56</td><td>21 / 35</td><td class=g>56</td><td class=r>0</td></tr>
+<tr><td><b>Wed 11/18</b></td><td>22</td><td>87</td><td class=g>36</td><td class=p>49</td><td class=a>1</td><td class=r>1</td><td>37</td><td>15 / 21</td><td class=g>36</td><td class=r>1</td></tr>
+<tr><td><b>Thu 11/19</b></td><td>33</td><td>76</td><td class=g>39</td><td class=p>37</td><td class=a>0</td><td class=r>0</td><td>39</td><td>24 / 15</td><td class=g>39</td><td class=r>0</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total</td><td style='font-weight:700'>85</td><td style='font-weight:700'>285</td><td style='font-weight:700'>131</td><td style='font-weight:700'>152</td><td style='font-weight:700'>1</td><td style='font-weight:700'>1</td><td style='font-weight:700'>132</td><td style='font-weight:700'>60 / 71</td><td style='font-weight:700'>131</td><td style='font-weight:700'>1</td></tr></table>
+<p class=sub>* Filled = 67 filled + 64 working at capture (PendingSubmit 39, PreSubmitted 14, Submitted 11), treated as filled.</p>
+<div class=note>SKIPPED reasons across the three days: <b>exit alerts with no prior BUY</b> on this account (98), <b>straddles disabled</b> (<code>IbkrEnableStraddles=false</code>, 50 legs) and <b>underlying price below $5</b> (4). All are expected guard-rails. Genuine problems: <b>1 reject</b> (EXC BUY on 18 Nov — opposite-side order already open on the same contract) and <b>1 not executed</b> (AU 75 Put Dec-18, no contract returned by IBKR).</div>
+<!-- ================= 2026-11-17 ================= --><div class=daybar id=d17>Tuesday, 17 Nov 2026</div><div class=cards><div class=card><div class='n b'>30</div><div class=l>Website alerts (7 straddle / 23 single)</div></div><div class=card><div class='n p'>12</div><div class=l>Straddle legs skipped</div></div><div class=card><div class='n g'>42</div><div class=l>IBKR alert groups</div></div><div class=card><div class='n a'>0</div><div class=l>Not executed</div></div><div class=card><div class='n r'>0</div><div class=l>IBKR rejects</div></div></div>
+<p class=sub>System: 122 webhooks · 56 SUCCESS · 66 SKIPPED (12 straddle legs + 51 exit-no-prior-buy + 3 underlying &lt; $5) · 0 NOT_EXECUTED · 0 FAILED. IBKR: 42 groups / 56 orders (21 buy + 35 sell). Order status: 30 filled + 26 working (treated as filled). File log entries: 56.</p>
+<h3>IBKR orders — grouped by alert ID (42 groups · 56 orders)</h3><table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th><th>Status</th></tr>
+<tr><td>AVGO</td><td class=mono>12D54300-…B54050</td><td>0</td><td>3</td><td>3</td><td>Filled 1, Working→Filled 2</td></tr>
+<tr><td>EPAM</td><td class=mono>90B94C0C-…1EEAA1</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>JKS</td><td class=mono>F4713E7C-…9E0D3F</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>SPY</td><td class=mono>D84B091F-…113B4C</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>UPWK</td><td class=mono>52ED321B-…27507A</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>DG</td><td class=mono>b982e9fd-…c946fb</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>UBER</td><td class=mono>3D4505F6-…335548</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>VST</td><td class=mono>FD0DDDA5-…0ECD4E</td><td>0</td><td>2</td><td>2</td><td>Filled 2</td></tr>
+<tr><td>HUBS</td><td class=mono>AA872358-…6884D3</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TTWO</td><td class=mono>D0B91271-…3FF70E</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>ADBE</td><td class=mono>4318032E-…2CCE79</td><td>0</td><td>2</td><td>2</td><td>Filled 1, Working→Filled 1</td></tr>
+<tr><td>UBER</td><td class=mono>dc440cf3-…a77d8d</td><td>0</td><td>3</td><td>3</td><td>Filled 3</td></tr>
+<tr><td>DIA</td><td class=mono>462cb5e0-…3476cc</td><td>1</td><td>2</td><td>3</td><td>Filled 3</td></tr>
+<tr><td>EXC</td><td class=mono>9b732787-…ff6686</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>EXC</td><td class=mono>DB89E129-…4F2C48</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TTWO</td><td class=mono>e9094aaa-…f857af</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>AMD</td><td class=mono>88CBFC3F-…BA3214</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>SLV</td><td class=mono>4F4135F1-…F329CC</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>HUBS</td><td class=mono>3b9e193c-…54b66b</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>ADM</td><td class=mono>2C94CDF9-…1BABFA</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>AEM</td><td class=mono>5DFC8663-…E11455</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>AEM</td><td class=mono>58597EAF-…492C54</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TTWO</td><td class=mono>2a944d54-…9042d3</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>REAL</td><td class=mono>3A4382A6-…B0319D</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>REAL</td><td class=mono>9169B326-…8F5C19</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>SPY</td><td class=mono>EAE1EC93-…B27C4A</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>UBER</td><td class=mono>499683E7-…087ABC</td><td>1</td><td>2</td><td>3</td><td>Working→Filled 1, Filled 2</td></tr>
+<tr><td>UBER</td><td class=mono>D95D1B12-…94B989</td><td>1</td><td>2</td><td>3</td><td>Working→Filled 2, Filled 1</td></tr>
+<tr><td>VST</td><td class=mono>5b85ba65-…0b66d8</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TTWO</td><td class=mono>9be0d537-…4b2f4d</td><td>0</td><td>2</td><td>2</td><td>Working→Filled 2</td></tr>
+<tr><td>ADBE</td><td class=mono>26A75775-…F90461</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>JKS</td><td class=mono>53FD1954-…36A5C1</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>MU</td><td class=mono>E22E5A7F-…8D18E2</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>MOH</td><td class=mono>223BEFD8-…09530B</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>SEDG</td><td class=mono>FFAD6751-…5DD4E8</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TMUS</td><td class=mono>f978c35d-…e6ec24</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>CSIQ</td><td class=mono>4276d789-…e505d3</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TMUS</td><td class=mono>84ABB74B-…BE197D</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TMUS</td><td class=mono>344221B4-…4F6694</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>DOCU</td><td class=mono>6d045f30-…1b3b4b</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>VST</td><td class=mono>972B9A0E-…339C58</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>ALK</td><td class=mono>e475f8dc-…395955</td><td>0</td><td>2</td><td>2</td><td>Working→Filled 1, Filled 1</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (42 groups)</td><td></td><td style='font-weight:700'>21</td><td style='font-weight:700'>35</td><td style='font-weight:700'>56</td><td></td></tr></table>
+<div class='note good'>All orders routed to IBKR were accepted; 30 filled and 26 still working at capture (treated as filled). 12 straddle legs skipped by design; 51 exits skipped (no matching open position).</div>
+<!-- ================= 2026-11-18 ================= --><div class=daybar id=d18>Wednesday, 18 Nov 2026</div><div class=cards><div class=card><div class='n b'>22</div><div class=l>Website alerts (8 straddle / 14 single)</div></div><div class=card><div class='n p'>16</div><div class=l>Straddle legs skipped</div></div><div class=card><div class='n g'>26</div><div class=l>IBKR alert groups</div></div><div class=card><div class='n a'>1</div><div class=l>Not executed</div></div><div class=card><div class='n r'>1</div><div class=l>IBKR rejects</div></div></div>
+<p class=sub>System: 87 webhooks · 36 SUCCESS · 49 SKIPPED (16 straddle legs + 32 exit-no-prior-buy + 1 underlying &lt; $5) · 1 NOT_EXECUTED · 1 FAILED. IBKR: 26 groups / 37 orders (15 buy + 21 sell + 1 rejected). Order status: 24 filled + 12 working (treated as filled). File log entries: 38.</p>
+<h3>IBKR rejects (1)</h3><table><tr><th>Time (ET)</th><th>Symbol</th><th>Side</th><th>Reason</th></tr>
+<tr><td class=mono>10:07:51</td><td>EXC</td><td>BUY</td><td><span class='pill rj'>&quot;BUY 3 EXC NOV 20 &#x27;26 45 Put&quot; Cannot have open orders on both sides of the same US Option contract.</span></td></tr>
+</table>
+<h3>Not executed (1)</h3><table><tr><th>Time (ET)</th><th>Symbol</th><th>Reason</th></tr>
+<tr><td class=mono>12:55:13</td><td>AU</td><td><span class='pill ne'>exact option contract not available (no contracts returned for AU 75 Put exp 20261218).</span></td></tr>
+</table>
+<h3>IBKR orders — grouped by alert ID (26 groups · 37 orders)</h3><table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th><th>Status</th></tr>
+<tr><td>ADBE</td><td class=mono>17C08604-…6FE870</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>FOXA</td><td class=mono>08B028A7-…710AB1</td><td>1</td><td>2</td><td>3</td><td>Filled 1, Working→Filled 2</td></tr>
+<tr><td>HUBS</td><td class=mono>22F7F54F-…1155DA</td><td>1</td><td>2</td><td>3</td><td>Filled 2, Working→Filled 1</td></tr>
+<tr><td>MO</td><td class=mono>300E8252-…5241D0</td><td>0</td><td>2</td><td>2</td><td>Filled 1, Working→Filled 1</td></tr>
+<tr><td>TTWO</td><td class=mono>D0B91271-…3FF70E</td><td>0</td><td>2</td><td>2</td><td>Filled 1, Working→Filled 1</td></tr>
+<tr><td>SLV</td><td class=mono>86cc62cf-…6221c2</td><td>0</td><td>2</td><td>2</td><td>Filled 2</td></tr>
+<tr><td>HUBS</td><td class=mono>3b9e193c-…54b66b</td><td>0</td><td>2</td><td>2</td><td>Working→Filled 2</td></tr>
+<tr><td>EXC</td><td class=mono>A6067FAD-…4922B0</td><td>0</td><td>0</td><td>1</td><td>, <span class='pill rj'>Rejected 1</span></td></tr>
+<tr><td>UBER</td><td class=mono>499683E7-…087ABC</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>MOH</td><td class=mono>E5974F6E-…289969</td><td>0</td><td>2</td><td>2</td><td>Filled 2</td></tr>
+<tr><td>MOH</td><td class=mono>223BEFD8-…09530B</td><td>0</td><td>2</td><td>2</td><td>Filled 2</td></tr>
+<tr><td>MOH</td><td class=mono>04A77EB3-…EF214D</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>JDST</td><td class=mono>65be04ef-…9719e8</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>ARE</td><td class=mono>5a5540fe-…221cbf</td><td>0</td><td>2</td><td>2</td><td>Working→Filled 1, Filled 1</td></tr>
+<tr><td>EPAM</td><td class=mono>8B7961DC-…370F84</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>EPAM</td><td class=mono>fe9b084b-…20e374</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>MOH</td><td class=mono>4281EDF7-…82DD6C</td><td>0</td><td>1</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>ZBH</td><td class=mono>6EF755A5-…A16FB1</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>ZBH</td><td class=mono>49E05DA2-…CE4E0F</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>FOXA</td><td class=mono>6038F83B-…79524E</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>AEM</td><td class=mono>50b71996-…793d5e</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>MPC</td><td class=mono>9f0197ec-…16b3bb</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>GDX</td><td class=mono>fc8e49db-…1e3f26</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TGT</td><td class=mono>2adeb4c6-…045ca7</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TGT</td><td class=mono>c9d03882-…bcae0e</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>HUM</td><td class=mono>b122ddef-…2bb6bd</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (26 groups)</td><td></td><td style='font-weight:700'>15</td><td style='font-weight:700'>21</td><td style='font-weight:700'>37</td><td></td></tr></table>
+<div class='note bad'>1 order rejected by IBKR; 24 filled and 12 still working at capture (treated as filled). 16 straddle legs skipped by design; 32 exits skipped (no matching open position); 1 not executed (contract unavailable).</div>
+<!-- ================= 2026-11-19 ================= --><div class=daybar id=d19>Thursday, 19 Nov 2026</div><div class=cards><div class=card><div class='n b'>33</div><div class=l>Website alerts (10 straddle / 23 single)</div></div><div class=card><div class='n p'>22</div><div class=l>Straddle legs skipped</div></div><div class=card><div class='n g'>31</div><div class=l>IBKR alert groups</div></div><div class=card><div class='n a'>0</div><div class=l>Not executed</div></div><div class=card><div class='n r'>0</div><div class=l>IBKR rejects</div></div></div>
+<p class=sub>System: 76 webhooks · 39 SUCCESS · 37 SKIPPED (22 straddle legs + 15 exit-no-prior-buy) · 0 NOT_EXECUTED · 0 FAILED. IBKR: 31 groups / 39 orders (24 buy + 15 sell). Order status: 13 filled + 26 working (treated as filled). File log entries: 39.</p>
+<h3>IBKR orders — grouped by alert ID (31 groups · 39 orders)</h3><table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th><th>Status</th></tr>
+<tr><td>TGT</td><td class=mono>FB81C4AD-…39579D</td><td>1</td><td>2</td><td>3</td><td>Filled 1, Working→Filled 2</td></tr>
+<tr><td>AVGO</td><td class=mono>40CCBBE3-…830A6E</td><td>0</td><td>3</td><td>3</td><td>Filled 2, Working→Filled 1</td></tr>
+<tr><td>AMD</td><td class=mono>4E81B33F-…686551</td><td>0</td><td>3</td><td>3</td><td>Filled 2, Working→Filled 1</td></tr>
+<tr><td>LW</td><td class=mono>E47508D8-…75867A</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>LW</td><td class=mono>8FDB71DD-…DD8CE4</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>CLX</td><td class=mono>1BDC881C-…17A941</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>BBWI</td><td class=mono>0638683F-…4231A6</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>CHTR</td><td class=mono>F495EF29-…C0A463</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>TGT</td><td class=mono>4C4BCF53-…909737</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>SWKS</td><td class=mono>004F8754-…3CB26A</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TAP</td><td class=mono>CF6E8B79-…BF9D4E</td><td>0</td><td>2</td><td>2</td><td>Working→Filled 2</td></tr>
+<tr><td>V</td><td class=mono>f63b1cf3-…2e407a</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>FOXA</td><td class=mono>6038F83B-…79524E</td><td>0</td><td>2</td><td>2</td><td>Working→Filled 1, Filled 1</td></tr>
+<tr><td>HUBS</td><td class=mono>08B516C3-…938BB3</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TYL</td><td class=mono>9f8aad38-…36d932</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>FOXA</td><td class=mono>08C87464-…51F8F7</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>MOH</td><td class=mono>E67F08DE-…7DFFA1</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>UEC</td><td class=mono>4eed28a3-…cba859</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>CHTR</td><td class=mono>10c3fac9-…5e7db5</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TTWO</td><td class=mono>ec2495ba-…83dd61</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>DG</td><td class=mono>E6A615F5-…56EDB3</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>HUBS</td><td class=mono>0f4bb49a-…cc1354</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>MOH</td><td class=mono>cf23cc55-…84ded1</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TPL</td><td class=mono>F20EF9BA-…944BFE</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>BBWI</td><td class=mono>3ceb28a5-…80e651</td><td>1</td><td>0</td><td>1</td><td>Filled 1</td></tr>
+<tr><td>MO</td><td class=mono>300E8252-…5241D0</td><td>0</td><td>1</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>LW</td><td class=mono>74102d50-…e5ac5a</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>CHTR</td><td class=mono>96F7F5FC-…0088B1</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>TGT</td><td class=mono>4334b77f-…a346d7</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>OKTA</td><td class=mono>ee6eb439-…cc4179</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td>OKTA</td><td class=mono>48e33006-…3f63a2</td><td>1</td><td>0</td><td>1</td><td>Working→Filled 1</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (31 groups)</td><td></td><td style='font-weight:700'>24</td><td style='font-weight:700'>15</td><td style='font-weight:700'>39</td><td></td></tr></table>
+<div class='note good'>All orders routed to IBKR were accepted; 13 filled and 26 still working at capture (treated as filled). 22 straddle legs skipped by design; 15 exits skipped (no matching open position).</div>
+<h2 id=web>Website alert ↔ System outcome</h2><p class=sub>Each website option leg matched to the system entry webhook with the same symbol and option (strike description), in time order. Website times are the dashboard's posted times; system times are when the webhook arrived (ET).</p>
+<h3>Tuesday, 17 Nov 2026 — 37 website legs · FAILED 1 · SKIPPED 16 · SUCCESS 20</h3><table><tr><th>#</th><th>Symbol</th><th>Type / leg</th><th>Option</th><th>Website posted</th><th>System</th><th>Outcome</th><th>IBKR BUY</th></tr>
+<tr><td>1</td><td>EXC</td><td>Puts / Single</td><td>Nov-20 45 Puts</td><td class=mono>4:00 PM</td><td class=mono>10:07 (next day 18 Nov)</td><td><span class='pill rj'>FAILED</span> &quot;BUY 3 EXC NOV 20 &#x27;26 45 Put&quot; Cannot have open orders on both sides of the same US Option </td><td>Rejected @ NULL</td></tr>
+<tr><td>2</td><td>NIO</td><td>Puts / Single</td><td>Dec-04 2.5 Puts</td><td class=mono>4:00 PM</td><td class=mono>09:44 (next day 18 Nov)</td><td><span class='pill sk'>SKIPPED</span> skipped: underlyingPrice 2.86 &lt; 5.</td><td></td></tr>
+<tr><td>3</td><td>VST</td><td>Calls / Single</td><td>Nov-20 135 Calls</td><td class=mono>3:57 PM</td><td class=mono>15:42</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.7800</td></tr>
+<tr><td>4</td><td>POET</td><td>Straddles / Base leg (Put)</td><td>Dec-04 4 Puts</td><td class=mono>3:38 PM</td><td class=mono>15:23</td><td><span class='pill sk'>SKIPPED</span> skipped: underlyingPrice 4.41 &lt; 5.</td><td></td></tr>
+<tr><td>4</td><td>POET</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 4.5 Calls</td><td class=mono>3:38 PM</td><td class=mono>15:23</td><td><span class='pill sk'>SKIPPED</span> skipped: underlyingPrice 4.41 &lt; 5.</td><td></td></tr>
+<tr><td>5</td><td>POET</td><td>Puts / Single</td><td>Dec-04 4 Puts</td><td class=mono>3:38 PM</td><td class=mono>15:23</td><td><span class='pill sk'>SKIPPED</span> skipped: underlyingPrice 4.42 &lt; 5.</td><td></td></tr>
+<tr><td>6</td><td>DOCU</td><td>Straddles / Base leg (Put)</td><td>Dec-04 75 Puts</td><td class=mono>3:26 PM</td><td class=mono>15:11</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for DOCU - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>6</td><td>DOCU</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 77 Calls</td><td class=mono>3:26 PM</td><td class=mono>15:11</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for DOCU - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>7</td><td>DOCU</td><td>Puts / Single</td><td>Dec-04 75 Puts</td><td class=mono>3:25 PM</td><td class=mono>15:11</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>8</td><td>TMUS</td><td>Calls / Single</td><td>Nov-20 175 Calls</td><td class=mono>2:57 PM</td><td class=mono>14:43</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.8000</td></tr>
+<tr><td>9</td><td>CSIQ</td><td>Straddles / Base leg (Put)</td><td>Dec-04 8 Puts</td><td class=mono>1:04 PM</td><td class=mono>12:49</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for CSIQ - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>9</td><td>CSIQ</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 8.5 Calls</td><td class=mono>1:04 PM</td><td class=mono>12:49</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for CSIQ - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>10</td><td>CSIQ</td><td>Puts / Single</td><td>Dec-04 8 Puts</td><td class=mono>1:03 PM</td><td class=mono>12:49</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.8000</td></tr>
+<tr><td>11</td><td>MOH</td><td>Puts / Single</td><td>Dec-18 200 Puts</td><td class=mono>12:20 PM</td><td class=mono>12:06</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>12</td><td>ADBE</td><td>Calls / Single</td><td>Dec-04 255 Calls</td><td class=mono>11:17 AM</td><td class=mono>11:02</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>13</td><td>UBER</td><td>Calls / Single</td><td>Nov-20 68 Calls</td><td class=mono>11:03 AM</td><td class=mono>10:49</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>14</td><td>UBER</td><td>Calls / Single</td><td>Nov-20 71 Calls</td><td class=mono>11:01 AM</td><td class=mono>10:47</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>15</td><td>SPY</td><td>Calls / Single</td><td>Nov-20 750 Calls</td><td class=mono>11:01 AM</td><td class=mono>10:46</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>16</td><td>REAL</td><td>Calls / Single</td><td>Nov-20 15 Calls</td><td class=mono>10:49 AM</td><td class=mono>10:34</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.1500</td></tr>
+<tr><td>17</td><td>TTWO</td><td>Straddles / Base leg (Put)</td><td>Dec-04 210 Puts</td><td class=mono>10:46 AM</td><td class=mono>10:31</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TTWO - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>17</td><td>TTWO</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 212.5 Calls</td><td class=mono>10:46 AM</td><td class=mono>10:31</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TTWO - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>18</td><td>TTWO</td><td>Puts / Single</td><td>Dec-04 210 Puts</td><td class=mono>10:46 AM</td><td class=mono>10:31</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>19</td><td>HUBS</td><td>Straddles / Base leg (Put)</td><td>Nov-20 210 Puts</td><td class=mono>10:32 AM</td><td class=mono>10:18</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for HUBS - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>19</td><td>HUBS</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 220 Calls</td><td class=mono>10:32 AM</td><td class=mono>10:18</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for HUBS - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>20</td><td>HUBS</td><td>Puts / Single</td><td>Nov-20 210 Puts</td><td class=mono>10:32 AM</td><td class=mono>10:18</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 5.1000</td></tr>
+<tr><td>21</td><td>DIA</td><td>Straddles / Base leg (Put)</td><td>Dec-04 511 Puts</td><td class=mono>10:13 AM</td><td class=mono>09:58</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for DIA - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>21</td><td>DIA</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 512 Calls</td><td class=mono>10:13 AM</td><td class=mono>09:58</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for DIA - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>22</td><td>DIA</td><td>Puts / Single</td><td>Dec-04 511 Puts</td><td class=mono>10:13 AM</td><td class=mono>09:58</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 6.2000</td></tr>
+<tr><td>23</td><td>TTWO</td><td>Calls / Single</td><td>Nov-20 230 Calls</td><td class=mono>10:02 AM</td><td class=mono>09:47</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 3.4000</td></tr>
+<tr><td>24</td><td>HUBS</td><td>Calls / Single</td><td>Dec-18 240 Calls</td><td class=mono>10:01 AM</td><td class=mono>09:46</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 10.7000</td></tr>
+<tr><td>25</td><td>UBER</td><td>Calls / Single</td><td>Nov-20 71 Calls</td><td class=mono>9:59 AM</td><td class=mono>09:45</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>26</td><td>DG</td><td>Straddles / Base leg (Put)</td><td>Dec-04 133 Puts</td><td class=mono>9:59 AM</td><td class=mono>09:44</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for DG - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>26</td><td>DG</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 134 Calls</td><td class=mono>9:59 AM</td><td class=mono>09:45</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for DG - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>27</td><td>DG</td><td>Puts / Single</td><td>Dec-04 133 Puts</td><td class=mono>9:59 AM</td><td class=mono>09:44</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>28</td><td>UPWK</td><td>Calls / Single</td><td>Nov-20 10 Calls</td><td class=mono>9:57 AM</td><td class=mono>09:42</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>29</td><td>SPY</td><td>Calls / Single</td><td>Nov-20 750 Calls</td><td class=mono>9:50 AM</td><td class=mono>09:35</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 2.4400</td></tr>
+<tr><td>30</td><td>EPAM</td><td>Calls / Single</td><td>Nov-20 165 Calls</td><td class=mono>9:48 AM</td><td class=mono>09:33</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 3.6000</td></tr>
+</table>
+<p class=sub>System entry webhooks with no matching website leg on this day: 1 — JKS Nov-20 10 Calls.</p>
+<h3>Wednesday, 18 Nov 2026 — 30 website legs · SKIPPED 16 · SUCCESS 13 · NOT_EXECUTED 1</h3><table><tr><th>#</th><th>Symbol</th><th>Type / leg</th><th>Option</th><th>Website posted</th><th>System</th><th>Outcome</th><th>IBKR BUY</th></tr>
+<tr><td>1</td><td>HUM</td><td>Straddles / Base leg (Put)</td><td>Dec-04 415 Puts</td><td class=mono>3:44 PM</td><td class=mono>15:29</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for HUM - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>1</td><td>HUM</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 417.5 Calls</td><td class=mono>3:44 PM</td><td class=mono>15:30</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for HUM - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>2</td><td>HUM</td><td>Puts / Single</td><td>Dec-04 415 Puts</td><td class=mono>3:44 PM</td><td class=mono>15:29</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 35.0000</td></tr>
+<tr><td>3</td><td>TGT</td><td>Straddles / Base leg (Call)</td><td>Dec-04 170 Calls</td><td class=mono>2:51 PM</td><td class=mono>14:36</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TGT - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>3</td><td>TGT</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 167.5 Puts</td><td class=mono>2:51 PM</td><td class=mono>14:36</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TGT - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>4</td><td>TGT</td><td>Calls / Single</td><td>Dec-04 170 Calls</td><td class=mono>2:51 PM</td><td class=mono>14:36</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>5</td><td>TGT</td><td>Straddles / Base leg (Call)</td><td>Nov-27 170 Calls</td><td class=mono>2:50 PM</td><td class=mono>14:35</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TGT - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>5</td><td>TGT</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 167.5 Puts</td><td class=mono>2:50 PM</td><td class=mono>14:35</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TGT - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>6</td><td>TGT</td><td>Calls / Single</td><td>Nov-27 170 Calls</td><td class=mono>2:50 PM</td><td class=mono>14:35</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 3.2500</td></tr>
+<tr><td>7</td><td>GDX</td><td>Straddles / Base leg (Put)</td><td>Dec-04 74 Puts</td><td class=mono>2:22 PM</td><td class=mono>14:07</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for GDX - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>7</td><td>GDX</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 75 Calls</td><td class=mono>2:22 PM</td><td class=mono>14:07</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for GDX - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>8</td><td>GDX</td><td>Puts / Single</td><td>Dec-04 74 Puts</td><td class=mono>2:22 PM</td><td class=mono>14:07</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 2.9400</td></tr>
+<tr><td>9</td><td>MPC</td><td>Straddles / Base leg (Put)</td><td>Dec-18 370 Puts</td><td class=mono>1:38 PM</td><td class=mono>13:23</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for MPC - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>9</td><td>MPC</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 380 Calls</td><td class=mono>1:38 PM</td><td class=mono>13:23</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for MPC - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>10</td><td>MPC</td><td>Puts / Single</td><td>Dec-18 370 Puts</td><td class=mono>1:38 PM</td><td class=mono>13:23</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 19.0000</td></tr>
+<tr><td>11</td><td>AU</td><td>Straddles / Base leg (Put)</td><td>Dec-18 75 Puts</td><td class=mono>1:10 PM</td><td class=mono>12:55</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for AU - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>11</td><td>AU</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 80 Calls</td><td class=mono>1:10 PM</td><td class=mono>12:55</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for AU - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>12</td><td>AU</td><td>Puts / Single</td><td>Dec-18 75 Puts</td><td class=mono>1:10 PM</td><td class=mono>12:55</td><td><span class='pill ne'>NOT_EXECUTED</span> exact option contract not available (no contracts returned for AU 75 Put exp 20261218).</td><td></td></tr>
+<tr><td>13</td><td>AEM</td><td>Straddles / Base leg (Put)</td><td>Dec-04 155 Puts</td><td class=mono>12:44 PM</td><td class=mono>12:29</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for AEM - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>13</td><td>AEM</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 160 Calls</td><td class=mono>12:44 PM</td><td class=mono>12:29</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for AEM - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>14</td><td>AEM</td><td>Puts / Single</td><td>Dec-04 155 Puts</td><td class=mono>12:44 PM</td><td class=mono>12:29</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 5.0000</td></tr>
+<tr><td>15</td><td>FOXA</td><td>Puts / Single</td><td>Nov-20 65 Puts</td><td class=mono>12:34 PM</td><td class=mono>12:19</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.4500</td></tr>
+<tr><td>16</td><td>EPAM</td><td>Calls / Single</td><td>Nov-20 165 Calls</td><td class=mono>11:31 AM</td><td class=mono>11:17</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.4500</td></tr>
+<tr><td>17</td><td>JDST</td><td>Straddles / Base leg (Call)</td><td>Dec-18 37 Calls</td><td class=mono>11:23 AM</td><td class=mono>11:08</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for JDST - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>17</td><td>JDST</td><td>Straddles / Paired leg (Put, exp)</td><td>Dec-18 36 Puts</td><td class=mono>11:23 AM</td><td class=mono>11:08</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for JDST - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>18</td><td>JDST</td><td>Calls / Single</td><td>Dec-18 37 Calls</td><td class=mono>11:23 AM</td><td class=mono>11:08</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 4.5000</td></tr>
+<tr><td>19</td><td>MOH</td><td>Calls / Single</td><td>Dec-18 230 Calls</td><td class=mono>11:15 AM</td><td class=mono>11:00</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>20</td><td>HUBS</td><td>Puts / Single</td><td>Nov-20 210 Puts</td><td class=mono>9:47 AM</td><td class=mono>09:33</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 7.7000</td></tr>
+<tr><td>21</td><td>FOXA</td><td>Calls / Single</td><td>Nov-20 70 Calls</td><td class=mono>9:47 AM</td><td class=mono>09:33</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.2500</td></tr>
+<tr><td>22</td><td>ADBE</td><td>Calls / Single</td><td>Dec-04 255 Calls</td><td class=mono>9:46 AM</td><td class=mono>09:32</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 3.2500</td></tr>
+</table>
+<p class=sub>System entry webhooks with no matching website leg on this day: 2 — ZBH Nov-20 110 Calls.</p>
+<h3>Thursday, 19 Nov 2026 — 43 website legs · SKIPPED 20 · SUCCESS 23</h3><table><tr><th>#</th><th>Symbol</th><th>Type / leg</th><th>Option</th><th>Website posted</th><th>System</th><th>Outcome</th><th>IBKR BUY</th></tr>
+<tr><td>1</td><td>OKTA</td><td>Straddles / Base leg (Call)</td><td>Dec-04 205 Calls</td><td class=mono>3:59 PM</td><td class=mono>15:44</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for OKTA - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>1</td><td>OKTA</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 202.5 Puts</td><td class=mono>3:59 PM</td><td class=mono>15:48</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for OKTA - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>2</td><td>OKTA</td><td>Calls / Single</td><td>Dec-04 205 Calls</td><td class=mono>3:59 PM</td><td class=mono>15:44</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>3</td><td>TGT</td><td>Straddles / Base leg (Call)</td><td>Nov-27 170 Calls</td><td class=mono>3:05 PM</td><td class=mono>14:50</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TGT - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>3</td><td>TGT</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 167.5 Puts</td><td class=mono>3:05 PM</td><td class=mono>14:50</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TGT - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>4</td><td>TGT</td><td>Calls / Single</td><td>Nov-27 170 Calls</td><td class=mono>3:04 PM</td><td class=mono>14:50</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>5</td><td>CHTR</td><td>Calls / Single</td><td>Nov-20 140 Calls</td><td class=mono>2:59 PM</td><td class=mono>14:44</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>6</td><td>LW</td><td>Straddles / Base leg (Put)</td><td>Dec-18 50 Puts</td><td class=mono>2:08 PM</td><td class=mono>13:53</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for LW - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>6</td><td>LW</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 52.5 Calls</td><td class=mono>2:08 PM</td><td class=mono>13:53</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for LW - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>7</td><td>LW</td><td>Puts / Single</td><td>Dec-18 50 Puts</td><td class=mono>2:08 PM</td><td class=mono>13:53</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>8</td><td>BBWI</td><td>Straddles / Base leg (Call)</td><td>Dec-04 19.5 Calls</td><td class=mono>1:29 PM</td><td class=mono>13:14</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for BBWI - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>8</td><td>BBWI</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 19 Puts</td><td class=mono>1:29 PM</td><td class=mono>13:14</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for BBWI - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>9</td><td>BBWI</td><td>Calls / Single</td><td>Dec-04 19.5 Calls</td><td class=mono>1:29 PM</td><td class=mono>13:14</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.8500</td></tr>
+<tr><td>10</td><td>TPL</td><td>Calls / Single</td><td>Nov-20 280 Calls</td><td class=mono>1:24 PM</td><td class=mono>13:09</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 4.8000</td></tr>
+<tr><td>11</td><td>MOH</td><td>Straddles / Base leg (Put)</td><td>Dec-18 195 Puts</td><td class=mono>1:15 PM</td><td class=mono>13:00</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for MOH - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>11</td><td>MOH</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 200 Calls</td><td class=mono>1:15 PM</td><td class=mono>13:00</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for MOH - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>12</td><td>MOH</td><td>Puts / Single</td><td>Dec-18 195 Puts</td><td class=mono>1:15 PM</td><td class=mono>13:00</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>13</td><td>HUBS</td><td>Straddles / Base leg (Put)</td><td>Dec-18 195 Puts</td><td class=mono>1:02 PM</td><td class=mono>12:48</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for HUBS - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>13</td><td>HUBS</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 200 Calls</td><td class=mono>1:02 PM</td><td class=mono>12:48</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for HUBS - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>14</td><td>HUBS</td><td>Puts / Single</td><td>Dec-18 195 Puts</td><td class=mono>1:02 PM</td><td class=mono>12:48</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>15</td><td>DG</td><td>Puts / Single</td><td>Dec-04 133 Puts</td><td class=mono>12:53 PM</td><td class=mono>12:39</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>16</td><td>TTWO</td><td>Straddles / Base leg (Call)</td><td>Dec-04 220 Calls</td><td class=mono>11:39 AM</td><td class=mono>11:24</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TTWO - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>16</td><td>TTWO</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 215 Puts</td><td class=mono>11:39 AM</td><td class=mono>11:24</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TTWO - straddles are disabled (IbkrEnableStraddles=false</td><td></td></tr>
+<tr><td>17</td><td>TTWO</td><td>Calls / Single</td><td>Dec-04 220 Calls</td><td class=mono>11:38 AM</td><td class=mono>11:24</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 11.5000</td></tr>
+<tr><td>18</td><td>UEC</td><td>Straddles / Base leg (Put)</td><td>Dec-04 5.5 Puts</td><td class=mono>11:26 AM</td><td class=mono>11:11</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for UEC - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>18</td><td>UEC</td><td>Straddles / Paired leg (Call, exp)</td><td>Nov-27 6 Calls</td><td class=mono>11:26 AM</td><td class=mono>11:11</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for UEC - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>19</td><td>UEC</td><td>Puts / Single</td><td>Dec-04 5.5 Puts</td><td class=mono>11:25 AM</td><td class=mono>11:11</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>20</td><td>MOH</td><td>Calls / Single</td><td>Dec-18 230 Calls</td><td class=mono>11:01 AM</td><td class=mono>10:47</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>21</td><td>TYL</td><td>Straddles / Base leg (Put)</td><td>Dec-18 400 Puts</td><td class=mono>10:57 AM</td><td class=mono>10:42</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TYL - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>21</td><td>TYL</td><td>Straddles / Paired leg (Call, exp)</td><td>Dec-18 410 Calls</td><td class=mono>10:57 AM</td><td class=mono>10:42</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for TYL - straddles are disabled (IbkrEnableStraddles=false)</td><td></td></tr>
+<tr><td>22</td><td>TYL</td><td>Puts / Single</td><td>Dec-18 400 Puts</td><td class=mono>10:57 AM</td><td class=mono>10:42</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>23</td><td>HUBS</td><td>Calls / Single</td><td>Dec-18 240 Calls</td><td class=mono>10:42 AM</td><td class=mono>10:28</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>24</td><td>V</td><td>Straddles / Base leg (Call)</td><td>Nov-27 412.5 Calls</td><td class=mono>10:34 AM</td><td class=mono>10:19</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for V - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>24</td><td>V</td><td>Straddles / Paired leg (Put, exp)</td><td>Nov-27 410 Puts</td><td class=mono>10:34 AM</td><td class=mono>10:19</td><td><span class='pill sk'>SKIPPED</span> entry skipped: straddle alert for V - straddles are disabled (IbkrEnableStraddles=false).</td><td></td></tr>
+<tr><td>25</td><td>V</td><td>Calls / Single</td><td>Nov-27 412.5 Calls</td><td class=mono>10:33 AM</td><td class=mono>10:19</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>26</td><td>SWKS</td><td>Calls / Single</td><td>Nov-20 82.5 Calls</td><td class=mono>10:19 AM</td><td class=mono>10:04</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>27</td><td>TGT</td><td>Calls / Single</td><td>Dec-04 170 Calls</td><td class=mono>10:08 AM</td><td class=mono>09:54</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 3.4000</td></tr>
+<tr><td>28</td><td>CHTR</td><td>Calls / Single</td><td>Nov-20 140 Calls</td><td class=mono>9:58 AM</td><td class=mono>09:44</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 2.4000</td></tr>
+<tr><td>29</td><td>BBWI</td><td>Calls / Single</td><td>Nov-20 20 Calls</td><td class=mono>9:58 AM</td><td class=mono>09:43</td><td><span class='pill ok'>SUCCESS</span></td><td>PendingSubmit → Filled @ NULL</td></tr>
+<tr><td>30</td><td>CLX</td><td>Calls / Single</td><td>Nov-20 105 Calls</td><td class=mono>9:55 AM</td><td class=mono>09:41</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 2.9500</td></tr>
+<tr><td>31</td><td>LW</td><td>Calls / Single</td><td>Nov-20 50 Calls</td><td class=mono>9:53 AM</td><td class=mono>09:39</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 0.7500</td></tr>
+<tr><td>32</td><td>LW</td><td>Calls / Single</td><td>Nov-20 50 Calls</td><td class=mono>9:53 AM</td><td class=mono>09:38</td><td><span class='pill ok'>SUCCESS</span></td><td>PreSubmitted → Filled @ NULL</td></tr>
+<tr><td>33</td><td>TGT</td><td>Calls / Single</td><td>Nov-27 170 Calls</td><td class=mono>9:48 AM</td><td class=mono>09:34</td><td><span class='pill ok'>SUCCESS</span></td><td>Filled @ 2.2700</td></tr>
+</table>
+<p class=sub>System entry webhooks with no matching website leg on this day: 3 — OKTA Jan-15 220 Calls, OKTA Nov-27 215 Puts.</p>
+<div class=foot>17–19 Nov 2026 reconciliation (grouped by alert ID) · account DUR337741.<br>Totals: website 85 alerts · system 285 webhooks (131 SUCCESS / 152 SKIPPED / 1 NOT_EXECUTED / 1 FAILED) · IBKR 132 orders across 99 alert groups (60 buy + 71 sell + 1 rejected) · 67 filled + 64 working treated as filled · 50 straddle legs skipped by design · 98 exits skipped (no prior entry on account). Counts computed programmatically from webhooks-logs-16-19.csv and orders16-19.csv (cross-checked with webhook_900_log.txt: 133 entries); website counts from the three Website-Alerts CSVs.</div></div></body></html>

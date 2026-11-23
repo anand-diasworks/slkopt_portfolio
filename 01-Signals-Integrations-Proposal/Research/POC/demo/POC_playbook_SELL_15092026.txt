@@ -1,0 +1,134 @@
+IBKR POC — SELL / CLOSE ORDER (15 SEPTEMBER 2026)
+
+Companion to: POC_playbook_15092026.txt (BUY/entry), POC_playbook_15092026-HOOD.txt (in-hours BUY fill)
+Script:       probe-scripts\probe-order-sell.ps1   (guards: sells only held qty; refuses if not held)
+Account:      DUT132444  (DEMO, USD — no real money)
+
+PURPOSE:
+Mimic the SELL / exit side (exitAlert -> SELL-to-close) by closing the positions opened earlier
+(1 SYF + 1 HOOD from the BUY probes). Complements the proven BUY path and produces realized-P&L evidence.
+
+HEADLINE (one line):
+SELL orders for SYF and HOOD FILLED; both positions closed to 0; realized P&L captured
+(SYF -1.60, HOOD -3.90 USD). HOOD sell also triggered a reply-confirm prompt (multi-step flow proven).
+
+==============================================================================================================================================================
+
+
+1. SAFETY MODEL (what the script enforces)
+
+- Confirms the symbol is HELD (long) before selling; prints held quantity.
+- CAPS the sell at the held quantity -> cannot open a short by accident.
+- REFUSES to sell if not held (short-selling is out of POC scope).
+- Only functional change vs BUY: side = "SELL". Same endpoint/flow.
+
+==============================================================================================================================================================
+
+
+2. SELL — SYF (close 1)   [23:24, market open]
+
+Held check: >> Held position in SYF = 1   (guard confirmed a long position; capped sell at 1)
+
+REQUEST (POST /iserver/account/DUT132444/orders):
+{
+  "orders": [
+    { "conid": 162231797, "orderType": "MKT", "side": "SELL", "quantity": 1,
+      "tif": "DAY", "cOID": "poc-sell-20260915-232436" }
+  ]
+}
+
+RESPONSE (submit) — accepted directly, no prompt:
+[{"order_id":"363317726","local_order_id":"poc-sell-20260915-232436","order_status":"Submitted","encrypt_message":"1"}]
+
+STATUS (poll 2) — FILLED:
+"orderId":363317726 | "orderDesc":"Sold 1 SYF Market, Day" | "side":"SELL" |
+"status":"Filled" | "sizeAndFills":"1" | "filledQuantity":1.0 | "avgPrice":"75.56"
+
+POSITION AFTER CLOSE (settled, from 23:34 status check):
+SYF -> "position":0.0, "mktValue":0.0, "realizedPnl":-1.6   (bought 76.40, sold 75.56)
+NOTE: immediately after the SELL, positions/0 still showed SYF=1 / realizedPnl=0 (lag);
+      it settled to 0 / -1.6 by the later check. Order status showed Filled instantly.
+
+==============================================================================================================================================================
+
+
+3. SELL — HOOD (close 1)   [23:31, market open]  *** triggered a reply-confirm prompt ***
+
+Held check: >> Held position in HOOD = 1
+
+REQUEST (POST /iserver/account/DUT132444/orders):
+{
+  "orders": [
+    { "conid": 504546674, "orderType": "MKT", "side": "SELL", "quantity": 1,
+      "tif": "DAY", "cOID": "poc-sell-20260915-233201" }
+  ]
+}
+
+RESPONSE (submit) — NOT an acceptance; a WARNING/QUESTION prompt was returned:
+[{"id":"fcf194a8-e55e-432a-9bb0-b4d4cef622c9",
+  "message":["You are submitting an order without market data. We strongly recommend against this
+              as it may result in erroneous and unexpected trades. Are you sure you want to submit this order?"],
+  "messageIds":["o354"], "messageOptions":["Yes","No"]}]
+
+REPLY/CONFIRM (script auto-answered):
+POST /iserver/reply/fcf194a8-e55e-432a-9bb0-b4d4cef622c9   body {"confirmed":true}
+RESPONSE:
+[{"order_id":"363317727","local_order_id":"poc-sell-20260915-233201","order_status":"Submitted","encrypt_message":"1"}]
+
+STATUS (poll) — FILLED:
+"orderId":363317727 | "orderDesc":"Sold 1 HOOD Market, Day" | "side":"SELL" |
+"status":"Filled" | "sizeAndFills":"1" | "filledQuantity":1.0 | "avgPrice":"110.09"
+
+POSITION AFTER CLOSE (settled, from 23:34 status check):
+HOOD -> "position":0.0, "mktValue":0.0, "realizedPnl":-3.9   (bought 112.99, sold 110.09)
+
+==============================================================================================================================================================
+
+
+4. INTERPRETATION
+
+- SELL uses the SAME order endpoint/flow as BUY; only side changes -> order-side symmetry confirmed.
+- Round-trip proven: BUY-to-open (earlier) -> SELL-to-close (here) on the same instruments.
+  Realized P&L: SYF -1.60, HOOD -3.90 USD (small paper losses; virtual money).
+- Realized P&L is a field the Response Processing / persistence layer must store (appears on positions once settled).
+- Same two-phase lifecycle as BUY: submit accepted synchronously; fill retrieved async via status poll.
+
+NEW FINDING A — REPLY/CONFIRM CHAIN (HOOD):
+  The HOOD sell's first response was NOT an acceptance -- it was a warning/question prompt
+  ("submitting an order without market data ... Are you sure?", messageIds ["o354"], options Yes/No)
+  carrying a reply id. Confirming via POST /iserver/reply/{id} {"confirmed":true} then returned the
+  acceptance (order_id + Submitted). This is the multi-step confirmation flow the research anticipated
+  -- now proven live. DESIGN: the integration must detect a prompt response, decide (auto-confirm vs
+  escalate), and reply; it cannot assume the first response is always an order_id. (See C6.2.)
+  Note: this prompt was tied to placing an order "without market data" (no live md subscription on the
+  demo entitlement, C7) -- so prompt behaviour may differ once real-time market data is entitled.
+
+NEW FINDING B — POSITIONS ARE EVENTUALLY-CONSISTENT:
+  Right after the SYF sell, positions/0 still showed SYF=1 / realizedPnl=0 (stale); it settled to
+  0 / -1.6 a few minutes later. Order STATUS showed "Filled" immediately and correctly.
+  DESIGN: treat ORDER STATUS as the source of truth for fill state; reconcile positions / realized P&L
+  on a slight delay -- do not read positions as authoritative the instant a fill occurs. (See C6.2.)
+
+==============================================================================================================================================================
+
+
+5. WHAT THIS PROVES FOR DESIGN (and what it does NOT)
+
+PROVES (mechanics):
+- exitAlert -> SELL-to-close is mechanically viable via the API.
+- Full close of a held position; realized P&L captured.
+
+DOES NOT prove (design-phase, see POC-Questions.md):
+- Staged / partial exits (exit1/2/3) and remaining-quantity tracking (A8).
+- Position source-of-truth / reconciliation (A9).
+- Where the SELL quantity comes from (exit alert lacks it) (A1-analogue).
+- Short-selling policy; exit->entry correlation via parent_id/alert_id (A9).
+
+==============================================================================================================================================================
+
+
+6. NOTES
+
+- Shared account DUT132444 -> SELLs visible to the client; coordinate test activity.
+- Requirements framed in: ..\POC-Sell-Order-Requirements.md
+- Evidence file: probe-scripts\order-sell-output.txt

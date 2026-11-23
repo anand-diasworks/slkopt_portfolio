@@ -1,0 +1,30 @@
+=== IBKR Mock Order Probe (08/31/2026 15:05:52) ===
+
+[4] GET /iserver/secdef/search?symbol=AAPL
+[{"conid":"265598","companyHeader":"APPLE INC - NASDAQ","companyName":"APPLE INC","symbol":"AAPL","description":"NASDAQ","restricted":null,"sections":[{"secType":"STK"},{"secType":"OPT","months":"AUG26;SEP26;OCT26;NOV26;DEC26;JAN27;FEB27;MAR27;APR27;JUN27;SEP27;DEC27;JAN28;MAR28;DEC28","exchange":"SMART;AMEX;BATS;BOX;CBOE;CBOE2;EDGX;EMERALD;GEMINI;IBUSOPT;ISE;MEMX;MERCURY;MIAX;NASDAQBX;NASDAQOM;PEARL;PHLX;PSE;SAPPHIRE"},{"secType":"WAR","months":"JUL26;AUG26;SEP26;OCT26;NOV26;DEC26;JAN27;FEB27;MAR27;JUN27;SEP27;DEC27;JAN28;MAR28;JUN28;SEP28;DEC28;JAN29;JUN29;DEC29;JAN30","exchange":"BVME;EBS;FWB;GETTEX;SBF;SEHK;SWB"},{"secType":"IOPT"},{"secType":"CFD","exchange":"SMART","conid":"120549942"},{"secType":"BAG"}]},{"conid":"532640894","companyHeader":"APPLE INC-CDR - TSE","companyName":"APPLE INC-CDR","symbol":"AAPL","description":"TSE","restricted":null,"sections":[{"secType":"STK"},{"secType":"OPT","months":"SEP26;OCT26;NOV26;DEC26;JAN27;FEB27;MAR27;JUN27","exchange":"CDE"},{"secType":"BAG"}]},{"conid":"38708077","companyHeader":"APPLE INC - MEXI","companyName":"APPLE INC","symbol":"AAPL","description":"MEXI","restricted":null,"sections":[{"secType":"STK","exchange":"MEXI;"},{"secType":"FUT","months":"SEP26;DEC26;MAR27;JUN27","exchange":"MEXDER","showPrips":true},{"secType":"BAG","exchange":"MEXDER","legSecType":"FUT"}]},{"conid":"273982664","companyHeader":"APPLE INC - EBS","companyName":"APPLE INC","symbol":"AAPL","description":"EBS","restricted":null,"sections":[{"secType":"STK"}]},{"issuers":[{"id":"e1432232","name":"Apple Inc"}],"bondid":4,"conid":"2147483647","companyHeader":"Corporate Fixed Income","companyName":null,"symbol":null,"description":null,"restricted":null,"sections":[{"secType":"BOND"}]}]
+
+-> Resolved AAPL conid = 265598
+
+[5] POST /iserver/account/DUR996658/orders
+REQUEST BODY:
+{
+  "orders": [
+    {
+      "conid": 265598,
+      "orderType": "MKT",
+      "side": "BUY",
+      "quantity": 10,
+      "tif": "DAY",
+      "cOID": "research-mock-001"
+    }
+  ]
+}
+RESPONSE:
+{"error":"CASH AVAILABLE: 0.00; CASH NEEDED FOR THIS ORDER AND OTHER PENDING ORDERS: 3355.12; THERE IS 10484.38 USD CASH ACROSS ALL CURRENCIES; PLEASE CONSIDER CONVERTING FUNDS TO USD AND TRYING ORDER AGAIN."}
+
+[6] No reply prompt returned (order accepted/rejected directly).
+
+[7] GET /iserver/account/orders
+{"orders":[],"snapshot":false}
+
+=== done ===

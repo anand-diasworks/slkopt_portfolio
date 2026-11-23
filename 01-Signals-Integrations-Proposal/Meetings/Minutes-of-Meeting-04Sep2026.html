@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Minutes of Meeting — Domain &amp; Tech Introduction | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.86em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.ctr, th.ctr { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Minutes of Meeting</span>
+</div>
+<div class="header">
+    <h1>Minutes of Meeting</h1>
+    <p>Domain &amp; Tech Introduction — Signals Integration (Phase 1)</p>
+    <table class="meta-table">
+        <tr><td>Date &amp; Time</td><td>04 September 2026, 5:30&ndash;6:15 PM IST (equivalent CST / KST)</td></tr>
+        <tr><td>Topic</td><td>Domain &amp; Technical Introduction</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    </table>
+</div>
+
+<h2>1. Participants</h2>
+<table>
+    <tr><th>Name</th><th>Organization</th><th>Role</th><th>Time Zone</th></tr>
+    <tr><td>Anand Kasiraju</td><td>Dias.Works</td><td>Delivery oversight; initial discussions</td><td>IST</td></tr>
+    <tr><td>Prasanna</td><td>Dias.Works</td><td>Project Manager &amp; Coordination</td><td>IST</td></tr>
+    <tr><td>Dinesh</td><td>Dias.Works</td><td>Developer / Delivery</td><td>IST</td></tr>
+    <tr><td>Bhargav</td><td>Sleek Options</td><td>SME — subject matter &amp; technical requirements</td><td>CT</td></tr>
+    <tr><td>Shimming He</td><td>Sleek Options</td><td>Consulting SME — IBKR integration</td><td>KST</td></tr>
+</table>
+
+<h2>2. Agenda</h2>
+<ol>
+    <li>Introductions</li>
+    <li>IBKR and Signals Alerts structure analysis</li>
+    <li>Recommendations by SMEs</li>
+</ol>
+
+<h2>3. Introductions</h2>
+<p>Both teams were introduced and roles established.</p>
+<h3>Dias.Works</h3>
+<ul>
+    <li><strong>Anand Kasiraju</strong> — Oversees delivery and supports initial discussions.</li>
+    <li><strong>Prasanna</strong> — Works with both teams; arranges meetings, maintains scope &amp; schedule, manages first-level escalations and communications.</li>
+    <li><strong>Dinesh</strong> — Responsible for delivery of the proposed integration.</li>
+</ul>
+<h3>Sleek Options</h3>
+<ul>
+    <li><strong>Bhargav</strong> — Provides subject matter and technical requirements for project execution.</li>
+    <li><strong>Shimming He</strong> — Consulting SME for IBKR integration. Requires <strong>24-hour notice</strong> for availability; needed for scheduled Discovery and Elaboration sessions.</li>
+</ul>
+
+<h2>4. Discussion</h2>
+
+<h3>4.1 Signal Alerts Structure Analysis</h3>
+<ul>
+    <li>Dias.Works presented its understanding of the Signal Alerts shared by Sleek Options. The current alerts structure is a <strong>sample</strong> and a <strong>defined schema</strong> is required for an effective Discovery and Elaboration phase; detailed analysis and design will follow from there.</li>
+</ul>
+<p><strong>Client (Bhargav) inputs — request transaction:</strong></p>
+<ul>
+    <li>Start with the <strong>Friends &amp; Family</strong> trade alert options.</li>
+    <li><strong>Primary alerts</strong> are a good starting point; gaps will be identified during Discovery.</li>
+    <li><strong>Straddles</strong> can be a combination of calls and puts. Confirmed that a straddle requires <strong>two contracts for one order</strong> (a Call and a Put).</li>
+    <li>Consider implementing these as <strong>two API calls</strong>.</li>
+</ul>
+
+<h3>4.2 IBKR Trigger Analysis</h3>
+<ul>
+    <li>Dias.Works presented its IBKR research. A trial IBKR paper-trading account was set up. A USD-to-USD account with virtual cash was not viable to set up without State/Residence details, so a Forex-conversion account was used instead. A probe-test was performed against the Order API endpoint, triggering a mock request and observing basic response scenarios. This clarified the trigger mechanism and initial setup requirements. Further detail is required to establish an IBKR paper-trading account for the Dev &amp; Test phases.</li>
+</ul>
+<p><strong>Client (Shimming He) inputs — on the four IBKR response scenarios (trade success):</strong></p>
+<ul>
+    <li>These represent complex business scenarios and may not be fully feasible to handle via the integration; the extent to which each scenario is present in the response needs to be established.</li>
+    <li>A more realistic scenario is, for example, an order <strong>cancelled by a user/trader</strong> after the initial trade request.</li>
+    <li>Some of the theoretical scenarios may not be practical in reality.</li>
+</ul>
+
+<h2>5. SME Recommendations</h2>
+<h3>5.1 Shimming He — IBKR working considerations</h3>
+<ul>
+    <li>Has prior experience developing IBKR use cases.</li>
+    <li>The integration should begin by <strong>selecting the API type</strong> — Web API vs. TWS API. OAuth is currently in use for the Web API.</li>
+    <li><strong>Web API considerations:</strong> requires establishing a web-socket connection; session IDs were observed changing between transactions multiple times.</li>
+    <li><strong>TWS API considerations:</strong> difficult to use as a shared class; asynchronous transaction issues with batch processing; alert relevance affected by batch execution timelines; and — most importantly — connection fluctuations / repeated connection drops, which may increase development and testing time.</li>
+    <li>The team should <strong>request the appropriate API and relevant endpoint(s) from IBKR via email</strong> (e.g. confirm whether the Order transaction is suitable, or ask IBKR which is the correct one).</li>
+    <li>A <strong>sandbox may not be available</strong> from IBKR to test the integration; the Dev team should explore alternatives if so.</li>
+    <li><strong>Account setup:</strong> only a paper-trading account is possible. To be explored by Shekar (Chandrasekhar Vinnakota). Shekar mentioned one account may be available (USD-to-USD or Forex to be confirmed). Whether that account is dev/test or production is to be confirmed.</li>
+</ul>
+<h3>5.2 Bhargav — scope considerations</h3>
+<ul>
+    <li>The project should start by targeting the IBKR integration for the <strong>Friends &amp; Family</strong> trading alert options.</li>
+    <li>Sleek Options is <strong>not an advisory organization</strong> and holds no certifications — it is a software provider only. The scope is limited to Signal Alerts and their integration with IBKR.</li>
+</ul>
+
+<h2>6. Team Communication</h2>
+<ul>
+    <li><strong>Daily stand-ups:</strong> IST morning to align with Shimming He (KST, with prior notice or scheduled sessions) and Bhargav (CST). Standard duration 15&ndash;20 minutes; may be cancelled when not required.</li>
+    <li><strong>Saturday discussions:</strong> Bhargav may request a Saturday discussion when required (for discussion, not working sessions). Non-emergency working sessions are to be managed Monday&ndash;Friday.</li>
+</ul>
+
+<h2>7. Action Items</h2>
+<table>
+    <tr><th class="ctr">#</th><th>Action</th><th>Owner</th><th>Notes / Due</th></tr>
+    <tr><td class="ctr">1</td><td>Provide a defined ingest alert schema (beyond the sample) for Discovery &amp; Elaboration</td><td>Sleek Options</td><td>Before Discovery</td></tr>
+    <tr><td class="ctr">2</td><td>Email IBKR to confirm the suitable API (Web API vs TWS) and the relevant endpoint(s)</td><td>Dias.Works</td><td>Early Discovery</td></tr>
+    <tr><td class="ctr">3</td><td>Explore alternatives should an IBKR sandbox be unavailable</td><td>Dias.Works</td><td>Discovery</td></tr>
+    <tr><td class="ctr">4</td><td>Explore IBKR paper-trading account setup; confirm the available account type (USD-to-USD or Forex) and whether it is dev/test or production</td><td>Shekar (Sleek Options); Prasanna to coordinate</td><td>Open</td></tr>
+    <tr><td class="ctr">5</td><td>Confirm scope starts with Friends &amp; Family and Primary alerts</td><td>Both parties</td><td>Confirmed in principle</td></tr>
+    <tr><td class="ctr">6</td><td>Schedule Discovery &amp; Elaboration sessions with SMEs (24-hour notice for Shimming He)</td><td>Prasanna</td><td>Ongoing</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Key takeaways:</strong> a defined alert schema is a prerequisite for Discovery; the IBKR API choice (Web API vs TWS) and endpoint suitability should be confirmed with IBKR by email; account setup (paper-trading only) and its type are to be confirmed by the client; and the engagement will start with Friends &amp; Family and Primary alerts, scoped strictly to Signal Alerts &rarr; IBKR integration.
+</div>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

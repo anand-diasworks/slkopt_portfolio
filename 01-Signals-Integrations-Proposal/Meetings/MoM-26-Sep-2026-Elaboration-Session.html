@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Minutes of Meeting — 26 September 2026 | Dias.Works</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 920px; margin: 0 auto; padding: 0 24px 40px 24px; background: #fff; font-size: 14px; }
+    .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+    .topbar img { height: 36px; }
+    .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+    .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+    .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+    .header p { font-size: 0.88em; color: #616161; }
+    .meta-table { border: none; margin: 10px 0 4px 0; }
+    .meta-table td { border: none; padding: 3px 12px 3px 0; font-size: 0.9em; vertical-align: top; }
+    .meta-table td:first-child { font-weight: 600; color: #616161; width: 120px; white-space: nowrap; }
+    h2 { font-size: 1.15em; color: #1a237e; margin: 28px 0 10px 0; padding: 8px 12px; border-left: 4px solid #1a237e; background: #f4f6fc; border-radius: 0 4px 4px 0; }
+    h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; border-bottom: 1px solid #e0e0e0; padding-bottom: 3px; }
+    p, li { font-size: 0.91em; }
+    p { margin: 4px 0 8px 0; }
+    ul { margin: 5px 0 10px 22px; }
+    li { margin: 3px 0; }
+    strong { color: #212121; }
+    .topic-banner { display: inline-block; font-size: 0.75em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-bottom: 6px; letter-spacing: 0.03em; }
+    .banner-ps { background: #e8eef9; color: #1a237e; }
+    .banner-si { background: #e7f7ef; color: #12805c; }
+    .context-note { border-left: 4px solid #e0e0e0; background: #fafafa; padding: 8px 12px; margin: 8px 0 14px 0; font-size: 0.88em; color: #616161; border-radius: 0 4px 4px 0; font-style: italic; }
+    .research-note { border-left: 4px solid #ff6f00; background: #fff8f0; padding: 8px 12px; margin: 10px 0; border-radius: 0 4px 4px 0; font-size: 0.88em; }
+    .research-note .rnlabel { font-weight: 700; color: #c65200; display: block; margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.88em; }
+    th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; }
+    td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+    tr:nth-child(even) td { background: #fafafa; }
+    .status { display: inline-block; font-size: 0.78em; font-weight: 700; padding: 1px 7px; border-radius: 8px; white-space: nowrap; }
+    .s-done { background: #e7f7ef; color: #12805c; }
+    .s-wip  { background: #fff3e0; color: #c65200; }
+    .s-next { background: #e8eef9; color: #1a237e; }
+    .s-na   { background: #f5f5f5; color: #616161; }
+    .divider { border: none; border-top: 2px solid #e0e0e0; margin: 28px 0; }
+    .next-steps { background: #f4f6fc; border: 1px solid #c5cae9; border-radius: 6px; padding: 12px 16px; margin: 20px 0; }
+    .next-steps h3 { border-bottom: none; margin-top: 0; color: #1a237e; }
+    .next-steps ul { margin-top: 6px; }
+    .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+    @media print {
+        body { padding: 0 14px 14px 14px; }
+        .topbar, th, .topic-banner, .status, .context-note, .research-note, .next-steps { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        h2 { page-break-after: avoid; }
+        table { page-break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Minutes of Meeting — 26 September 2026</span>
+</div>
+
+<div class="header">
+    <h1>Minutes of Meeting</h1>
+    <p>Elaboration Session — Production Support &amp; Signals Integration</p>
+    <table class="meta-table">
+        <tr><td>Date</td><td>26 September 2026</td></tr>
+        <tr><td>Type</td><td>Working / Elaboration Session</td></tr>
+        <tr><td>Participants</td><td>
+            Bhargav Kandula, Shekar (Chandu) — Sleek Options<br>
+            Vardhan — Sleek Options (development)<br>
+            Anand Kasiraju, Prasanna — Dias.Works<br>
+            Dinesh Vemana — Dias.Works <em>(not present; referenced)</em>
+        </td></tr>
+        <tr><td>Note</td><td>Recording was stopped early; Anand noted initial context for the record. Two topics were covered in sequence and are separated below.</td></tr>
+    </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TOPIC 1 -->
+
+<h2><span class="topic-banner banner-ps">#ProdSupport</span>&nbsp; Topic 1 — Production Support &amp; Maintenance Onboarding</h2>
+
+<div class="context-note">Bhargav opened the call by raising the need for an operations/maintenance function for the SleekOptions platform. This topic is scoped under the <strong>Production Support &amp; Maintenance</strong> engagement.</div>
+
+<h3>Discussion Summary</h3>
+
+<p><strong>Operations monitoring need — Bhargav</strong><br>
+Bhargav identified the requirement for someone to cover platform operations — confirming that alerts are firing, the database is healthy, and batch jobs are running. He suggested a twice-daily check rhythm aligned to market hours:</p>
+<ul>
+    <li>One check before or around market open — approx. <strong>6:00 PM IST</strong></li>
+    <li>A second check ~1 hour after market open — approx. <strong>8:00 PM IST</strong> (9:30 AM Eastern + 1 hr)</li>
+</ul>
+<p>This cadence is a starting point until the team gets comfortable with the platform's normal behaviour.</p>
+
+<p><strong>Access requirements — Vardhan</strong><br>
+Vardhan confirmed three access points used during development that would be required for the support team:</p>
+<ul>
+    <li>RDP to the <strong>dev / application server</strong></li>
+    <li>RDP to the <strong>Azure host server</strong></li>
+    <li><strong>Database access</strong></li>
+</ul>
+<p>Chandu would need to be followed up with to provision these for the Dias.Works support team.</p>
+
+<p><strong>Documentation — Bhargav</strong><br>
+Bhargav requested a maintenance runbook covering what checks need to be done, the typical steps, and how to handle common changes (e.g. rotating API user keys). Vardhan agreed to guide the team once access is in place and offered to answer questions on the existing code.</p>
+
+<p><strong>Knowledge-transfer sessions — Anand</strong><br>
+Anand proposed scheduling one or two dedicated KT calls with Vardhan to understand the maintenance activities in depth. Prasanna noted Dinesh had not been able to join this call; these sessions would also bring him up to speed.</p>
+
+<p><strong>Feature backlog — Bhargav</strong><br>
+Bhargav mentioned a platform improvement bucket list to share with the team, including:</p>
+<ul>
+    <li>Date filter on the Options page</li>
+    <li>User management via API on the Focus Symbols page</li>
+    <li>Broken links carried over from the previous / legacy platform</li>
+    <li>Analytics migration from the legacy website</li>
+</ul>
+
+<h3>Decisions</h3>
+<table>
+    <tr><th style="width:68%;">Decision</th><th>Owner</th></tr>
+    <tr><td>Adopt a twice-daily health check rhythm (pre-market ~6 PM IST, post-open ~8 PM IST) as the initial monitoring cadence.</td><td><strong>Bhargav</strong></td></tr>
+    <tr><td>Dias.Works team to be given access to all three environments (dev RDP, Azure host RDP, database) before onboarding begins.</td><td><strong>Bhargav / Chandu</strong></td></tr>
+    <tr><td>A maintenance runbook to be prepared covering routine checks and common operational tasks.</td><td><strong>Vardhan</strong> (author)<br><strong>Dias.Works</strong> (operationalise)</td></tr>
+</table>
+
+<h3>Action Items</h3>
+<table>
+    <tr><th style="width:4%;">#</th><th style="width:52%;">Action</th><th style="width:18%;">Owner</th><th style="width:14%;">Target</th><th style="width:12%;">Status</th></tr>
+    <tr>
+        <td>1</td>
+        <td>Follow up with Chandu to provision RDP (dev server), RDP (Azure host), and database access for Dias.Works support team.</td>
+        <td>Bhargav</td>
+        <td>First week Oct</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Prepare maintenance runbook — routine checks, batch job monitoring, API key rotation steps.</td>
+        <td>Vardhan</td>
+        <td>Before KT sessions</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Schedule 1–2 KT sessions with Vardhan for Dias.Works team (Anand, Dinesh) on platform maintenance.</td>
+        <td>Prasanna</td>
+        <td>First week Oct</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Compile and share platform feature backlog / bucket list with Dias.Works for prioritisation.</td>
+        <td>Bhargav</td>
+        <td>First week Oct</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+</table>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════════ TOPIC 2 -->
+
+<h2><span class="topic-banner banner-si">#SignalsIntegration</span>&nbsp; Topic 2 — Signals Integration: IBKR Connectivity &amp; Alert Schema</h2>
+
+<div class="context-note">The conversation branched into the Signals Integration scope when Anand noted the maintenance discussion was separate from the IBKR integration work. Shekar (Chandu) joined mid-discussion. This topic is scoped under the <strong>Signals Integration (Phase 1)</strong> engagement.</div>
+
+<h3>Discussion Summary</h3>
+
+<p><strong>TWS connectivity approach &amp; 2FA — Anand, Shekar</strong><br>
+Anand summarised the team's findings from Shimming's code documentation and demo video:</p>
+<ul>
+    <li>The approach uses <strong>TWS / IB Gateway</strong> running as an application on the server (inside the Docker container), communicating over TCP.</li>
+    <li>Authentication requires <strong>username, password, and a private key</strong> (TOTP seed). Paper trading may not require 2FA; live accounts will.</li>
+    <li>Dinesh explored the code over the weekend and found the private key was hardcoded — raising the question of whether it has a 30-day validity or is a true permanent TOTP integration.</li>
+</ul>
+<p>Shekar clarified his reading of Shimming's demo: the Docker setup performs <strong>fully automated 2FA with no manual input</strong> — the authenticator integration dynamically generates and injects the value. The team may have missed steps in extracting the private key correctly. Shekar's recommendation: stop spending cycles re-discovering steps and <strong>set up a direct working session with Shimming</strong> to confirm the exact process.</p>
+
+<div class="research-note">
+    <span class="rnlabel">Post-meeting research finding — 27–28 September 2026</span>
+    Further research by Dias.Works established that passing the TOTP private key <strong>cannot be fully automated</strong> via IBKR's own Authenticator — IBKR does not expose a direct API for this. The team is exploring open-source tooling (Shimming's IBGA, IBeam) to find a viable headless approach. See Architecture Analysis document for detail.
+</div>
+
+<p><strong>Two-layer authentication — Shekar</strong><br>
+Shekar drew an important distinction between two separate credential layers:</p>
+<ul>
+    <li><strong>Platform-level credentials</strong> — Sleek Options credentials used to run / authenticate the IB Gateway app on the server.</li>
+    <li><strong>User-level credentials</strong> — the end client's IBKR username, password, and private key used to place orders.</li>
+</ul>
+<p>Multiple Docker instances share the same platform credentials; each uses distinct end-user credentials for order placement.</p>
+
+<p><strong>Order rejection &amp; trading permissions — Anand, Bhargav, Shekar</strong><br>
+Anand raised that previous test orders were rejected. During a shared screen walkthrough:</p>
+<ul>
+    <li>Bhargav and Shekar confirmed <strong>stocks, options, and forex are already enabled</strong> on the paper trading account (<code>sleek2025paper</code>).</li>
+    <li>The earlier rejection reason was not identified — Bhargav requested the <strong>exact error message</strong> (e.g. NSF — No Sufficient Funds) be extracted from order responses and posted to the Sleek Options IBKR group chat.</li>
+    <li>Two accounts in use: a <strong>live account</strong> (IST evening overlap) and a <strong>paper trading account</strong> (IST daytime). Bhargav grants access immediately on request.</li>
+</ul>
+
+<p><strong>Alert schema — Vardhan, Shekar, Anand</strong><br>
+Vardhan screen-shared the schema document he had prepared:</p>
+<ul>
+    <li><strong>Entry and exit JSON payload schemas</strong> — the structure the Sleek Options database sends to the API layer.</li>
+    <li>A worked example: <strong>primary + straddle alert</strong> with entries and exits.</li>
+    <li>A supplementary doc showing <strong>database rows</strong> (relevant columns only), illustrating how exit events are generated from row state changes at different timestamps.</li>
+    <li>Full schema with <strong>fields and data types</strong> confirmed as sufficient by Anand and Shekar.</li>
+</ul>
+<p>Vardhan also granted Prasanna <strong>subscription access</strong> to the Sleek Options platform during the call to allow viewing of expired alerts for development and testing.</p>
+
+<p><strong>Integration architecture pattern — Shekar, Vardhan, Anand</strong><br>
+Shekar confirmed the integration follows the <strong>same config-based pattern as the existing Tradier integration</strong>:</p>
+<ul>
+    <li>The existing Sleek Options DB → API layer flow remains unchanged.</li>
+    <li>A <strong>new config entry and handler code</strong> are added to the API layer to route to IBKR alongside Tradier.</li>
+    <li>IBKR integration code is developed <strong>standalone</strong> first, then integrated into the API layer once ready.</li>
+    <li>Minimising additional layers keeps delivery faster; deeper architectural changes can follow.</li>
+    <li>Sleek Options will support a <strong>lower / integration test environment</strong> for end-to-end validation before production deployment.</li>
+</ul>
+
+<p><strong>Blockers communication process — Bhargav, Shekar</strong><br>
+All blockers, errors, and observations to be posted to the <strong>group chat</strong> (tagging Shimming, Bhargav, Vardhan, or Chandu as relevant). Vague "failure" messages are not useful — <strong>exact error text</strong> (e.g. order rejection reason codes) is required.</p>
+
+<h3>Decisions</h3>
+<table>
+    <tr><th style="width:68%;">Decision</th><th>Owner</th></tr>
+    <tr><td>Stop independent investigation of private key extraction steps — set up a direct working session with Shimming to resolve.</td><td><strong>Shekar</strong></td></tr>
+    <tr><td>Dinesh to work directly with Shimming on connectivity; Vardhan involved only if Dinesh + Shekar/Bhargav cannot resolve a specific question.</td><td><strong>Shekar</strong></td></tr>
+    <tr><td>IBKR integration code to be developed standalone first, then integrated into the Sleek Options API layer. Sleek Options to support a lower environment for integration testing.</td><td><strong>Shekar</strong></td></tr>
+    <tr><td>All blockers and error details posted to group chat with exact error message.</td><td><strong>Anand Kasiraju</strong></td></tr>
+    <tr><td>Follow the same config-based integration pattern as Tradier for the IBKR handler.</td><td><strong>Shekar / Anand Kasiraju</strong></td></tr>
+</table>
+
+<h3>Action Items</h3>
+<table>
+    <tr><th style="width:4%;">#</th><th style="width:50%;">Action</th><th style="width:16%;">Owner</th><th style="width:14%;">Target</th><th style="width:16%;">Status</th></tr>
+    <tr>
+        <td>1</td>
+        <td>Set up a working session with Shimming (Shiming He) — Dinesh as primary, to clarify private key extraction steps and confirm fully headless 2FA approach.</td>
+        <td>Prasanna</td>
+        <td>Based on Dinesh's progress</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Prepare and send Shimming a written summary of questions / gaps on the 2FA / private key approach so he can review before the session.</td>
+        <td>Dinesh Vemana</td>
+        <td>Before session</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Review alert schema doc shared by Vardhan; build test scenarios from the entry/exit payloads.</td>
+        <td>Dinesh Vemana</td>
+        <td>—</td>
+        <td><span class="status s-wip">WIP</span></td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Identify and share the exact order rejection error message from Thursday/Friday testing. Post to Sleek Options IBKR group chat.</td>
+        <td>Dinesh Vemana</td>
+        <td>—</td>
+        <td><span class="status s-wip">WIP — Order Scenarios</span></td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Confirm Prasanna's subscription access to Sleek Options platform (expired alerts view) is working; flag in group chat if not.</td>
+        <td>Prasanna</td>
+        <td>Next</td>
+        <td><span class="status s-next">Pending</span></td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Investigate whether IBKR account's mobile 2FA can be reconfigured to allow automated authentication (suppress mobile push; use TOTP private key).</td>
+        <td>Anand / Dinesh</td>
+        <td>—</td>
+        <td><span class="status s-done">Done — IBKR enforces mobile 2FA for individual accounts; suppression no longer available</span></td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Set up lower / integration environment for end-to-end testing once IBKR integration code is ready.</td>
+        <td>Sleek Options<br>(Shekar / Bhargav)</td>
+        <td>When code ready</td>
+        <td><span class="status s-na">Not started</span></td>
+    </tr>
+</table>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════════════ NEXT STEPS -->
+
+<div class="next-steps">
+    <h3>Next Steps</h3>
+    <ul>
+        <li>Anand to call Shekar from office later same day for follow-up. &nbsp;<span class="status s-done">Done</span></li>
+        <li>Vardhan to share alert schema doc with the team immediately after the call. &nbsp;<span class="status s-done">Done</span></li>
+        <li>Prasanna to confirm platform subscription access in the group chat.</li>
+        <li>Dinesh to post connectivity errors / observations to the group chat and tag Shimming directly. &nbsp;<span class="status s-wip">WIP</span></li>
+    </ul>
+</div>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+    Minutes of Meeting — 26 September 2026 | Elaboration Session
+</div>
+
+</body>
+</html>

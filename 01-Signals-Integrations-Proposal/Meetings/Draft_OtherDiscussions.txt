@@ -1,0 +1,37 @@
+1. Start with IBKR Triggering (with biggest useful API) 
+- Not an advisor organization (no certifications)
+- only a software provider
+- TBD on Web API or TMS API
+2. Options to connect (OAuth, TWS API)
+- TWS provides logging, 2FA etc 
+- 
+
+
+Request the API and the endpoint from IBKR - This should be thru email
+There may not be a sandbox with IBKR
+Account setup: only paper trading account
+Change Session IDs
+Issues with Web API: Establish a web-socket conn (connections fluctuate)
+TWS API - difficult to use as shared class -- Async (big issue)
+
+
+
+TRADE SUCCESS is a business scenario could be cancelled by a user or trader or more ways
+This may not be the real scenario
+
+
+==========
+Technically impossible trades
+
+Ex: Straddles - 2 contracts in one order
+may make it 2 apis 
+
+=======================
+
+
+Plan Review
+1 Add Milestones
+M0: Sign-Off + Kick-Off
+M1: Request build complete + /resoibse erceuved
+M2: Response processed + Response Persistence completed
+M3: Testing complete + Baseline

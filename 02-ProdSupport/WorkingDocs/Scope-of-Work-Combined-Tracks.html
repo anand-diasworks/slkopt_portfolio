@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope of Work — Combined Tracks | SleekOptions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background: #f7fafc;
+        }
+        .header {
+            border-bottom: 3px solid #2b6cb0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 1.8em;
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        .meta-table td {
+            padding: 4px 12px 4px 0;
+            vertical-align: top;
+        }
+        .meta-table td:first-child {
+            font-weight: 600;
+            color: #4a5568;
+            width: 180px;
+        }
+        h2 {
+            font-size: 1.4em;
+            color: #1a365d;
+            margin: 35px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        h3 {
+            font-size: 1.15em;
+            color: #2c5282;
+            margin: 25px 0 10px 0;
+        }
+        h4 {
+            font-size: 1em;
+            color: #2d3748;
+            margin: 20px 0 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 20px 0;
+            font-size: 0.9em;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #edf2f7;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        tr:hover { background: #edf2f7; }
+        .section { margin-bottom: 30px; }
+        .track-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .track-1 { background: #ebf8ff; color: #2b6cb0; }
+        .track-2 { background: #f0fff4; color: #276749; }
+        .priority-p1 { background: #fff5f5; color: #c53030; font-weight: 600; }
+        .priority-p2 { background: #fffaf0; color: #c05621; font-weight: 600; }
+        .priority-p3 { background: #fffff0; color: #975a16; font-weight: 600; }
+        .status-pending { color: #c05621; font-style: italic; }
+        .note {
+            background: #fffff0;
+            border-left: 4px solid #ecc94b;
+            padding: 12px 16px;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            font-size: 0.95em;
+        }
+        .footer strong { color: #1a365d; }
+        @media print {
+            body { padding: 20px; background: white; }
+            .header { border-bottom-color: #000; }
+            h2 { border-bottom-color: #ccc; }
+            tr:hover { background: inherit; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Scope of Work — Combined Tracks</h1>
+    <table class="meta-table">
+        <tr><td>Project</td><td>SleekOptions Platform Operations, Support & Maintenance</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>19 July 2026</td></tr>
+        <tr><td>Version</td><td>1.0 — Draft for Estimation</td></tr>
+        <tr><td>Reference</td><td>Scope of Work — SleekOptions Platform Operations, Support & Maintenance (received from Sleek Options)</td></tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>1. Overview</h2>
+    <p>This document restructures the SleekOptions engagement into two clearly defined tracks to enable accurate estimation, resource planning, and commercial alignment.</p>
+    <table>
+        <thead>
+            <tr><th>Track</th><th>Focus</th><th>Nature</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="track-badge track-1">Track 1</span></td><td>Maintenance & Operations</td><td>Ongoing, BAU (Business as Usual)</td></tr>
+            <tr><td><span class="track-badge track-2">Track 2</span></td><td>Feature-Based Development</td><td>Planned, Sprint-driven</td></tr>
+        </tbody>
+    </table>
+    <p>Both tracks operate concurrently, with Track 2 utilizing capacity available outside Track 1 production maintenance commitments.</p>
+</div>
+
+<div class="section">
+    <h2>2. Track 1 — Maintenance & Operations <span class="track-badge track-1">Track 1</span></h2>
+    <p>Track 1 covers the full lifecycle of operational ownership: transition, stabilization, and ongoing production maintenance.</p>
+
+    <h3>2.1 Phase 1: Handoff & Knowledge Transition</h3>
+    <p><strong>Objective:</strong> Acquire complete understanding of the SleekOptions platform to independently operate and maintain it.</p>
+    <table>
+        <thead>
+            <tr><th>#</th><th>Activity</th><th>Deliverable</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1.1</td><td>Technology stack walkthrough (GoDaddy, Azure, .NET, SQL Server, DBMart)</td><td>Tech stack documentation / notes</td></tr>
+            <tr><td>1.2</td><td>Business domain knowledge transfer (options trading, alert logic, subscription model, Tradier integration)</td><td>Domain knowledge document</td></tr>
+            <tr><td>1.3</td><td>Codebase handover — Git repository access, code walkthrough, architecture review</td><td>Codebase familiarity sign-off</td></tr>
+            <tr><td>1.4</td><td>Environment access provisioning (hosting, cloud, database, payment systems, monitoring tools)</td><td>Access checklist — all environments</td></tr>
+            <tr><td>1.5</td><td>Existing documentation review (if available)</td><td>Gap analysis on documentation</td></tr>
+            <tr><td>1.6</td><td>Shadow period — observe current operations alongside Sleek Options team</td><td>Transition readiness confirmation</td></tr>
+        </tbody>
+    </table>
+    <div class="note">
+        <strong>Dependencies (from Sleek Options):</strong> Git repository access, environment credentials, availability of personnel for KT sessions, existing documentation/SOPs/runbooks (if any).
+    </div>
+
+    <h3>2.2 Phase 2: SOPs, SLAs & Access Transition</h3>
+    <p><strong>Objective:</strong> Establish operational governance, define service boundaries, and formalize support processes.</p>
+    <table>
+        <thead>
+            <tr><th>#</th><th>Activity</th><th>Deliverable</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>2.1</td><td>Define or adopt Standard Operating Procedures (SOPs) for: platform monitoring, incident management, deployment, maintenance</td><td>SOP document</td></tr>
+            <tr><td>2.2</td><td>Formalize Service Level Agreements (SLAs) with response/resolution targets</td><td>SLA matrix (aligned to P1/P2/P3)</td></tr>
+            <tr><td>2.3</td><td>Establish support communication channels and escalation matrix</td><td>Support process document</td></tr>
+            <tr><td>2.4</td><td>Set up incident tracking and reporting mechanism</td><td>Tooling setup + process document</td></tr>
+            <tr><td>2.5</td><td>Define governance structure — reporting cadence, review forums, stakeholder communication</td><td>Governance plan</td></tr>
+            <tr><td>2.6</td><td>Complete access transition — Dias.Works assumes operational ownership</td><td>Formal handover sign-off</td></tr>
+        </tbody>
+    </table>
+
+    <h4>SLA Framework (as defined in SOW)</h4>
+    <table>
+        <thead>
+            <tr><th>Priority</th><th>Condition</th><th>Target Response Time</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class="priority-p1">P1 — Critical</td><td>Platform unavailable, login/alert/payment outage</td><td>Within 1 hour</td></tr>
+            <tr><td class="priority-p2">P2 — High</td><td>Subscription failures, DB degradation, integration failures, onboarding failures</td><td>Within 4 hours</td></tr>
+            <tr><td class="priority-p3">P3 — Standard</td><td>Customer support requests, symbol onboarding, minor enhancements</td><td class="status-pending">TBD (clarification requested)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>2.3 Phase 3: Production Maintenance (Ongoing)</h3>
+    <p><strong>Objective:</strong> Ensure platform stability, resolve production issues, and deliver minor enhancements on an ongoing basis.</p>
+
+    <h4>2.3.1 Platform Monitoring & Incident Management</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.1</td><td>Application health, uptime, and performance monitoring</td></tr>
+            <tr><td>3.2</td><td>API integration and service dependency monitoring</td></tr>
+            <tr><td>3.3</td><td>Database availability and performance monitoring</td></tr>
+            <tr><td>3.4</td><td>Alert delivery infrastructure monitoring</td></tr>
+            <tr><td>3.5</td><td>Incident identification, triage, and resolution</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.2 User Login & Authentication Support</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.6</td><td>Login failure investigation and resolution</td></tr>
+            <tr><td>3.7</td><td>Authentication/authorization troubleshooting</td></tr>
+            <tr><td>3.8</td><td>Password reset and account access support</td></tr>
+            <tr><td>3.9</td><td>Account lockout and session management</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.3 Database Administration & Support</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.10</td><td>Database connectivity and synchronization issue resolution</td></tr>
+            <tr><td>3.11</td><td>Performance monitoring and query optimization</td></tr>
+            <tr><td>3.12</td><td>Routine database maintenance</td></tr>
+            <tr><td>3.13</td><td>Backup validation and recovery support</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.4 Subscription & Customer Account Management</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.14</td><td>Subscription activation, renewal, and entitlement issues</td></tr>
+            <tr><td>3.15</td><td>New user account creation and onboarding issues</td></tr>
+            <tr><td>3.16</td><td>Membership status and billing-related access issues</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.5 Alerting System Operations</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.17</td><td>Alert generation and delivery monitoring</td></tr>
+            <tr><td>3.18</td><td>Missing, delayed, or failed alert investigation</td></tr>
+            <tr><td>3.19</td><td>Webhook delivery troubleshooting and maintenance</td></tr>
+            <tr><td>3.20</td><td>Notification processing issue resolution</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.6 Tradier Integration Support</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.21</td><td>Customer brokerage onboarding assistance</td></tr>
+            <tr><td>3.22</td><td>API authorization and connectivity troubleshooting</td></tr>
+            <tr><td>3.23</td><td>Alert access and webhook integration maintenance</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.7 Payment Processing & Billing Support (Stripe)</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.24</td><td>Payment processing monitoring and failed payment resolution</td></tr>
+            <tr><td>3.25</td><td>Webhook synchronization between Stripe and platform</td></tr>
+            <tr><td>3.26</td><td>Customer billing issue resolution (refunds, duplicates, discrepancies)</td></tr>
+            <tr><td>3.27</td><td>Subscription state synchronization after payment events</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.8 Symbol Onboarding & Market Support</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.28</td><td>New symbol research, identification, and onboarding</td></tr>
+            <tr><td>3.29</td><td>Data feed validation for onboarded symbols</td></tr>
+            <tr><td>3.30</td><td>Alert criteria and threshold configuration for symbols</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.9 System Maintenance</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.31</td><td>Routine application maintenance</td></tr>
+            <tr><td>3.32</td><td>Security patches and updates</td></tr>
+            <tr><td>3.33</td><td>Deployment support and production releases</td></tr>
+            <tr><td>3.34</td><td>Infrastructure health monitoring</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.10 Bug Fixes</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.35</td><td>Production bug investigation and resolution</td></tr>
+            <tr><td>3.36</td><td>Root cause analysis and preventive action</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.11 Minor Enhancements</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.37</td><td>Minor platform enhancements (&lt; threshold effort, no sprint planning required)</td></tr>
+            <tr><td>3.38</td><td>Configuration changes and adjustments</td></tr>
+        </tbody>
+    </table>
+
+    <h4>2.3.12 Documentation (Ongoing)</h4>
+    <table>
+        <thead><tr><th>#</th><th>Activity</th></tr></thead>
+        <tbody>
+            <tr><td>3.39</td><td>Maintain operational runbooks</td></tr>
+            <tr><td>3.40</td><td>Document recurring issues and resolutions</td></tr>
+            <tr><td>3.41</td><td>Update integration and system documentation</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Deliverables Timeline (Gantt View)</h3>
+    <table style="font-size:0.82em;">
+        <thead>
+            <tr>
+                <th style="width:30%;">Deliverable</th>
+                <th style="width:8%; text-align:center;">Track</th>
+                <th style="width:5%; text-align:center;">M1</th>
+                <th style="width:5%; text-align:center;">M2</th>
+                <th style="width:5%; text-align:center;">M3</th>
+                <th style="width:5%; text-align:center;">M4</th>
+                <th style="width:5%; text-align:center;">M5</th>
+                <th style="width:5%; text-align:center;">M6</th>
+                <th style="width:5%; text-align:center;">M7+</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="9" style="background:#edf2f7; font-weight:600; color:#1a365d;">Phase 1 — Handoff & Knowledge Transition</td>
+            </tr>
+            <tr>
+                <td>KT sessions & documentation</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td style="background:#2b6cb0; text-align:center;">●</td>
+                <td style="background:#bee3f8; text-align:center;">◐</td>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td>Task backlog creation</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td style="background:#2b6cb0; text-align:center;">●</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td colspan="9" style="background:#edf2f7; font-weight:600; color:#1a365d;">Phase 2 — SOPs, SLAs & Access Transition</td>
+            </tr>
+            <tr>
+                <td>SOPs, SLA matrix, governance plan</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td style="background:#2b6cb0; text-align:center;">●</td>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td>Operational ownership sign-off</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td style="background:#2b6cb0; text-align:center;">●</td>
+                <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td colspan="9" style="background:#edf2f7; font-weight:600; color:#1a365d;">Phase 3 — Production Maintenance (Ongoing)</td>
+            </tr>
+            <tr>
+                <td>Ongoing operational support & incident resolution</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>Monthly operational health review</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>Incident tracking & resolution reporting</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">◆</td>
+                <td style="background:#bee3f8; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>Platform monitoring & alerting maintenance</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">●</td>
+                <td style="background:#4299e1; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>Updated technical & operational documentation</td>
+                <td class="num"><span class="track-badge track-1">T1</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#bee3f8; text-align:center;">●</td>
+                <td style="background:#bee3f8; text-align:center;">●</td>
+                <td style="background:#bee3f8; text-align:center;">●</td>
+                <td style="background:#bee3f8; text-align:center;">●</td>
+                <td style="background:#bee3f8; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td colspan="9" style="background:#f0fff4; font-weight:600; color:#276749;">Track 2 — Feature Development</td>
+            </tr>
+            <tr>
+                <td>F4 — DB Performance Optimization</td>
+                <td class="num"><span class="track-badge track-2">T2</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#48bb78; text-align:center;">●</td>
+                <td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td>F1 — Focus Symbol Signals via Tradier API</td>
+                <td class="num"><span class="track-badge track-2">T2</span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td style="background:#48bb78; text-align:center;">●</td>
+                <td style="background:#48bb78; text-align:center;">●</td>
+                <td></td><td></td>
+            </tr>
+            <tr>
+                <td>F2 — Legacy Website Migration & Decommission</td>
+                <td class="num"><span class="track-badge track-2">T2</span></td>
+                <td></td><td></td><td></td><td></td>
+                <td></td>
+                <td style="background:#48bb78; text-align:center;">●</td>
+                <td style="background:#48bb78; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>F3 — Infrastructure Migration</td>
+                <td class="num"><span class="track-badge track-2">T2</span></td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+                <td style="background:#9ae6b4; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>Sprint planning & review reports</td>
+                <td class="num"><span class="track-badge track-2">T2</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#c6f6d5; text-align:center;">◆</td>
+                <td style="background:#c6f6d5; text-align:center;">◆</td>
+                <td style="background:#c6f6d5; text-align:center;">◆</td>
+                <td style="background:#c6f6d5; text-align:center;">◆</td>
+                <td style="background:#c6f6d5; text-align:center;">→</td>
+            </tr>
+            <tr>
+                <td>Feature documentation updates</td>
+                <td class="num"><span class="track-badge track-2">T2</span></td>
+                <td></td>
+                <td></td>
+                <td style="background:#c6f6d5; text-align:center;">●</td>
+                <td style="background:#c6f6d5; text-align:center;">●</td>
+                <td style="background:#c6f6d5; text-align:center;">●</td>
+                <td style="background:#c6f6d5; text-align:center;">●</td>
+                <td style="background:#c6f6d5; text-align:center;">→</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="note">
+        <strong>Legend:</strong> ● = Active work &nbsp;|&nbsp; ◐ = Wrap-up &nbsp;|&nbsp; ◆ = Periodic deliverable &nbsp;|&nbsp; → = Continues beyond &nbsp;|&nbsp; M = Month &nbsp;|&nbsp; Timeline based on Kiro-driven model
+    </div>
+
+    <h3>Track 1 — Deliverables Summary</h3>
+    <table>
+        <thead><tr><th>#</th><th>Deliverable</th><th>Frequency</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Ongoing operational support and issue resolution</td><td>Continuous</td></tr>
+            <tr><td>2</td><td>Monthly operational health review</td><td>Monthly</td></tr>
+            <tr><td>3</td><td>Incident tracking and resolution reporting</td><td>Monthly</td></tr>
+            <tr><td>4</td><td>Customer onboarding support</td><td>As needed</td></tr>
+            <tr><td>5</td><td>Tradier integration support</td><td>As needed</td></tr>
+            <tr><td>6</td><td>Stripe payment system support</td><td>As needed</td></tr>
+            <tr><td>7</td><td>Alerting system maintenance</td><td>Continuous</td></tr>
+            <tr><td>8</td><td>Symbol onboarding and market trend support</td><td>As needed</td></tr>
+            <tr><td>9</td><td>Performance and reliability improvements</td><td>Ongoing</td></tr>
+            <tr><td>10</td><td>Updated technical and operational documentation</td><td>Ongoing</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>3. Track 2 — Feature-Based Development <span class="track-badge track-2">Track 2</span></h2>
+    <p>Track 2 covers planned feature development that goes beyond minor enhancements. This track operates during capacity available outside Track 1 production maintenance commitments.</p>
+
+    <h3>3.1 Operating Model</h3>
+    <table>
+        <thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+        <tbody>
+            <tr><td>Planning</td><td>Sprint-based planning (sprint duration TBD — recommend 2 weeks)</td></tr>
+            <tr><td>Scheduling</td><td>Planned during off-time from production maintenance</td></tr>
+            <tr><td>Prioritization</td><td>Feature backlog maintained and prioritized by Sleek Options</td></tr>
+            <tr><td>Estimation</td><td>Each feature estimated individually before sprint commitment</td></tr>
+            <tr><td>Delivery</td><td>Incremental delivery per sprint cycle</td></tr>
+            <tr><td>Acceptance</td><td>Feature acceptance by Sleek Options upon sprint completion</td></tr>
+        </tbody>
+    </table>
+
+    <h3>3.2 Feature Development Lifecycle</h3>
+    <table>
+        <thead><tr><th>Phase</th><th>Activity</th><th>Deliverable</th></tr></thead>
+        <tbody>
+            <tr><td>Intake</td><td>Feature request received from Sleek Options</td><td>Feature request (documented)</td></tr>
+            <tr><td>Analysis</td><td>Requirements analysis, feasibility assessment, effort estimation</td><td>Estimate + approach document</td></tr>
+            <tr><td>Planning</td><td>Sprint planning — features selected based on priority and available capacity</td><td>Sprint backlog</td></tr>
+            <tr><td>Execution</td><td>Design, development, testing</td><td>Working feature</td></tr>
+            <tr><td>Deployment</td><td>Release to production</td><td>Deployment confirmation</td></tr>
+            <tr><td>Review</td><td>Sprint review and retrospective</td><td>Sprint report</td></tr>
+        </tbody>
+    </table>
+
+    <h3>3.3 Scope Categories (Indicative — Features to be estimated individually)</h3>
+    <p>Based on the SOW and platform context, feature development may include but is not limited to:</p>
+    <table>
+        <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+        <tbody>
+            <tr><td>Alert Enhancements</td><td>New alert types, improved delivery mechanisms, routing logic enhancements</td></tr>
+            <tr><td>Platform Improvements</td><td>UI/UX improvements, performance optimization beyond BAU, new integrations</td></tr>
+            <tr><td>Subscription & Billing</td><td>New plan types, billing workflow changes, payment provider enhancements</td></tr>
+            <tr><td>Tradier Integration</td><td>New brokerage features, expanded API capabilities</td></tr>
+            <tr><td>Reporting & Analytics</td><td>New dashboards, reporting features, customer analytics</td></tr>
+            <tr><td>Customer Onboarding</td><td>Automated onboarding workflows, self-service capabilities</td></tr>
+            <tr><td>B2B Features</td><td>Multi-tenant capabilities, enterprise features (aligned with business transition)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>3.4 Estimation Approach</h3>
+    <p>Each feature request will be estimated using:</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+        <tbody>
+            <tr><td>Effort</td><td>Story points or hours (per feature)</td></tr>
+            <tr><td>Complexity</td><td>Low / Medium / High</td></tr>
+            <tr><td>Dependencies</td><td>Internal (platform) or external (third-party APIs, data providers)</td></tr>
+            <tr><td>Sprint fit</td><td>Number of sprints required</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Track 2 — Deliverables Summary</h3>
+    <table>
+        <thead><tr><th>#</th><th>Deliverable</th><th>Frequency</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Sprint planning output (backlog, committed items)</td><td>Per sprint</td></tr>
+            <tr><td>2</td><td>Working features deployed to production</td><td>Per sprint</td></tr>
+            <tr><td>3</td><td>Sprint review report</td><td>Per sprint</td></tr>
+            <tr><td>4</td><td>Updated documentation for delivered features</td><td>Per sprint</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>4. Track Interaction & Resource Model</h2>
+    <table>
+        <thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+        <tbody>
+            <tr><td>Priority</td><td>Track 1 (production maintenance) always takes priority over Track 2</td></tr>
+            <tr><td>Capacity allocation</td><td>Track 2 utilizes remaining capacity after Track 1 commitments</td></tr>
+            <tr><td>Escalation</td><td>If a P1/P2 incident occurs during sprint execution, Track 2 work may be paused</td></tr>
+            <tr><td>Transparency</td><td>Monthly report to cover both tracks — maintenance health + feature progress</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>5. Estimation Framework</h2>
+    <p>This document is structured to enable estimation at the following levels:</p>
+    <table>
+        <thead><tr><th>Level</th><th>Scope</th><th>How to Estimate</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Track 1 — Phase 1</strong></td><td>Handoff & Knowledge Transition</td><td>One-time effort (hours/days)</td></tr>
+            <tr><td><strong>Track 1 — Phase 2</strong></td><td>SOPs, SLAs, Access Transition</td><td>One-time effort (hours/days)</td></tr>
+            <tr><td><strong>Track 1 — Phase 3</strong></td><td>Ongoing Maintenance</td><td>Monthly recurring effort (hours/month)</td></tr>
+            <tr><td><strong>Track 2</strong></td><td>Feature Development</td><td>Per-feature estimation (hours or story points per sprint)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Suggested Estimation Steps</h3>
+    <table>
+        <thead><tr><th>Step</th><th>Action</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Estimate Phase 1 + Phase 2 as a one-time transition cost</td></tr>
+            <tr><td>2</td><td>Estimate Phase 3 as a monthly operational cost (hours/month × rate)</td></tr>
+            <tr><td>3</td><td>Estimate Track 2 on a per-sprint or per-feature basis, billed separately or as part of a blended monthly rate</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>6. Assumptions</h2>
+    <table>
+        <thead><tr><th>#</th><th>Assumption</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Sleek Options will provide timely access to personnel, systems, and documentation for knowledge transition.</td></tr>
+            <tr><td>2</td><td>Track 1 Phase 1 and Phase 2 are prerequisites before assuming full operational ownership.</td></tr>
+            <tr><td>3</td><td>Feature requests (Track 2) will be documented and prioritized by Sleek Options before sprint planning.</td></tr>
+            <tr><td>4</td><td>Track 2 capacity is variable and dependent on Track 1 load.</td></tr>
+            <tr><td>5</td><td>Statement of Work preparation is subject to availability of scope and budget.</td></tr>
+            <tr><td>6</td><td>Cloud migration from Azure and platform modernization are future independent projects and are not in scope.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>7. Open Items / Clarifications Required</h2>
+    <table>
+        <thead><tr><th>#</th><th>Item</th><th>Status</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>P3 response time target (undefined in current SOW)</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>2</td><td>Historical volume of support issues</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>3</td><td>Existing SOPs, runbooks, documentation availability</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>4</td><td>Customer onboarding training material for knowledge transition</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>5</td><td>Symbol data sourcing, provisioning mechanism, and approval ownership</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>6</td><td>Support communication channel and escalation matrix</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>7</td><td>Budget indication</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>8</td><td>Hand-off timeline and availability of Sleek Options personnel</td><td class="status-pending">Pending from Sleek Options</td></tr>
+            <tr><td>9</td><td>Sprint duration preference for Track 2</td><td class="status-pending">To be agreed mutually</td></tr>
+            <tr><td>10</td><td>Threshold for "minor enhancement" (Track 1) vs "feature" (Track 2)</td><td class="status-pending">To be agreed mutually</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>8. Next Steps</h2>
+    <table>
+        <thead><tr><th>#</th><th>Action</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Sleek Options to provide clarifications on open items (Section 7).</td></tr>
+            <tr><td>2</td><td>Dias.Works to prepare effort estimates per track based on clarifications received.</td></tr>
+            <tr><td>3</td><td>Arrive at commercial terms (monthly cost, one-time transition cost, feature-based billing).</td></tr>
+            <tr><td>4</td><td>Prepare formal Statement of Work for sign-off.</td></tr>
+            <tr><td>5</td><td>Initiate Track 1 Phase 1 (Handoff & Knowledge Transition) upon agreement.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="footer">
+    <strong>Dias.Works</strong>
+</div>
+
+</body>
+</html>

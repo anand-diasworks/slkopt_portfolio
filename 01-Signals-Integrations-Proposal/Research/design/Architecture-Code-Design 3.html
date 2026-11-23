@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sleek Options → IBKR — Architecture &amp; Code Design (Production)</title>
+<style>
+  :root{
+    --bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#30363d;
+    --text:#e6edf3;--muted:#9aa7b4;--accent:#58a6ff;--accent2:#7ee787;
+    --ok:#3fb950;--warn:#d29922;--err:#f85149;--code:#0b1020;--azure:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 22px 80px;}
+  header.top{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:26px;}
+  h1{font-size:26px;margin:0 0 6px;}
+  h2{font-size:20px;margin:40px 0 12px;border-left:4px solid var(--accent);padding-left:10px;}
+  h3{font-size:16px;margin:22px 0 8px;color:#cdd9e5;}
+  .sub{color:var(--muted);font-size:14px;}
+  .grid{display:grid;gap:14px;}
+  .two{grid-template-columns:1fr 1fr;}
+  .three{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.two,.three{grid-template-columns:1fr;}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;}
+  .card h3{margin-top:0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:var(--panel2);color:#cdd9e5;font-weight:600;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  code{font-family:"Cascadia Code",Consolas,monospace;color:#9ecbff;background:#0b1020;
+    border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12.5px;}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;overflow:auto;font-size:12.5px;color:#c9d1d9;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;}
+  .pill.ok{background:#0f2417;color:var(--ok);border:1px solid #1f4d2b;}
+  .pill.warn{background:#2a2213;color:var(--warn);border:1px solid #5c4a17;}
+  .pill.new{background:#10233d;color:var(--accent);border:1px solid #22406b;}
+  ul.tight{margin:6px 0;padding-left:20px;} ul.tight li{margin:4px 0;}
+  .note{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:8px;padding:14px 16px;margin:14px 0;}
+  .note.warn{border-left-color:var(--warn);}
+  .note.ok{border-left-color:var(--ok);}
+  .diagram{background:#0a0e16;border:1px solid var(--border);border-radius:12px;padding:12px;overflow-x:auto;}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px;}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block;}
+  footer{margin-top:50px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:12.5px;}
+  .kpi{font-size:22px;font-weight:700;color:var(--accent2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Sleek Options → IBKR Integration — Architecture &amp; Code Design</h1>
+  <div class="sub">Production target on <b>Azure</b> · Tech stack <b>.NET / C# / SQL Server</b> · IBKR Web API.
+  Prepared for manager review — reflects the working POC plus the confirmed scope.</div>
+</header>
+
+<h2>1. Scope (confirmed so far)</h2>
+<div class="grid three">
+  <div class="card">
+    <h3>In scope</h3>
+    <ul class="tight">
+      <li><b>Options trading only</b> (not stocks)</li>
+      <li>Alert types: <b>Primary entry, Dip entry, Exit</b> (staged exit-1/2/3)</li>
+      <li>Place order → confirm reply → read status/fills</li>
+      <li><b>Quantity = 3 (fixed, Phase 1)</b>; multiplier is later</li>
+      <li><b>OrderType = Relative (REL)</b>, <b>TIF = GTC</b></li>
+      <li>Capture <b>fill prices</b> (Sleek Options computes P&amp;L)</li>
+      <li>DB persistence, logging, error handling</li>
+      <li>Azure production deployment</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Out of scope (for now)</h3>
+    <ul class="tight">
+      <li><b>Straddles</b> — deferred (built &amp; proven, parked)</li>
+      <li>Stock trading — research only</li>
+      <li>Market-data snapshots / history reads</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Dependencies / blockers</h3>
+    <ul class="tight">
+      <li><span class="pill warn">client</span> Enable <b>Options trading permission</b> on the account</li>
+      <li><span class="pill warn">IBKR</span> OAuth (v1.0a) third-party access — email sent, awaiting reply</li>
+      <li><span class="pill warn">call</span> OrderType per entry/exit &amp; staged-exit quantity — needs discovery call</li>
+    </ul>
+  </div>
+</div>
+
+<h2>1a. Resolved clarifications (IBKR handling team + Sleek Options, 18-Sep-26)</h2>
+<p class="sub">These answers came back via the SLK-DWI Clarification Tracker and are now baked into the design/code.</p>
+<table>
+  <thead><tr><th>Topic</th><th>Confirmed answer</th><th>Impact on design/code</th><th>Confirmed by</th></tr></thead>
+  <tbody>
+    <tr><td><b>Quantity</b></td><td><b>3 per alert, hardcoded</b> (NOT a multiple of the alert value). Scaling UI is a later feature.</td><td><code>QuantityMode=FIXED</code> → always 3. Multiplier kept for future.</td><td>Bhargav</td></tr>
+    <tr><td><b>OrderType</b></td><td><b>Market (MKT) is the client default</b> ("Go with Market by Default", 19-Sep). Relative (REL) gives better fills but needs a 2-account comparison to prove it — <b>parked</b>. Not carried in the alert.</td><td><code>OrderType=MKT</code> default; REL/LMT configurable. No trading rules embedded.</td><td>Bhargav (default MKT); REL compare parked</td></tr>
+    <tr><td><b>Price (limit)</b></td><td>From <code>alertPrice</code> (entry) / <code>exitN.price</code> (exit). MKT=no price, LMT=exact, REL=tick above/below.</td><td>Reference price passed for REL/LMT.</td><td>Bhargav</td></tr>
+    <tr><td><b>TIF</b></td><td><b>GTC</b> for all orders (default GTC if absent; low-volume options may fill later).</td><td><code>Tif=GTC</code>.</td><td>Bhargav</td></tr>
+    <tr><td><b>strikeDesc / strike</b></td><td><b>ENTRIES: parse <code>strikeDesc</code> for the strike</b> ("Dec-19 75 Calls P" → 75); take expiry/right from discrete <code>expiryDate</code>/<code>optionType</code>. <b>EXITS: discrete <code>strikePrice</code></b> + <code>exit[]</code> metadata. Trailing C/P is decorative; <code>optionType</code> authoritative.</td><td>Mapper: entry strike from strikeDesc regex; exit strike from strikePrice; right from optionType.</td><td>Vardhan</td></tr>
+    <tr><td><b>conID</b></td><td>From <code>secdef/search</code>; persistent per instrument. (Corporate-action handling → see conID stability row below.)</td><td><b>Cache conIDs</b> per instrument.</td><td>Shimming</td></tr>
+    <tr><td><b>Side</b></td><td>Only Buy/Sell. Entry=BUY, Exit=SELL. No short/sell-to-open in Phase 1.</td><td>Mapper fixed to BUY/SELL.</td><td>Shimming</td></tr>
+    <tr><td><b>P&amp;L</b></td><td><b>Not</b> computed by the integration. "<b>Store the data and leave it</b>" (19-Sep) — capture buy/sell fills; Sleek Options computes P&amp;L (positions delayed).</td><td>Persist fills + timestamps; no realized-P&amp;L calc in utility.</td><td>Bhargav</td></tr>
+    <tr><td><b>conID stability</b></td><td>Contract ID is <b>always stable</b>. CUSIP / stock-split re-resolution is <b>NOT handled in Phase 1</b> — no valid scenario; <b>parked for Phase 2</b>.</td><td>Keep conID cache; drop corporate-action re-resolve from Phase 1.</td><td>Bhargav</td></tr>
+    <tr><td><b>Staged-exit qty</b></td><td>No scenario where a SELL for 3 fills only 2 and leaves 1 (unlikely). Exit = <b>full close</b>, not partial per stage.</td><td>SELL uses the full position quantity (3); no per-stage split logic.</td><td>Bhargav</td></tr>
+    <tr><td><b>Alert replay</b></td><td><code>alert_id</code> <b>changes</b> on replay; market-closed status not polled today; Sleek Options filters bad alerts by scoring. <b>Edge case → parked Phase 2</b>.</td><td>cOID still blocks duplicate orders; no extra replay logic in Phase 1.</td><td>Bhargav</td></tr>
+    <tr><td><b>Connectivity</b></td><td>Web API + <b>OAuth (v1.0a)</b>; TWS ruled out; gateway (browser login) is interim dev path; one session per account; concurrent alerts share a session.</td><td>Async pipeline; conid cache; OAuth transport behind the client interface.</td><td>Shimming / Anand (email to IBKR)</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Production architecture (Azure)</h2>
+<div class="diagram">
+<svg viewBox="0 0 1140 560" width="100%" role="img" aria-label="Azure production architecture">
+  <defs>
+    <marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#58a6ff"/>
+    </marker>
+    <style>
+      .b{fill:#161b22;stroke:#30363d;stroke-width:1.5;rx:10}
+      .az{fill:#0f1f38;stroke:#3b82f6;stroke-width:1.5;rx:10}
+      .t{fill:#e6edf3;font-family:Segoe UI,Arial;font-size:14px;font-weight:600}
+      .s{fill:#9aa7b4;font-family:Segoe UI,Arial;font-size:11.5px}
+      .l{stroke:#58a6ff;stroke-width:1.6;fill:none;marker-end:url(#arw)}
+      .lz{stroke:#3b82f6;stroke-width:1.6;fill:none;marker-end:url(#arw);stroke-dasharray:5 3}
+    </style>
+  </defs>
+
+  <!-- Sleek Options -->
+  <rect class="b" x="20" y="230" width="150" height="80" rx="10"/>
+  <text class="t" x="95" y="262" text-anchor="middle">Sleek Options</text>
+  <text class="s" x="95" y="282" text-anchor="middle">TradingView / signals</text>
+  <text class="s" x="95" y="298" text-anchor="middle">webhook (alert JSON)</text>
+
+  <!-- Azure boundary -->
+  <rect x="210" y="30" width="700" height="500" rx="14" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="s" x="228" y="52" fill="#3b82f6" font-size="13" font-weight="700">Microsoft Azure</text>
+
+  <!-- APIM / Front Door -->
+  <rect class="az" x="240" y="230" width="150" height="80"/>
+  <text class="t" x="315" y="262" text-anchor="middle">API Management</text>
+  <text class="s" x="315" y="282" text-anchor="middle">/ Front Door (WAF)</text>
+  <text class="s" x="315" y="298" text-anchor="middle">HTTPS, auth, throttle</text>
+
+  <!-- App Service / Container App: Utility -->
+  <rect class="az" x="440" y="150" width="200" height="120"/>
+  <text class="t" x="540" y="180" text-anchor="middle">IBKR Utility (.NET 8)</text>
+  <text class="s" x="540" y="200" text-anchor="middle">App Service / Container App</text>
+  <text class="s" x="540" y="220" text-anchor="middle">WebhookController</text>
+  <text class="s" x="540" y="236" text-anchor="middle">AlertPipeline · AlertMapper</text>
+  <text class="s" x="540" y="252" text-anchor="middle">IbkrClient · Reconciler</text>
+
+  <!-- Background worker -->
+  <rect class="az" x="440" y="300" width="200" height="70"/>
+  <text class="t" x="540" y="328" text-anchor="middle">Session Worker</text>
+  <text class="s" x="540" y="348" text-anchor="middle">tickle keep-alive · reconcile</text>
+
+  <!-- IBKR connectivity -->
+  <rect class="az" x="440" y="400" width="200" height="80"/>
+  <text class="t" x="540" y="428" text-anchor="middle">IBKR Connectivity</text>
+  <text class="s" x="540" y="448" text-anchor="middle">Opt A: CP Gateway (container)</text>
+  <text class="s" x="540" y="464" text-anchor="middle">Opt B: OAuth → api.ibkr.com</text>
+
+  <!-- SQL -->
+  <rect class="az" x="700" y="150" width="170" height="90"/>
+  <text class="t" x="785" y="182" text-anchor="middle">Azure SQL</text>
+  <text class="s" x="785" y="202" text-anchor="middle">alerts · orders</text>
+  <text class="s" x="785" y="218" text-anchor="middle">responses · ibkr_log</text>
+
+  <!-- Key Vault -->
+  <rect class="az" x="700" y="270" width="170" height="70"/>
+  <text class="t" x="785" y="298" text-anchor="middle">Key Vault</text>
+  <text class="s" x="785" y="318" text-anchor="middle">secrets · OAuth keys</text>
+
+  <!-- App Insights -->
+  <rect class="az" x="700" y="370" width="170" height="70"/>
+  <text class="t" x="785" y="398" text-anchor="middle">App Insights</text>
+  <text class="s" x="785" y="418" text-anchor="middle">logs · metrics · alerts</text>
+
+  <!-- IBKR cloud -->
+  <rect class="b" x="960" y="400" width="150" height="80"/>
+  <text class="t" x="1035" y="432" text-anchor="middle">IBKR</text>
+  <text class="s" x="1035" y="452" text-anchor="middle">brokerage / orders</text>
+
+  <!-- edges -->
+  <path class="l" d="M170,270 L238,270"/>
+  <path class="l" d="M390,262 L440,225"/>
+  <path class="l" d="M640,210 L700,200"/>
+  <path class="lz" d="M640,335 L700,320"/>
+  <path class="lz" d="M640,250 L700,400"/>
+  <path class="l" d="M540,370 L540,400"/>
+  <path class="l" d="M640,445 L958,445"/>
+  <path class="lz" d="M785,340 L640,420"/>
+</svg>
+<div class="legend">
+  <span><span class="sw" style="background:#3b82f6"></span> Azure-managed service</span>
+  <span><span class="sw" style="background:#161b22;border:1px solid #30363d"></span> External system</span>
+  <span><span class="sw" style="background:#58a6ff"></span> request/data flow</span>
+  <span><span class="sw" style="background:#3b82f6;opacity:.6"></span> secrets / telemetry / session</span>
+</div>
+</div>
+
+<div class="note">
+<b>Flow:</b> Sleek Options posts an alert → <b>API Management</b> (TLS, auth key, throttling) → <b>IBKR Utility</b> maps it to an options order and calls IBKR → order/fill/P&amp;L persisted to <b>Azure SQL</b> → response returned. A <b>Session Worker</b> keeps the IBKR session alive (tickle) and reconciles market-closed orders after open. Secrets/keys live in <b>Key Vault</b>; all logs/metrics flow to <b>Application Insights</b>.
+</div>
+
+<h2>3. IBKR connectivity — two options</h2>
+<table>
+  <thead><tr><th></th><th>Option A — CP Gateway (built &amp; proven)</th><th>Option B — OAuth (target, awaiting IBKR)</th></tr></thead>
+  <tbody>
+    <tr><td>How</td><td>Run IBKR Client Portal Gateway container; call <code>localhost:5000/v1/api</code></td><td>Signed requests direct to <code>api.ibkr.com/v1/api</code> (no gateway)</td></tr>
+    <tr><td>Auth</td><td>One-time browser login + 2FA, then keep-alive (interim dev path)</td><td>OAuth (v1.0a) signed requests — <b>headless, unattended</b> (chosen production path)</td></tr>
+    <tr><td>Azure fit</td><td>Gateway as a sidecar Container App; needs manual login handling</td><td>Cleaner for prod (no interactive login); needs IBKR approval</td></tr>
+    <tr><td>Status</td><td><span class="pill ok">working end-to-end</span></td><td><span class="pill warn">email sent to IBKR API-solutions</span></td></tr>
+  </tbody>
+</table>
+<p class="sub">Design keeps IBKR access behind one interface (<code>IbkrClient</code> / <code>IIbkrClient</code>), so switching A→B is a swap of the auth/transport layer, not the pipeline.</p>
+
+<h2>4. Code design (.NET 8 / C#)</h2>
+<div class="grid two">
+  <div class="card">
+    <h3>Layered structure</h3>
+    <pre>API layer
+  WebhookController      POST /api/webhook/alert
+  StatusController       GET  /api/status
+  OrdersController       POST /api/orders/reconcile
+
+Application (orchestration)
+  AlertPipeline          map → resolve → order → poll → persist
+  AlertMapper            alert → normalized OrderLeg(s)
+  OrderSizing            qty = base 3 × webhook
+
+Integration
+  IbkrClient             CP Web API (auth, secdef, orders, reply, pnl)
+  SessionWorker          tickle keep-alive (BackgroundService)
+  OrderReconciler        market-open status reconcile
+
+Persistence
+  AlertRepository        alerts/orders/responses/ibkr_log
+  OutputWriter           per-request text trace (audit)
+
+Models
+  AlertEnvelope/Information, OrderLeg,
+  UtilityResponse, LegResult, OrderResult, Pnl</pre>
+  </div>
+  <div class="card">
+    <h3>Key design decisions</h3>
+    <ul class="tight">
+      <li><b>Interface-backed IBKR client</b> → swap Gateway (A) ↔ OAuth (B) without touching the pipeline.</li>
+      <li><b>Discrete-field mapping:</b> read <code>expiryDate</code>/<code>strikePrice</code>/<code>optionType</code>; <b>never parse strikeDesc</b> for values.</li>
+      <li><b>Quantity = 3 fixed</b> (<code>QuantityMode=FIXED</code>); multiplier kept for a later feature.</li>
+      <li><b>Order type = REL</b> (pegged) default for options; LMT/MKT configurable. <b>TIF = GTC</b>.</li>
+      <li><b>conID cache:</b> resolve once via secdef/search, reuse; re-resolve only on corporate actions.</li>
+      <li><b>Idempotency:</b> unique <code>cOID = {alert_id}-{leg}-{HHmmss}</code> — IBKR rejects duplicates safely.</li>
+      <li><b>Reply loop:</b> auto-answer IBKR prompts via <code>POST /iserver/reply/{id}</code> <code>{"confirmed":true}</code>.</li>
+      <li><b>Fills, not P&amp;L:</b> capture buy/sell fills + timestamps; Sleek Options computes P&amp;L.</li>
+      <li><b>Safety guard:</b> refuse orders unless account is paper (config-gated for prod cutover).</li>
+    </ul>
+  </div>
+</div>
+
+<h3>4.1 Request lifecycle (per alert)</h3>
+<pre>alert → validate/parse (information) → session check (cached, auto-reauth)
+      → map to option leg(s) from DISCRETE fields: side (entry=BUY/exit=SELL),
+        right (C/P from optionType), strike (strikePrice), expiry (expiryDate), qty=3
+      → resolve option conid (secdef/search + secdef/info)  [CACHED per instrument]
+      → place order: REL pegged @ reference price (alertPrice/exitN.price), TIF=GTC
+        → auto-confirm reply prompt(s)
+      → poll status (stop on Filled); if market closed → GTC rests / reconcile
+      → capture buy/sell FILLS + timestamps (P&amp;L computed by Sleek Options)
+      → persist (alerts, orders, responses, ibkr_log) + text trace
+      → return UtilityResponse { status, legs[], warnings[], errors[] }</pre>
+
+<h2>5. Data persistence &amp; logging</h2>
+
+<h3>5.0 Inbound alert schema (from the live Sleek Options DB — 6,513 real alerts)</h3>
+<p class="sub">Source DB has a single <code>alert</code> table (<code>id</code>, <code>payload</code> JSON, <code>created_at</code>). Every alert is <code>{ "information": { … } }</code>. Confirmed fields and values from real data:</p>
+<table>
+  <thead><tr><th>Field</th><th>Present on</th><th>Observed values / format</th></tr></thead>
+  <tbody>
+    <tr><td><code>alert_id</code>, <code>parent_id</code></td><td>all</td><td>GUID; parent links child/exit to entry</td></tr>
+    <tr><td><code>alertType</code></td><td>all</td><td><code>entryAlert</code> | <code>exitAlert</code></td></tr>
+    <tr><td><code>optionType</code></td><td>all</td><td><code>Calls</code> | <code>Puts</code> | <code>Straddles</code> (Straddles deferred)</td></tr>
+    <tr><td><code>riskLevel</code></td><td>entries</td><td><code>Primary</code>, <code>Dip-40</code>, <code>Dip-70</code> (null on exits)</td></tr>
+    <tr><td><code>symbol</code></td><td>all</td><td>e.g. MOS, RMBS, ADSK, OKE, ALGN, AGO</td></tr>
+    <tr><td><code>strikeDesc</code></td><td>entries</td><td>label e.g. "Feb-20 30 Calls C" — <b>display only, not parsed</b></td></tr>
+    <tr><td><code>strikePrice</code></td><td>exits</td><td>string e.g. "175.000"</td></tr>
+    <tr><td><code>alertPrice</code></td><td>entries</td><td>number e.g. 0.17</td></tr>
+    <tr><td><code>expiryDate</code></td><td>all</td><td><code>YYYY-MM-DD</code></td></tr>
+    <tr><td><code>exit1</code>/<code>exit2</code>/<code>exit3</code></td><td>exits</td><td>{ price, date, reason } — only the triggered stage present</td></tr>
+    <tr><td><code>exit1Triggered</code>/<code>exit2Triggered</code></td><td>exits</td><td>bool — prior stages fired</td></tr>
+  </tbody>
+</table>
+
+<div class="grid two">
+  <div class="card">
+    <h3>Azure SQL — persistence schema</h3>
+    <table>
+      <thead><tr><th>Table</th><th>Stores</th></tr></thead>
+      <tbody>
+        <tr><td><code>alerts</code></td><td>one row per alert leg — inbound + normalized contract + P&amp;L (exits)</td></tr>
+        <tr><td><code>orders</code></td><td>each IBKR order; unique <code>c_oid</code>; buy/sell time, fill, status</td></tr>
+        <tr><td><code>responses</code></td><td>the composed response returned to Sleek Options</td></tr>
+        <tr><td><code>ibkr_log</code></td><td>pipeline events + <b>every IBKR call with ORIGINAL raw response</b></td></tr>
+      </tbody>
+    </table>
+    <p class="sub"><code>v_alert_summary</code> view: one row per leg with its latest order status.</p>
+  </div>
+  <div class="card">
+    <h3>Logging &amp; error handling</h3>
+    <ul class="tight">
+      <li><b>Structured logs → App Insights</b> (correlation by <code>alert_id</code>).</li>
+      <li><b>Original IBKR responses</b> persisted verbatim (DB + text file) for audit.</li>
+      <li><b>Response contract</b> always returns <code>SUCCESS / PARTIAL / FAILED</code> + <code>warnings[]</code> + <code>errors[]</code>.</li>
+      <li><b>Session-not-ready</b> → clean FAILED (no half-placed orders).</li>
+      <li><b>Retry/reconcile</b> for market-closed / transient states.</li>
+      <li><b>Alerts</b> on repeated failures / session drops (App Insights rules).</li>
+    </ul>
+  </div>
+</div>
+
+<h2>5b. Database design (ER diagram)</h2>
+<p class="sub">4 tables + 1 view. One row per <b>alert leg</b> (a straddle would be 2 rows, deferred); orders have their own lifecycle (retries, market-closed reconcile); one response per alert; one generic log holding API calls (verbatim) and pipeline events.</p>
+<div class="diagram">
+<svg viewBox="0 0 1140 620" width="100%" role="img" aria-label="Database ER diagram">
+  <defs>
+    <marker id="one" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,1 L2,11" stroke="#7ee787" stroke-width="1.6"/>
+    </marker>
+    <marker id="many" markerWidth="14" markerHeight="14" refX="1" refY="6" orient="auto">
+      <path d="M12,1 L1,6 L12,11" fill="none" stroke="#7ee787" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .tbl{fill:#0f1f38;stroke:#3b82f6;stroke-width:1.4}
+      .tblhdr{fill:#16345c;stroke:#3b82f6;stroke-width:1.4}
+      .tt{fill:#e6edf3;font-family:Segoe UI,Arial;font-size:13.5px;font-weight:700}
+      .col{fill:#cdd9e5;font-family:Cascadia Code,Consolas,monospace;font-size:11px}
+      .pk{fill:#7ee787;font-family:Cascadia Code,Consolas,monospace;font-size:11px;font-weight:700}
+      .fk{fill:#f0b429;font-family:Cascadia Code,Consolas,monospace;font-size:11px}
+      .rel{stroke:#7ee787;stroke-width:1.6;fill:none}
+      .rl{fill:#7ee787;font-family:Segoe UI,Arial;font-size:10.5px}
+      .vw{fill:#101a10;stroke:#3fb950;stroke-width:1.4}
+      .vwh{fill:#173417;stroke:#3fb950;stroke-width:1.4}
+    </style>
+  </defs>
+
+  <!-- alerts -->
+  <rect class="tbl" x="30" y="60" width="290" height="250" rx="6"/>
+  <rect class="tblhdr" x="30" y="60" width="290" height="26" rx="6"/>
+  <text class="tt" x="42" y="78">dbo.alerts  (one row per alert leg)</text>
+  <text class="pk"  x="42" y="104">PK  id  BIGINT IDENTITY</text>
+  <text class="col" x="42" y="122">alert_id VARCHAR(64)  ·  leg (SINGLE/CALL/PUT)</text>
+  <text class="col" x="42" y="138">parent_id  ·  alert_type (entry/exit)</text>
+  <text class="col" x="42" y="154">option_type  ·  action  ·  symbol</text>
+  <text class="col" x="42" y="170">strike · opt_right (C/P) · expiry</text>
+  <text class="col" x="42" y="186">conid  ·  right_conflict</text>
+  <text class="col" x="42" y="202">alert_price · alert_date · exit_stage</text>
+  <text class="col" x="42" y="218">realized_pnl · unrealized_pnl (exits)</text>
+  <text class="col" x="42" y="234">has_position  ·  status</text>
+  <text class="col" x="42" y="250">raw_payload NVARCHAR(MAX)</text>
+  <text class="col" x="42" y="266">received_at · updated_at</text>
+  <text class="col" x="42" y="288" fill="#9aa7b4">UQ (alert_id, leg)</text>
+
+  <!-- orders -->
+  <rect class="tbl" x="420" y="60" width="300" height="290" rx="6"/>
+  <rect class="tblhdr" x="420" y="60" width="300" height="26" rx="6"/>
+  <text class="tt" x="432" y="78">dbo.orders  (each IBKR order)</text>
+  <text class="pk"  x="432" y="104">PK  id  BIGINT IDENTITY</text>
+  <text class="fk"  x="432" y="122">FK  alert_row_id → alerts.id</text>
+  <text class="col" x="432" y="138">account_id</text>
+  <text class="col" x="432" y="154">c_oid VARCHAR(72)  UQ (idempotency)</text>
+  <text class="col" x="432" y="170">ibkr_order_id · conid</text>
+  <text class="col" x="432" y="186">side (BUY/SELL)</text>
+  <text class="col" x="432" y="202">order_type (MKT/LMT/REL)</text>
+  <text class="col" x="432" y="218">quantity · limit_price · tif (GTC)</text>
+  <text class="col" x="432" y="234">order_status · fill_price · filled_qty</text>
+  <text class="col" x="432" y="250">base_quantity · webhook_quantity</text>
+  <text class="col" x="432" y="266">buy_time · sell_time · realized_pnl</text>
+  <text class="col" x="432" y="282">market_closed · last_polled_at</text>
+  <text class="col" x="432" y="298">reply_count · placed_at</text>
+
+  <!-- responses -->
+  <rect class="tbl" x="30" y="380" width="290" height="150" rx="6"/>
+  <rect class="tblhdr" x="30" y="380" width="290" height="26" rx="6"/>
+  <text class="tt" x="42" y="398">dbo.responses  (one per alert)</text>
+  <text class="pk"  x="42" y="424">PK  id  BIGINT IDENTITY</text>
+  <text class="col" x="42" y="442">alert_id VARCHAR(64)</text>
+  <text class="col" x="42" y="458">status (SUCCESS/PARTIAL/FAILED)</text>
+  <text class="col" x="42" y="474">response_json NVARCHAR(MAX)</text>
+  <text class="col" x="42" y="490">warnings · errors · created_at</text>
+
+  <!-- ibkr_log -->
+  <rect class="tbl" x="420" y="380" width="300" height="180" rx="6"/>
+  <rect class="tblhdr" x="420" y="380" width="300" height="26" rx="6"/>
+  <text class="tt" x="432" y="398">dbo.ibkr_log  (API calls + events)</text>
+  <text class="pk"  x="432" y="424">PK  id  BIGINT IDENTITY</text>
+  <text class="col" x="432" y="442">alert_id · kind (API/EVENT) · level</text>
+  <text class="col" x="432" y="458">stage · method · endpoint · http_status</text>
+  <text class="col" x="432" y="474">request_body · response_body (VERBATIM)</text>
+  <text class="col" x="432" y="490">message · duration_ms · created_at</text>
+
+  <!-- view -->
+  <rect class="vw" x="800" y="120" width="310" height="170" rx="6"/>
+  <rect class="vwh" x="800" y="120" width="310" height="26" rx="6"/>
+  <text class="tt" x="812" y="138" fill="#7ee787">VIEW dbo.v_alert_summary</text>
+  <text class="col" x="812" y="164">one row per alert leg +</text>
+  <text class="col" x="812" y="180">latest order status</text>
+  <text class="col" x="812" y="200">joins alerts ⟕ orders (TOP 1)</text>
+  <text class="col" x="812" y="220">id, alert_id, leg, action, symbol,</text>
+  <text class="col" x="812" y="236">strike, opt_right, status,</text>
+  <text class="col" x="812" y="252">side, order_status, ibkr_order_id</text>
+
+  <!-- relationships -->
+  <!-- alerts 1 -> many orders -->
+  <path class="rel" d="M320,180 L420,180" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text class="rl" x="345" y="172">1 : N</text>
+  <text class="rl" x="330" y="196">FK alert_row_id</text>
+
+  <!-- alerts 1 -> 1 responses (by alert_id) -->
+  <path class="rel" d="M175,310 L175,380" marker-start="url(#one)" marker-end="url(#one)" stroke-dasharray="4 3"/>
+  <text class="rl" x="180" y="350">1 : 1 (alert_id)</text>
+
+  <!-- alerts / orders -> log (by alert_id, logical) -->
+  <path class="rel" d="M320,250 C360,300 380,430 420,450" stroke-dasharray="4 3"/>
+  <text class="rl" x="330" y="330">logs (alert_id)</text>
+
+  <!-- alerts + orders feed the view -->
+  <path class="rel" d="M320,120 C560,90 700,130 800,150" stroke-dasharray="4 3"/>
+  <path class="rel" d="M720,150 L800,175" stroke-dasharray="4 3"/>
+</svg>
+<div class="legend">
+  <span><span class="sw" style="background:#7ee787"></span> PK / relationship</span>
+  <span><span class="sw" style="background:#f0b429"></span> FK</span>
+  <span><span class="sw" style="background:#3b82f6"></span> table</span>
+  <span><span class="sw" style="background:#3fb950"></span> view</span>
+  <span>solid = FK constraint · dashed = logical link by <code>alert_id</code></span>
+</div>
+</div>
+<p class="sub"><b>Relationships:</b> <code>orders.alert_row_id → alerts.id</code> (1:N, ON DELETE CASCADE, unique <code>c_oid</code>). <code>responses</code> and <code>ibkr_log</code> link logically by <code>alert_id</code>. Raw JSON kept in <code>alerts.raw_payload</code>, <code>responses.response_json</code>, and <code>ibkr_log.request_body/response_body</code> (verbatim IBKR audit) — no extra tables needed.</p>
+
+<h2>5c. Response data Sleek Options expects (confirmed 19-Sep)</h2>
+<p class="sub">On an executed trade (especially exits), Sleek Options expects back the fill outcome. Fields confirmed from the IBKR order response (Bhargav):</p>
+<table>
+  <thead><tr><th>Field (IBKR response)</th><th>Example</th><th>Returned to Sleek Options as</th></tr></thead>
+  <tbody>
+    <tr><td><code>order_id</code></td><td>592110508</td><td>order id</td></tr>
+    <tr><td><code>order_status</code></td><td>PreSubmitted → Submitted → Filled</td><td>status</td></tr>
+    <tr><td><code>sizeAndFills</code> / <code>filledQuantity</code> / <code>remainingQuantity</code></td><td>"3", 3.0, 0.0</td><td>fill progress</td></tr>
+    <tr><td><code>avgPrice</code></td><td>111.99 (HOOD buy), 75.56 (SYF sell)</td><td><b>sold price / fill price</b></td></tr>
+    <tr><td><code>side</code></td><td>BUY | SELL</td><td>side</td></tr>
+    <tr><td><code>orderDesc</code></td><td>"Bought 3 HOOD Market, Day" / "Sold 3 SYF Market, Day"</td><td>description</td></tr>
+    <tr><td><code>ticker</code> / <code>conid</code> / <code>listingExchange</code> / <code>secType</code></td><td>SYF / 162231797 / NYSE / STK</td><td>instrument</td></tr>
+    <tr><td><code>lastExecutionTime</code></td><td>260916193509</td><td><b>date/time of sell</b></td></tr>
+    <tr><td>positions (<code>avgCost</code>, <code>mktPrice</code>, <code>realizedPnl</code>, <code>unrealizedPnl</code>)</td><td>from positions endpoint</td><td>position / P&amp;L (Sleek Options computes)</td></tr>
+  </tbody>
+</table>
+<p class="sub">Confirmed exit expectations (row 17): <b>sell data, sold price, date/time of sell</b>. Utility stores these; P&amp;L analytics done by Sleek Options.</p>
+
+<h2>5d. Order response scenarios (design-confirmed 19-Sep)</h2>
+<table>
+  <thead><tr><th>#</th><th>Scenario</th><th>Observed / status</th><th>Handling</th></tr></thead>
+  <tbody>
+    <tr><td>01</td><td>BUY accepted, <b>market closed</b></td><td><code>PreSubmitted</code>, 0/1</td><td>GTC rests; <b>poll for Open until filled</b>, at a regular frequency when market opens next day (frequency TBD).</td></tr>
+    <tr><td>02</td><td>BUY accepted, <b>market open</b> → fast fill</td><td><code>Submitted → Filled</code></td><td>empty-then-filled poll; stop on Filled.</td></tr>
+    <tr><td>03</td><td><b>Duplicate cOID</b> rejected</td><td>"already registered"</td><td>Duplicate (if primary) rejected — eliminates the straddle. <b>No response persistence required.</b></td></tr>
+    <tr><td>04</td><td>SELL accepted directly → filled</td><td><code>Filled</code></td><td>realized P&amp;L via positions (Sleek Options computes).</td></tr>
+    <tr><td>05</td><td>SELL with <b>reply-confirm prompt</b></td><td>prompt <code>o354</code> + reply loop</td><td><b>Auto-confirm (Yes)</b>. Every SELL will be confirmed at exit.</td></tr>
+    <tr><td>06</td><td>Positions/P&amp;L lag after fill (eventually consistent)</td><td>status Filled before positions update</td><td>No scenario where SELL for 3 fills only 2 (unlikely). Capture fill; positions catch up.</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Tech stack &amp; alternatives</h2>
+<table>
+  <thead><tr><th>Concern</th><th>Preferred (priority)</th><th>Alternative</th></tr></thead>
+  <tbody>
+    <tr><td>Language / runtime</td><td><b>.NET 8, C#</b> (native, LTS)</td><td>Node.js / Python (only if a library forces it)</td></tr>
+    <tr><td>API host</td><td>ASP.NET Core Web API</td><td>Azure Functions (event-style)</td></tr>
+    <tr><td>Database</td><td><b>Azure SQL Server</b></td><td>PostgreSQL (Flexible Server)</td></tr>
+    <tr><td>IBKR access</td><td>IBKR <b>Client Portal Web API</b> (REST/WS)</td><td>Official TWS API (desktop, not headless-friendly)</td></tr>
+    <tr><td>Compute</td><td>App Service / Container Apps</td><td>AKS (if scale demands)</td></tr>
+    <tr><td>Secrets</td><td>Azure Key Vault + Managed Identity</td><td>App config (lower assurance)</td></tr>
+    <tr><td>Observability</td><td>Application Insights</td><td>Log Analytics / 3rd-party APM</td></tr>
+    <tr><td>CI/CD</td><td>Azure DevOps / GitHub Actions</td><td>—</td></tr>
+  </tbody>
+</table>
+<p class="sub">No official IBKR C#/.NET SDK exists for the Web API (OAuth); we use a thin typed <code>HttpClient</code> wrapper — cleaner and version-independent. The desktop TWS C# API exists but is not suitable for a headless Azure service.</p>
+
+<h2>7. Deployment (Prod) &amp; ops considerations</h2>
+<div class="grid two">
+  <div class="card">
+    <h3>Deployment</h3>
+    <ul class="tight">
+      <li>Containerized (Docker) → <b>Azure Container Apps / App Service</b>.</li>
+      <li>IaC (Bicep/Terraform); CI/CD via pipelines; blue-green / slots.</li>
+      <li>Managed Identity → Key Vault (no secrets in config).</li>
+      <li>Private networking to Azure SQL; WAF at the edge.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Operational considerations</h3>
+    <ul class="tight">
+      <li><b>Session lifecycle:</b> tickle worker; alert + auto-reauth on drop.</li>
+      <li><b>Market hours (DST-aware):</b> derive US hours from <b>US Eastern with EST↔EDT DST</b> + US holidays (never a fixed UTC offset); reconcile at open.</li>
+      <li><b>Idempotency &amp; duplicate protection</b> (cOID composite, fits <code>VARCHAR(72)</code>) — prevents double trades.</li>
+      <li><b>Paper→Live cutover</b> gated by explicit config + approval.</li>
+      <li><b>TIF = GTC</b> (confirmed).</li>
+      <li><b>Logging split:</b> verbatim raw IBKR request/response → <b>DB (ibkr_log)</b> for audit/replay; structured events → <b>App Insights</b>.</li>
+      <li><b>Secrets rotation</b> for OAuth keys (Option B).</li>
+    </ul>
+  </div>
+</div>
+
+<h2>8. Status of clarifications</h2>
+<div class="grid two">
+  <div class="card">
+    <h3><span class="pill ok">Resolved</span> — baked into design/code</h3>
+    <ul class="tight">
+      <li>Quantity = 3 fixed (Phase 1)</li>
+      <li>OrderType = REL (pegged) default; TIF = GTC</li>
+      <li>Price from alertPrice / exitN.price</li>
+      <li>Use discrete fields, not strikeDesc parsing</li>
+      <li>conID cache (re-resolve on corporate action)</li>
+      <li>Side = BUY (entry) / SELL (exit); no shorts</li>
+      <li>Capture fills; Sleek Options computes P&amp;L</li>
+      <li>Connectivity = Web API + OAuth (v1.0a); TWS ruled out</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3><span class="pill warn">Still open / provisional</span></h3>
+    <ul class="tight">
+      <li><span class="pill warn">client</span> Enable <b>Options trading permission</b> on the account (blocker for real options).</li>
+      <li><span class="pill new">provisional</span> <b>OrderType</b> = REL is a <b>recommended default</b>, config-driven — not final. Prefer Sleek Options to <b>pass the order type</b>; keep trading rules out of the integration.</li>
+      <li><span class="pill new">provisional</span> <b>Entry strike source</b> — discrete field vs parse <code>strikeDesc</code>; mapper kept <b>pluggable</b> until Vardhan confirms.</li>
+      <li><span class="pill new">provisional</span> <b>DB persistence scope</b> — inbound schema <b>assumed (pending DB walkthrough)</b>; integrate-with-prod-DB vs separate, and persist-all vs log-webhook-JSON — pending Chandu.</li>
+      <li><span class="pill new">provisional</span> <b>conID corporate-action re-resolve</b> — cache kept; split/CUSIP re-resolution <b>deferred</b> unless confirmed in scope.</li>
+      <li><span class="pill warn">call</span> <b>Staged-exit quantity</b> — partial (1/3 each) vs full close.</li>
+      <li><span class="pill warn">client</span> <b>DST handling today</b> in Sleek Options prod (EST↔EDT) — mirror their approach.</li>
+      <li><span class="pill warn">IBKR</span> OAuth (v1.0a) third-party access approval — awaiting reply.</li>
+      <li><span class="pill warn">dev</span> Confirm production alert schema + DB walkthrough with Vardhan.</li>
+    </ul>
+  </div>
+</div>
+<div class="note warn">
+<b>Lead-developer review (Dinesh):</b> the design is broadly compliant. Items marked <span class="pill new">provisional</span> above were flagged to stay configurable/pluggable and not hardcoded until confirmed. Full point-by-point verification and change list in <code>Design-Feedback-Response-Changes.md</code>; client decisions in <code>Questions-For-Chandu.md</code>; payload questions in <code>Alert-Payload-Questions-Vardhan.html</code>.
+</div>
+
+<div class="note">
+<b>Client engagement:</b> send the schema + tracker by <b>email</b> to lock the answered items, and hold <b>one short discovery/elaboration call</b> for the three execution decisions above (OrderType per stage, staged-exit quantity, quantity roadmap). Developer items for Vardhan are listed in <code>Developer-Clarifications-Vardhan.md</code>.
+</div>
+
+<h2>9. Questions for the Sleek Options developer (Vardhan) — alert payload only</h2>
+<p class="sub">Scoped deliberately to the <b>Sleek Options alert payload</b> (we handle IBKR mechanics ourselves). These are the only items that need the developer. Each row: what to clarify, what we would update, and the impact if left unanswered.</p>
+<table>
+  <thead><tr><th>#</th><th>Field</th><th>Clarification needed</th><th>What we'll update</th><th>Impact if unclear</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>1</td><td><code>strikeDesc</code> vs <code>expiryDate</code></td>
+      <td>Is the month in <code>strikeDesc</code> ("Feb-20 …") always the same as <code>expiryDate</code>? We treat <code>expiryDate</code> as authoritative.</td>
+      <td>Confirm mapper ignores strikeDesc for the date; keep discrete-field mapping.</td>
+      <td>Wrong expiry month → contract not found / wrong option.</td>
+    </tr>
+    <tr>
+      <td>2</td><td><code>strikeDesc</code> trailing letter</td>
+      <td>"Calls C" / "Puts P" — is the trailing C/P ever different from <code>optionType</code>, or purely decorative?</td>
+      <td>Keep <code>optionType</code> authoritative; drop the right-conflict warning if confirmed decorative.</td>
+      <td>Ambiguous Call/Put → wrong contract side.</td>
+    </tr>
+    <tr>
+      <td>3</td><td><code>strikePrice</code> / <code>alertPrice</code> format</td>
+      <td>Strikes come as strings ("175.000"). Are strikes ever fractional? Is <code>alertPrice</code> the option premium per share (not underlying, not ×100)?</td>
+      <td>Confirm decimal parsing &amp; that alertPrice is the REL/LMT reference.</td>
+      <td>Mispriced limit / bad strike resolution.</td>
+    </tr>
+    <tr>
+      <td>4</td><td><code>parent_id</code></td>
+      <td>Empty string vs GUID vs absent — meaning? Do we ever need to look up the parent before acting?</td>
+      <td>Store for tracking; add parent lookup only if required.</td>
+      <td>Broken entry↔exit linkage / reporting.</td>
+    </tr>
+    <tr>
+      <td>5</td><td><code>riskLevel</code></td>
+      <td>Full set is Primary / Dip-40 / Dip-70? Any others? Does it change order construction or is it informational?</td>
+      <td>Treat as informational only (no order change) unless told otherwise.</td>
+      <td>Missing a risk tier that needs different handling.</td>
+    </tr>
+    <tr>
+      <td>6</td><td>Staged exits (<code>exit1/2/3</code>, <code>exitNTriggered</code>)</td>
+      <td>Does each exit stage close a <b>portion</b> (e.g. 1/3) or the <b>full</b> remaining position? Only the triggered stage's block is sent?</td>
+      <td>Set SELL quantity per stage accordingly.</td>
+      <td>Over/under-selling on exits (wrong position size).</td>
+    </tr>
+    <tr>
+      <td>7</td><td><code>symbol</code></td>
+      <td>Always plain US tickers, or can class shares (BRK.B) / ADRs / non-US appear?</td>
+      <td>Adjust contract lookup rules if needed.</td>
+      <td>Contract resolution failures for edge symbols.</td>
+    </tr>
+    <tr>
+      <td>8</td><td><code>alert_id</code> replay</td>
+      <td>Will the production feed ever re-send the same <code>alert_id</code>? Ignore or re-process?</td>
+      <td>Confirm idempotency policy (unique cOID already blocks double orders).</td>
+      <td>Duplicate handling / accidental re-trade.</td>
+    </tr>
+    <tr>
+      <td>9</td><td>Full schema</td>
+      <td>Is the observed field set the complete, stable production schema? Any fields planned but not in the sample DB?</td>
+      <td>Finalize the payload model &amp; validation.</td>
+      <td>Unmapped fields / breaking changes later.</td>
+    </tr>
+  </tbody>
+</table>
+<p class="sub"><b>Note:</b> IBKR mechanics (contract resolution, order/reply loop, status polling, connectivity/OAuth) are handled by us and are <b>not</b> asked of the Sleek Options developer. The full internal list (incl. IBKR-side items) is in <code>Developer-Clarifications-Vardhan.md</code>.</p>
+
+<footer>
+  Sleek Options — IBKR integration · Production architecture &amp; code design. Scope: options only (Primary/Dip entry, staged exits), Straddles deferred.
+  Stack: .NET 8 / C# / Azure SQL on Azure. IBKR via Web API (gateway interim; OAuth v1.0a production, pending IBKR). Reflects clarifications resolved 18-Sep-26.
+</footer>
+
+</div>
+</body>
+</html>

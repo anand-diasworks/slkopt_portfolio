@@ -1,0 +1,240 @@
+2026-11-03 14:31:30Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"C","side":"BUY","strike":13,"expiry":"20261106","quantity":3,"alertId":"702EA3A0-54E9-40D8-A13C-901D2B36621D","parentId":"bfb2119e-7968-47e7-8245-16448a49e03b"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927713959,"side":"BUY","orderId":"59146975","orderStatus":"Filled","fillPrice":0.50,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:31:38Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"C","side":"SELL","strike":13,"expiry":"20261106","quantity":1,"alertId":"702EA3A0-54E9-40D8-A13C-901D2B36621D","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927713959,"side":"SELL","orderId":"59146976","orderStatus":"Filled","fillPrice":0.46,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:32:47Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"P","side":"BUY","strike":12.5,"expiry":"20261106","quantity":3,"alertId":"AE75D503-D0E2-46DB-92AD-5391A9709DF1","parentId":"2e5243d2-16cc-41aa-b820-9eef1709203f"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927714840,"side":"BUY","orderId":"59146977","orderStatus":"Filled","fillPrice":0.09,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:33:18Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"P","side":"SELL","strike":85,"expiry":"20261106","quantity":1,"alertId":"F10DDFAA-DF12-4633-B097-D645EABD68AD","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928217747,"side":"SELL","orderId":"59146978","orderStatus":"Filled","fillPrice":3.70,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:33:29Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AMAT","right":"C","side":"BUY","strike":420,"expiry":"20261113","quantity":3,"alertId":"2C8E5355-221F-410F-92EC-3D6C84DD919E","parentId":"dcc38632-bda2-4dad-974c-4046ae5a9d58"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930886155,"side":"BUY","orderId":"59146979","orderStatus":"Filled","fillPrice":9.55,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:33:39Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"CSCO","right":"C","side":"BUY","strike":110,"expiry":"20261113","quantity":3,"alertId":"6264A3CA-20DC-4521-8044-6011A0F62DC9","parentId":"c3344cc8-004a-4f86-8200-f77182173855"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930295649,"side":"BUY","orderId":"59146980","orderStatus":"Filled","fillPrice":2.60,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:33:48Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DELL","right":"C","side":"BUY","strike":490,"expiry":"20261113","quantity":3,"alertId":"CF8F79C7-AA8E-4691-B9BF-416FF84BC242","parentId":"3ac74e7e-846c-4af7-8073-a2e8c9fc8ec7"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930288157,"side":"BUY","orderId":"59146981","orderStatus":"Filled","fillPrice":2.36,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:33:59Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"FSLY","right":"C","side":"BUY","strike":26.5,"expiry":"20261113","quantity":3,"alertId":"F7CA3535-72C1-4CB8-97D9-56FFCA1132FE","parentId":"b1c423ae-4d97-474f-bf93-3abf808989bf"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930311576,"side":"BUY","orderId":"59146982","orderStatus":"Filled","fillPrice":0.95,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:34:08Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"FSLY","right":"C","side":"BUY","strike":26.5,"expiry":"20261113","quantity":3,"alertId":"4DA0DE28-54E0-4B1F-92CC-E7F25C5215DE","parentId":"b1c423ae-4d97-474f-bf93-3abf808989bf"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930311576,"side":"BUY","orderId":"59146983","orderStatus":"Filled","fillPrice":0.95,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:34:27Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"MRK","right":"P","side":"BUY","strike":143,"expiry":"20261106","quantity":3,"alertId":"C0FD5A45-17E9-44F0-9CE2-02CEBCAF62EF","parentId":"6555cc4e-6642-44e9-a1b6-68791e464967"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927804857,"side":"BUY","orderId":"59146984","orderStatus":"Filled","fillPrice":1.30,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:34:40Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"OKTA","right":"C","side":"BUY","strike":222.5,"expiry":"20261113","quantity":3,"alertId":"4434A121-D2F9-4244-B45B-7E81F5C6E730","parentId":"d96d546b-9b53-430e-8d57-881d5a406a5c"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930380429,"side":"BUY","orderId":"59146985","orderStatus":"Filled","fillPrice":1.75,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:34:47Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"OKTA","right":"C","side":"BUY","strike":222.5,"expiry":"20261113","quantity":3,"alertId":"DCF3ADC9-FA21-40DF-91AA-EEF7054D6CBF","parentId":"d96d546b-9b53-430e-8d57-881d5a406a5c"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930380429,"side":"BUY","orderId":"59146986","orderStatus":"Filled","fillPrice":1.75,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:34:56Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"OKTA","right":"C","side":"SELL","strike":222.5,"expiry":"20261113","quantity":1,"alertId":"DCF3ADC9-FA21-40DF-91AA-EEF7054D6CBF","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930380429,"side":"SELL","orderId":"59146987","orderStatus":"Filled","fillPrice":0.58,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:35:11Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"QQQ","right":"P","side":"SELL","strike":713,"expiry":"20261106","quantity":1,"alertId":"23c7ccc5-3721-4ff8-97f4-d34ca46f50a7","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928285174,"side":"SELL","orderId":"59146988","orderStatus":"Filled","fillPrice":28.63,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:35:29Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"QQQ","right":"C","side":"BUY","strike":724,"expiry":"20261113","quantity":3,"alertId":"126BCBD5-4845-47AB-9195-9876C6F06D43","parentId":"5ce170cd-ea6b-4c3f-84e6-ea89148bf88b"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930960135,"side":"BUY","orderId":"59146989","orderStatus":"Filled","fillPrice":1.90,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:35:51Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SNOW","right":"C","side":"BUY","strike":330,"expiry":"20261106","quantity":3,"alertId":"27527F7C-64AC-4806-ACFF-1D438BF47B5A","parentId":"c84909d4-e5f4-4cd6-8edf-55bdc6270aea"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927875300,"side":"BUY","orderId":"59146990","orderStatus":"Filled","fillPrice":0.596667,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:36:06Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SNOW","right":"C","side":"BUY","strike":330,"expiry":"20261106","quantity":3,"alertId":"3F7A28AE-6B9F-48DB-B68A-A25395A712AA","parentId":"c84909d4-e5f4-4cd6-8edf-55bdc6270aea"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927875300,"side":"BUY","orderId":"59146991","orderStatus":"Filled","fillPrice":0.65,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:36:17Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"NOW","right":"C","side":"BUY","strike":115,"expiry":"20261106","quantity":3,"alertId":"20168AD2-B786-4C48-8EA3-92155677418E","parentId":"089dcb8b-42e2-4a24-9eef-3aeb001ede29"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928268056,"side":"BUY","orderId":"59146992","orderStatus":"Filled","fillPrice":0.236667,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:36:25Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"NOW","right":"C","side":"BUY","strike":115,"expiry":"20261106","quantity":3,"alertId":"CFA293D3-8813-4C89-BF21-C035E543AE65","parentId":"089dcb8b-42e2-4a24-9eef-3aeb001ede29"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928268056,"side":"BUY","orderId":"59146993","orderStatus":"Filled","fillPrice":0.24,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:36:34Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"QQQ","right":"C","side":"BUY","strike":724,"expiry":"20261106","quantity":3,"alertId":"78F6B940-DAC9-4650-AA87-E3712998A3F8","parentId":"58df1518-d5a0-4b62-b978-3dc7e6dfc161"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928278336,"side":"BUY","orderId":"59146994","orderStatus":"Filled","fillPrice":0.69,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:36:43Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"RMBS","right":"C","side":"BUY","strike":95,"expiry":"20261120","quantity":3,"alertId":"380ACFEE-5D6E-46B7-844C-B6C95F1F1DDB","parentId":"6c1f2c18-99ca-4b24-97b8-d2aad75325cf"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":865425267,"side":"BUY","orderId":"59146995","orderStatus":"Filled","fillPrice":3.00,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:36:53Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SBUX","right":"C","side":"BUY","strike":105,"expiry":"20261106","quantity":3,"alertId":"ED0FA453-6916-44E8-B592-BFD9FFB3CF90","parentId":"a2ae461b-6525-4bd9-9194-cd606620b14b"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927854379,"side":"BUY","orderId":"59146996","orderStatus":"Filled","fillPrice":1.36,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:37:00Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SBUX","right":"C","side":"BUY","strike":105,"expiry":"20261106","quantity":3,"alertId":"C78E5707-A973-4A9C-84B8-AE33AC8E13C3","parentId":"a2ae461b-6525-4bd9-9194-cd606620b14b"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927854379,"side":"BUY","orderId":"59146997","orderStatus":"Filled","fillPrice":1.36,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:37:10Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SPY","right":"C","side":"BUY","strike":774,"expiry":"20261106","quantity":3,"alertId":"F4ACFC67-B431-41C0-8461-897108874F3B","parentId":"69305d17-980b-48b5-8e8e-4c94cd6c62e5"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927877949,"side":"BUY","orderId":"59146998","orderStatus":"Filled","fillPrice":0.45,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:37:11Z |Status: 422 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ZS","right":"C","side":"BUY","strike":260,"expiry":"20261113","quantity":3,"alertId":"563A50DC-09B9-48DD-BB48-09783F0AF7E8","parentId":"a48642ab-6c89-40a7-bc6f-37bbd5940c30"}
+Response: {"status":"NOT_EXECUTED","reason":"exact option contract not available (no contracts returned for ZS 260 Call exp 20261113).","attemptedContract":"ZS 260 Call exp 20261113"}
+---------------------------------------------
+2026-11-03 14:37:15Z |Status: 422 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"IT","right":"P","side":"SELL","strike":190,"expiry":"20261120","quantity":1,"alertId":"309B9FAB-1675-4F04-8289-A36A7580ADEB","parentId":null}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":925161786,"side":"SELL","orderId":null,"orderStatus":"Rejected","fillPrice":null,"realizedPnl":null,"rejectReason":"\u0022SELL 1 IT NOV 20 \u002726 190 Put\u0022\nYou are not able to submit this order because you do not have trading permissions for this options strategy."}
+---------------------------------------------
+2026-11-03 14:38:41Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"NVDA","right":"P","side":"SELL","strike":210,"expiry":"20261113","quantity":1,"alertId":"20a3042f-5d51-471a-80c4-9d913863e87b","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930373861,"side":"SELL","orderId":"59147000","orderStatus":"Filled","fillPrice":6.85,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:46:38Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SVXY","right":"C","side":"BUY","strike":64,"expiry":"20261120","quantity":3,"alertId":"ED27CEDC-20C3-4F3E-8012-22762E9AB237","parentId":"5fb90a37-83fd-4ad2-b6b1-354170abb419"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":925409737,"side":"BUY","orderId":"59147001","orderStatus":"Filled","fillPrice":1.05,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:49:52Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"NVDA","right":"P","side":"SELL","strike":210,"expiry":"20261113","quantity":1,"alertId":"20a3042f-5d51-471a-80c4-9d913863e87b","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930373861,"side":"SELL","orderId":"59147004","orderStatus":"Submitted","fillPrice":null,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:56:36Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"RL","right":"P","side":"BUY","strike":380,"expiry":"20261120","quantity":3,"alertId":"d6a4464c-c68f-4766-a497-355412e3da98","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":851275546,"side":"BUY","orderId":"59147010","orderStatus":"Filled","fillPrice":12.20,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 14:58:11Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"MRK","right":"P","side":"SELL","strike":143,"expiry":"20261106","quantity":1,"alertId":"C0FD5A45-17E9-44F0-9CE2-02CEBCAF62EF","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927804857,"side":"SELL","orderId":"59147011","orderStatus":"Filled","fillPrice":0.87,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:00:19Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AMAT","right":"C","side":"SELL","strike":420,"expiry":"20261113","quantity":3,"alertId":"dcc38632-bda2-4dad-974c-4046ae5a9d58","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930886155,"side":"SELL","orderId":"59147034","orderStatus":"Filled","fillPrice":6.80,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:01:08Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SBUX","right":"C","side":"SELL","strike":105,"expiry":"20261106","quantity":3,"alertId":"a2ae461b-6525-4bd9-9194-cd606620b14b","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927854379,"side":"SELL","orderId":"59147036","orderStatus":"Filled","fillPrice":0.76,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:01:28Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SPY","right":"C","side":"SELL","strike":774,"expiry":"20261106","quantity":3,"alertId":"F4ACFC67-B431-41C0-8461-897108874F3B","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927877949,"side":"SELL","orderId":"59147046","orderStatus":"Filled","fillPrice":0.42,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:01:42Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SNOW","right":"C","side":"SELL","strike":330,"expiry":"20261106","quantity":3,"alertId":"27527F7C-64AC-4806-ACFF-1D438BF47B5A","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927875300,"side":"SELL","orderId":"59147047","orderStatus":"Filled","fillPrice":0.52,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:01:50Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"SNOW","right":"C","side":"SELL","strike":330,"expiry":"20261106","quantity":3,"alertId":"3F7A28AE-6B9F-48DB-B68A-A25395A712AA","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927875300,"side":"SELL","orderId":"59147048","orderStatus":"Filled","fillPrice":0.52,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:02:23Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DELL","right":"C","side":"SELL","strike":490,"expiry":"20261113","quantity":3,"alertId":"00AE6878-0B9E-4110-A7CF-A2F96855B99F","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930288157,"side":"SELL","orderId":"59147049","orderStatus":"Filled","fillPrice":2.49000005,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:02:31Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DELL","right":"C","side":"SELL","strike":490,"expiry":"20261113","quantity":3,"alertId":"CF8F79C7-AA8E-4691-B9BF-416FF84BC242","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930288157,"side":"SELL","orderId":"59147050","orderStatus":"Filled","fillPrice":2.49000005,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:02:45Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"NOW","right":"C","side":"SELL","strike":115,"expiry":"20261106","quantity":3,"alertId":"20168AD2-B786-4C48-8EA3-92155677418E","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928268056,"side":"SELL","orderId":"59147051","orderStatus":"Filled","fillPrice":0.33,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:02:53Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"QQQ","right":"C","side":"SELL","strike":724,"expiry":"20261106","quantity":3,"alertId":"58df1518-d5a0-4b62-b978-3dc7e6dfc161","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928278336,"side":"SELL","orderId":"59147052","orderStatus":"Filled","fillPrice":0.51,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:03:05Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"QQQ","right":"C","side":"SELL","strike":724,"expiry":"20261106","quantity":3,"alertId":"78F6B940-DAC9-4650-AA87-E3712998A3F8","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928278336,"side":"SELL","orderId":"59147053","orderStatus":"Filled","fillPrice":0.52,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:03:14Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"ACN","right":"P","side":"SELL","strike":235,"expiry":"20261106","quantity":3,"alertId":"4D29859B-A84D-451D-BA57-67CF008AA9F9","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930891652,"side":"SELL","orderId":"59147054","orderStatus":"Filled","fillPrice":0.75,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:04:44Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"P","side":"SELL","strike":11.5,"expiry":"20261106","quantity":3,"alertId":"2B5A8AC6-A482-46F8-A177-E31499014492","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927714735,"side":"SELL","orderId":"59147055","orderStatus":"Filled","fillPrice":0.01,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:19:25Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"OKTA","right":"C","side":"SELL","strike":222.5,"expiry":"20261113","quantity":3,"alertId":"4434A121-D2F9-4244-B45B-7E81F5C6E730","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930380429,"side":"SELL","orderId":"59147418","orderStatus":"Filled","fillPrice":1.16,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:19:32Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"OKTA","right":"C","side":"SELL","strike":222.5,"expiry":"20261113","quantity":1,"alertId":"DCF3ADC9-FA21-40DF-91AA-EEF7054D6CBF","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930380429,"side":"SELL","orderId":"59147419","orderStatus":"Filled","fillPrice":1.16,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:33:26Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"MRK","right":"C","side":"BUY","strike":148,"expiry":"20261113","quantity":3,"alertId":"6279FC67-94AC-472B-B66F-F615AD1E0F5E","parentId":"cbef0750-2204-4a26-a2e2-6051d60e379e"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":930386964,"side":"BUY","orderId":"59147421","orderStatus":"Filled","fillPrice":2.83,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:34:55Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"FSLY","right":"P","side":"BUY","strike":20.5,"expiry":"20261106","quantity":3,"alertId":"881ba87b-1e37-43a8-971a-c22436d792e3","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":936260918,"side":"BUY","orderId":"59147422","orderStatus":"Filled","fillPrice":1.80,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 15:49:45Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"C","side":"BUY","strike":91,"expiry":"20261113","quantity":3,"alertId":"F8E4234F-8646-4DFF-AE7E-3F161C067A4D","parentId":"b2912052-10e3-49c2-8776-3f2d356dd33a"}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":932494003,"side":"BUY","orderId":"59147635","orderStatus":"Filled","fillPrice":4.40,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 16:01:03Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"RL","right":"P","side":"BUY","strike":390,"expiry":"20261120","quantity":3,"alertId":"0a7baee3-0c7a-4ff2-9ecc-bd0a1af46178","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":851275576,"side":"BUY","orderId":"59147640","orderStatus":"Filled","fillPrice":15.30,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 16:54:46Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"P","side":"SELL","strike":12.5,"expiry":"20261106","quantity":1,"alertId":"AE75D503-D0E2-46DB-92AD-5391A9709DF1","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927714840,"side":"SELL","orderId":"59147850","orderStatus":"Filled","fillPrice":0.13,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 17:08:19Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"JKS","right":"C","side":"BUY","strike":10,"expiry":"20261120","quantity":3,"alertId":"720a7040-e2b4-4066-9525-9c13036d623e","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":925231234,"side":"BUY","orderId":"59147865","orderStatus":"Filled","fillPrice":0.70,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 18:01:10Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DDOG","right":"C","side":"BUY","strike":225,"expiry":"20261120","quantity":3,"alertId":"60a5a872-4fd6-408a-8373-ff373d914864","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":936226148,"side":"BUY","orderId":"59148012","orderStatus":"Filled","fillPrice":18.75,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 19:26:19Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"DELL","right":"P","side":"BUY","strike":407.5,"expiry":"20261106","quantity":3,"alertId":"cc4dbbc6-2a0f-4072-bc7b-fc0f0205da4f","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":938054687,"side":"BUY","orderId":"59148271","orderStatus":"Filled","fillPrice":16.45,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 19:37:48Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"P","side":"SELL","strike":12.5,"expiry":"20261106","quantity":1,"alertId":"AE75D503-D0E2-46DB-92AD-5391A9709DF1","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927714840,"side":"SELL","orderId":"59148332","orderStatus":"Filled","fillPrice":0.12,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 20:00:13Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"MRK","right":"P","side":"SELL","strike":143,"expiry":"20261106","quantity":1,"alertId":"C0FD5A45-17E9-44F0-9CE2-02CEBCAF62EF","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927804857,"side":"SELL","orderId":"59148345","orderStatus":"Filled","fillPrice":1.40,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 20:00:16Z |Status: 422 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"IT","right":"P","side":"SELL","strike":190,"expiry":"20261120","quantity":1,"alertId":"309B9FAB-1675-4F04-8289-A36A7580ADEB","parentId":null}
+Response: {"status":"FAILED","accountId":"DUR292360","conid":925161786,"side":"SELL","orderId":null,"orderStatus":"Rejected","fillPrice":null,"realizedPnl":null,"rejectReason":"\u0022SELL 1 IT NOV 20 \u002726 190 Put\u0022\nYou are not able to submit this order because you do not have trading permissions for this options strategy."}
+---------------------------------------------
+2026-11-03 20:00:33Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"QQQ","right":"P","side":"SELL","strike":713,"expiry":"20261106","quantity":1,"alertId":"23c7ccc5-3721-4ff8-97f4-d34ca46f50a7","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928285174,"side":"SELL","orderId":"59148347","orderStatus":"Filled","fillPrice":29.33,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 20:00:52Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AKAM","right":"P","side":"SELL","strike":85,"expiry":"20261106","quantity":1,"alertId":"F10DDFAA-DF12-4633-B097-D645EABD68AD","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":928217747,"side":"SELL","orderId":"59148348","orderStatus":"Filled","fillPrice":4.60,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 20:01:03Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"AAL","right":"C","side":"SELL","strike":13,"expiry":"20261106","quantity":1,"alertId":"702EA3A0-54E9-40D8-A13C-901D2B36621D","parentId":null}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":927713959,"side":"SELL","orderId":"59148349","orderStatus":"Filled","fillPrice":0.20,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------
+2026-11-03 20:17:06Z |Status: 200 | url: https://sleekoptionsdev2.eastus.cloudapp.azure.com:5000/v1/api
+Payload: {"leg":"SINGLE","symbol":"TEAM","right":"C","side":"BUY","strike":190,"expiry":"20261120","quantity":3,"alertId":"977c0260-6f59-4649-92cb-a96a9aaa8ea1","parentId":""}
+Response: {"status":"SUCCESS","accountId":"DUR292360","conid":909945100,"side":"BUY","orderId":"59148394","orderStatus":"Filled","fillPrice":16.80,"realizedPnl":null,"rejectReason":null}
+---------------------------------------------

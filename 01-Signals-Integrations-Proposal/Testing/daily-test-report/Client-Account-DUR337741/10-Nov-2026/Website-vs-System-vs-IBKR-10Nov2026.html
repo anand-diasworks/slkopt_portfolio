@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Reconciliation — Website vs System vs IBKR (10 Nov 2026)</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--border:#2d333b;--text:#e6edf3;--muted:#9aa5b1;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--purple:#bc8cff;--navy:#2a3b66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55}
+.wrap{max-width:1050px;margin:0 auto;padding:30px 22px 60px}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.sub{color:var(--muted);margin:0 0 16px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.card{flex:1 1 130px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px}
+.card .n{font-size:22px;font-weight:700}.card .l{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+.b{color:var(--accent)}.g{color:var(--green)}.a{color:var(--amber)}.p{color:var(--purple)}.r{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+th,td{border:1px solid var(--border);padding:6px 9px;text-align:left}th{background:var(--navy);color:#dfe8ff}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.pill.ok{background:rgba(63,185,80,.15);color:var(--green)}
+.pill.ne{background:rgba(210,153,34,.15);color:var(--amber)}
+.pill.sk{background:rgba(188,140,255,.15);color:var(--purple)}
+.mono{font-family:Consolas,monospace}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.good{border-left-color:var(--green)}.bad{border-left-color:var(--red)}
+.foot{color:var(--muted);font-size:11.5px;margin-top:30px;border-top:1px solid var(--border);padding-top:12px}
+</style></head><body><div class=wrap>
+<h1>Reconciliation — Sleek Options website vs System vs IBKR</h1>
+<p class=sub>Trading day <b>10 Nov 2026</b> · premier account <b>DUR337741</b> · sources: website dashboard, <span class=mono>today-wehook11112026.csv</span>, <span class=mono>today11-11-2026.csv</span>, <span class=mono>webhook_900_log.txt</span>. All counts below are derived from the logs.</p>
+
+<h2>Accounts receiving alerts today</h2>
+<div class=note>
+Alerts today routed to: <span class='pill ok'>DUR337741</span> <br>
+<b>Only one account (DUR337741) received alerts on 10 Nov.</b> The 9 Nov sessions ran on DUR292360. See the note at the bottom about multi-account verification.
+</div>
+
+<h2>Summary (grouped by alert&nbsp;ID)</h2>
+<div class=cards>
+<div class=card><div class="n b">16</div><div class=l>Website alerts — with straddles</div></div>
+<div class=card><div class="n p">4</div><div class=l>Website straddle alerts</div></div>
+<div class=card><div class="n g">12</div><div class=l>IBKR alert groups placed (by alert ID)</div></div>
+<div class=card><div class="n a">1</div><div class=l>Not executed (no IBKR contract)</div></div>
+<div class=card><div class="n r">0</div><div class=l>Failed (IBKR reject)</div></div>
+</div>
+
+<h2>IBKR orders placed — grouped by alert ID (12 groups · 16 orders)</h2>
+<p class=sub>Each alert ID below produced real IBKR option orders on account DUR337741. Buy = entry leg(s), Sell = exit leg(s). PreSubmitted / Submitted / PendingSubmit are counted as filled (accepted at IBKR).</p>
+<table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Total orders</th></tr>
+<tr><td>FOXA</td><td class=mono>94140445-055D-41CA-A382-E3E46CCED73C</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MOH</td><td class=mono>4281EDF7-B266-4AF7-8D21-06A33682DD6C</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MRNA</td><td class=mono>B623674C-A6F5-407F-B446-46BAEAC0A8E2</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>ADM</td><td class=mono>2C94CDF9-3DC0-478C-8232-829E2A1BABFA</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ALB</td><td class=mono>A128F0CC-DA60-43ED-A505-B5FAA8E105A8</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>UPWK</td><td class=mono>80B25434-CFBB-4685-B980-D67B93E6C9D8</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>REAL</td><td class=mono>3de14883-a261-465a-9d27-13ac8643a828</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>XYL</td><td class=mono>2BC675D9-AA6C-48B5-BBAB-350F295029EE</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MRK</td><td class=mono>1A05ED3D-EAA4-466D-917B-112930D1E04F</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>EXC</td><td class=mono>9b732787-531c-430f-83ed-dfa28cff6686</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>EXC</td><td class=mono>5dba6333-8a54-4779-b046-beba838176ae</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>FVRR</td><td class=mono>6B141059-A440-41EB-B0C2-11C09120CBF5</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td style="font-weight:700;background:rgba(88,166,255,.08)">Total (12 groups)</td><td></td><td style="font-weight:700">12</td><td style="font-weight:700">4</td><td style="font-weight:700">16</td></tr>
+</table>
+
+<h2>Not executed — exact contract unavailable (1)</h2>
+<table><tr><th>Symbol</th><th>Alert ID</th><th>Option</th><th>Reason</th></tr>
+<tr><td>RY</td><td class=mono>e9af1957-a4cc-4ff7-b35b-87925f1a815b</td><td>Nov-20 200 Puts P</td><td>exact option contract not available (no contracts returned for RY 200 Put exp 20261120).</td></tr>
+</table>
+
+<h2>1 · Single-leg entry alerts vs system (13)</h2>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Option</th><th>System outcome</th></tr>
+<tr><td class=mono>2026-11-10 14:31:46</td><td>FOXA</td><td>Nov-20 65 Puts P</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 14:32:43</td><td>MOH</td><td>Nov-20 230 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 14:32:51</td><td>MRNA</td><td>Nov-13 250 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 14:34:37</td><td>ADM</td><td>Nov-20 72.5 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 14:51:10</td><td>ALB</td><td>Nov-20 100 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 14:53:30</td><td>UPWK</td><td>Nov-20 10 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 15:21:31</td><td>REAL</td><td>Nov-20 15 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 15:52:29</td><td>XYL</td><td>Nov-20 100 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 16:02:13</td><td>MRK</td><td>Nov-13 148 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 18:03:31</td><td>RY</td><td>Nov-20 200 Puts P</td><td><span class='pill ne'>Not executed — IBKR has no such contract</span></td></tr>
+<tr><td class=mono>2026-11-10 19:13:42</td><td>EXC</td><td>Nov-20 45 Puts P</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 19:14:39</td><td>EXC</td><td>Dec-18 45 Puts P</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+<tr><td class=mono>2026-11-10 20:14:14</td><td>FVRR</td><td>Nov-20 9 Calls C</td><td><span class='pill ok'>Placed (option order sent)</span></td></tr>
+</table>
+
+<h2>2 · Straddles — excluded by design (8 legs)</h2>
+<p class=sub>The dashboard shows both legs of each straddle; the system skips all of them because straddles are disabled (<code>IbkrEnableStraddles=false</code>).</p>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Option</th><th>System outcome</th></tr>
+<tr><td class=mono>2026-11-10 15:21:32</td><td>REAL</td><td>Nov-20 15 Calls C</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 15:21:40</td><td>REAL</td><td>Nov-20 14 Puts P</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 18:04:06</td><td>RY</td><td>Nov-20 200 Puts P</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 18:04:22</td><td>RY</td><td>Nov-20 210 Calls C</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 19:14:01</td><td>EXC</td><td>Nov-20 45 Puts P</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 19:14:11</td><td>EXC</td><td>Nov-20 46 Calls C</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 19:14:41</td><td>EXC</td><td>Dec-18 45 Puts P</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+<tr><td class=mono>2026-11-10 19:14:42</td><td>EXC</td><td>Nov-20 46 Calls C</td><td><span class='pill sk'>Skipped — straddles disabled</span></td></tr>
+</table>
+
+<h2>3 · Failed — IBKR rejects (0)</h2>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Status</th><th>Reason</th></tr>
+<tr><td colspan=4 class=mono>none</td></tr></table>
+
+<h2>4 · Not executed — exact contract unavailable (1)</h2>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Reason</th></tr>
+<tr><td class=mono>2026-11-10 18:03:31</td><td>RY</td><td>exact option contract not available (no contracts returned for RY 200 Put exp 20261120).</td></tr>
+</table>
+
+<h2>5 · Other skips (price / instrument filters) (1)</h2>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Option</th><th>Reason</th></tr>
+<tr><td class=mono>2026-11-10 19:44:40</td><td>GT</td><td>Nov-20 5 Calls C</td><td><span class='pill sk'>skipped: underlyingPrice 4.07 &lt; 5.</span></td></tr>
+</table>
+
+<div class=foot>10 Nov 2026 reconciliation (grouped by alert ID) · website 16 alerts (4 straddle alerts) · 12 IBKR alert groups placed / 1 not-executed / 0 failed. Account: DUR337741.</div>
+</div></body></html>

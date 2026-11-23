@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Issue, Root Cause &amp; Impact Analysis — Missing STX Entry (26 Oct 2026)</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a237e; --green:#22c186; --amber:#eb9e4c; --amber-cta:#ff6f00;
+    --text:#212121; --muted:#616161; --light:#f5f5f5; --border:#e2e4ee; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'EB Garamond',Garamond,'Times New Roman',serif;
+    color:var(--text); background:#eceef3; font-size:14px; line-height:1.6;
+  }
+  .page{
+    max-width:800px; margin:24px auto; background:var(--white);
+    box-shadow:0 2px 14px rgba(26,35,126,.10); border-radius:8px; overflow:hidden;
+  }
+  /* Topbar */
+  .topbar{
+    display:flex; align-items:center; gap:16px;
+    background:linear-gradient(90deg,#1a237e,#eb9e4cff);
+    padding:14px 28px; color:#fff;
+  }
+  .topbar img{height:40px; width:auto; display:block}
+  .topbar .ttl{font-size:15px; font-weight:700; letter-spacing:.3px; margin-left:auto; text-align:right}
+  .topbar .ttl small{display:block; font-weight:400; font-size:11.5px; opacity:.9}
+  /* Body */
+  .body{padding:30px 34px 20px}
+  h1{font-size:23px; color:var(--navy); margin:0 0 4px; font-weight:700; line-height:1.25}
+  .meta{color:var(--muted); font-size:12.5px; margin:0 0 18px}
+  .meta b{color:var(--text)}
+  h2{
+    font-size:17px; color:var(--navy); font-weight:700;
+    margin:26px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--amber);
+  }
+  h2 .no{color:var(--amber); margin-right:8px}
+  p{margin:9px 0}
+  ul{margin:8px 0 8px; padding-left:22px} li{margin:5px 0}
+  code{
+    background:var(--light); border:1px solid var(--border); border-radius:4px;
+    padding:1px 6px; font-family:Consolas,Menlo,monospace; font-size:12px; color:var(--navy);
+  }
+  .mono{font-family:Consolas,Menlo,monospace; font-size:12.5px}
+  /* Badges */
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 6px}
+  .badge{
+    display:inline-block; padding:4px 12px; border-radius:20px;
+    font-size:11.5px; font-weight:600; letter-spacing:.2px;
+  }
+  .badge.sev{background:rgba(34,193,134,.14); color:#148a5e; border:1px solid rgba(34,193,134,.4)}
+  .badge.status{background:rgba(26,35,126,.08); color:var(--navy); border:1px solid rgba(26,35,126,.25)}
+  .badge.date{background:var(--light); color:var(--muted); border:1px solid var(--border)}
+  /* Callouts */
+  .note{
+    border-left:4px solid var(--navy); background:#f7f8fc;
+    padding:12px 16px; border-radius:0 6px 6px 0; margin:14px 0; font-size:13px;
+  }
+  .note.env{border-left-color:var(--amber)}
+  .note.good{border-left-color:var(--green)}
+  .note b{color:var(--navy)}
+  /* Tables */
+  table{width:100%; border-collapse:separate; border-spacing:0; margin:12px 0; font-size:13px;
+    border:1px solid var(--border); border-radius:8px; overflow:hidden}
+  th,td{padding:9px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border)}
+  th{background:var(--navy); color:#fff; font-weight:600; font-size:12px; letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#fafbfd}
+  /* Recommendation box */
+  .reco{
+    background:linear-gradient(90deg,rgba(26,35,126,.05),rgba(34,193,134,.06));
+    border:1px solid rgba(34,193,134,.4); border-radius:8px; padding:16px 18px; margin:14px 0;
+  }
+  .reco .head{font-weight:700; color:var(--navy); font-size:15px; margin-bottom:6px}
+  ol{margin:8px 0; padding-left:22px} ol li{margin:6px 0}
+  /* Footer */
+  .foot{
+    margin-top:26px; padding:14px 34px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:11.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+    background:var(--light);
+  }
+  .foot a{color:var(--navy); text-decoration:none}
+  .closing{font-style:italic; color:var(--muted); font-size:12.5px; margin:18px 0 4px}
+  /* Print / A4 */
+  @page{size:A4; margin:14mm}
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none; margin:0; max-width:none; border-radius:0}
+    h2{break-after:avoid} table,.note,.reco{break-inside:avoid}
+    .topbar{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    th{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <img src="../../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works" />
+    <div class="ttl">Signals Integration — Phase 1
+      <small>IBKR Integration · Issue / RCA / Impact</small>
+    </div>
+  </div>
+
+  <div class="body">
+    <h1>Issue, Root Cause &amp; Impact Analysis<br>Missing STX Entry in Dev Logs / IBKR Portal</h1>
+    <p class="meta">
+      <b>Project:</b> Signals Integration (<code>#SignalsIntegration</code>) — IBKR Integration &nbsp;·&nbsp;
+      <b>Prepared by:</b> Dias.Works &nbsp;·&nbsp;
+      <b>Date of observation:</b> 26 October 2026
+    </p>
+
+    <div class="badges">
+      <span class="badge sev">Severity: Low — test-environment visibility (no functional defect)</span>
+      <span class="badge status">Status: Root cause identified · recommendation proposed</span>
+      <span class="badge date">26 Oct 2026</span>
+    </div>
+
+    <div class="note env">
+      <b>Environment note.</b> The <b>Dev</b> DB points to the <b>Prod</b> DB <b>read-only</b>. The IBKR Integration
+      code runs <b>only on Dev</b> (against a <b>paper trading</b> account); <b>Prod has no integration code</b>.
+      Both the Dev and the Prod webhook readers read from the same (prod) alert source.<br>
+      <span style="color:var(--muted)">Source: <span class="mono">Observation-26Oct2026.txt</span>, <span class="mono">DevSrvr-alerts-26Oct2026.txt</span>, portal screenshot <span class="mono">SleekOptionsPortal-26Oct2026.png</span>.</span>
+    </div>
+
+    <h2><span class="no">1</span>Issue</h2>
+    <p>
+      On 26-Oct, symbol <b>STX</b> showed an <b>Entry</b> (and subsequently <b>Exit 1 + Exit 2</b>) on the
+      <b>Sleek Options portal</b>, but the same STX trade <b>did not appear</b> in either:
+    </p>
+    <ul>
+      <li>the <b>Dev instance</b> paper-trading logs (<span class="mono">DevSrvr-alerts-26Oct2026.txt</span>), or</li>
+      <li>the <b>IBKR Portal</b> Orders / Trades (paper account <code>DUR292360</code>).</li>
+    </ul>
+    <p>
+      <b>Verification:</b> A search of the 26-Oct Dev alert log returns <b>no STX entry</b> — confirmed.
+      The portal screenshot confirms STX was traded on the Sleek Options side.
+    </p>
+
+    <h2><span class="no">2</span>Root Cause</h2>
+    <p>The STX alert was <b>picked up by the Prod webhook reader instead of the Dev webhook reader.</b></p>
+    <ul>
+      <li>The integration code (which places paper-trading orders to IBKR) runs <b>only on Dev</b>. Prod has <b>no</b> integration code.</li>
+      <li>Normally the <b>Dev</b> webhook reader is the one actively consuming alerts, so trades flow Dev &rarr; IBKR paper account &rarr; Dev logs.</li>
+      <li>On 26-Oct, log investigation showed the <b>Prod</b> webhook reader consumed the STX alert. Because Prod has no integration code, <b>no IBKR paper order was placed and nothing was written to the Dev logs or the IBKR Portal</b> for STX.</li>
+    </ul>
+    <div class="note">
+      In short: <b>two readers consume the same alert source, and on this occasion the Prod reader won the STX alert</b>,
+      so STX never reached the Dev-only integration path. This is a <b>test-environment / alert-consumption visibility
+      issue</b>, not a bug in the alert&rarr;IBKR mapping or order placement. The STX trade itself is correctly reflected
+      on the Sleek Options portal (Entry + Exit 1 + Exit 2).
+    </div>
+
+    <h2><span class="no">3</span>Evidence</h2>
+    <table>
+      <tr><th>Source</th><th>What it shows</th></tr>
+      <tr><td>Sleek Options portal (<span class="mono">SleekOptionsPortal-26Oct2026.png</span>)</td><td>STX <b>Entry + Exit 1 + Exit 2</b> recorded</td></tr>
+      <tr><td>Dev alert log (<span class="mono">DevSrvr-alerts-26Oct2026.txt</span>)</td><td><b>No STX</b> entry (confirmed — zero matches)</td></tr>
+      <tr><td>IBKR Portal (paper <code>DUR292360</code>)</td><td><b>No STX</b> order / trade</td></tr>
+      <tr><td>Prod logs</td><td>STX alert <b>consumed by the Prod webhook reader</b> (the fact that resolved the search)</td></tr>
+    </table>
+    <p style="color:var(--muted); font-size:13px">
+      For completeness, the 26-Oct Dev log processed other symbols normally (e.g. TMUS SELL Filled;
+      AKAM / AMAT / CSCO / EWZ / MDB BUY Filled; SMMT SELL; expected <code>NOT_EXECUTED</code> on ZS; and an
+      options-permission <code>Rejected</code> on KRE), so the Dev path was otherwise healthy that day.
+    </p>
+
+    <h2><span class="no">4</span>Impact</h2>
+    <ul>
+      <li><b>Functional impact:</b> None. The integration behaved correctly for every alert it actually received; STX simply never reached it.</li>
+      <li><b>Operational / time impact:</b> <b>~20–30 minutes</b> lost per occurrence to reconcile the discrepancy by cross-checking Dev logs, Dev DB, IBKR Portal, and finally Prod logs.</li>
+      <li><b>Risk if unaddressed:</b> Repeated investigation overhead and ambiguity during testing — harder to trust "missing" trades as genuine defects vs. reader-contention artifacts. No financial risk (paper account; no real money).</li>
+    </ul>
+
+    <h2><span class="no">5</span>Recommendation</h2>
+    <div class="reco">
+      <div class="head">Move the integration to run against PROD, retaining the Paper Trading account (no real money).</div>
+      <ul>
+        <li>Keeps execution on the <b>paper account</b> (<code>DUR292360</code>) — no real-money exposure.</li>
+        <li>Removes the Dev-vs-Prod reader contention that hides trades and costs reconciliation time.</li>
+        <li>Puts logs and alert consumption in one place, so a "missing" trade is unambiguous.</li>
+      </ul>
+    </div>
+    <div class="note good">
+      <b>Concurrence:</b> Chandu was notified and, together with Vardhan (logs investigation), proposed proceeding to
+      <b>PROD with the Paper Trading account</b>.
+    </div>
+
+    <h2><span class="no">6</span>Next Steps</h2>
+    <ol>
+      <li>Dias.Works to send a formal notification to stakeholders requesting a <b>proposal for PROD deployment support</b> (as discussed with Chandu on 26-Oct).</li>
+      <li>Request <b>Dinesh's access</b> to the Prod environment and <b>logs access</b> (if there is a permitted and secure way) to run and observe the integration.</li>
+      <li>Confirm the paper-trading account remains the execution target on Prod.</li>
+      <li>Clarify webhook-reader ownership on Prod to avoid duplicate consumption.</li>
+    </ol>
+
+    <p class="closing">
+      Prepared by Dias.Works. Grounded in the 26-Oct observation note, the Dev alert log, and the Sleek Options
+      portal screenshot. The STX absence in the Dev log is verified.
+    </p>
+  </div>
+
+  <div class="foot">
+    <span>www.dias.works</span>
+    <span>Copyright &copy; 2026 Dias.Works. All rights reserved.</span>
+  </div>
+
+</div>
+</body>
+</html>

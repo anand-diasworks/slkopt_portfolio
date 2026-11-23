@@ -1,0 +1,57 @@
+The following are the broader aspects involved in Multi-User support. 
+Discussed the approach would use "One container per user" approach 
+
+This approach requires Configuring their IBKR account credentials and setup 2FA / auth/ re-authenticating frequencies
+
+
+Authentication Mechanism
+	- Paper Trading Account 
+		-- Requires only username and password - Done in Phase 1
+		-- Doesn't need a 2FA or a private key - Done in Phase 1
+	- Live Account - Requires following:
+		-- Username and Password embedded in the container for the user (uses the IBKR Account username/pwd)
+			-- Constraint: On an IBKR Account the user will have 
+			A Live account username: sleek2025 and 
+			A Paper Trading account username: sleek2025paper - 
+			if  sleek2025paper performs trading within the container, A human user cannot use the same username to login to IBKR Portal. 
+			This would interrupt either the Trading or Logged in user. 
+			This is treated as a User Training consideration: Solution is to Create an alias user for the trader and let them use the alias while container uses the live user.
+		
+		-- 2 factor authentication (Private Key)
+			-- Questions to hash down on the approach:- The auth process requires a 2FA token (TOTP) to be passed in case of Live account trading. 
+			-- Can the TOTP be read and passed into the code dynamically? This needs to tested using a Live Account (ex: sleek2026 or sleek2025)
+			-- How do we know if the Gateway runs into errors or downtime etc? Downtime notifications should be handled through Email notifications or some approach (to be tested). 
+			-- How quickly the Gateway can be recovered during a downtime? (to be tested) 
+			-- How to recover the Alerts missed during a downtime? Keep them in a queue and reprocess them (to be researched and tested)
+
+The core integration part remains unchanged:
+- Receive alerts and send order per customer account [exiting IL code]
+
+- Isolation of cross contamination (one account alerts/order should not seep or jump into another's)
+
+
+Other Questions:
+1. Transitioning a user from Paper Trading Account to a Live Account, which username we have to use?
+2. What happens to the logs generated while the Paper Trading Account was in use and the user transitioned to a live account?
+3. Lets say we spun up 10 containers for 10 customers (users). We got a new customer, while another customer dropped. How do we 
+4. How do we limit the ever growing logs within the container as the capacity is v0.5 cpu/1GiB RAM? We can archive the logs and cleanup to manage the container space and memory. Can be managed using a corn job or sched task.
+5. The capacity selected is V0.5 cpu/1GiB RAM, how do we know when does Sleek options need to scale up the capacity? Do we need any monitoring in place?
+
+
+Non-Functional Requirements (NFRs) to be defined later
+
+No of concurrent containers at runtime, No of users Now, 1 mo later, 6 mo later
+	-- This depends on how long we can retain the IBKR Gateway solution. Depends on the cost of running and maintaining multiple containers with PAYG.
+
+How do we create new container during onboarding process for multi-user testing? Dinesh needs environmental access
+-- Create this on Resource Group: SODev 
+-- Dev Server: SoDevServer
+-- Test it for 2 containers initially. Expand it to 1 or 2 more as needed. Shut down containers once the aproach is firmed up.
+-- Dinesh already has one RDP if not we will create.
+-- Changes to be merged into Git Hub once done.
+
+
+What access is required for Dinesh to create container or update/push new images? Owner acces
+What all items goes into maintenance activity from IBKR Integration Layer
+Push new versions of code into image - What should be the Process?
+Customer On-boarding process documentation

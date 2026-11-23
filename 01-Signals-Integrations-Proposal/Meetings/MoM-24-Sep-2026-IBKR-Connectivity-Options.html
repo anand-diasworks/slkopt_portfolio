@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Minutes of Meeting — 24 September 2026 | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #424242; margin: 16px 0 6px 0; }
+        p, li { font-size: 0.92em; }
+        p { margin: 4px 0 8px 0; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.9em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        tr:nth-child(even) { background: #fafafa; }
+        .meta-table { border: none; margin: 8px 0 16px 0; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 140px; }
+        .tag { display: inline-block; font-size: 0.8em; font-weight: 600; padding: 1px 8px; border-radius: 10px; }
+        .tag-do { background: #e8eef9; color: #1a237e; }
+        .tag-cl { background: #e7f7ef; color: #12805c; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        .draft { text-align: center; font-size: 0.8em; color: #ff6f00; font-weight: 600; margin-top: 6px; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Minutes of Meeting</span>
+</div>
+
+<div class="header">
+    <h1>Minutes of Meeting</h1>
+    <p>IBKR Connectivity Options — Signals Integration</p>
+    <table class="meta-table">
+        <tr><td>Date</td><td>24 September 2026, 12:00–13:30 IST</td></tr>
+        <tr><td>Topic</td><td>IBKR Connectivity Options</td></tr>
+        <tr><td>Participants</td><td>Chandra Shekhar (Chandu/Shekhar), Shimming He — Sleek Options<br>Anand Kasiraju, Prasanna, Dinesh Vemana — Dias.Works</td></tr>
+        <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    </table>
+</div>
+
+<h2>1. Agenda</h2>
+<ul>
+    <li>IBKR API Solutions — information and update</li>
+    <li>Alternative connectivity options</li>
+    <li>Connectivity using TWS / IBKR Gateway and the approach</li>
+</ul>
+
+<h2>2. Discussion Summary</h2>
+
+<h3>2.1 IBKR API Solutions update</h3>
+<p>IBKR responded to the API Solutions enquiry indicating that their API Solutions offering requires an <strong>upfront paid subscription</strong>. This update was shared with the Sleek Options team. Based on that direction, the teams agreed to explore connectivity and API usage via the <strong>TWS / IBKR Gateway</strong> route instead.</p>
+<p>A key requirement was reiterated: the integration needs a <strong>headless (unattended) connectivity</strong> model, whereas the IBKR Gateway currently authenticates through a <strong>one-time browser login (OTBL)</strong> with credentials.</p>
+
+<h3>2.2 TWS / IBKR Gateway — considerations</h3>
+<ul>
+    <li>TWS (Trader Workstation) works over TCP and uses the IBKR Gateway.</li>
+    <li>Authentication depends on client login credentials together with a private key (two-factor authentication).</li>
+    <li><strong>Paper Trading</strong> mode may not enforce 2FA; <strong>Live</strong> mode does enforce it — meaning end-user credentials plus a private key would be required for live connectivity.</li>
+    <li>Shekhar joined the discussion and advised proceeding with the TWS / IBKR Gateway approach.</li>
+</ul>
+
+<h3>2.3 Headless connectivity &amp; multi-client support</h3>
+<p>Two questions were raised: (1) how to achieve headless connectivity when the IBKR Gateway requires OTBL authentication, and (2) whether multiple clients can be supported under one account. Shimming shared approaches based on prior experience:</p>
+<table>
+    <tr><th>Topic</th><th>Approach shared</th><th>Next step</th></tr>
+    <tr><td>Headless connectivity</td><td>Method demonstrated via a shared video and documentation.</td><td>Dias.Works (Dinesh) to explore.</td></tr>
+    <tr><td>Multiple clients — option 1</td><td>Dockerize the connection with the API configuration and scale via containers.</td><td>Dias.Works (Dinesh) to explore.</td></tr>
+    <tr><td>Multiple clients — option 2</td><td>Persist sessions in the database to support multiple client (order) requests.</td><td>Dias.Works (Dinesh) to explore.</td></tr>
+</table>
+<p>The teams agreed to explore <strong>both</strong> multi-client session-management options, evaluate the pros and cons, and review findings at the next meeting.</p>
+
+<h3>2.4 Order rejection &amp; account setup</h3>
+<p>It was noted that current test orders are being rejected by IBKR. <strong>Options trading needs to be enabled</strong> on the account for user id <code>sleek2025paper</code> to allow options order testing.</p>
+
+<h2>3. Decisions</h2>
+<ul>
+    <li><strong>Shekhar</strong> — Proceed with the <strong>TWS / IBKR Gateway</strong> connectivity route (following IBKR's paid-subscription requirement for API Solutions), based on the approach <strong>Shiming</strong> advised.</li>
+    <li><strong>Shekhar &amp; Dinesh</strong> — Explore <strong>both</strong> multi-client session-management approaches (containerized scaling and database-persisted sessions) before deciding, taking a step-by-step path starting with session management.</li>
+    <li>Reconvene on <strong>26 September</strong> to review findings and weigh the pros and cons.</li>
+</ul>
+
+<h2>4. Action Items</h2>
+<table>
+    <tr><th>#</th><th>Action</th><th>Owner</th><th>Target</th></tr>
+    <tr><td>1</td><td>Explore headless connectivity method (per shared video/documentation)</td><td><span class="tag tag-do">Dias.Works</span> Dinesh</td><td>By 26 Sep</td></tr>
+    <tr><td>2</td><td>Explore multi-client option — containerized (Docker) scaling</td><td><span class="tag tag-do">Dias.Works</span> Dinesh</td><td>By 26 Sep</td></tr>
+    <tr><td>3</td><td>Explore multi-client option — database-persisted sessions</td><td><span class="tag tag-do">Dias.Works</span> Dinesh</td><td>By 26 Sep</td></tr>
+    <tr><td>4</td><td>Bring back observations, pros &amp; cons of both multi-client approaches</td><td><span class="tag tag-do">Dias.Works</span></td><td>26 Sep meeting</td></tr>
+    <tr><td>5</td><td>Enable <strong>options trading</strong> on the account (user id <code>sleek2025paper</code>)</td><td><span class="tag tag-cl">Sleek Options</span> Bhargav</td><td>ASAP</td></tr>
+    <tr><td>6</td><td>Provide the existing <strong>Alert schema</strong></td><td><span class="tag tag-cl">Sleek Options</span> Chandu / Vardhan</td><td>Next</td></tr>
+    <tr><td>7</td><td>Provide <strong>sample alerts</strong> covering BUY/SELL and exits with combinations (e.g. 1/2/3 or 1/3) to support testing</td><td><span class="tag tag-cl">Sleek Options</span> Chandu / Vardhan</td><td>Next</td></tr>
+</table>
+
+<h2>5. Next Meeting</h2>
+<p><strong>26 September 2026</strong> — review connectivity findings (headless + multi-client approaches), discuss pros and cons, and agree the connectivity direction.</p>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+    Minutes of Meeting — 24 September 2026.
+</div>
+
+</body>
+</html>

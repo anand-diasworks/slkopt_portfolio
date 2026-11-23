@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Effort Estimate & Timeline — Signals Pipeline | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 160px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Effort Estimate & Timeline</span>
+</div>
+<div class="header">
+    <h1>Effort Estimate & Timeline</h1>
+    <p>Data Sync Layer & IBKR Integration — Phase 1</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Resource</td><td>1 .NET Developer (dedicated)</td></tr>
+        <tr><td>Total Effort</td><td><strong>132 hours</strong></td></tr>
+        <tr><td>Timeline</td><td><strong>3–4 weeks</strong></td></tr>
+    </table>
+</div>
+
+<h2>1. Effort Breakdown</h2>
+<table>
+    <tr><th>#</th><th>Work Item</th><th>Hours</th></tr>
+    <tr><td colspan="3" style="background:#f5f5f5; font-weight:700; color:#1a237e;">Core Development</td></tr>
+    <tr><td>1</td><td>Discovery — IBKR API research, codebase walkthrough, design finalization</td><td class="num">16</td></tr>
+    <tr><td>2</td><td>Data Mapper / Sync Layer (Sleek Options → IBKR model)</td><td class="num">16</td></tr>
+    <tr><td>3</td><td>IBKR API Client (auth, trigger, error handling, rate limits)</td><td class="num">20</td></tr>
+    <tr><td>4</td><td>Response Processing & DB Storage (4 scenarios + P&L)</td><td class="num">18</td></tr>
+    <tr><td>5</td><td>Audit & Logging (Azure platform services)</td><td class="num">8</td></tr>
+    <tr><td>6</td><td>Integration Testing (E2E, all scenarios, IBKR sandbox)</td><td class="num">10</td></tr>
+    <tr><td>7</td><td>Deployment & Go-Live (Azure)</td><td class="num">4</td></tr>
+    <tr><td>8</td><td>Production Hypercare (3 days)</td><td class="num">4</td></tr>
+    <tr><td colspan="2" style="background:#f5f5f5;"><strong>Core Subtotal</strong></td><td class="num" style="background:#f5f5f5;"><strong>96</strong></td></tr>
+    <tr><td colspan="3" style="background:#f5f5f5; font-weight:700; color:#1a237e;">Discovery & Complexity Allocation</td></tr>
+    <tr><td>9</td><td>Discovery & integration assessment (codebase familiarization, integration point identification, environment setup)</td><td class="num">24</td></tr>
+    <tr><td>10</td><td>Complexity & design elaboration (open design items, response scenario edge cases, production readiness)</td><td class="num">12</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total Effort</strong></td><td class="num"><strong>132</strong></td></tr>
+</table>
+
+<div class="callout">
+    <strong>Discovery allocation (24h):</strong> Covers codebase familiarization, integration point identification, and environment setup — standard practice for integrating with an existing production system where the service provider has not previously worked on the codebase.<br><br>
+    <strong>Complexity allocation (12h):</strong> Accounts for design decisions finalized during development, response scenario elaboration, and production environment readiness — standard for engagements with open design items.
+</div>
+
+<h2>2. Timeline — 3–4 Weeks</h2>
+<table>
+    <tr><th>Week</th><th>Focus</th><th>Milestone</th></tr>
+    <tr><td class="num">Week 1</td><td>Discovery + Data Mapper</td><td>Integration points confirmed; DataMapper functional</td></tr>
+    <tr><td class="num">Week 2</td><td>IBKR API Client + Response Processing</td><td>Push working in sandbox; all scenarios handled</td></tr>
+    <tr><td class="num">Week 3</td><td>Logging + Testing + Deployment</td><td>E2E validated; production deployment</td></tr>
+    <tr><td class="num">Week 3–4</td><td>Hypercare + Stabilization</td><td>Production stabilized; handover complete</td></tr>
+</table>
+
+<h3>Visual Timeline</h3>
+<table>
+    <tr><th>Phase</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th></tr>
+    <tr><td>Discovery & Design</td><td style="background:#1a237e; color:#fff; text-align:center;">●</td><td></td><td></td><td></td></tr>
+    <tr><td>Data Mapper</td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td></td><td></td><td></td></tr>
+    <tr><td>IBKR API Client</td><td></td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td></td><td></td></tr>
+    <tr><td>Response Processing</td><td></td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td></td><td></td></tr>
+    <tr><td>Logging + Testing</td><td></td><td></td><td style="background:#ff6f00; color:#fff; text-align:center;">●</td><td></td></tr>
+    <tr><td>Deployment</td><td></td><td></td><td style="background:#616161; color:#fff; text-align:center;">●</td><td></td></tr>
+    <tr><td>Hypercare</td><td></td><td></td><td style="background:#c5cae9; text-align:center;">●</td><td style="background:#c5cae9; text-align:center;">●</td></tr>
+</table>
+
+<h2>3. Milestones</h2>
+<table>
+    <tr><th>#</th><th>Milestone</th><th>Target</th></tr>
+    <tr><td>1</td><td>IBKR API connectivity confirmed (sandbox)</td><td>End of Week 1</td></tr>
+    <tr><td>2</td><td>DataMapper transforming payload correctly</td><td>End of Week 1</td></tr>
+    <tr><td>3</td><td>End-to-end pipeline functional (sandbox)</td><td>End of Week 2</td></tr>
+    <tr><td>4</td><td>All response scenarios tested</td><td>Mid Week 3</td></tr>
+    <tr><td>5</td><td>Production deployment</td><td>End of Week 3</td></tr>
+    <tr><td>6</td><td>Hypercare complete; handover</td><td>Week 4</td></tr>
+</table>
+
+<h2>4. Assumptions</h2>
+<ul>
+    <li>Incoming payload is pre-processed (recommendations included)</li>
+    <li>IBKR API documentation and sandbox access available at project start</li>
+    <li>Codebase walkthrough provided before development begins</li>
+    <li>1 primary IBKR endpoint assumed; additional endpoints quoted separately</li>
+    <li>Signal volume: 10–50/day</li>
+    <li>Retry is manual re-trigger in Phase 1</li>
+    <li>Client feedback within 2 business days on design decisions</li>
+</ul>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

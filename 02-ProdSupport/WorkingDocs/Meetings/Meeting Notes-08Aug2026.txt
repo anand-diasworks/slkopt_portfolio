@@ -1,0 +1,32 @@
+
+Discussion Topic: Pricing and Working Model
+
+Date: today
+
+Participants: Chandu (Sleek Options), Anand (Dias Works)
+
+Pricing rate: Between INR 600 to 650
+
+Discounted to market rate ~ @20%
+
+Budget: 50 to 55k excl GST (added at every invoice)
+
+Timeline: 5 - 6 months for initial maintenance + feature work
+
+Scope: 
+
+- As agreed in Docs\Internal-Review\SleekOptions_Scope_List.txt
+
+- Key Principle: Track 1 - main Track 2 - fills air gaps in track 1
+
+- Scope prioritization per sprint / maintenance tickets will be Sleek Options
+
+- Modernization will be a separate project
+
+Billing/Pricing: 
+
+- Effort / Billing: Dias Works bills clock 80 hours a month
+
+- Rate revision after 6 months @ 20%
+
+- 2nd++ years SRR applies @15%

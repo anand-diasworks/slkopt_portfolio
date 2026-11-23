@@ -1,0 +1,227 @@
+{
+  "info": {
+    "name": "IBKR Signals Integration - Research Probe",
+    "description": "IBKR Client Portal Web API probe for the Signals Integration project (#SignalsIntegration).\n\nPrerequisite: Client Portal Gateway running locally and logged in (browser at https://localhost:5000). All calls route through the authenticated gateway.\n\nGOTCHAS baked in from research (31 Aug 2026):\n- Every POST sends a JSON body (even {}) so Content-Length is set; length-less POSTs return HTTP 411.\n- Disable SSL cert verification in Postman (Settings > General > SSL certificate verification = OFF) for the gateway's self-signed cert.\n- Order submission may return a reply/confirmation prompt requiring a follow-up /iserver/reply/{id} call (chained).\n- conid from secdef/search is ambiguous; filter by exchange + secType (STK). Tests capture the first STK match.\n- Forex conversion requires Forex trading permission on the account (not granted by IP/geolocation).\n\nVariables are defined at collection scope; override via an Environment for different accounts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:5000/v1/api", "type": "string" },
+    { "key": "accountId", "value": "", "type": "string", "description": "Auto-filled by '3 - Accounts' test, or set manually (e.g. DUR996658)" },
+    { "key": "symbol", "value": "AAPL", "type": "string", "description": "Ticker to resolve/trade" },
+    { "key": "conid", "value": "", "type": "string", "description": "Auto-filled by '4 - Resolve conid' test" },
+    { "key": "orderType", "value": "MKT", "type": "string" },
+    { "key": "side", "value": "BUY", "type": "string" },
+    { "key": "quantity", "value": "10", "type": "string" },
+    { "key": "tif", "value": "DAY", "type": "string" },
+    { "key": "cOID", "value": "postman-mock-001", "type": "string", "description": "Client order id (idempotency)" },
+    { "key": "replyId", "value": "", "type": "string", "description": "Auto-filled by order/reply tests when a confirmation prompt is returned" },
+    { "key": "fxConId", "value": "42292708", "type": "string", "description": "PLACEHOLDER - USD cash contract (IDEALPRO). Confirm the correct currency PAIR for real conversion." },
+    { "key": "fxQty", "value": "6000", "type": "string", "description": "PLACEHOLDER - cash amount to convert (used with isCcyConv=true)" },
+    { "key": "isCcyConv", "value": "true", "type": "string", "description": "PLACEHOLDER - set true only for Forex conversion (requires Forex permission)" },
+    { "key": "targetCurrency", "value": "USD", "type": "string", "description": "PLACEHOLDER - currency to convert INTO" }
+  ],
+  "item": [
+    {
+      "name": "1 - Tickle (keep-alive / session)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": { "raw": "{{baseUrl}}/tickle", "host": [ "{{baseUrl}}" ], "path": [ "tickle" ] },
+        "description": "Confirms the gateway session is alive. Note the empty {} body to avoid HTTP 411."
+      }
+    },
+    {
+      "name": "2 - Auth status",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": { "raw": "{{baseUrl}}/iserver/auth/status", "host": [ "{{baseUrl}}" ], "path": [ "iserver", "auth", "status" ] }
+      },
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('authenticated', function () {",
+          "  var j = pm.response.json();",
+          "  pm.expect(j.authenticated, 'authenticated').to.be.true;",
+          "});"
+        ] } }
+      ]
+    },
+    {
+      "name": "3 - Accounts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/iserver/accounts", "host": [ "{{baseUrl}}" ], "path": [ "iserver", "accounts" ] },
+        "description": "Lists accounts. Test captures selectedAccount into {{accountId}} and checks isPaper."
+      },
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "var j = pm.response.json();",
+          "if (j.selectedAccount) {",
+          "  pm.collectionVariables.set('accountId', j.selectedAccount);",
+          "  console.log('accountId set to ' + j.selectedAccount);",
+          "}",
+          "pm.test('paper account (safety check)', function () {",
+          "  pm.expect(j.isPaper, 'isPaper').to.be.true;",
+          "});"
+        ] } }
+      ]
+    },
+    {
+      "name": "4 - Resolve conid (secdef search)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/iserver/secdef/search?symbol={{symbol}}",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "iserver", "secdef", "search" ],
+          "query": [ { "key": "symbol", "value": "{{symbol}}" } ]
+        },
+        "description": "Resolves the ticker to a conid. NOTE: results are ambiguous (multiple listings). Test picks the first entry whose section includes STK."
+      },
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "var arr = pm.response.json();",
+          "var sym = pm.collectionVariables.get('symbol');",
+          "var chosen = null;",
+          "if (Array.isArray(arr)) {",
+          "  // prefer exact symbol match with a STK section",
+          "  chosen = arr.find(function(x){",
+          "    var isStk = x.sections && x.sections.some(function(s){ return s.secType === 'STK'; });",
+          "    return x.symbol === sym && isStk;",
+          "  });",
+          "  if (!chosen) { chosen = arr.find(function(x){ return x.symbol === sym; }); }",
+          "  if (!chosen) { chosen = arr[0]; }",
+          "}",
+          "if (chosen && chosen.conid) {",
+          "  pm.collectionVariables.set('conid', String(chosen.conid));",
+          "  console.log('conid set to ' + chosen.conid + ' (' + chosen.companyHeader + ')');",
+          "}",
+          "pm.test('conid resolved', function(){ pm.expect(pm.collectionVariables.get('conid')).to.not.eql(''); });"
+        ] } }
+      ]
+    },
+    {
+      "name": "5 - Place order (mock)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orders\": [\n    {\n      \"conid\": {{conid}},\n      \"orderType\": \"{{orderType}}\",\n      \"side\": \"{{side}}\",\n      \"quantity\": {{quantity}},\n      \"tif\": \"{{tif}}\",\n      \"cOID\": \"{{cOID}}\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/iserver/account/{{accountId}}/orders",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "iserver", "account", "{{accountId}}", "orders" ]
+        },
+        "description": "Places a mock order. If a confirmation prompt is returned (array with an 'id'), the test captures {{replyId}} - then run '6 - Confirm reply'."
+      },
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "var j = pm.response.json();",
+          "pm.collectionVariables.set('replyId', '');",
+          "if (Array.isArray(j)) {",
+          "  var prompt = j.find(function(x){ return x.id; });",
+          "  if (prompt) { pm.collectionVariables.set('replyId', prompt.id); console.log('Reply prompt: ' + (prompt.message || prompt.id)); }",
+          "  var filled = j.find(function(x){ return x.order_id || x.orderId; });",
+          "  if (filled) { console.log('Order id: ' + (filled.order_id || filled.orderId)); }",
+          "} else if (j.error) {",
+          "  console.log('Order rejected: ' + j.error);",
+          "}"
+        ] } }
+      ]
+    },
+    {
+      "name": "6 - Confirm reply (if prompted)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"confirmed\": true\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/iserver/reply/{{replyId}}",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "iserver", "reply", "{{replyId}}" ]
+        },
+        "description": "Confirms an order reply prompt. If ANOTHER prompt is returned, the test re-captures {{replyId}} - run this request again until the order is accepted/rejected."
+      },
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "var j = pm.response.json();",
+          "pm.collectionVariables.set('replyId', '');",
+          "if (Array.isArray(j)) {",
+          "  var next = j.find(function(x){ return x.id; });",
+          "  if (next) { pm.collectionVariables.set('replyId', next.id); console.log('Another prompt - run Confirm reply again.'); }",
+          "  var filled = j.find(function(x){ return x.order_id || x.orderId; });",
+          "  if (filled) { console.log('Order id: ' + (filled.order_id || filled.orderId)); }",
+          "}"
+        ] } }
+      ]
+    },
+    {
+      "name": "7 - Order status (live orders)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/iserver/account/orders", "host": [ "{{baseUrl}}" ], "path": [ "iserver", "account", "orders" ] }
+      }
+    },
+    {
+      "name": "8 - Ledger (balances by currency)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/portfolio/{{accountId}}/ledger",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "portfolio", "{{accountId}}", "ledger" ]
+        },
+        "description": "Cash balances per currency. Use to check USD buying power / base currency before ordering."
+      }
+    },
+    {
+      "name": "9 - Positions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/portfolio/{{accountId}}/positions/0",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "portfolio", "{{accountId}}", "positions", "0" ]
+        }
+      }
+    },
+    {
+      "name": "PLACEHOLDER - FX Currency Conversion (needs Forex permission)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orders\": [\n    {\n      \"conid\": {{fxConId}},\n      \"orderType\": \"MKT\",\n      \"side\": \"BUY\",\n      \"isCcyConv\": {{isCcyConv}},\n      \"fxQty\": {{fxQty}},\n      \"tif\": \"DAY\",\n      \"cOID\": \"postman-fx-001\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/iserver/account/{{accountId}}/orders",
+          "host": [ "{{baseUrl}}" ],
+          "path": [ "iserver", "account", "{{accountId}}", "orders" ]
+        },
+        "description": "PLACEHOLDER / DISABLED-BY-INTENT. Currency conversion via isCcyConv=true + fxQty. REQUIRES Forex trading permission on the account (research showed 'No Trading Permission, Regulatory Restriction' on the trial account). Before using: (1) confirm {{fxConId}} maps to the correct currency PAIR into {{targetCurrency}} (the bare USD cash conid mis-paired to USD.BGN in testing); (2) ensure Forex permission is enabled. Then run '6 - Confirm reply' for any prompt."
+      },
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "var j = pm.response.json();",
+          "pm.collectionVariables.set('replyId', '');",
+          "if (Array.isArray(j)) {",
+          "  var prompt = j.find(function(x){ return x.id; });",
+          "  if (prompt) { pm.collectionVariables.set('replyId', prompt.id); }",
+          "} else if (j.error) {",
+          "  console.log('FX rejected: ' + j.error);",
+          "}"
+        ] } }
+      ]
+    }
+  ]
+}

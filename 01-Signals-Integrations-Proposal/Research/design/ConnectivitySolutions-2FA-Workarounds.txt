@@ -1,0 +1,25 @@
+I am interested in Client Portal Gateway for automating the trading part. However, I dont want to use Mobile Authentication / OTP each time. What would be a likely solution here.
+To fully automate your trading without manually acknowledging a mobile phone notification or entering an OTP every single day, you have a few specific structural pathways and open-source workarounds to choose from.
+
+By default, Interactive Brokers (IBKR) explicitly states that they do not support a fully automated authentication process for the Client Portal Gateway due to strict financial security compliance. However, depending on how "hands-off" you want your server to be, here are the most viable solutions:
+
+
+Solution 1: Leverage the "1-Week Re-auth" Window (Most Secure)
+The official Client Portal Gateway only forces a full, manual 2FA authentication once a week (usually on Sundays).
+• How it works: Once you successfully complete the 2FA login via your browser or terminal on Sunday, the gateway can run autonomously for the rest of the week. You can program daily scheduled restarts for your trading scripts or Docker containers, and they will hook right back into the active session without requiring a new 2FA prompt.
+• Trade-off: You still have to manually log in once every 7 days.
+
+
+Solution 2: Partially Opt Out of 2FA for Trading (If Supported)
+If your primary concern is preventing 2FA from triggering during your automated API trade submissions, you can change your account security settings so that 2FA is only required for logging in, not for actual order execution.
+1. Log into your IBKR Client Portal.
+2. Navigate to Settings > User Settings > Security > Secure Login System.
+3. Select Secure Login required for trading.
+4. Switch the configuration to: "I only want to use my Secure Login Device when logging into Account Management."
+5. This separates the trading session tier from management actions, smoothing out API-driven execution.
+
+
+Solution 3: The Headless Virtual MFA / Docker Workaround (Advanced)
+If you want to achieve true 100% headless automation, the developer community uses third-party wrapper tools or headless browser automation.
+• Using a Virtual Authenticator App: Instead of registering the 2FA to the standard IBKR Mobile App, some users set up 2FA using a desktop-accessible or API-driven application (like Microsoft Authenticator or custom TOTP setups). You then run a startup script (using Python libraries like Playwright or Selenium) that automatically pulls your password from an .env file, automatically grabs the TOTP code, and programmatically submits it to the Gateway portal upon startup.
+• Pre-built Services: Open-source projects like the ib-gateway-service on GitHub utilize custom wrapper layers designed to programmatically intercept and process authentication payloads.

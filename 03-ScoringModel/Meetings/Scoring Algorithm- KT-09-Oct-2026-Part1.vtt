@@ -1,0 +1,1049 @@
+WEBVTT
+
+e0fc6830-6141-481f-b598-61352b3ba163/9-0
+00:00:04.295 --> 00:00:06.455
+<v Anand Vardhan>Something that I have generated for
+scoring.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/10-0
+00:00:08.375 --> 00:00:11.895
+<v Anand Vardhan>Like a requirement, basically,
+initially what we have discussed and all.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/11-0
+00:00:12.775 --> 00:00:13.375
+<v Vardhan>Mm-hmm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/13-0
+00:00:13.175 --> 00:00:18.271
+<v Anand Vardhan>So I will take a few minutes,
+like maybe this will take what,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/13-1
+00:00:18.271 --> 00:00:24.683
+<v Anand Vardhan>3 or 4 minutes or 5 minutes to just go
+through so that we are all on the same</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/12-0
+00:00:21.655 --> 00:00:21.975
+<v Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/13-2
+00:00:24.683 --> 00:00:25.095
+<v Anand Vardhan>page.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/14-0
+00:00:27.095 --> 00:00:28.695
+<v Anand Vardhan>Right, so let's get targeted.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/17-0
+00:00:30.495 --> 00:00:33.941
+<v Anand Vardhan>So,
+this is about the scoring algorithm that</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/17-1
+00:00:33.941 --> 00:00:40.069
+<v Anand Vardhan>that improvises the quality of alerts
+that click option click options will send</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/17-2
+00:00:40.069 --> 00:00:44.817
+<v Anand Vardhan>out for trading purpose, right,
+for the Windows and all. Now,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/16-0
+00:00:44.695 --> 00:00:45.175
+<v Vardhan>Mmh.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/17-3
+00:00:44.817 --> 00:00:50.792
+<v Anand Vardhan>this was expected from the this was
+expected from a discussion that we had on</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/17-4
+00:00:50.792 --> 00:00:51.175
+<v Anand Vardhan>25th.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/18-0
+00:00:51.295 --> 00:00:55.255
+<v Anand Vardhan>September, and that is where it is, so...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/19-0
+00:00:56.615 --> 00:00:57.815
+<v Anand Vardhan>Basically what happens is.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/21-0
+00:00:59.975 --> 00:01:04.555
+<v Anand Vardhan>What we wanted to do is we wanted to
+integrate this while the IBK training</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/21-1
+00:01:04.555 --> 00:01:08.403
+<v Anand Vardhan>integration happens.
+We also want to integrate this algorithm,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/20-0
+00:01:07.495 --> 00:01:07.655
+<v Vardhan>A.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/21-2
+00:01:08.403 --> 00:01:12.861
+<v Anand Vardhan>implement that into the process,
+not necessarily in the same integration</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/21-3
+00:01:12.861 --> 00:01:15.671
+<v Anand Vardhan>layer,
+but probably if we get integrated into</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/21-4
+00:01:15.671 --> 00:01:17.015
+<v Anand Vardhan>your webhook services.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/22-0
+00:01:19.655 --> 00:01:22.684
+<v Anand Vardhan>Correct me if I am wrong,
+going wrong anywhere,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/22-1
+00:01:22.684 --> 00:01:25.335
+<v Anand Vardhan>so that that can be integrated into the...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/26-0
+00:01:27.735 --> 00:01:33.455
+<v Anand Vardhan>Feel free to stop. Okay,
+so let's see the current state of the</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/23-0
+00:01:29.095 --> 00:01:29.415
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/26-1
+00:01:33.455 --> 00:01:39.539
+<v Anand Vardhan>scoring model. So, basically,
+what happens is the model is not yet</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/26-2
+00:01:39.539 --> 00:01:44.443
+<v Anand Vardhan>deployed. I mean,
+I know that it is this is currently</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/24-0
+00:01:43.095 --> 00:01:43.335
+<v Vardhan>Yes.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/26-3
+00:01:44.443 --> 00:01:46.895
+<v Anand Vardhan>available in the form of...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/28-0
+00:01:46.975 --> 00:01:51.831
+<v Anand Vardhan>Code, but doesn't, but doesn't execute,
+because we have to integrate and</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/25-0
+00:01:48.055 --> 00:01:48.535
+<v Vardhan>Mmh.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/27-0
+00:01:51.015 --> 00:01:51.335
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/28-1
+00:01:51.831 --> 00:01:53.495
+<v Anand Vardhan>implement that, actually.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/29-0
+00:01:54.215 --> 00:01:54.615
+<v Vardhan>Right.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/30-0
+00:01:55.095 --> 00:02:00.881
+<v Anand Vardhan>So obviously it takes an alert as the
+input and output a score from 0 to 5,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/30-1
+00:02:00.881 --> 00:02:06.819
+<v Anand Vardhan>that is the ranking that happened.
+And the score represents predicted profit.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/30-2
+00:02:06.819 --> 00:02:12.149
+<v Anand Vardhan>So that's the profit in a range,
+like a profit bucket as we say here.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/30-3
+00:02:12.149 --> 00:02:13.215
+<v Anand Vardhan>And the bucket</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/31-0
+00:02:13.495 --> 00:02:21.362
+<v Anand Vardhan>Go in this one, two, three, 4, 5 ranking,
+where it says the predicted profit range,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/31-1
+00:02:21.362 --> 00:02:28.386
+<v Anand Vardhan>which is derived from the existing data,
+how symbols performed previously,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/31-2
+00:02:28.386 --> 00:02:32.695
+<v Anand Vardhan>and at what rate, at what percentages the.
+..</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/33-0
+00:02:33.415 --> 00:02:38.027
+<v Anand Vardhan>trader is buying,
+at what percentages the trader is leaving,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/33-1
+00:02:38.027 --> 00:02:43.773
+<v Anand Vardhan>or what is the quality of the alert,
+whether it is a good alert, bad alert,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/33-2
+00:02:43.773 --> 00:02:48.764
+<v Anand Vardhan>or giving medium confidence.
+The confidence factor depends on the</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/33-3
+00:02:48.764 --> 00:02:51.335
+<v Anand Vardhan>scoring. Is that correct, Vardhan?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/32-0
+00:02:49.975 --> 00:02:50.295
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/34-0
+00:02:53.375 --> 00:02:57.811
+<v Anand Vardhan>So,
+it is the rank one goes to where it is</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/34-1
+00:02:57.811 --> 00:03:05.961
+<v Anand Vardhan>zero to 20% positive and negative both,
+then 20 to 40, 40 to 50 to 80, do two,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/34-2
+00:03:05.961 --> 00:03:12.667
+<v Anand Vardhan>three, four and then five,
+whichever is greater than 80% will go</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/34-3
+00:03:12.667 --> 00:03:14.215
+<v Anand Vardhan>into 100% rank.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/35-0
+00:03:15.175 --> 00:03:18.686
+<v Anand Vardhan>Or 100 or more, right? Basically,
+based on the we don't know the data,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/35-1
+00:03:18.686 --> 00:03:19.775
+<v Anand Vardhan>the data drives the...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/36-0
+00:03:21.815 --> 00:03:27.095
+<v Anand Vardhan>Are we at least the confidence factor in
+terms of a person?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/37-0
+00:03:28.655 --> 00:03:32.360
+<v Anand Vardhan>So,
+and what is important is this is not a</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/37-1
+00:03:32.360 --> 00:03:37.531
+<v Anand Vardhan>filter, actually.
+This is actually a learning curve for the</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/37-2
+00:03:37.531 --> 00:03:38.135
+<v Anand Vardhan>system.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/40-0
+00:03:39.255 --> 00:03:43.899
+<v Anand Vardhan>I mean, for the ML model,
+it acts as a training data,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/38-0
+00:03:42.575 --> 00:03:43.175
+<v Vardhan>Mm-hmm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/40-1
+00:03:43.899 --> 00:03:48.973
+<v Anand Vardhan>which we are going to use,
+and it tune the learning model,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/40-2
+00:03:48.973 --> 00:03:54.649
+<v Anand Vardhan>which will again improvise it based on
+further data that it gets.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/40-3
+00:03:54.649 --> 00:03:58.175
+<v Anand Vardhan>Is that a correct statement, Vardhan? OK.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/39-0
+00:03:56.535 --> 00:03:57.175
+<v Vardhan>Correct.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/41-0
+00:03:59.175 --> 00:04:00.055
+<v Anand Vardhan>OK, so...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/43-0
+00:03:59.175 --> 00:04:02.495
+<v Vardhan>Yeah, I said,
+let me expand a little bit on that.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/42-0
+00:04:02.375 --> 00:04:02.815
+<v Anand Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/44-0
+00:04:05.175 --> 00:04:09.514
+<v Vardhan>So, the today the model,
+at least what we expected to do back then,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/44-1
+00:04:09.514 --> 00:04:14.684
+<v Vardhan>was to split out a score by looking at
+how historically similar alerts have been</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/44-2
+00:04:14.684 --> 00:04:16.535
+<v Vardhan>have performed in our system.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/45-0
+00:04:20.095 --> 00:04:20.535
+<v Anand Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/46-0
+00:04:20.215 --> 00:04:20.535
+<v PRAKYATH>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/47-0
+00:04:22.455 --> 00:04:22.775
+<v Anand Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/50-0
+00:04:22.535 --> 00:04:25.351
+<v Vardhan>So,
+it is it is a model which is informed</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/48-0
+00:04:23.495 --> 00:04:24.015
+<v PRAKYATH>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/50-1
+00:04:25.351 --> 00:04:29.175
+<v Vardhan>from our historical performance of
+similar alerts, yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/49-0
+00:04:27.855 --> 00:04:28.135
+<v PRAKYATH>Mm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/52-0
+00:04:28.935 --> 00:04:33.449
+<v Anand Vardhan>OK, so we have the database,
+we have the data set.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/51-0
+00:04:33.415 --> 00:04:33.735
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/52-1
+00:04:33.449 --> 00:04:37.522
+<v Anand Vardhan>We can form a data set where we want.
+I mean,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/52-2
+00:04:37.522 --> 00:04:44.338
+<v Anand Vardhan>is the scoring algorithm taking the data
+set or does it select the data set?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/52-3
+00:04:44.338 --> 00:04:46.375
+<v Anand Vardhan>Is there a process that</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/53-0
+00:04:46.735 --> 00:04:48.975
+<v Anand Vardhan>prepares the data set or how do we get
+the data?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/54-0
+00:04:51.895 --> 00:04:55.780
+<v Vardhan>Yeah, I mean,
+we did some processing on what features</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/54-1
+00:04:55.780 --> 00:05:00.170
+<v Vardhan>we could use and what is available at the
+time of the alert.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/54-2
+00:05:00.170 --> 00:05:05.495
+<v Vardhan>And we were able to put together a data
+set, but more features will help,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/54-3
+00:05:05.495 --> 00:05:06.215
+<v Vardhan>basically.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/55-0
+00:05:07.175 --> 00:05:11.208
+<v Anand Vardhan>Okay,
+and then we are saying the model was</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/55-1
+00:05:11.208 --> 00:05:17.962
+<v Anand Vardhan>trained a year ago, right? So,
+does that mean like the model is trained</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/55-2
+00:05:17.962 --> 00:05:23.121
+<v Anand Vardhan>for a year actually,
+or is it like 3 to four months of</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/55-3
+00:05:23.121 --> 00:05:25.935
+<v Anand Vardhan>training, we can say discrete?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/56-0
+00:05:26.455 --> 00:05:29.681
+<v Anand Vardhan>In A staggered way,
+because all the one year it cannot train</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/56-1
+00:05:29.681 --> 00:05:33.647
+<v Anand Vardhan>itself, right? Or did we dedicate,
+did Sleekoptions dedicate one year from</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/56-2
+00:05:33.647 --> 00:05:34.335
+<v Anand Vardhan>the training?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/57-0
+00:05:36.455 --> 00:05:41.895
+<v Vardhan>No, we trained the model like a year ago,
+but the data we used.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/58-0
+00:05:44.055 --> 00:05:47.336
+<v Vardhan>The data we used,
+I think we used all the alerts we have</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/58-1
+00:05:47.336 --> 00:05:50.215
+<v Vardhan>basically from 2018 or 2020,
+something like that.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/58-2
+00:05:50.215 --> 00:05:51.655
+<v Vardhan>I don't remember exactly.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/59-0
+00:05:52.295 --> 00:05:52.855
+<v Anand Vardhan>Noise.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/60-0
+00:05:55.175 --> 00:05:59.735
+<v Anand Vardhan>Oh yeah, so my question was,
+when you actually did this and...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/61-0
+00:06:00.975 --> 00:06:05.407
+<v Anand Vardhan>Is there a model in place today,
+and on top of that model,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/61-1
+00:06:05.407 --> 00:06:10.215
+<v Anand Vardhan>you are introducing coding model?
+Is that how it goes, or what?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/62-0
+00:06:12.295 --> 00:06:13.855
+<v Anand Vardhan>Because you are already generating the
+alert.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/64-0
+00:06:14.855 --> 00:06:19.261
+<v Vardhan>Yeah, okay, alerts is a different thing.
+Like we are not going to touch the alert</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/64-1
+00:06:19.261 --> 00:06:23.023
+<v Vardhan>generation process. That is all,
+that's already set in stone. I mean,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/63-0
+00:06:22.135 --> 00:06:22.455
+<v Anand Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/64-2
+00:06:23.023 --> 00:06:26.032
+<v Vardhan>set in stone as in this feature at least
+doesn't touch.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/64-3
+00:06:26.032 --> 00:06:30.009
+<v Vardhan>This basically just takes the data
+available at the time of the alert and</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/64-4
+00:06:30.009 --> 00:06:33.395
+<v Vardhan>uses that to give us code.
+And then that is used to inform the</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/64-5
+00:06:33.395 --> 00:06:34.255
+<v Vardhan>user's decision.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/65-0
+00:06:34.375 --> 00:06:37.655
+<v Vardhan>like maybe just to say how confident we
+are about this alert.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/66-0
+00:06:38.535 --> 00:06:38.975
+<v Anand Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/69-0
+00:06:40.455 --> 00:06:44.092
+<v Anand Vardhan>And then,
+because I am drilling into the question</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/69-1
+00:06:44.092 --> 00:06:49.402
+<v Anand Vardhan>on deep diving into the question,
+because we said approximately one year</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/69-2
+00:06:49.402 --> 00:06:53.621
+<v Anand Vardhan>ago it was trained,
+and you noted that weights need to be</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/67-0
+00:06:50.135 --> 00:06:50.495
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/69-3
+00:06:53.621 --> 00:06:59.295
+<v Anand Vardhan>kept updated through periodic training,
+which is part of ongoing maintenance.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/71-0
+00:06:59.895 --> 00:07:02.434
+<v Anand Vardhan>So,
+that is what we are going to do:</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/68-0
+00:07:00.215 --> 00:07:00.615
+<v Vardhan>Correct.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/71-1
+00:07:02.434 --> 00:07:06.895
+<v Anand Vardhan>implement this scoring, take it from you,
+implement the scoring,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/70-0
+00:07:06.775 --> 00:07:07.255
+<v Vardhan>Mmh.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/71-2
+00:07:06.895 --> 00:07:12.522
+<v Anand Vardhan>and what we do is take the retrained data
+set and retrain the system based on new</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/71-3
+00:07:12.522 --> 00:07:13.895
+<v Anand Vardhan>data. Is that right?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/72-0
+00:07:15.335 --> 00:07:17.801
+<v Vardhan>Yeah, I mean,
+you can choose to just retrain the model</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/72-1
+00:07:17.801 --> 00:07:21.255
+<v Vardhan>or you can choose to introduce new
+features. Just make it better, basically.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/73-0
+00:07:21.895 --> 00:07:22.775
+<v Anand Vardhan>Okay, got it.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/74-0
+00:07:23.735 --> 00:07:25.255
+<v Anand Vardhan>OK, so.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/77-0
+00:07:26.615 --> 00:07:33.626
+<v Anand Vardhan>And then going further, Bhargav's concern,
+he expressed a concern eliminating bad</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/77-1
+00:07:33.626 --> 00:07:40.210
+<v Anand Vardhan>alerts, right? So he mentioned that,
+let's say, the five star winner, right,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/75-0
+00:07:34.135 --> 00:07:34.615
+<v Vardhan>Mmh.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/77-2
+00:07:40.210 --> 00:07:45.255
+<v Anand Vardhan>or the five ranker, who is more than 80%,
+are good to win.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/76-0
+00:07:41.815 --> 00:07:42.215
+<v Vardhan>Right.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/78-0
+00:07:45.335 --> 00:07:47.575
+<v Anand Vardhan>I mean, basically, that was the...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/79-0
+00:07:49.335 --> 00:07:53.535
+<v Anand Vardhan>winning confidence.
+And there is the losing confidence.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/82-0
+00:07:54.615 --> 00:07:58.846
+<v Anand Vardhan>And what goes in mid is the continuity
+right now.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/80-0
+00:07:58.535 --> 00:07:59.015
+<v Vardhan>Mhm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/82-1
+00:07:58.846 --> 00:08:05.448
+<v Anand Vardhan>The interest of the business is to
+increase the or optimise the winning time,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/82-2
+00:08:05.448 --> 00:08:06.295
+<v Anand Vardhan>obviously.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/81-0
+00:08:07.255 --> 00:08:07.735
+<v Vardhan>Correct.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/83-0
+00:08:08.695 --> 00:08:11.902
+<v Anand Vardhan>Right,
+so basically what we are questioning here</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/83-1
+00:08:11.902 --> 00:08:13.735
+<v Anand Vardhan>is our is the core accuracy.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/84-0
+00:08:15.415 --> 00:08:18.295
+<v Anand Vardhan>Can we get a per spore accuracy breakdown?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/85-0
+00:08:19.495 --> 00:08:20.615
+<v Anand Vardhan>Is the model dynamic?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/88-0
+00:08:21.615 --> 00:08:26.394
+<v Anand Vardhan>can DiasWorks take ownership of this is a
+third factor is a different one,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/86-0
+00:08:21.655 --> 00:08:22.135
+<v Vardhan>Mhm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/88-1
+00:08:26.394 --> 00:08:30.855
+<v Anand Vardhan>but the first two factors contributed to
+the actual algorithm, right?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/87-0
+00:08:27.255 --> 00:08:27.575
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/91-0
+00:08:32.015 --> 00:08:37.673
+<v Anand Vardhan>So, we have answers to that. Basically,
+the static at present,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/91-1
+00:08:37.673 --> 00:08:44.768
+<v Anand Vardhan>but the retraining is needed to make it
+more dynamic and improvised or that we</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/89-0
+00:08:40.215 --> 00:08:40.695
+<v Vardhan>Mhm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/90-0
+00:08:41.895 --> 00:08:42.215
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/91-2
+00:08:44.768 --> 00:08:49.168
+<v Anand Vardhan>noted,
+and then basically we said that you would</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/91-3
+00:08:49.168 --> 00:08:51.055
+<v Anand Vardhan>do a notebook or a...</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/92-0
+00:08:51.775 --> 00:08:52.455
+<v Anand Vardhan>Playbook.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/94-0
+00:08:54.015 --> 00:08:58.460
+<v Anand Vardhan>Or kind of a runbook, basically,
+while you are doing the production and</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/94-1
+00:08:58.460 --> 00:09:02.411
+<v Anand Vardhan>maintenance runbook,
+you'll also do some notebook actually, so.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/93-0
+00:09:00.375 --> 00:09:00.695
+<v PRAKYATH>Ahh.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/94-2
+00:09:02.411 --> 00:09:02.535
+<v Anand Vardhan>..</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/98-0
+00:09:05.095 --> 00:09:08.784
+<v Vardhan>That, that is like a, yeah,
+that's the Python notebook,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/95-0
+00:09:05.855 --> 00:09:06.455
+<v Anand Vardhan>The drink.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/96-0
+00:09:07.815 --> 00:09:08.095
+<v Anand Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/98-1
+00:09:08.784 --> 00:09:11.815
+<v Vardhan>which is what we generally use for ML
+models.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/97-0
+00:09:10.055 --> 00:09:10.455
+<v Anand Vardhan>Oak.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/101-0
+00:09:12.455 --> 00:09:18.241
+<v Anand Vardhan>OK, OK, yeah, I forgot to tell you,
+mentioned you that, sorry,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/101-1
+00:09:18.241 --> 00:09:25.681
+<v Anand Vardhan>Pratyusha is also good at Python, so,
+so is the model completely done in Python,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/99-0
+00:09:20.775 --> 00:09:21.015
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/101-2
+00:09:25.681 --> 00:09:27.335
+<v Anand Vardhan>or what is the OK?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/100-0
+00:09:25.815 --> 00:09:26.295
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/102-0
+00:09:28.935 --> 00:09:32.615
+<v Anand Vardhan>The tech part is Python,
+click here for your note, OK?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/103-0
+00:09:33.015 --> 00:09:33.415
+<v PRAKYATH>Yes, sir.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/105-0
+00:09:34.815 --> 00:09:39.028
+<v Anand Vardhan>confidence indicator basically.
+So I think this is all goes into the core</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/104-0
+00:09:36.295 --> 00:09:36.455
+<v PRAKYATH>Mm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/105-1
+00:09:39.028 --> 00:09:42.445
+<v Anand Vardhan>of the algorithm, right?
+The confidence indicators and all,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/105-2
+00:09:42.445 --> 00:09:43.015
+<v Anand Vardhan>this part.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/106-0
+00:09:46.855 --> 00:09:51.821
+<v Anand Vardhan>Do we need to build this or do we need to?
+This is new feature idea that the</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/106-1
+00:09:51.821 --> 00:09:54.724
+<v Anand Vardhan>confidence file indicators have to be
+built.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/106-2
+00:09:54.724 --> 00:09:57.175
+<v Anand Vardhan>I think it says that is not yet there.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/107-0
+00:10:11.175 --> 00:10:11.495
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/109-0
+00:10:11.815 --> 00:10:15.984
+<v Anand Vardhan>poring or ranking,
+then extend it to the confidence ticket.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/109-1
+00:10:15.984 --> 00:10:21.404
+<v Anand Vardhan>That's an algorithm for future reason,
+or we have to figure out the logic and</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/108-0
+00:10:17.175 --> 00:10:17.495
+<v Vardhan>Today.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/109-2
+00:10:21.404 --> 00:10:23.975
+<v Anand Vardhan>put it based on the live market data.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/110-0
+00:10:28.055 --> 00:10:28.535
+<v Anand Vardhan>Okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/111-0
+00:10:30.215 --> 00:10:36.106
+<v Anand Vardhan>So I think that is the requirement,
+looks like that is the requirement</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/111-1
+00:10:36.106 --> 00:10:40.671
+<v Anand Vardhan>largely. So we do,
+we take what is developed so far in</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/111-2
+00:10:40.671 --> 00:10:41.335
+<v Anand Vardhan>scoring.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/113-0
+00:10:42.455 --> 00:10:48.573
+<v Anand Vardhan>Put that into integrate that into the
+current productionizing thing,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/113-1
+00:10:48.573 --> 00:10:52.653
+<v Anand Vardhan>what we are doing,
+and let it play the score,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/113-2
+00:10:52.653 --> 00:10:57.353
+<v Anand Vardhan>and while it happens and trains and
+retrains itself,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/113-3
+00:10:57.353 --> 00:11:01.255
+<v Anand Vardhan>we will go ahead and improvise it for
+them.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/114-0
+00:11:01.495 --> 00:11:04.535
+<v Anand Vardhan>confidence factor,
+build the confidence factor.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/115-0
+00:11:12.695 --> 00:11:18.406
+<v Anand Vardhan>And regarding the ML score, right?
+ML score and the ML score and the AI</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/115-1
+00:11:18.406 --> 00:11:24.038
+<v Anand Vardhan>colour we discussed basically.
+So there is a colour indicator also and</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/115-2
+00:11:24.038 --> 00:11:29.909
+<v Anand Vardhan>there is a colour indicator anyway.
+But colour pertains to more of the UI</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/115-3
+00:11:29.909 --> 00:11:31.575
+<v Anand Vardhan>factor than the data.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/117-0
+00:11:31.735 --> 00:11:33.975
+<v Anand Vardhan>But I think that you mentioned.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/116-0
+00:11:33.095 --> 00:11:33.455
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/119-0
+00:11:35.735 --> 00:11:40.007
+<v Vardhan>I think so, but that's like a new feature,
+so I might not have, you know,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/119-1
+00:11:40.007 --> 00:11:42.375
+<v Vardhan>like the up-to-date knowledge about that.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/120-0
+00:11:42.775 --> 00:11:47.845
+<v Anand Vardhan>Oh, you did? I mean, we discussed that.
+Basically, are we, Mike,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/120-1
+00:11:47.845 --> 00:11:52.838
+<v Anand Vardhan>I have a question there.
+Are we going to set a colour indicator</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/120-2
+00:11:52.838 --> 00:11:58.455
+<v Anand Vardhan>apart from the one to five scoring factor,
+scoring numbers? Like, okay.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/121-0
+00:11:56.655 --> 00:12:00.428
+<v Vardhan>Yeah, yeah,
+that's what I remember from the last</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/121-1
+00:12:00.428 --> 00:12:01.815
+<v Vardhan>discussion we had.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/124-0
+00:12:02.535 --> 00:12:07.842
+<v Anand Vardhan>Okay, okay. I mean, it is noted anyway,
+just reiterate it so that Pratyusha,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/122-0
+00:12:05.655 --> 00:12:05.815
+<v Vardhan>Mm.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/124-1
+00:12:07.842 --> 00:12:11.495
+<v Anand Vardhan>while he here,
+he have the knowledge on that, right?</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/123-0
+00:12:11.815 --> 00:12:12.015
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/125-0
+00:12:13.735 --> 00:12:17.857
+<v Anand Vardhan>Then open items to discuss.
+We have retrieve per score accuracy</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/125-1
+00:12:17.857 --> 00:12:22.624
+<v Anand Vardhan>breakdown from training notebook.
+What percentage of alerts at each score</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/125-2
+00:12:22.624 --> 00:12:26.553
+<v Anand Vardhan>band? We need to file.
+I think this is one to five, I think.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/125-3
+00:12:26.553 --> 00:12:28.615
+<v Anand Vardhan>I don't know we need to correct.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/126-0
+00:12:29.735 --> 00:12:33.790
+<v Anand Vardhan>were correctly predicted.
+So retrieve per score accuracy breakdown</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/126-1
+00:12:33.790 --> 00:12:37.785
+<v Anand Vardhan>from a training notebook.
+What percentage of alerts at each score</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/126-2
+00:12:37.785 --> 00:12:41.175
+<v Anand Vardhan>band were correctly predicted? Yeah,
+that is one thing.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/128-0
+00:12:43.975 --> 00:12:47.623
+<v Anand Vardhan>Take existing training code. OK,
+Jupyter notebook.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/128-1
+00:12:47.623 --> 00:12:51.415
+<v Anand Vardhan>Define the AI confidence indicator
+feature properly.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/127-0
+00:12:50.295 --> 00:12:50.335
+<v Vardhan>I.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/130-0
+00:12:53.815 --> 00:12:58.521
+<v Anand Vardhan>Use cases, data sources, LLM choice,
+latency implications,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/130-1
+00:12:58.521 --> 00:13:03.228
+<v Anand Vardhan>and how it is to the trader.
+From the trading perspective,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/130-2
+00:13:03.228 --> 00:13:08.095
+<v Anand Vardhan>that is what we need to do.
+So that's a scoping item anyway.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/129-0
+00:13:09.015 --> 00:13:09.255
+<v Vardhan>Yeah.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/131-0
+00:13:09.095 --> 00:13:13.385
+<v Anand Vardhan>Agree on model training, model retraining,
+cadence,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/131-1
+00:13:13.385 --> 00:13:18.666
+<v Anand Vardhan>and ownership of the ML for model going
+forward. So, basically,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/131-2
+00:13:18.666 --> 00:13:24.524
+<v Anand Vardhan>that is once we take take over,
+that is what we are going to implement</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/131-3
+00:13:24.524 --> 00:13:27.495
+<v Anand Vardhan>this and look at retraining cadence.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/132-0
+00:13:29.055 --> 00:13:35.165
+<v Anand Vardhan>That is what we discussed earlier. OK,
+now I will give it back to you, basically,</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/132-1
+00:13:35.165 --> 00:13:38.295
+<v Anand Vardhan>for starting your KT in terms of your own.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/133-0
+00:13:43.655 --> 00:13:44.815
+<v Anand Vardhan>Your own way you want to do.</v>
+
+e0fc6830-6141-481f-b598-61352b3ba163/134-0
+00:13:46.455 --> 00:13:47.415
+<v Vardhan>Yeah.</v>

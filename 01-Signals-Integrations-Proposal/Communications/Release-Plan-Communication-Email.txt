@@ -1,0 +1,52 @@
+To:      Shekar Gupta Vinnakota Chandra (shekar@sleekoptions.com)
+Cc:      Bhargav Kandula; Vardhan; Prasanna (Dias.Works)
+From:    Vinod Achanta (Dias.Works)
+Subject: Signals Integration (Phase 1) — Release Plan & Status | Indicative Go-Live: week of 19 Oct
+
+Hi Chandu,
+
+Sharing the release plan and current status for the Signals Integration (Phase 1) — the IBKR alert-to-order integration. We are tracking toward an indicative go-live in the week of 19 October, subject to the dependencies noted below.
+
+Summary
+-------
+The integration (Sleek Options Alert -> Integration Layer -> IBKR Order) is validated end-to-end on the paper trading account for BUY and SELL scenarios. The remaining work moves us from paper validation to live-account readiness and full end-to-end testing on the live account.
+
+The work is organised into three parallel tracks:
+
+- Track 1 — Integration Layer (Dias.Works, ETA 09 Oct): Core alert-to-order pipeline. BUY/SELL validated on paper; live alert integration in progress; logging and error handling being finalised.
+
+- Track 2 — Access & Environment Readiness (Sleek Options, ETA 09 Oct): Database access, webhook connectivity, Azure dev environment, and live account activation.
+
+- Track 3 — Live End-to-End Testing (both teams, 12–15 Oct): Full validation on the live account once Tracks 1 and 2 are in place.
+
+Indicative Timeline
+-------------------
+- 28 Sep – 02 Oct : Order payload preparation (paper)         — Completed
+- 05 – 09 Oct     : Paper integration complete                — In progress
+- By 09 Oct       : Access & environment ready (Sleek Options) — In progress
+- By 09 Oct       : Live integration ready                     — In progress
+- 13 – 15 Oct     : Live end-to-end testing                    — Planned
+- Week of 19 Oct  : Go-Live (indicative)                       — Planned
+
+What we need from Sleek Options (critical path)
+-----------------------------------------------
+These items gate the live testing window and the go-live date — a delay in any will shift the timeline accordingly:
+
+1. Database access — connection details to the integration layer and database
+2. Webhook integration — endpoint connectivity between Sleek Options and the Integration Layer
+3. Azure environment — development environment components
+4. Live account readiness — funded live account with options trading permission, and unattended authentication setup
+
+Scope note
+----------
+Phase 1 covers entry (BUY) and staged exit (SELL) scenarios. Straddles and multi-entry position matching are deferred to a later phase. P&L computation remains within the Sleek Options platform.
+
+The detailed release plan and status report are attached for reference. Happy to walk through this on a quick call if useful — please let us know a convenient time.
+
+Best regards,
+Vinod Achanta
+Dias.Works
+www.dias.works
+
+Attachments:
+- Release-Plan-Client-Facing.html (Status & Release Report)

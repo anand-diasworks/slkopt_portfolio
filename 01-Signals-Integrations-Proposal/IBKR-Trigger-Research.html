@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>IBKR Trigger Research — Findings | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.86em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.ctr, th.ctr { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        code { background: #f5f5f5; padding: 1px 5px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 0.9em; }
+        pre { background: #1e1e2e; color: #e0e0e0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.82em; margin: 8px 0 14px 0; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .callout-ok { border-left-color: #22c186; background: #e6f7f0; }
+        .callout-warn { border-left-color: #ff6f00; background: #fff3e0; }
+        .badge { display: inline-block; font-size: 0.72em; font-weight: 700; padding: 2px 9px; border-radius: 10px; color: #fff; }
+        .b-ok { background: #22c186; } .b-block { background: #c62828; } .b-partial { background: #ff6f00; } .b-info { background: #1a237e; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } pre, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">IBKR Trigger Research</span>
+</div>
+<div class="header">
+    <h1>IBKR Trigger Research — Findings</h1>
+    <p>Signals Integration &mdash; In-Scope #4: IBKR API Client (authentication, request trigger, error handling, rate-limit handling)</p>
+    <table class="meta-table">
+        <tr><td>Project</td><td>Signals Integration (#SignalsIntegration)</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Type</td><td>Research spike / feasibility validation</td></tr>
+        <tr><td>Date</td><td>31 August 2026</td></tr>
+        <tr><td>Environment</td><td>IBKR paper account <code>DUR996658</code>, Client Portal Gateway (Build 10.46.2d)</td></tr>
+    </table>
+</div>
+
+<div class="callout callout-ok">
+    <strong>Verdict: Feasible.</strong> The IBKR API Client is proven end-to-end &mdash; authenticate, resolve contract, build an order in IBKR's required format, submit it, and receive/validate the response &mdash; using mock data with no Signals Ingest dependency. The only unobserved item is a happy-path fill, blocked solely by the trial account's funding/entitlement (not by code), with a clear path to close it.
+</div>
+
+<h2>1. Objective &amp; Approach</h2>
+<p>Validate that, using the existing IBKR test (paper) account, we can authenticate, trigger a mock <strong>Order</strong> request for 1&ndash;2 tickers (built from mock data), and validate the IBKR response &mdash; ahead of the paid engagement, with no Signals Ingest.</p>
+<p><strong>Path used:</strong> IBKR Client Portal Web API via the locally-run Client Portal Gateway (REST at <code>https://localhost:5000/v1/api</code>). Authentication is a one-time manual browser login to the Gateway; all subsequent calls are scripted.</p>
+
+<h2>2. What Was Proven (Working)</h2>
+<table>
+    <tr><th>Capability</th><th class="ctr">Status</th><th>Evidence</th></tr>
+    <tr><td>Session authentication</td><td class="ctr"><span class="badge b-ok">PASS</span></td><td><code>/iserver/auth/status</code> &rarr; <code>authenticated:true, connected:true</code></td></tr>
+    <tr><td>Account discovery</td><td class="ctr"><span class="badge b-ok">PASS</span></td><td><code>/iserver/accounts</code> &rarr; <code>DUR996658</code>, <code>isPaper:true</code></td></tr>
+    <tr><td>Contract resolution</td><td class="ctr"><span class="badge b-ok">PASS</span></td><td><code>/iserver/secdef/search?symbol=AAPL</code> &rarr; conid <code>265598</code> (NASDAQ STK)</td></tr>
+    <tr><td>Order request (format accepted)</td><td class="ctr"><span class="badge b-ok">PASS</span></td><td>Order reached IBKR risk engine; rejection was a business rule, not a format error</td></tr>
+    <tr><td>Response validation</td><td class="ctr"><span class="badge b-ok">PASS</span></td><td>Structured JSON responses + <code>cqe</code> error envelopes captured</td></tr>
+    <tr><td>Ledger / currency inspection</td><td class="ctr"><span class="badge b-ok">PASS</span></td><td><code>/portfolio/{acct}/ledger</code> &rarr; base INR, balances by currency</td></tr>
+</table>
+
+<h2>3. Response Scenarios Observed</h2>
+<table>
+    <tr><th>Scenario</th><th class="ctr">Observed</th><th>How it manifested</th></tr>
+    <tr><td>1 &mdash; All trades success (fill)</td><td class="ctr"><span class="badge b-partial">PENDING</span></td><td>Needs buying power in instrument currency; clear path via Option 1 (INR trade)</td></tr>
+    <tr><td>2 &mdash; Request success, trade failed</td><td class="ctr"><span class="badge b-ok">YES</span></td><td>Order rejected: insufficient USD cash. Parseable <code>{"error":"CASH AVAILABLE: 0.00; ..."}</code></td></tr>
+    <tr><td>3 &mdash; Partial trade success</td><td class="ctr"><span class="badge b-partial">PENDING</span></td><td>Plan: multi-order (one valid + one invalid conid)</td></tr>
+    <tr><td>4 &mdash; Partial failed processing</td><td class="ctr"><span class="badge b-partial">PENDING</span></td><td>Define via multi-order once funded</td></tr>
+</table>
+
+<h2>4. Key Findings</h2>
+
+<h3>4.1 Technical gotchas (for the client / build team)</h3>
+<table>
+    <tr><th>#</th><th>Finding</th><th>Impact</th></tr>
+    <tr><td class="ctr">1</td><td><strong>POST needs a body.</strong> Length-less POSTs are rejected by the gateway front-end with HTTP 411 (Akamai error page). Send <code>{}</code> even when no payload.</td><td>Sets <code>Content-Length</code>; affects every POST in the client</td></tr>
+    <tr><td class="ctr">2</td><td><strong>Windows PowerShell 5.1 cannot talk to the gateway</strong> (TLS 1.3 negotiation gap in .NET 4.x). Use curl or Postman (own TLS stacks).</td><td>Tooling/runtime choice for the client &amp; tests</td></tr>
+    <tr><td class="ctr">3</td><td><strong>conid is ambiguous.</strong> <code>secdef/search</code> returns multiple listings (NASDAQ, TSE CDR, MEXI, EBS) + OPT/WAR/CFD sections. Must filter by exchange + secType (STK, NASDAQ).</td><td>DataMapper resolution logic (open item #5)</td></tr>
+    <tr><td class="ctr">4</td><td><strong>Order lifecycle is multi-step.</strong> Submit often returns a reply/confirmation prompt requiring <code>POST /iserver/reply/{id}</code> with <code>{"confirmed":true}</code>, possibly chained.</td><td>Client must handle the confirmation chain</td></tr>
+</table>
+
+<h3>4.2 Currency &amp; funding</h3>
+<div class="callout">
+    The paper account base currency is <strong>INR</strong> (holding 1,000,000 INR); <strong>USD balance is &minus;3,197</strong> (margin loan from an earlier partial buy). A USD-denominated buy (AAPL) requires USD buying power the account does not hold, and IBKR does <strong>not</strong> auto-convert (<code>autoFx:false</code>).
+</div>
+
+<h3>4.3 FX conversion attempt (Option A) &mdash; blocked</h3>
+<div class="callout callout-warn">
+    The API FX conversion (INR&rarr;USD) was <strong>rejected: "No Trading Permission, Regulatory Restriction."</strong> IBKR also mis-paired the generic USD cash conid (<code>42292708</code>) to <strong>USD.BGN</strong> (Bulgarian lev), not USD.INR. Note the account reports <code>allowFXConv:true</code> yet the actual conversion is blocked by trading permissions &mdash; the capability flag is not sufficient on its own.
+</div>
+
+<h3>4.4 Caution &mdash; Endpoint portability &amp; authentication (carry into build)</h3>
+<div class="callout callout-warn">
+    The endpoints used in the probe (<code>/iserver/auth/status</code>, <code>/iserver/account/{accountId}/orders</code>, <code>/iserver/reply/{id}</code>, <code>/portfolio/{accountId}/ledger</code>, <code>/iserver/secdef/search</code>) are <strong>real, official IBKR Client Portal Web API paths</strong> and returned live responses. The <strong>paths are the same across dev / test / prod</strong> &mdash; what changes per environment is the <strong>account you authenticate as</strong> (paper <code>DU</code>-prefix vs. live) and its <strong>data / permissions / funding</strong>, not the routes.<br><br>
+    <strong>However:</strong> IBKR is consolidating its web APIs under a single <strong>OAuth 2.0 Web API</strong>. The endpoint paths largely carry over, but the <strong>authentication method may change</strong> &mdash; from today's browser-login-to-Gateway session to OAuth 2.0 tokens. <strong>Re-confirm the authentication approach and recommended API surface at the start of the build</strong> before committing the production client design.
+</div>
+
+<h2>5. IP / Geolocation Question</h2>
+<div class="callout">
+    <strong>Does the request need to originate from a US IP?</strong> &nbsp;<span class="badge b-info">NO</span><br>
+    Forex/USD trading is governed by the <strong>account's residence/regulatory profile and elected trading permissions</strong>, not by the caller's IP address. A paper account inherits its parent account's permissions, base currency, and configuration. IP only matters for restricted/sanctioned jurisdictions (where access may be blocked entirely). A US or non-US IP does <strong>not</strong> unlock permissions &mdash; no VPN/US-IP approach helps. Forex is enabled as a trading permission in Client Portal.
+    <br><em style="font-size:0.9em;">Rephrased from IBKR documentation for licensing compliance.</em>
+</div>
+
+<h2>6. Path Forward &mdash; Options for a Successful Fill</h2>
+<table>
+    <tr><th>Option</th><th>What it involves</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td><strong>1 &mdash; Trade an INR instrument</strong> <span class="badge b-partial">FALLBACK</span></td><td>BUY an NSE/BSE stock (INR) using the 1,000,000 INR already held; same-currency (INR&rarr;INR), no conversion</td><td>Works today; no browser or permission change; exercises the full submit&rarr;fill&rarr;confirm lifecycle</td><td><strong>Does not represent the research use-case:</strong> the SleekOptions trading domain is US-listed instruments in USD. An INR trade proves the order <em>mechanics</em> only, not the actual USD domain. Fallback because the research account has no Forex/USD setup.</td></tr>
+    <tr><td><strong>2 &mdash; Enable Forex permission</strong></td><td>Add Forex trading permission via Client Portal, then convert INR&rarr;USD and trade USD instruments</td><td>Enables the USD path and FX conversion</td><td>Ties to residence/regulatory profile &mdash; same setup friction as a paper reset</td></tr>
+    <tr><td><strong>3 &mdash; USD-funded paper account</strong> <span class="badge b-ok">PREFERRED SETUP</span></td><td>Provision a paper account with <strong>USD base + USD virtual funds</strong>, then trade US instruments (AAPL) same-currency</td><td>Represents the real trading domain (USD&rarr;USD); no conversion; cleanest match to production</td><td>Requires setting up the account with the appropriate residency/regulatory profile so USD funding + US-market permissions apply</td></tr>
+</table>
+
+<h2>7. Happy-Path Fill &mdash; Gaps &amp; Closure Plan</h2>
+<p>The probe validated the request/response mechanics thoroughly, but a <strong>successful order fill (the "happy path") was not yet observed</strong>. The gap is documented here explicitly. It is an account funding/entitlement limitation &mdash; <strong>not</strong> a code or feasibility issue &mdash; and does not block the go/no-go decision.</p>
+
+<h3>7.1 What is not yet observed</h3>
+<table>
+    <tr><th class="ctr">#</th><th>Gap</th><th>Why it matters</th><th>Blocker</th></tr>
+    <tr><td class="ctr">1</td><td>Scenario 1 &mdash; successful fill</td><td>Confirms the end-state stored by Response Processing (execution result + P&amp;L)</td><td>No buying power in instrument currency (USD &minus;3,197)</td></tr>
+    <tr><td class="ctr">2</td><td>Reply / confirmation chain</td><td>Submit often returns a prompt needing <code>POST /iserver/reply/{id}</code>; never reached (rejected earlier)</td><td>Same funding blocker</td></tr>
+    <tr><td class="ctr">3</td><td>Scenario 3 &mdash; partial success</td><td>Multi-order where one leg succeeds, another fails</td><td>Needs a fundable leg</td></tr>
+    <tr><td class="ctr">4</td><td>Scenario 4 &mdash; partial failed processing</td><td>Defines the trickiest response case</td><td>Needs a fundable multi-order</td></tr>
+    <tr><td class="ctr">5</td><td>Filled-order status + P&amp;L payload shape</td><td>Exact fields to persist (fill price, qty, commission, realized/unrealized P&amp;L)</td><td>Only observable after a real fill</td></tr>
+    <tr><td class="ctr">6</td><td>Rate-limit / pacing behavior</td><td>Confirms throttling handling under rapid fire</td><td>Best observed during a working order loop</td></tr>
+</table>
+<div class="callout callout-warn">
+    <strong>Bottom line:</strong> closing these gaps is a <strong>test-environment setup requirement</strong>, not a development task. It needs a <strong>currency-fundable trading leg</strong> &mdash; i.e. a paper account provisioned with the correct <strong>residency/regulatory profile, base currency (USD), and USD virtual funds / trading permissions</strong> so that a US-listed instrument can actually be bought. Once such an account exists, all six items are observable in a single run.
+</div>
+
+<h3>7.2 Why the gap exists (not code/feasibility)</h3>
+<div class="callout callout-ok">
+    The order <strong>request format is already validated</strong> &mdash; every rejection was a business rule (funds / permission), never a format error. The trial account is funded in <strong>INR</strong> with no USD buying power, and Forex conversion is blocked (no permission; IP does not change this). So the happy path is blocked by <strong>account funding/entitlement only</strong> &mdash; which the production account will not be.
+</div>
+
+<h3>7.3 Closure plan</h3>
+<table>
+    <tr><th>Plan</th><th>Steps</th><th>Closes gaps</th></tr>
+    <tr><td><strong>1 &mdash; INR instrument</strong> <span class="badge b-partial">FALLBACK</span></td><td>Resolve a liquid NSE stock (e.g. RELIANCE/INFY) &rarr; place a small BUY MKT &rarr; handle the reply/confirm chain &rarr; poll order status + positions for the fill &rarr; two-leg order (valid + invalid) for partial cases &rarr; short call burst for pacing</td><td>#1&ndash;#6 (mechanics only; not the USD domain)</td></tr>
+    <tr><td><strong>2 &mdash; Forex permission</strong> <span class="badge b-partial">DEFERRED</span></td><td>Enable Forex permission via Client Portal, convert INR&rarr;USD, then trade USD instruments (AAPL)</td><td>#1&ndash;#6 via the USD path; reserved for a provisioned account</td></tr>
+    <tr><td><strong>3 &mdash; USD-funded paper account</strong> <span class="badge b-ok">PREFERRED</span></td><td>Provision a paper account with USD base + USD virtual funds and US-market permissions &rarr; trade AAPL directly, same-currency (USD&rarr;USD), no conversion &rarr; capture fill, confirm chain, partial-order cases, pacing</td><td>#1&ndash;#6 in the real USD trading domain, no FX</td></tr>
+</table>
+<div class="callout">
+    <strong>Recommendation for SoW:</strong> fill-path validation and P&amp;L payload mapping are confirmed during the build's discovery phase against a properly funded/permissioned account. Plan 3 (USD-funded paper account) is the representative setup; Plan 1 (INR) is a mechanics-only fallback if no USD-permissioned account is available.
+</div>
+
+<h2>8. Production Takeaways</h2>
+<ul>
+    <li><strong>Same-currency trading by design.</strong> Provision/fund the production account in the instrument's currency (e.g. USD account for USD instruments). Do not rely on runtime FX conversion as a normal path.</li>
+    <li><strong>Multi-currency / FX is a scoped capability</strong> &mdash; a deliberate decision, and subject to trading permissions that must be provisioned in advance. Recommend confirming with the SME and reflecting as a SoW assumption (e.g. "Phase 1 assumes single-currency USD&rarr;USD; multi-currency/FX scoped separately").</li>
+    <li><strong>Account entitlements matter.</strong> Capability flags (e.g. <code>allowFXConv</code>) are not sufficient; the trading-permission layer also applies and must be verified on the real account.</li>
+    <li><strong>Order confirmation flow</strong> must be handled (reply/confirm chain), not just a single submit.</li>
+</ul>
+
+<h2>9. Feasibility &mdash; Answers to the Original Questions</h2>
+<table>
+    <tr><th>Question</th><th>Feasibility answer</th></tr>
+    <tr><td>Trigger a mock request with 1&ndash;2 tickers using the test account?</td><td><span class="badge b-ok">FEASIBLE</span> &mdash; done (AAPL; two-ticker supported)</td></tr>
+    <tr><td>Validate the IBKR response?</td><td><span class="badge b-ok">FEASIBLE</span> &mdash; success + rejection responses captured</td></tr>
+    <tr><td>Possible without Signals Ingest?</td><td><span class="badge b-ok">FEASIBLE</span> &mdash; pure mock data</td></tr>
+    <tr><td>Successful fill (happy path)?</td><td><span class="badge b-partial">FEASIBLE, PENDING SETUP</span> &mdash; requires a USD-funded / permissioned account (see &sect;7)</td></tr>
+</table>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

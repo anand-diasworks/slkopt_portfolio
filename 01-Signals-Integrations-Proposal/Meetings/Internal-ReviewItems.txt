@@ -1,0 +1,8 @@
+Daily Test Summary 03 to 05 Nov
+
+📝 Internal review checklist — remove before sending to client
+Confirm the Nov 5 fill anomaly root cause with the team before sharing — is it confirmed IBKR paper simulation, or still under investigation?
+Confirm the MRK both-sides race condition is logged in the RCA log and the “next iteration” fix is on the backlog.
+Verify the IT permission issue has been raised with Chandu/Bhargav separately — this doc mentions it but doesn't track it as a defect.
+Decide whether to share the full alert-level detail (source HTML) as an attachment, or this summary only.
+Remove this review section and the orange banner at the top before sending.

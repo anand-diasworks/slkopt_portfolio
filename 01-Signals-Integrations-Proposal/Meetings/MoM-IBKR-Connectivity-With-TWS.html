@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Minutes of Meeting — IBKR Connectivity with TWS | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .draft { text-align: center; font-size: 0.8em; color: #ff6f00; font-weight: 600; margin-top: 6px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #424242; margin: 16px 0 6px 0; }
+        p, li { font-size: 0.92em; }
+        p { margin: 4px 0 8px 0; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.9em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        tr:nth-child(even) { background: #fafafa; }
+        .meta-table { border: none; margin: 8px 0 16px 0; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 140px; }
+        .tag { display: inline-block; font-size: 0.8em; font-weight: 600; padding: 1px 8px; border-radius: 10px; }
+        .tag-do { background: #e8eef9; color: #1a237e; }
+        .tag-cl { background: #e7f7ef; color: #12805c; }
+        .callout { background: #f5f5f5; border-left: 4px solid #1a237e; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Minutes of Meeting</span>
+</div>
+
+<div class="header">
+    <h1>Minutes of Meeting</h1>
+    <p>IBKR Connectivity with TWS — Signals Integration</p>
+    <div class="draft">DRAFT — for review</div>
+    <table class="meta-table">
+        <tr><td>Date</td><td>[to be set]</td></tr>
+        <tr><td>Topic</td><td>IBKR Connectivity using TWS / IB Gateway — feasibility &amp; approach</td></tr>
+        <tr><td>Participants</td><td>Chandra Shekhar (Shekhar), Shimming He — Sleek Options<br>Anand Kasiraju, Prasanna, Dinesh Vemana — Dias.Works</td></tr>
+        <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    </table>
+</div>
+
+<h2>1. Purpose</h2>
+<p>Following IBKR's response that its API Solutions offering requires a significant upfront paid subscription, the teams met to review the alternative — connecting to IBKR via the <strong>TWS / IB Gateway</strong> route — with Shimming He (who has prior hands-on experience) guiding on feasibility for both lower (paper) and production (live) environments.</p>
+
+<h2>2. Discussion Summary</h2>
+
+<h3>2.1 Context</h3>
+<ul>
+    <li>IBKR API Solutions (third-party OAuth) requires an upfront fee (indicatively ~USD 20K + 20K, with an optional further 20K; one-time, per the IBKR reply). Connectivity details (API URLs/keys) are not published publicly.</li>
+    <li>The integration goal is <strong>headless, unattended</strong> connectivity — Sleek Options emits an alert, the integration forms an order and places it with IBKR. A desktop workstation model (TWS UI) is not desired.</li>
+</ul>
+
+<h3>2.2 TWS / IB Gateway — how it works</h3>
+<ul>
+    <li>The <strong>IB Gateway</strong> is a stripped-down, headless version of Trader Workstation (no trading UI) that exposes the <strong>TWS API</strong> (a socket/TCP API) for contract search, order placement, positions, and order updates.</li>
+    <li>It can run on a server (Shimming demonstrated running it in a Docker container in the cloud), enabling a headless setup.</li>
+</ul>
+
+<h3>2.3 The key dependency — authentication</h3>
+<ul>
+    <li>To trade in a client's account via TWS API, the <strong>client's login is required</strong>: <strong>username, password, and a second-factor private key</strong> (mobile authenticator / TOTP).</li>
+    <li><strong>Paper trading</strong> accounts do not enforce second-factor; <strong>live</strong> accounts do. There is no way around second factor for live accounts via TWS API.</li>
+    <li>An IBKR account typically has <strong>one login / one active session</strong> (competing-session limitation) — while the integration is logged in and trading, the account holder cannot simultaneously use the same login.</li>
+    <li>The TWS API has <strong>no API key</strong> concept (unlike some other brokers) — authentication is username + password + private key only.</li>
+</ul>
+
+<h3>2.4 Paper vs Live &amp; environments</h3>
+<ul>
+    <li>Per Shimming, the IB Gateway behaves the same for paper and live; there is <strong>no separate sandbox</strong> — the same API, selected by which login/tab (paper vs live) is used. What works on paper should work on live.</li>
+    <li>Dev/testing uses the paper account (no second factor); production uses the live account (second factor required).</li>
+</ul>
+
+<h3>2.5 Client credentials &amp; ownership (with Shekhar)</h3>
+<ul>
+    <li>Sleek Options provides <strong>alerts only</strong>; it does not manage client brokerage accounts. The integration places orders <strong>on the client's behalf</strong>, which means the client must provide the necessary account credentials.</li>
+    <li>The design remains unchanged; the item to incorporate is <strong>how credentials (and the second factor for live) are passed/handled</strong> and the associated <strong>client consent</strong>.</li>
+</ul>
+
+<h3>2.6 Multi-client / scaling</h3>
+<ul>
+    <li>A single loop cannot serve multiple accounts; <strong>each account needs its own session</strong> (same endpoint, separate session). Two approaches to manage many clients were discussed: (a) <strong>containerize per session and scale containers</strong> (Docker), (b) <strong>persist sessions in the database</strong> and manage multiple sessions (multi-tenant). Scalability (e.g. 100–200 users) is a consideration.</li>
+</ul>
+
+<h2>3. Decisions</h2>
+<ul>
+    <li>Proceed on the <strong>TWS / IB Gateway</strong> route for now, starting with the <strong>paper account</strong>, on the assumption that clients will provide username + password (and private key for live). This is acknowledged as potentially <strong>throwaway</strong> if the direction later shifts to third-party OAuth.</li>
+    <li>Explore <strong>both</strong> multi-client approaches (containerized scaling vs. DB-persisted sessions), evaluate scalability, and decide based on observations.</li>
+    <li>The overall design does not change; only the <strong>credentials/second-factor handling</strong> is to be incorporated.</li>
+    <li>Third-party OAuth remains a fallback if clients cannot/should not share credentials; it is a separate build (not switchable from TWS).</li>
+</ul>
+
+<h2>4. Action Items</h2>
+<table>
+    <tr><th>#</th><th>Action</th><th>Owner</th></tr>
+    <tr><td>1</td><td>Try <strong>both</strong> multi-client approaches (Docker container-per-session scaling &amp; DB-persisted sessions), incl. scalability; bring back observations to decide</td><td><span class="tag tag-do">Dias.Works</span> Dinesh</td></tr>
+    <tr><td>2</td><td>Review Shimming's shared <strong>video + documentation</strong> (headless IB Gateway in a container) and confirm session-URL behaviour for multi-container</td><td><span class="tag tag-do">Dias.Works</span> Dinesh</td></tr>
+    <tr><td>3</td><td>Work the <strong>client credentials + consent</strong> question (how clients provide credentials/second factor; consent for live)</td><td><span class="tag tag-cl">Sleek Options</span> Shekhar / Bhargav</td></tr>
+    <tr><td>4</td><td>Enable <strong>options trading</strong> on the paper account (orders currently rejected)</td><td><span class="tag tag-cl">Sleek Options</span> Bhargav</td></tr>
+    <tr><td>5</td><td>Provide <strong>5–6 sample alerts</strong> covering BUY/SELL with exit combinations (e.g. exit-1+exit-3, staged exits) for testing</td><td><span class="tag tag-cl">Sleek Options</span> Chandu / Vardhan</td></tr>
+</table>
+
+<div class="callout">
+<strong>Bottom line:</strong> The TWS / IB Gateway route is technically viable for headless operation; the deciding factor is <strong>authentication</strong> — clients providing credentials (and second factor for live) with proper consent. The team proceeds on paper trading while that business question is resolved.
+</div>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+    Draft minutes — subject to confirmation by attendees.
+</div>
+
+</body>
+</html>

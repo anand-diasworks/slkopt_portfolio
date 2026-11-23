@@ -1,0 +1,173 @@
+IBKR POC — 15 SEPTEMBER 2026 RUN (USD Demo Account)
+
+Companion to: POC_playbook_31082026.txt (trial run), POC_play book_11092026.txt (INR run)
+Scripts:      Signals-Integrations-Proposal\Research\probe-scripts\
+Account:      DUT132444  (type DEMO, isPaper:true — no real money; base currency USD)
+
+HEADLINE (one line):
+The client provisioned a USD-funded demo account, and we proved the USD order path live —
+authenticate, confirm USD funding, resolve US contract, and submit a USD order that
+IBKR ACCEPTED on a US instrument (SYF/NYSE). Fill pending US market open. Idempotency confirmed as a bonus.
+
+WHAT CHANGED SINCE 31 AUG / 11 SEP:
+- Old trial account (DUR996658) was INR-funded, USD blocked, Forex denied. USD path was NOT provable.
+- New account DUT132444 is a DEMO account, base USD, USD 1,000,000 virtual, STK+OPT permitted.
+- This satisfies the "USD-funded, US-permissioned dev/test account" dependency (#6 / B3).
+
+Setup note: run scripts from the probe-scripts folder with the .\ prefix.
+             New PowerShell window -> first run:  Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+             Gateway must be running + browser login at https://localhost:5000 (session times out; re-login if dropped).
+
+==============================================================================================================================================================
+
+
+1. SESSION + ACCOUNT (probe-curl.ps1)
+
+authenticated:true, connected:true, HTTP 200.
+accounts: ["DUT132444"], selectedAccount DUT132444, isPaper:true, isFT:false.
+
+Meaning: authenticated session on the NEW account. Note "D"-prefixed id + isPaper:true = paper/demo (safe).
+(During the session the Gateway login dropped a few times — sessions time out; re-login at https://localhost:5000
+ and run promptly. A quick probe-curl.ps1 keeps it warm.)
+
+==============================================================================================================================================================
+
+
+2. ACCOUNT TYPE + FUNDING (probe-ledger.ps1 — READ-ONLY)
+
+/portfolio/accounts (prime):
+  id DUT132444, accountTitle "Mallikarjun Kandula", currency USD, type "DEMO", tradingType "STKNOPT", ibEntity IBLLC-US.
+
+/portfolio/DUT132444/ledger:
+  USD: settledcash 1,000,000 ; cashbalance 1,000,000 ; netliquidationvalue 1,000,000.
+  BASE: same (USD).
+
+Meaning: DEMO account funded with USD 1,000,000 virtual cash, US stock + options permissions.
+This is the representative USD domain the trial account never had. Funding blocker RESOLVED.
+
+Note: first ledger call returned 503 "Service Unavailable" — portfolio subsystem warm-up after login.
+      Fixed by priming /portfolio/accounts first + retry (script now does this).
+
+==============================================================================================================================================================
+
+
+3. MARKET DATA — NOT RUN TODAY
+
+No market-data snapshot was run on 15 Sep. The snapshot evidence (last/bid/ask/volume for
+SYF, HOOD, CCJ, ENPH — delayed data, 6509:"DB") is from the 11 Sep run.
+See: POC_play book_11092026.txt and probe-scripts/snapshot-output.txt (11 Sep).
+
+If a fresh snapshot is wanted on the new account (DUT132444), run:  .\probe-snapshot.ps1
+(entitlement/delayed-data behaviour is question C7).
+
+==============================================================================================================================================================
+
+
+4. USD ORDER — ACCEPTED (probe-order-usd.ps1 -Symbol SYF)  *** the milestone ***
+
+[1] Resolve SYF:
+    Returned NYSE listing (conid 162231797) and a MEXI listing; script picked the US/NYSE conid. Correct.
+
+[2] Submit BUY 1 SYF MKT DAY (USD):
+    REQUEST: { conid 162231797, orderType MKT, side BUY, quantity 1, tif DAY, cOID poc-usd-... }
+    RESPONSE: order_id 1835516928, order_status "PreSubmitted"
+
+[4] Poll /iserver/account/orders:
+    Buy 1 SYF Market, Day | cashCcy USD | listingExchange NYSE | sizeAndFills "0/1" |
+    filledQuantity 0 | remainingQuantity 1 | status "PreSubmitted" (order_ccp_status "Submitted")
+
+[5] positions/0: []  (nothing filled yet)
+
+Meaning: a USD order on a US instrument was ACCEPTED end-to-end on the demo account.
+Status PreSubmitted + 0/1 filled = accepted, awaiting execution. US MARKET WAS CLOSED at run time,
+so the fill is deferred to market open (async). This is the representative USD path — proven.
+
+DID IT EXECUTE / FILL? At submit time: NO — accepted (PreSubmitted), market closed.
+UPDATE (19:29 IST, after US open): FILLED. Now holding 1 SYF @ avg cost ~76.40 USD;
+mkt price 74.83, unrealizedPnl -1.57 USD. Orders list empty (order moved to positions = filled end-state).
+=> SCENARIO 1 (successful fill) PROVEN. Full USD lifecycle complete: submit -> accept -> fill -> position/P&L.
+
+==============================================================================================================================================================
+
+
+5. IDEMPOTENCY — CONFIRMED (bonus finding)
+
+Re-running the order with the SAME client order id (cOID) was REJECTED:
+  "Order couldn't be submitted: Local order ID=poc-usd-001 is already registered."
+
+Meaning: IBKR dedupes on cOID -> we can map each alert to a unique cOID for retry-safety / no double orders.
+(Answers question A10.) The USD script now auto-generates a unique cOID per run to avoid this on re-runs.
+
+==============================================================================================================================================================
+
+
+6. FILL RETRIEVAL — HOW & WHEN (design note)
+
+Responses come in TWO phases:
+  (a) Submission-time (sync): order_id + PreSubmitted/Submitted (or reply-prompt / reject) — available any time.
+  (b) Execution-time (async): the actual FILL — happens when the US market executes (regular session 9:30-16:00 ET).
+
+To capture the fill: after US market open, run  .\probe-order-status.ps1  (READ-ONLY) — shows order status
+flipping to Filled and the resulting position. (US open ~= 19:00 IST during EDT; EST/EDT with DST — see C6.5.)
+
+
+------------ Order Status snippet response from IBKR
+PS D:\DiasWorks\SleekOptions\Signals-Integrations-Proposal\Research\probe-scripts> .\probe-order-status.ps1
+=== IBKR Order Status Check (09/15/2026 19:29:42) ===
+>> Account: DUT132444
+
+[1] GET /iserver/account/orders (all orders + status)
+{"orders":[],"snapshot":false}
+
+[2] GET /portfolio/accounts (prime)
+[{"id":"DUT132444","PrepaidCrypto-Z":false,"PrepaidCrypto-P":false,"brokerageAccess":true,"accountId":"DUT132444","accountVan":"DUT132444","accountTitle":"Mallikarjun Kandula","displayName":"Mallikarjun Kandula","accountAlias":null,"accountStatus":1789401600000,"currency":"USD","type":"DEMO","tradingType":"STKNOPT","businessType":"INDEPENDENT","category":"","ibEntity":"IBLLC-US","faclient":false,"clearingStatus":"O","covestor":false,"noClientTrading":false,"trackVirtualFXPortfolio":false,"acctCustType":"INDIVIDUAL","parent":{"mmc":[],"accountId":"","isMParent":false,"isMChild":false,"isMultiplex":false},"desc":"DUT132444"}]
+
+[3] GET /portfolio/DUT132444/positions/0 (positions)
+[{"acctId":"DUT132444","conid":162231797,"contractDesc":"SYF","position":1.0,"mktPrice":74.8256531,"mktValue":74.83,"currency":"USD","avgCost":76.399403,"avgPrice":76.399403,"realizedPnl":0.0,"unrealizedPnl":-1.57,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""}]
+
+=== done (09/15/2026 19:29:42) ===
+
+---------------
+
+==============================================================================================================================================================
+
+
+7. CONCLUSION STORY (15 Sep)
+
+PROVEN (live, on the client's demo account DUT132444):
+  - Authenticated IBKR session.
+  - USD-funded DEMO account (USD 1,000,000), STK+OPT permissions.
+  - Contract resolution (SYF -> NYSE conid 162231797; multi-listing handled).
+  - USD ORDER ACCEPTED on a US instrument (order_id 1835516928, PreSubmitted, USD, NYSE).
+  - Idempotency: duplicate cOID rejected -> safe retries.
+  (Market data for the alert instruments was proven on 11 Sep — not re-run today.)
+
+ALSO PROVEN (after US market open, same day):
+  - Fill execution (Scenario 1): SYF order FILLED, 1 share @ avg ~76.40 USD, position + P&L retrieved.
+    Full USD lifecycle now end-to-end: submit -> accept -> fill -> position/P&L (async retrieval).
+
+DEFERRED (not a gap — normal behaviour):
+  - Partial success / partial failure (Scenarios 3 & 4) — Discovery/validation items.
+  - Options-contract resolution, straddle fan-out, staged exits — design-phase (mapping not built in POC).
+
+SAY THIS:
+"On your provisioned demo account we proved the full USD path live — connect, confirm USD funding,
+resolve the correct US contract, and submit a USD order that IBKR accepted. (Live market data for your
+alert instruments was demonstrated earlier, on 11 Sep.) IBKR also enforces duplicate-order protection via
+the client order id, which we use for safe retries. The only step waiting is the execution fill, which
+happens at US market open and is retrieved asynchronously. In the build, response scenarios are also
+tested with mocked IBKR responses so they aren't gated on market hours."
+
+==============================================================================================================================================================
+
+
+EVIDENCE FILES (probe-scripts) — 15 Sep run
+- probe-output.txt        : authenticated session + account DUT132444
+- ledger-output.txt       : DEMO account, USD 1,000,000 funded
+- order-usd-output.txt     : USD SYF order accepted (PreSubmitted + order_id) + idempotency reject
+- order-status-output.txt : order status / positions (run again after market open for the fill)
+- snapshot-output.txt     : (11 Sep) market data for SYF, HOOD, CCJ, ENPH — NOT re-run 15 Sep
+
+Cross-reference: ..\POC-Questions.md (A10 confirmed; B3/#6 satisfied; C6.1-C6.5 fill-lifecycle & market-hours notes)
+                 ..\POC-Demo-Runbook.md (updated for the USD demo account)
+                 POC-Observations.txt (15 Sep update)

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Signals Integration — Status &amp; Release Report | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 140px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  p { margin: 6px 0 10px; font-size: 0.92em; }
+
+  .flow { text-align: center; margin: 14px 0; font-size: 0.9em; }
+  .flow .node { display: inline-block; padding: 8px 16px; border-radius: 6px; font-weight: 700; margin: 0 2px; }
+  .flow .n1 { background: #dbe3f7; color: #1a237e; }
+  .flow .n2 { background: #d6f3e6; color: #12805c; }
+  .flow .n3 { background: #ffe4b3; color: #a35400; }
+  .flow .arrow { color: #1a237e; font-weight: 700; margin: 0 4px; }
+
+  /* Status summary cards */
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0 18px; }
+  .card { flex: 1; min-width: 180px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; background: #fcfcfd; }
+  .card .track-no { font-size: 0.74em; font-weight: 700; letter-spacing: 0.05em; color: #616161; text-transform: uppercase; }
+  .card h3 { font-size: 1em; color: #1a237e; margin: 2px 0 4px; }
+  .card .eta { font-size: 0.8em; color: #616161; margin-bottom: 6px; }
+  .card .owner { font-size: 0.78em; color: #616161; }
+
+  /* Track detail tables */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.88em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  td.item-cell { width: 62%; }
+
+  .track-head { font-weight: 700; color: #1a237e; font-size: 1.02em; margin: 18px 0 2px; }
+  .track-head .eta { font-weight: 400; color: #616161; font-size: 0.85em; }
+  .track-sub { font-size: 0.88em; color: #616161; margin: 0 0 6px; }
+
+  /* Pills */
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.78em; font-weight: 700; white-space: nowrap; }
+  .p-done    { background: #e7f7ef; color: #12805c; }
+  .p-prog    { background: #fff3e0; color: #c65200; }
+  .p-partial { background: #fff8e1; color: #8d6e00; }
+  .p-planned { background: #e8eef9; color: #1a237e; }
+  .p-dep     { background: #ede7f6; color: #5e35b1; }
+
+  /* Milestone timeline */
+  .ms-row td:first-child { font-weight: 700; color: #1a237e; white-space: nowrap; }
+
+  .callout { border-left: 4px solid #ff6f00; background: #fff8f0; padding: 9px 13px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.88em; }
+  .callout.info { border-left-color: #1a237e; background: #f4f6fc; }
+  .callout b { display: block; margin-bottom: 2px; }
+  .callout.info b { color: #1a237e; }
+  .callout b.warn { color: #c65200; }
+
+  ul { margin: 4px 0 10px 20px; }
+  li { margin: 3px 0; font-size: 0.9em; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 14px; font-size: 0.8em; align-items: center; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, th, .card, .callout, .pill, .flow .node { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table, .cards { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Status &amp; Release Report</span>
+</div>
+
+<div class="header">
+  <h1>Signals Integration (Phase 1) — Status &amp; Release Report</h1>
+  <p>IBKR Connectivity · Alert-to-Order Pipeline · Paper validated → Live readiness</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>Release window</td><td>15 Oct – 18 Oct 2026</td></tr>
+    <tr><td>Scope</td><td>BUY / SELL order flow (entry &amp; staged exits) — paper validated, live readiness &amp; end-to-end testing</td></tr>
+  </table>
+</div>
+
+<!-- OVERVIEW -->
+<h2>1. Overview</h2>
+<p>This release moves the IBKR integration from <strong>validated paper-account operation</strong> to <strong>live-account readiness and full end-to-end testing</strong>. The work runs across three parallel tracks that converge on live end-to-end validation.</p>
+
+<div class="flow">
+  <span class="node n1">Sleek Options Alert</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n2">Integration Layer</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n3">IBKR Order</span>
+</div>
+
+<p style="text-align:center;color:#616161;font-size:0.85em;">Phase 1 covers entry (BUY) and staged exit (SELL) scenarios. Straddles and multi-entry matching are deferred to a later phase.</p>
+
+<!-- STATUS SNAPSHOT -->
+<h2>2. Status Snapshot</h2>
+<div class="cards">
+  <div class="card">
+    <div class="track-no">Track 1</div>
+    <h3>Integration Layer</h3>
+    <div class="eta">ETA 09 Oct · Dias.Works</div>
+    <div><span class="pill p-prog">In Progress</span></div>
+  </div>
+  <div class="card">
+    <div class="track-no">Track 2</div>
+    <h3>Access &amp; Environment</h3>
+    <div class="eta">ETA 09 Oct · Sleek Options</div>
+    <div><span class="pill p-prog">In Progress</span></div>
+  </div>
+  <div class="card">
+    <div class="track-no">Track 3</div>
+    <h3>Live End-to-End Testing</h3>
+    <div class="eta">12–15 Oct · Both teams</div>
+    <div><span class="pill p-planned">Scheduled</span></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><span class="pill p-done">Done</span></span>
+  <span><span class="pill p-prog">In Progress</span></span>
+  <span><span class="pill p-partial">Partial</span></span>
+  <span><span class="pill p-planned">Planned</span></span>
+  <span><span class="pill p-dep">Dependent</span></span>
+</div>
+
+<!-- TRACKS -->
+<h2>3. Release Tracks</h2>
+
+<!-- Track 1 -->
+<div class="track-head">Track 1 — Integration Layer &nbsp;<span class="eta">| ETA 09 Oct | Dias.Works</span></div>
+<p class="track-sub">Build and validate the core alert-to-order pipeline.</p>
+<table>
+  <tr><th class="item-cell">Item</th><th>Status</th></tr>
+  <tr><td>BUY and SELL order scenarios — validated on paper account; live-account validation pending</td><td><span class="pill p-done">Done (paper)</span></td></tr>
+  <tr><td>Logging and error handling — pending capture of error codes &amp; messaging</td><td><span class="pill p-partial">Partial</span></td></tr>
+  <tr><td>Integration with live Sleek Options alerts</td><td><span class="pill p-prog">In Progress</span></td></tr>
+  <tr><td>End-to-end testing on paper account — starts once Track 2 is complete</td><td><span class="pill p-dep">Dependent</span></td></tr>
+</table>
+<p style="font-size:0.85em;color:#616161;"><strong>Status:</strong> Paper account testing complete. Live account validation pending.</p>
+
+<!-- Track 2 -->
+<div class="track-head">Track 2 — Access &amp; Environment Readiness &nbsp;<span class="eta">| ETA 09 Oct | Sleek Options</span></div>
+<p class="track-sub">Provision the access and environment needed for live operation, timed to be ready as Track 1 completes.</p>
+<table>
+  <tr><th class="item-cell">Item</th><th>Status</th></tr>
+  <tr><td>Development / integration access</td><td><span class="pill p-prog">In Progress</span></td></tr>
+  <tr><td>Database access and webhook integration requirements</td><td><span class="pill p-prog">In Progress</span></td></tr>
+  <tr><td>Azure environment components (development)</td><td><span class="pill p-prog">In Progress</span></td></tr>
+  <tr><td>Live account activation</td><td><span class="pill p-planned">Planned</span></td></tr>
+</table>
+<p style="font-size:0.85em;color:#616161;"><strong>Status:</strong> In progress with Sleek Options.</p>
+
+<!-- Track 3 -->
+<div class="track-head">Track 3 — Live End-to-End Testing &nbsp;<span class="eta">| 12–15 Oct | Both teams</span></div>
+<p class="track-sub">Full validation on the live account once Tracks 1 and 2 are in place.</p>
+<table>
+  <tr><th class="item-cell">Item</th><th>Status</th></tr>
+  <tr><td>Live account connectivity and order validation</td><td><span class="pill p-planned">Planned</span></td></tr>
+  <tr><td>End-to-end testing across all in-scope scenarios</td><td><span class="pill p-planned">Planned</span></td></tr>
+</table>
+<p style="font-size:0.85em;color:#616161;"><strong>Status:</strong> Scheduled — dependent on Tracks 1 and 2.</p>
+
+<!-- MILESTONES -->
+<h2>4. Release Milestones</h2>
+<table>
+  <tr><th style="width:34%;">Milestone</th><th style="width:16%;">Target</th><th style="width:16%;">Depends on</th><th style="width:16%;">Status</th></tr>
+  <tr class="ms-row">
+    <td>M0 — Order payload prep<br><span style="font-weight:400;color:#616161;font-size:0.92em;">Integration Layer → IBKR Order (paper trading)</span></td>
+    <td>28 Sep – 02 Oct</td><td>—</td><td><span class="pill p-done">Completed</span></td>
+  </tr>
+  <tr class="ms-row">
+    <td>M1 — Paper integration complete<br><span style="font-weight:400;color:#616161;font-size:0.92em;">Sleek Alert → Integration Layer → IBKR Order (paper)</span></td>
+    <td>05–09 Oct</td><td>Track 1</td><td><span class="pill p-prog">In Progress</span></td>
+  </tr>
+  <tr class="ms-row">
+    <td>M2 — Access &amp; environment ready<br><span style="font-weight:400;color:#616161;font-size:0.92em;">DB access, webhook, Azure dev components</span></td>
+    <td>By 09 Oct</td><td>Track 2 (Sleek Options)</td><td><span class="pill p-prog">In Progress</span></td>
+  </tr>
+  <tr class="ms-row">
+    <td>M3 — Live integration ready<br><span style="font-weight:400;color:#616161;font-size:0.92em;">Full flow on live account</span></td>
+    <td>By 09 Oct</td><td>M1 + M2</td><td><span class="pill p-prog">In Progress</span></td>
+  </tr>
+  <tr class="ms-row">
+    <td>M4 — Live end-to-end testing<br><span style="font-weight:400;color:#616161;font-size:0.92em;">Sleek Alert → Integration Layer → IBKR Order (live)</span></td>
+    <td>13–15 Oct</td><td>M3</td><td><span class="pill p-planned">Planned</span></td>
+  </tr>
+  <tr class="ms-row">
+    <td>M5 — Release readiness<br><span style="font-weight:400;color:#616161;font-size:0.92em;">Live trading</span></td>
+    <td>15–18 Oct</td><td>M4</td><td><span class="pill p-planned">Planned</span></td>
+  </tr>
+</table>
+
+<!-- DEPENDENCIES -->
+<h2>5. Dependencies &amp; Client Actions</h2>
+<div class="callout">
+  <b class="warn">On the critical path — Sleek Options actions</b>
+  The following items from Sleek Options directly gate the live testing window (M4) and release readiness (M5). A delay in any shifts those dates accordingly.
+</div>
+<ul>
+  <li><strong>Database access</strong> — connection details to the integration layer and database</li>
+  <li><strong>Webhook integration</strong> — endpoint connectivity between Sleek Options and the Integration Layer</li>
+  <li><strong>Azure environment</strong> — development / dev environment components</li>
+  <li><strong>Live account readiness</strong> — funded live account with options trading permission, and unattended authentication setup</li>
+</ul>
+
+<!-- OUT OF SCOPE -->
+<h2>6. Out of Scope (Phase 1)</h2>
+<ul>
+  <li>Straddle orders and multi-entry position matching — deferred to a later phase</li>
+  <li>Profit &amp; Loss computation — handled within the Sleek Options platform</li>
+  <li>Market-data snapshot / history reads as standalone requests</li>
+</ul>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Signals Integration (Phase 1) — Status &amp; Release Report · Client-facing (Level 1) · Draft for review
+</div>
+
+</div>
+</body>
+</html>

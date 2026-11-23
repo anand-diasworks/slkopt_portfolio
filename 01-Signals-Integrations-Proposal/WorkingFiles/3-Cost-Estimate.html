@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Cost Estimate — Signals Pipeline | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 160px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .highlight-box { border: 2px solid #1a237e; border-radius: 8px; padding: 16px 20px; margin: 16px 0; background: #f5f5f5; text-align: center; }
+        .highlight-box .amount { font-size: 1.8em; color: #1a237e; font-weight: 700; }
+        .highlight-box .label { font-size: 0.88em; color: #616161; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Cost Estimate — Signals Pipeline</span>
+</div>
+<div class="header">
+    <h1>Cost Estimate</h1>
+    <p>Data Sync Layer & IBKR Integration — Phase 1</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Model</td><td>Fixed Bid</td></tr>
+        <tr><td>Resource</td><td>1 .NET Developer</td></tr>
+    </table>
+</div>
+
+<h2>1. Project Cost</h2>
+<div class="highlight-box">
+    <div class="amount">₹1,18,800</div>
+    <div class="label">Fixed Project Cost</div>
+    <div class="label" style="margin-top:4px;">~$1,238 USD (@ ₹96/USD)</div>
+</div>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Total effort</td><td class="num">132 hours</td></tr>
+    <tr><td>Timeline</td><td class="num">3–4 weeks</td></tr>
+    <tr><td>Resource</td><td>1 .NET Developer (dedicated)</td></tr>
+    <tr><td>Fixed project cost</td><td class="currency">₹1,18,800 / ~$1,238</td></tr>
+</table>
+
+<h2>2. Effort Summary</h2>
+<table>
+    <tr><th>Category</th><th>Hours</th><th>Description</th></tr>
+    <tr><td>Core development</td><td class="num">96</td><td>DataMapper, IBKR client, response handling, logging, testing, deployment, hypercare</td></tr>
+    <tr><td>Discovery & integration assessment</td><td class="num">24</td><td>Codebase familiarization, integration points, environment setup</td></tr>
+    <tr><td>Complexity & design elaboration</td><td class="num">12</td><td>Open design items, edge case handling, production readiness</td></tr>
+    <tr class="total-row"><td><strong>Total</strong></td><td class="num"><strong>132</strong></td><td></td></tr>
+</table>
+
+<h2>3. Payment Schedule</h2>
+<table>
+    <tr><th>Milestone</th><th>%</th><th>INR</th><th>USD</th><th>Trigger</th></tr>
+    <tr><td>Project kickoff</td><td class="num">30%</td><td class="currency">₹35,640</td><td class="currency">$371</td><td>Upon acceptance</td></tr>
+    <tr><td>E2E pipeline functional (sandbox)</td><td class="num">40%</td><td class="currency">₹47,520</td><td class="currency">$495</td><td>End of Week 2</td></tr>
+    <tr><td>Production deployment + hypercare</td><td class="num">30%</td><td class="currency">₹35,640</td><td class="currency">$371</td><td>End of Week 3–4</td></tr>
+    <tr class="total-row"><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="currency"><strong>₹1,18,800</strong></td><td class="currency"><strong>$1,238</strong></td><td></td></tr>
+</table>
+
+<h2>4. Tax & Remittance</h2>
+<table>
+    <tr><th>Remittance Mode</th><th>Tax Treatment</th><th>Total Payable</th></tr>
+    <tr><td><strong>USD remittance</strong> (international wire / cross-border)</td><td>GST not applicable</td><td class="currency"><strong>$1,238</strong></td></tr>
+    <tr><td><strong>INR remittance</strong> (through Indian entity)</td><td>GST @ 18% per Govt. of India compliance</td><td class="currency"><strong>₹1,40,184</strong></td></tr>
+</table>
+
+<h2>5. What's Included</h2>
+<table>
+    <tr><th>Included</th><th>Excluded</th></tr>
+    <tr><td>Codebase walkthrough & discovery</td><td>Signal ingestion / webhook (exists)</td></tr>
+    <tr><td>Data Mapper (Sleek Options → IBKR)</td><td>Recommendation engine (exists)</td></tr>
+    <tr><td>IBKR API Client (connectivity + triggers)</td><td>User authentication (exists)</td></tr>
+    <tr><td>Response handling (4 scenarios)</td><td>Auto-trade execution (IBKR scope)</td></tr>
+    <tr><td>P&L data storage</td><td>Monitoring dashboards (Phase 2)</td></tr>
+    <tr><td>DB schema additions</td><td>Advanced retry / circuit breaker (Phase 2)</td></tr>
+    <tr><td>Audit & Logging (Azure)</td><td>UI changes</td></tr>
+    <tr><td>Integration testing (IBKR sandbox)</td><td>Historical data migration</td></tr>
+    <tr><td>Azure deployment</td><td>Ongoing maintenance post-hypercare</td></tr>
+    <tr><td>3-day production hypercare</td><td></td></tr>
+</table>
+
+<h2>6. Terms</h2>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Engagement type</td><td>Fixed Bid — Project Delivery</td></tr>
+    <tr><td>Fixed price</td><td>₹1,18,800 / ~$1,238 USD</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from milestone invoice</td></tr>
+    <tr><td>Currency</td><td>INR or USD (per remittance mode)</td></tr>
+    <tr><td>Schedule variance</td><td>25–30% variance possible based on discovery findings; communicated after codebase walkthrough</td></tr>
+    <tr><td>Change requests</td><td>Scope changes quoted separately</td></tr>
+    <tr><td>Validity</td><td>1 week from date of issue</td></tr>
+</table>
+
+<h2>7. Pre-Conditions</h2>
+<ul>
+    <li>Codebase access and walkthrough before development starts</li>
+    <li>IBKR API documentation and sandbox access provided</li>
+    <li>Sample payload from Sleek Options API</li>
+    <li>Azure environment access</li>
+    <li>Client feedback within 2 business days on design decisions</li>
+</ul>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

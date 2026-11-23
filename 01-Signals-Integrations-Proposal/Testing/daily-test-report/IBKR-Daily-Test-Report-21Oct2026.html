@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBKR Paper Test Report - 21 Oct 2026</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #d7dde4; background: #0d1117; max-width: 1040px; margin: 0 auto; padding: 32px 24px; }
+  h1 { font-size: 24px; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; color: #f0f3f6; }
+  h2 { font-size: 18px; margin-top: 28px; color: #93c5fd; border-left: 4px solid #3b82f6; padding-left: 10px; }
+  code { background: #1c2430; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12.5px; color: #ff9b84; }
+  pre { background: #010409; color: #e2e8f0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; border: 1px solid #222b36; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 12.5px; }
+  th, td { border: 1px solid #2b3440; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #1a2740; color: #cfe0ff; }
+  tr:nth-child(even) { background: #141a22; }
+  .ok { color:#6ee7a0; font-weight:600; }
+  .skip { color:#f2c744; font-weight:600; }
+  .fail { color:#ff8080; font-weight:600; }
+  .note { background: #10251c; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 4px; margin: 14px 0; }
+  .warn { background: #2b2410; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 4px; margin: 14px 0; }
+  .ask  { background: #10203b; border-left: 4px solid #3b82f6; padding: 10px 14px; border-radius: 4px; margin: 14px 0; }
+  .sub { color: #93a1b0; font-size: 13.5px; }
+  .pill { display:inline-block; background:#10351f; color:#6ee7a0; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; }
+</style>
+</head>
+<body>
+
+<h1>IBKR Paper-Trading Test &mdash; Daily Report (21 Oct 2026)</h1>
+<p class="sub"><span class="pill">PAPER ACCOUNT</span> Account <code>DUR292360</code> (user <code>bxbctv878</code>) &middot; Gateway <code>https://localhost:5000/v1/api</code> &middot; Instrument mode: <b>OPTION</b> (Level 2). Testing window approx 11:00 AM&ndash;1:30 AM IST.</p>
+
+<div class="note"><b>Headline:</b> The IBKR option order flow is working end to end on the paper account &mdash; a live option <b>BUY was placed and FILLED</b>. The reason only one order was placed today is <b>not a defect</b>: nearly all of today's alerts were <b>Straddles / protective-straddle / covered-call</b> types (intentionally deferred) or non-matching risk levels, so they were correctly skipped by the configured rules.</p>
+
+<h2>1. Order placed &amp; filled (SUCCESS)</h2>
+<table>
+  <tr><th>Alert</th><th>Symbol</th><th>Leg</th><th>Account</th><th>Conid</th><th>Order Id</th><th>Status</th><th>Fill</th></tr>
+  <tr>
+    <td><code>c087b3ac&hellip;25c13</code></td>
+    <td>SNPS</td>
+    <td>BUY Put, strike 450, exp 2026-10-30</td>
+    <td>DUR292360</td>
+    <td>920239556</td>
+    <td>141053591</td>
+    <td class="ok">Filled</td>
+    <td>7.60</td>
+  </tr>
+</table>
+<p class="sub">Source alert: <code>SNPS Oct-30 450 Puts P</code>, riskLevel <b>Primary</b>, optionType <b>Puts</b> (single leg). This matched the filters and placed successfully. Recorded in <code>dbo.ibkr_webhook_log</code> (status <b>SUCCESS</b>) and <code>dbo.ibkr_orders</code>.</p>
+<pre>Response: {"status":"SUCCESS","accountId":"DUR292360","conid":920239556,
+           "side":"BUY","orderId":"141053591","orderStatus":"Filled",
+           "fillPrice":7.60,"rejectReason":null}</pre>
+
+<h2>2. Why the other alerts did NOT place (expected)</h2>
+<p>Today's other alerts were skipped by the IBKR rules that are currently configured. This is by design.</p>
+<table>
+  <tr><th>Symbol</th><th>Alert type (from source)</th><th>Risk</th><th>Outcome</th><th>Reason</th></tr>
+  <tr><td>SPY</td><td>covered-call / straddle base</td><td>H</td><td class="skip">Skipped</td><td>Straddle/covered-call &mdash; deferred feature</td></tr>
+  <tr><td>SWKS</td><td>straddle base</td><td>H</td><td class="skip">Skipped</td><td>Straddle &mdash; deferred feature</td></tr>
+  <tr><td>SWKS</td><td>straddle (child)</td><td>H</td><td class="skip">Skipped</td><td>Straddle &mdash; deferred feature</td></tr>
+  <tr><td>AGO</td><td>protective-straddle</td><td>P</td><td class="skip">Skipped</td><td>Straddle/protective &mdash; deferred + risk filter</td></tr>
+  <tr><td>ACN</td><td>protective-straddle</td><td>P</td><td class="skip">Skipped</td><td>Straddle/protective &mdash; deferred + risk filter</td></tr>
+  <tr><td>ACN</td><td>protective-straddle</td><td>P</td><td class="skip">Skipped</td><td>Straddle/protective &mdash; deferred + risk filter</td></tr>
+  <tr><td>A</td><td>straight-straddle base</td><td>4</td><td class="skip">Skipped</td><td>Straddle base &mdash; deferred feature</td></tr>
+</table>
+<div class="warn"><b>Two reasons an alert is skipped today:</b>
+<ol>
+  <li><b>Straddles are deferred</b> &mdash; single-leg Calls/Puts are placed; straddle (2-leg) support is a planned next step and is intentionally skipped for now.</li>
+  <li><b>Filters</b> &mdash; the IBKR config can restrict by option type / risk level. Only matching single-leg alerts (e.g. SNPS Primary Put) are placed.</li>
+</ol>
+Every inbound IBKR alert is logged (status + reason) so each decision is auditable.</div>
+
+<h2>3. What was validated end to end</h2>
+<table>
+  <tr><th>Step</th><th>Result</th></tr>
+  <tr><td>Gateway auto-login (paper, DUR292360)</td><td class="ok">OK (session stable)</td></tr>
+  <tr><td>Session registration to utility</td><td class="ok">OK (gateway_sessions)</td></tr>
+  <tr><td>Alert &rarr; option contract resolve (conid)</td><td class="ok">OK (920239556)</td></tr>
+  <tr><td>Order place + IBKR reply-prompt confirm</td><td class="ok">OK</td></tr>
+  <tr><td>Order fill + status poll</td><td class="ok">Filled @ 7.60</td></tr>
+  <tr><td>Persisted to ibkr_orders + ibkr_webhook_log</td><td class="ok">OK</td></tr>
+</table>
+
+<h2>4. Open / notable items</h2>
+<ul>
+  <li><b>Straddle alerts</b>: currently deferred (skipped). Decision needed on whether to build 2-leg straddle support so those alerts trade.</li>
+  <li><b>Filters</b>: confirm which <b>risk levels / option types</b> should be allowed in production (empty = allow all).</li>
+  <li><b>Realized P&amp;L</b>: the gateway's P&amp;L endpoint returns null on paper for some legs; cosmetic only (order/fill data is correct).</li>
+  <li><b>One IBKR session per account</b>: while the gateway runs for this account, do not log into the same account in the web portal/TWS (it drops the gateway session).</li>
+</ul>
+
+<div class="ask"><b>Request to Manager:</b> Please verify today's test on the IBKR <b>paper account</b> (<code>DUR292360</code> / <code>bxbctv878</code>):
+<ol>
+  <li>Open the IBKR <b>paper</b> account (Client Portal / TWS, paper login).</li>
+  <li>Check <b>Trades / Orders</b> for today: you should see the <b>SNPS Oct-30 450 Put, BUY 3, Filled @ 7.60</b> (order id <code>141053591</code>).</li>
+  <li>Confirm the positions/activity match the above.</li>
+</ol>
+<b>Note:</b> please check and then <b>log out</b> of the paper account &mdash; staying logged in competes with the gateway and drops its session.</div>
+
+<p class="sub">Prepared from the gateway logs, <code>dbo.ibkr_orders</code> and <code>dbo.ibkr_webhook_log</code> on the test environment. All activity is on the IBKR <b>paper</b> account; no live trading.</p>
+
+</body>
+</html>

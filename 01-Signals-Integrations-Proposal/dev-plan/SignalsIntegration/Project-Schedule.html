@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Signals Integration — Project Schedule | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.5; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px 56px; }
+
+  /* Topbar */
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  /* Header */
+  .header { padding: 20px 0 14px; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 130px; }
+
+  /* Section headings */
+  h2 { font-size: 1.1em; color: #1a237e; margin: 28px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  h3 { font-size: 1em; color: #424242; margin: 18px 0 6px; }
+
+  /* Callouts */
+  .callout { border-left: 4px solid #ff6f00; background: #fff8f0; padding: 9px 13px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.88em; }
+  .callout.info { border-left-color: #1a237e; background: #f4f6fc; }
+  .callout.ok { border-left-color: #22c186; background: #f0fbf6; }
+  .callout b { display: block; margin-bottom: 2px; }
+  .callout.ok b { color: #12805c; }
+  .callout b.warn { color: #c65200; }
+  .callout.info b { color: #1a237e; }
+
+  /* Tables — general */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 0.87em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; vertical-align: middle; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Schedule table */
+  .sch-phase td { background: #e8eef9 !important; font-weight: 700; color: #1a237e; font-size: 0.92em; }
+  .sch-phase td:first-child { border-left: 4px solid #1a237e; }
+
+  /* Status pills */
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 700; white-space: nowrap; }
+  .p-done  { background: #e7f7ef; color: #12805c; }
+  .p-wip   { background: #fff3e0; color: #c65200; }
+  .p-block { background: #fde8e8; color: #c62828; }
+  .p-next  { background: #e8eef9; color: #1a237e; }
+  .p-pend  { background: #f5f5f5; color: #616161; }
+  .p-live  { background: #fff9c4; color: #7b6000; }
+
+  /* Gantt bar grid */
+  .gantt-wrap { overflow-x: auto; margin: 8px 0 18px; }
+  .gantt { border-collapse: collapse; width: 100%; min-width: 900px; font-size: 0.82em; }
+  .gantt th { background: #1a237e; color: #fff; padding: 6px 5px; text-align: center; border: 1px solid #c5cae9; white-space: nowrap; }
+  .gantt th.wk { background: #283593; font-size: 0.78em; }
+  .gantt td { border: 1px solid #e0e0e0; padding: 5px 7px; vertical-align: middle; }
+  .gantt td.label { background: #f5f5f5; font-weight: 600; white-space: nowrap; color: #212121; min-width: 210px; }
+  .gantt td.label.phase-row { background: #e8eef9; color: #1a237e; font-size: 0.9em; }
+  .bar { border-radius: 3px; height: 18px; display: block; }
+  .b-done  { background: #22c186; }
+  .b-wip   { background: #ff6f00; }
+  .b-block { background: #ef5350; }
+  .b-next  { background: #3949ab; }
+  .b-dep   { background: #7986cb; }
+  .b-live  { background: #f9a825; }
+  .b-hype  { background: #ab47bc; }
+  .cell-done  { background: rgba(34,193,134,.18); }
+  .cell-wip   { background: rgba(255,111,0,.13); }
+  .cell-block { background: rgba(239,83,80,.13); }
+  .cell-next  { background: rgba(57,73,171,.13); }
+  .cell-dep   { background: rgba(121,134,203,.15); }
+  .cell-live  { background: rgba(249,168,37,.18); }
+  .cell-hype  { background: rgba(171,71,188,.15); }
+  .cell-blank { background: #fff; }
+  .gantt td.today-marker { border-left: 3px solid #ef5350 !important; }
+
+  /* Dep matrix */
+  .dep th { background: #1a237e; color: #fff; text-align: center; padding: 6px 5px; font-size: 0.82em; }
+  .dep td { text-align: center; padding: 5px; font-size: 0.82em; }
+  .dep td.row-label { text-align: left; padding: 5px 8px; font-weight: 600; background: #f5f5f5; white-space: nowrap; }
+  .dep-y  { background: #e7f7ef; color: #12805c; font-weight: 700; }
+  .dep-b  { background: #fde8e8; color: #c62828; font-weight: 700; }
+  .dep-n  { color: #bdbdbd; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 18px; font-size: 0.82em; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+  .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    body { font-size: 11px; }
+    .topbar, th, .sch-phase td, .callout, .bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table, .gantt-wrap { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Signals Integration — Project Schedule</span>
+</div>
+
+<div class="header">
+  <h1>Signals Integration (Phase 1) — Project Schedule</h1>
+  <p>IBKR Connectivity · Alert-to-Order Pipeline · Azure Deployment · Go-Live</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>T (Start date)</td><td>11 September 2026 (Thursday)</td></tr>
+    <tr><td>Holiday excluded</td><td>14 September 2026 (Monday)</td></tr>
+    <tr><td>Schedule as of</td><td>30 September 2026</td></tr>
+    <tr><td>Target Go-Live</td><td><strong>22 October 2026</strong></td></tr>
+  </table>
+</div>
+
+<!-- ═══════════ ASSUMPTIONS ═══════════ -->
+<h2>Assumptions &amp; Constraints</h2>
+<div class="callout info">
+  <b>Schedule basis</b>
+  Working days Mon–Fri only. 14-Sep excluded (holiday). T = 11-Sep-2026 (Thu). Week numbers below are counted from T.
+  Phase 1 backend items (#1–9) are complete and verified on the <strong>paper account</strong>.
+  Live account access and TOTP seed (items #10–11) are the current blockers for live testing.
+</div>
+<div class="callout">
+  <b class="warn">Active blockers (as of 30-Sep)</b>
+  <ul style="margin:4px 0 0 18px;">
+    <li><strong>B1 — Live account / options permission:</strong> Sleek Options (Bhargav / Chandu) to action with IBKR. Required before any live order tests.</li>
+    <li><strong>B2 — TOTP seed for auto-login:</strong> Mobile Authentication (authenticator app) setup on the live account. Required for unattended live operation.</li>
+    <li><strong>B3 — Alert schema (authoritative):</strong> Chandu to provide; interim Vardhan samples in use. Required before full scenario coverage.</li>
+    <li><strong>B4 — Integration DB schema alignment:</strong> Vardhan to provide DB walkthrough; Chandu confirmed integration with production DB (not separate).</li>
+    <li><strong>B5 — Azure Key Vault subscription:</strong> Not currently in place — Sleek Options to subscribe. Required before production deployment.</li>
+  </ul>
+</div>
+
+<!-- ═══════════ SCHEDULE TABLE ═══════════ -->
+<h2>1. Schedule — Phases &amp; Key Milestones</h2>
+
+<table>
+  <tr>
+    <th style="width:4%;">#</th>
+    <th style="width:22%;">Phase / Task</th>
+    <th style="width:14%;">Dates</th>
+    <th style="width:8%;">Duration</th>
+    <th style="width:8%;">Status</th>
+    <th style="width:10%;">Owner</th>
+    <th style="width:34%;">Notes / Deliverables</th>
+  </tr>
+
+  <!-- PHASE A -->
+  <tr class="sch-phase"><td colspan="7">A — Requirements &amp; Elaboration &nbsp;|&nbsp; Week 1 (T + 0)</td></tr>
+  <tr>
+    <td>A1</td><td>Project kickoff &amp; scope walkthrough</td><td>11 Sep</td><td>1 day</td>
+    <td><span class="pill p-done">Done</span></td><td>Both teams</td>
+    <td>Scope confirmed; alert samples reviewed</td>
+  </tr>
+  <tr>
+    <td>A2</td><td>IBKR API options &amp; connectivity research</td><td>11–16 Sep</td><td>4 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works</td>
+    <td>API Solutions response received; TWS / Gateway route chosen</td>
+  </tr>
+  <tr>
+    <td>A3</td><td>Clarifications session 1 (schema &amp; order fields)</td><td>16 Sep</td><td>1 day</td>
+    <td><span class="pill p-done">Done</span></td><td>Both teams</td>
+    <td>Clarification tracker v1 raised; 18+ items captured</td>
+  </tr>
+  <tr>
+    <td>A4</td><td>Clarifications session 2 (deep-dive)</td><td>18 Sep</td><td>1 day</td>
+    <td><span class="pill p-done">Done</span></td><td>Both teams</td>
+    <td>Order type, TIF=GTC, quantity, strikeDesc parsing resolved</td>
+  </tr>
+  <tr>
+    <td>A5</td><td>IBKR connectivity options session (Shimming)</td><td>24 Sep</td><td>1 day</td>
+    <td><span class="pill p-done">Done</span></td><td>Both teams + Shimming</td>
+    <td>TWS Docker + headless 2FA approach confirmed; session management design agreed</td>
+  </tr>
+  <tr>
+    <td>A6</td><td>Elaboration session (ProdSupport + SignalsInt)</td><td>26 Sep</td><td>1 day</td>
+    <td><span class="pill p-done">Done</span></td><td>Both teams</td>
+    <td>Alert schema reviewed live; integration architecture pattern confirmed (Tradier model)</td>
+  </tr>
+  <tr>
+    <td>A7</td><td>Clarification tracker responses (async)</td><td>18–30 Sep</td><td>Ongoing</td>
+    <td><span class="pill p-wip">WIP</span></td><td>Bhargav / Vardhan / Chandu</td>
+    <td>Tracker v1 shared; open items: #9 strikeDesc (Vardhan), #11 DB (Chandu), #14 DST, #15 alert_id dedup</td>
+  </tr>
+
+  <!-- PHASE B -->
+  <tr class="sch-phase"><td colspan="7">B — Architecture &amp; Design &nbsp;|&nbsp; Weeks 1–2 (T + 1 to T + 8)</td></tr>
+  <tr>
+    <td>B1</td><td>Alert → IBKR mapping design</td><td>15–19 Sep</td><td>4 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works</td>
+    <td>Mapping analysis doc; strikeDesc parse rule; price field = alertPrice / exit.price</td>
+  </tr>
+  <tr>
+    <td>B2</td><td>Integration architecture (multi-tenant sessions)</td><td>22–24 Sep</td><td>3 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works</td>
+    <td>Architecture analysis doc; one session per account; session manager; Docker gateway containers</td>
+  </tr>
+  <tr>
+    <td>B3</td><td>2FA automation approach</td><td>27–29 Sep</td><td>2 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works</td>
+    <td>IBeam/TOTP approach; IBKR Mobile 2FA suppression confirmed not available; open-source tooling evaluated</td>
+  </tr>
+  <tr>
+    <td>B4</td><td>DB schema design (integration tables)</td><td>29 Sep – 1 Oct</td><td>2 days</td>
+    <td><span class="pill p-wip">WIP</span></td><td>Dias.Works + Vardhan</td>
+    <td>5 tables: alerts, orders, responses, ibkr_log, gateway_sessions; integrate into prod DB (confirmed by Chandu)</td>
+  </tr>
+  <tr>
+    <td>B5</td><td>Azure deployment architecture</td><td>1–2 Oct</td><td>2 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works</td>
+    <td>ACR, ACI/Container Apps, App Service, VNet, Key Vault, App Insights; one gateway container per account</td>
+  </tr>
+
+  <!-- PHASE C -->
+  <tr class="sch-phase"><td colspan="7">C — Development &amp; Testing (Paper) &nbsp;|&nbsp; Weeks 2–4 (T + 8 to T + 22) &nbsp;— Paper account</td></tr>
+  <tr>
+    <td>C1</td><td>Webhook endpoint + alert ingestion</td><td>18–22 Sep</td><td>3 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works (Dinesh)</td>
+    <td>POST /api/webhook/alert; alert parse; contract resolution; order placement</td>
+  </tr>
+  <tr>
+    <td>C2</td><td>IBKR Gateway Docker + headless session</td><td>22–26 Sep</td><td>4 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Client Portal Gateway in Docker; Playwright auto-login (paper account, no 2FA); session keep-alive</td>
+  </tr>
+  <tr>
+    <td>C3</td><td>Entry order (BUY) — paper</td><td>24–26 Sep</td><td>2 days</td>
+    <td><span class="pill p-done">Done</span></td><td>Dias.Works (Dinesh)</td>
+    <td>MKT order placed; PreSubmitted → Filled states verified; full request/response logged</td>
+  </tr>
+  <tr>
+    <td>C4</td><td>Exit orders (SELL exit-1/2/3) — paper</td><td>26–30 Sep</td><td>3 days</td>
+    <td><span class="pill p-wip">WIP</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Staged exits; exit3 = full fill / emergency; SELL confirm prompt auto-reply</td>
+  </tr>
+  <tr>
+    <td>C5</td><td>Multi-tenant / multi-gateway test — paper</td><td>30 Sep – 2 Oct</td><td>3 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Two gateways, two ports, two accounts simultaneously; per-accountId routing verified</td>
+  </tr>
+  <tr>
+    <td>C6</td><td>Daily restart scheduler (paper)</td><td>2–3 Oct</td><td>1 day</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Scheduled restart + auto re-login confirmed end-to-end on paper</td>
+  </tr>
+  <tr>
+    <td>C7</td><td>Full UAT — paper (all scenarios)</td><td>5–9 Oct</td><td>5 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works + Bhargav</td>
+    <td>Entry, staged exits, emergency exit, duplicate cOID, positions lag, response persistence; DB verified; <strong>Bhargav sign-off required</strong></td>
+  </tr>
+
+  <!-- PHASE D -->
+  <tr class="sch-phase"><td colspan="7">D — Development &amp; Testing (Live) &nbsp;|&nbsp; Weeks 4–5 (T + 18 to T + 25) &nbsp;— Live account &nbsp;⚠ depends on B1 + B2</td></tr>
+  <tr>
+    <td>D1</td><td>Live account + options permission</td><td>30 Sep – 2 Oct</td><td>Blocker</td>
+    <td><span class="pill p-block">Blocker</span></td><td>Bhargav / IBKR</td>
+    <td><strong>B1</strong> — Must be resolved before any live order testing</td>
+  </tr>
+  <tr>
+    <td>D2</td><td>TOTP seed capture (Mobile Authentication)</td><td>30 Sep – 2 Oct</td><td>Blocker</td>
+    <td><span class="pill p-block">Blocker</span></td><td>Bhargav / Chandu</td>
+    <td><strong>B2</strong> — IBKR SLS setup; base32 seed stored in Key Vault for headless 2FA</td>
+  </tr>
+  <tr>
+    <td>D3</td><td>Live auto-login test + session validation</td><td>6–7 Oct</td><td>2 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Depends on D1 + D2; auto-login on live account; session registers; keep-alive confirmed</td>
+  </tr>
+  <tr>
+    <td>D4</td><td>Live options order (BUY) test</td><td>7–8 Oct</td><td>2 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Depends on D3; actual options contract placed on live; fill confirmed; no stock orders</td>
+  </tr>
+  <tr>
+    <td>D5</td><td>Live SELL / exit test</td><td>8–9 Oct</td><td>2 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works (Dinesh)</td>
+    <td>Staged exits on live account; realize P&amp;L data stored (not computed here)</td>
+  </tr>
+  <tr>
+    <td>D6</td><td>Live end-to-end UAT (full alert set)</td><td>9–14 Oct</td><td>4 days</td>
+    <td><span class="pill p-next">Next</span></td><td>Dias.Works + Bhargav</td>
+    <td>Depends on D3–D5; all scenario types; <strong>Bhargav / Chandu sign-off required</strong></td>
+  </tr>
+
+  <!-- PHASE E -->
+  <tr class="sch-phase"><td colspan="7">E — Production Readiness &amp; Deployment &nbsp;|&nbsp; Weeks 5–6 (T + 25 to T + 30) &nbsp;⚠ depends on C7 + D6</td></tr>
+  <tr>
+    <td>E1</td><td>Azure resource group + ACR + DB schema</td><td>14–15 Oct</td><td>2 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Depends on D6; RG, ACR push, Azure SQL integration tables (prod DB coordination with Vardhan)</td>
+  </tr>
+  <tr>
+    <td>E2</td><td>Azure Key Vault setup</td><td>14–15 Oct</td><td>1 day</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works + Sleek Options</td>
+    <td><strong>B5</strong> — Sleek Options to subscribe; TOTP seeds, creds, DB connection string stored; managed identity access</td>
+  </tr>
+  <tr>
+    <td>E3</td><td>Gateway containers on Azure (ACI / Container Apps)</td><td>15–16 Oct</td><td>2 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>One container per account; internal HTTPS; VNet private networking; depends on E1 + E2</td>
+  </tr>
+  <tr>
+    <td>E4</td><td>Utility / webhook service on Azure App Service</td><td>16–17 Oct</td><td>2 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Public HTTPS endpoint; HMAC / shared secret auth; reaches gateways on private VNet; depends on E3</td>
+  </tr>
+  <tr>
+    <td>E5</td><td>App Insights + logging + monitoring alerts</td><td>17–18 Oct</td><td>1 day</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Sleek Options to subscribe App Insights; per-tenant telemetry; error/health alerts; complements DB ibkr_log</td>
+  </tr>
+  <tr>
+    <td>E6</td><td>Daily restart automation (Azure)</td><td>18 Oct</td><td>1 day</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Logic App / automation runbook; restart gateway containers in maintenance window; auto re-login follows</td>
+  </tr>
+  <tr>
+    <td>E7</td><td>CI/CD pipeline (build → ACR → deploy)</td><td>17–19 Oct</td><td>2 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Azure DevOps / GitHub Actions; env-specific config via Key Vault; depends on E1–E4</td>
+  </tr>
+  <tr>
+    <td>E8</td><td>Staging environment deploy + smoke test</td><td>19–20 Oct</td><td>2 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Deploy to staging; Postman collection run; paper alert end-to-end against staging; depends on E7</td>
+  </tr>
+  <tr>
+    <td>E9</td><td>Operational runbook + handover prep</td><td>20–21 Oct</td><td>2 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Restart windows, re-auth steps, troubleshooting guide, access documentation</td>
+  </tr>
+  <tr>
+    <td>E10</td><td>Production sign-off (client)</td><td>21 Oct</td><td>1 day</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Chandu / Bhargav</td>
+    <td><strong>Gate: client sign-off required before Go-Live</strong>. Depends on E8 + E9.</td>
+  </tr>
+
+  <!-- PHASE F -->
+  <tr class="sch-phase"><td colspan="7">F — Go-Live &amp; Hypercare &nbsp;|&nbsp; Week 7 (T + 30+)</td></tr>
+  <tr>
+    <td>F1</td><td>Production cutover</td><td><strong>22 Oct</strong></td><td>1 day</td>
+    <td><span class="pill p-live">Target</span></td><td>Both teams</td>
+    <td>Deploy to prod; point Sleek Options webhook to prod endpoint; monitor first live alerts in real-time. Depends on E10.</td>
+  </tr>
+  <tr>
+    <td>F2</td><td>Client communication — Go-Live notification</td><td>22 Oct</td><td>1 day</td>
+    <td><span class="pill p-live">Target</span></td><td>Dias.Works → Chandu</td>
+    <td>Formal Go-Live email/communication to client confirming production is live</td>
+  </tr>
+  <tr>
+    <td>F3</td><td>Hypercare monitoring</td><td>22–30 Oct</td><td>7 days</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Dias.Works</td>
+    <td>Elevated monitoring; rapid response to issues; daily health check (6 PM + 8 PM IST per agreed cadence); escalation path active</td>
+  </tr>
+  <tr>
+    <td>F4</td><td>Hypercare close-out</td><td>30 Oct</td><td>1 day</td>
+    <td><span class="pill p-pend">Pending</span></td><td>Both teams</td>
+    <td>Review first-week issues; transition to steady-state Production Support engagement</td>
+  </tr>
+</table>
+
+<!-- ═══════════ GANTT ═══════════ -->
+<h2>2. Visual Timeline</h2>
+<p style="font-size:0.85em;color:#616161;margin-bottom:8px;">Working weeks from T (11-Sep). 14-Sep excluded. Today = <strong>30-Sep (W3)</strong> marked in red.</p>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-swatch" style="background:#22c186;"></span> Done</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#ff6f00;"></span> In Progress</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#ef5350;"></span> Blocker</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#3949ab;"></span> Next / Planned</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#7986cb;"></span> Pending (dependency)</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#f9a825;"></span> Go-Live</span>
+  <span class="legend-item"><span class="legend-swatch" style="background:#ab47bc;"></span> Hypercare</span>
+  <span style="color:#ef5350;font-weight:700;">│ = Today (30 Sep)</span>
+</div>
+
+<div class="gantt-wrap">
+<table class="gantt">
+  <tr>
+    <th class="wk" rowspan="2" style="min-width:210px;text-align:left;padding-left:8px;">Phase / Task</th>
+    <th class="wk" colspan="2">W1 · 11–19 Sep</th>
+    <th class="wk" colspan="2">W2 · 22–26 Sep</th>
+    <th class="wk" colspan="2">W3 · 28 Sep–2 Oct</th>
+    <th class="wk" colspan="2">W4 · 5–9 Oct</th>
+    <th class="wk" colspan="2">W5 · 12–16 Oct</th>
+    <th class="wk" colspan="2">W6 · 19–23 Oct</th>
+    <th class="wk" colspan="2">W7 · 26–30 Oct</th>
+  </tr>
+  <tr>
+    <th>Mon–Wed</th><th>Thu–Fri</th>
+    <th>Mon–Wed</th><th>Thu–Fri</th>
+    <th>Mon–Wed</th><th>Thu–Fri<br><span style="color:#ef5350;font-size:0.85em;">← Today</span></th>
+    <th>Mon–Wed</th><th>Thu–Fri</th>
+    <th>Mon–Wed</th><th>Thu–Fri</th>
+    <th>Mon–Wed</th><th>Thu–Fri</th>
+    <th>Mon–Wed</th><th>Thu–Fri</th>
+  </tr>
+
+  <!-- A: Req & Elab -->
+  <tr><td class="label phase-row" colspan="15">A — Requirements &amp; Elaboration</td></tr>
+  <tr>
+    <td class="label">A1–A6 Sessions &amp; Clarifications</td>
+    <td class="cell-done" colspan="2"></td>
+    <td class="cell-done" colspan="2"></td>
+    <td class="cell-wip" colspan="1"></td>
+    <td class="cell-blank today-marker" colspan="1"></td>
+    <td class="cell-blank" colspan="8"></td>
+  </tr>
+
+  <!-- B: Arch & Design -->
+  <tr><td class="label phase-row" colspan="15">B — Architecture &amp; Design</td></tr>
+  <tr>
+    <td class="label">B1–B3 Mapping, arch, 2FA design</td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-done" colspan="2"></td>
+    <td class="cell-done" colspan="1"></td>
+    <td class="cell-blank today-marker" colspan="1"></td>
+    <td class="cell-blank" colspan="8"></td>
+  </tr>
+  <tr>
+    <td class="label">B4–B5 DB schema + Azure arch</td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-wip" colspan="1"></td>
+    <td class="cell-next today-marker" colspan="1"></td>
+    <td class="cell-blank" colspan="8"></td>
+  </tr>
+
+  <!-- C: Dev Paper -->
+  <tr><td class="label phase-row" colspan="15">C — Development &amp; Testing (Paper)</td></tr>
+  <tr>
+    <td class="label">C1–C3 Webhook, Gateway, BUY order</td>
+    <td class="cell-blank" colspan="1"></td>
+    <td class="cell-done" colspan="1"></td>
+    <td class="cell-done" colspan="2"></td>
+    <td class="cell-done" colspan="1"></td>
+    <td class="cell-blank today-marker" colspan="1"></td>
+    <td class="cell-blank" colspan="8"></td>
+  </tr>
+  <tr>
+    <td class="label">C4 Exit orders (SELL 1/2/3) — paper</td>
+    <td class="cell-blank" colspan="4"></td>
+    <td class="cell-wip" colspan="1"></td>
+    <td class="cell-wip today-marker" colspan="1"></td>
+    <td class="cell-blank" colspan="8"></td>
+  </tr>
+  <tr>
+    <td class="label">C5–C6 Multi-tenant + daily restart</td>
+    <td class="cell-blank" colspan="4"></td>
+    <td class="cell-blank" colspan="1"></td>
+    <td class="cell-next today-marker" colspan="1"></td>
+    <td class="cell-next" colspan="2"></td>
+    <td class="cell-blank" colspan="6"></td>
+  </tr>
+  <tr>
+    <td class="label">C7 Full UAT — Paper (all scenarios)</td>
+    <td class="cell-blank" colspan="6"></td>
+    <td class="cell-next" colspan="2"></td>
+    <td class="cell-blank" colspan="6"></td>
+  </tr>
+
+  <!-- D: Dev Live -->
+  <tr><td class="label phase-row" colspan="15">D — Development &amp; Testing (Live) &nbsp;⚠ B1+B2 blockers</td></tr>
+  <tr>
+    <td class="label">D1–D2 Blockers: live acct + TOTP seed</td>
+    <td class="cell-blank" colspan="4"></td>
+    <td class="cell-block" colspan="1"></td>
+    <td class="cell-block today-marker" colspan="1"></td>
+    <td class="cell-block" colspan="2"></td>
+    <td class="cell-blank" colspan="6"></td>
+  </tr>
+  <tr>
+    <td class="label">D3–D5 Live login, BUY, SELL tests</td>
+    <td class="cell-blank" colspan="6"></td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-dep" colspan="2"></td>
+    <td class="cell-blank" colspan="4"></td>
+  </tr>
+  <tr>
+    <td class="label">D6 Full UAT — Live (sign-off)</td>
+    <td class="cell-blank" colspan="6"></td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-dep" colspan="2"></td>
+    <td class="cell-blank" colspan="4"></td>
+  </tr>
+
+  <!-- E: Prod Readiness -->
+  <tr><td class="label phase-row" colspan="15">E — Production Readiness &amp; Deployment &nbsp;⚠ depends D6</td></tr>
+  <tr>
+    <td class="label">E1–E5 Azure infra + Key Vault + Monitoring</td>
+    <td class="cell-blank" colspan="8"></td>
+    <td class="cell-dep" colspan="2"></td>
+    <td class="cell-next" colspan="2"></td>
+    <td class="cell-blank" colspan="2"></td>
+  </tr>
+  <tr>
+    <td class="label">E6–E7 Daily restart + CI/CD pipeline</td>
+    <td class="cell-blank" colspan="8"></td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-next" colspan="2"></td>
+    <td class="cell-blank" colspan="2"></td>
+  </tr>
+  <tr>
+    <td class="label">E8–E10 Staging, runbook, client sign-off</td>
+    <td class="cell-blank" colspan="8"></td>
+    <td class="cell-blank" colspan="2"></td>
+    <td class="cell-dep" colspan="2"></td>
+    <td class="cell-blank" colspan="2"></td>
+  </tr>
+
+  <!-- F: Go-Live -->
+  <tr><td class="label phase-row" colspan="15">F — Go-Live &amp; Hypercare &nbsp;Target: 22 Oct</td></tr>
+  <tr>
+    <td class="label">F1–F2 Production cutover + Go-Live comms</td>
+    <td class="cell-blank" colspan="10"></td>
+    <td class="cell-live" colspan="2"></td>
+    <td class="cell-blank" colspan="2"></td>
+  </tr>
+  <tr>
+    <td class="label">F3–F4 Hypercare (7 days) + close-out</td>
+    <td class="cell-blank" colspan="12"></td>
+    <td class="cell-hype" colspan="2"></td>
+  </tr>
+</table>
+</div>
+
+<!-- ═══════════ DEPENDENCY MATRIX ═══════════ -->
+<h2>3. Dependency Matrix</h2>
+<p style="font-size:0.85em;color:#616161;margin-bottom:8px;">
+  <span style="background:#e7f7ef;color:#12805c;padding:1px 6px;border-radius:4px;font-weight:700;">Y</span> = direct dependency &nbsp;
+  <span style="background:#fde8e8;color:#c62828;padding:1px 6px;border-radius:4px;font-weight:700;">B</span> = external blocker (client/IBKR action needed) &nbsp;
+  <span style="color:#bdbdbd;">—</span> = no dependency
+</p>
+
+<div style="overflow-x:auto;">
+<table class="dep">
+  <tr>
+    <th style="text-align:left;min-width:200px;">Task ↓ &nbsp; Needs →</th>
+    <th>A: Req &amp;<br>Elab</th>
+    <th>B: Arch &amp;<br>Design</th>
+    <th>C: Dev<br>Paper</th>
+    <th>B1: Live<br>account</th>
+    <th>B2: TOTP<br>seed</th>
+    <th>B3: Auth<br>schema</th>
+    <th>B4: DB<br>walkthru</th>
+    <th>B5: Key<br>Vault sub</th>
+    <th>D: Dev<br>Live UAT</th>
+    <th>E: Prod<br>Readiness</th>
+    <th>E10: Client<br>sign-off</th>
+  </tr>
+  <tr>
+    <td class="row-label">B — Architecture &amp; Design</td>
+    <td class="dep-y">Y</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">C — Dev &amp; Testing (Paper)</td>
+    <td class="dep-y">Y</td><td class="dep-y">Y</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">D3 — Live auto-login test</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-b">B</td><td class="dep-b">B</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">D4–D5 — Live BUY / SELL tests</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-b">B</td><td class="dep-b">B</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">D6 — Full UAT Live (sign-off)</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-y">Y</td>
+    <td class="dep-b">B</td><td class="dep-b">B</td><td class="dep-b">B</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">E1 — Azure infra + DB schema</td>
+    <td class="dep-n">—</td><td class="dep-y">Y</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-b">B</td><td class="dep-n">—</td><td class="dep-y">Y</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">E2 — Azure Key Vault</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-b">B</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">E3–E7 — Azure containers + CI/CD</td>
+    <td class="dep-n">—</td><td class="dep-y">Y</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-b">B</td><td class="dep-y">Y</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">E8 — Staging smoke test</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-y">Y</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-y">Y</td>
+    <td class="dep-y">Y</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">E10 — Client sign-off</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-y">Y</td>
+    <td class="dep-y">Y</td><td class="dep-n">—</td>
+  </tr>
+  <tr>
+    <td class="row-label">F1 — Production cutover (Go-Live)</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-y">Y</td>
+    <td class="dep-y">Y</td><td class="dep-y">Y</td>
+  </tr>
+  <tr>
+    <td class="row-label">F2 — Go-Live client communication</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-y">Y</td>
+  </tr>
+  <tr>
+    <td class="row-label">F3–F4 — Hypercare &amp; close-out</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-n">—</td><td class="dep-n">—</td>
+    <td class="dep-n">—</td><td class="dep-y">Y</td>
+  </tr>
+</table>
+</div>
+
+<!-- ═══════════ CRITICAL PATH ═══════════ -->
+<h2>4. Critical Path &amp; Risk Summary</h2>
+<table>
+  <tr><th style="width:5%;">ID</th><th style="width:14%;">Item</th><th style="width:10%;">Impact</th><th style="width:12%;">Owner</th><th style="width:8%;">Due</th><th>Risk / Mitigation</th></tr>
+  <tr>
+    <td>CP1</td>
+    <td><strong>Live account + options permission (B1)</strong></td>
+    <td><span class="pill p-block">High</span></td>
+    <td>Bhargav / IBKR</td>
+    <td>2 Oct</td>
+    <td>Blocks all live testing (D3–D6). If delayed past 2 Oct, Go-Live slips beyond 22 Oct. Bhargav to expedite with IBKR.</td>
+  </tr>
+  <tr>
+    <td>CP2</td>
+    <td><strong>TOTP seed / Mobile Auth setup (B2)</strong></td>
+    <td><span class="pill p-block">High</span></td>
+    <td>Bhargav / Chandu</td>
+    <td>2 Oct</td>
+    <td>Blocks unattended live login. If not available, weekly manual tap required — not production-suitable. Resolve alongside B1.</td>
+  </tr>
+  <tr>
+    <td>CP3</td>
+    <td><strong>Azure Key Vault subscription (B5)</strong></td>
+    <td><span class="pill p-wip">Medium</span></td>
+    <td>Sleek Options</td>
+    <td>14 Oct</td>
+    <td>Blocks secure credential storage for prod. If delayed, deployment proceeds without Key Vault (security risk — not recommended).</td>
+  </tr>
+  <tr>
+    <td>CP4</td>
+    <td><strong>DB walkthrough with Vardhan (B4)</strong></td>
+    <td><span class="pill p-wip">Medium</span></td>
+    <td>Vardhan</td>
+    <td>5 Oct</td>
+    <td>Integration DB assumed to match 5-table design. If prod schema differs, DB integration work extends into E1.</td>
+  </tr>
+  <tr>
+    <td>CP5</td>
+    <td><strong>Authoritative alert schema (B3)</strong></td>
+    <td><span class="pill p-wip">Medium</span></td>
+    <td>Chandu / Vardhan</td>
+    <td>5 Oct</td>
+    <td>Interim samples in use for UAT. Formal schema needed before final scenario coverage sign-off (C7 / D6).</td>
+  </tr>
+  <tr>
+    <td>CP6</td>
+    <td><strong>Straddles / multi-entry deferred</strong></td>
+    <td><span class="pill p-next">Low</span></td>
+    <td>—</td>
+    <td>Phase 2</td>
+    <td>Straddles and multi-entry matching parked for Phase 2. Go-Live scope = entry + staged exits + emergency exit only.</td>
+  </tr>
+</table>
+
+<div class="callout ok" style="margin-top:16px;">
+  <b>Go-Live target: 22 October 2026</b>
+  This is achievable if B1 (live account) and B2 (TOTP seed) are resolved by 2 Oct. The critical path runs: <strong>D1+D2 resolved → D3–D6 live UAT (6–14 Oct) → E1–E10 Azure + sign-off (14–21 Oct) → F1 Go-Live (22 Oct)</strong>. A 1-week slip on blockers B1/B2 pushes Go-Live to <strong>29 October</strong>.
+</div>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Signals Integration (Phase 1) — Project Schedule &amp; Dependency Matrix · Draft for review
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>

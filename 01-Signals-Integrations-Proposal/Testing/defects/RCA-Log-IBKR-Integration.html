@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>RCA / Defect Log — Signals Integration (IBKR) | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 140px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+
+  .callout { border-left: 4px solid #1a237e; background: #f4f6fc; padding: 9px 13px; margin: 10px 0 18px; border-radius: 0 5px 5px 0; font-size: 0.88em; }
+  .callout b { color: #1a237e; }
+
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0 18px; }
+  .stat { flex: 1; min-width: 110px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; text-align: center; background: #fcfcfd; }
+  .stat .n { font-size: 1.5em; font-weight: 700; color: #1a237e; }
+  .stat .l { font-size: 0.74em; color: #616161; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .defect { border: 1px solid #e0e0e0; border-radius: 10px; margin: 0 0 18px; overflow: hidden; }
+  .defect .d-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: #1a237e; color: #fff; }
+  .defect.open .d-head { background: #c62828; }
+  .defect.infra .d-head { background: #5e35b1; }
+  .defect .d-head .d-title { font-weight: 700; font-size: 1.02em; }
+  .defect .d-head .d-ids { font-size: 0.8em; opacity: 0.92; white-space: nowrap; }
+  .row { display: flex; border-bottom: 1px solid #f0f0f0; }
+  .row:last-child { border-bottom: none; }
+  .row .k { width: 190px; flex-shrink: 0; font-weight: 700; color: #616161; padding: 8px 14px; background: #fafafa; font-size: 0.85em; }
+  .row .v { padding: 8px 14px; font-size: 0.9em; }
+  code { background: #f5f5f5; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.85em; color: #1a237e; }
+
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.78em; font-weight: 700; white-space: nowrap; }
+  .p-yes     { background: #fde8e8; color: #c62828; }
+  .p-no      { background: #e7f7ef; color: #12805c; }
+  .p-pendv   { background: #fff3e0; color: #c65200; }
+  .p-open    { background: #fde8e8; color: #c62828; }
+  .p-infra   { background: #ede7f6; color: #5e35b1; }
+  .p-ok      { background: #e7f7ef; color: #12805c; }
+
+  .legend { font-size: 0.85em; color: #424242; }
+  .legend li { margin: 3px 0; }
+  ul { margin: 4px 0 10px 20px; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, .defect .d-head, .pill, .stat { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    .defect { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">RCA / Defect Log — Signals Integration (IBKR)</span>
+</div>
+
+<div class="header">
+  <h1>RCA / Defect Log — Signals Integration (IBKR)</h1>
+  <p>Running defect tracker for IBKR integration testing · one entry per issue</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Maintained by</td><td>Dias.Works</td></tr>
+    <tr><td>As of</td><td>27 October 2026</td></tr>
+  </table>
+</div>
+
+<div class="callout">
+  <b>Context.</b> All testing to date is on the IBKR <b>paper</b> account — no live trading and no real-money impact.
+  <b>Defect = Yes</b> indicates a confirmed code / logic issue; <b>No</b> indicates an observation that was correct-by-design, display, or an infrastructure item outside the integration code.
+</div>
+
+<!-- Summary -->
+<h2>Summary</h2>
+<div class="summary">
+  <div class="stat"><div class="n">3</div><div class="l">Total logged</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">Confirmed defects</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">Infra (non-code)</div></div>
+  <div class="stat"><div class="n">1</div><div class="l">Fix applied — retest WIP</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">Closed</div></div>
+</div>
+
+<h2>Logged Items</h2>
+
+<!-- Defect 1 -->
+<div class="defect open">
+  <div class="d-head">
+    <span class="d-title">Defect #1 — SNPS entry traded on the wrong expiry</span>
+    <span class="d-ids">RCA-001 &middot; 21-Oct-2026</span>
+  </div>
+  <div class="d-body">
+    <div class="row"><div class="k">Trade Scenario</div><div class="v">Entry alert — single-leg option <b>BUY</b>. SNPS, Puts, strike 450, riskLevel Primary, alert expiry <b>2026-10-30</b>. Paper account <code>DUR292360</code>.</div></div>
+    <div class="row"><div class="k">Integration Status</div><div class="v">End-to-end operational: webhook &rarr; filtering &rarr; contract resolution &rarr; order &rarr; fill &rarr; persistence / logging all working.</div></div>
+    <div class="row"><div class="k">Order Execution Status</div><div class="v"><span class="pill p-ok">Placed &amp; Filled</span> @ 7.60 (order 141053591, conid 920239556). Symbol, side (BUY), right (Put), strike (450) all correct.</div></div>
+    <div class="row"><div class="k">Observations</div><div class="v">Filled on expiry <b>Oct-23</b> instead of the alert's <b>Oct-30</b>. Only the expiry differed. The Sleek Options alert and the SO website were both correct (Oct-30) — <b>no web-vs-API mismatch</b>. Both dates are Fridays (Oct-23 weekly / Oct-30 monthly), which caused initial confusion. <b>Monetary impact: none</b> (paper account); would be material in a live setting.</div></div>
+    <div class="row"><div class="k">Defect</div><div class="v"><span class="pill p-yes">Yes</span></div></div>
+    <div class="row"><div class="k">Defect Description</div><div class="v">Contract-resolution issue in <code>ResolveConidAsync</code>: the exact expiry was converted to a month code (<code>OCT26</code>); IBKR returned all October expiries for the strike, and the code took the <b>first in the list (Oct-23)</b> rather than the exact Oct-30.</div></div>
+    <div class="row"><div class="k">Fix Required</div><div class="v"><span class="pill p-pendv">Yes — applied, pending verification</span></div></div>
+    <div class="row"><div class="k">Fix Description</div><div class="v">Resolution now matches the <b>exact</b> <code>maturityDate</code> before placing. <b>Acceptance criteria (Sleek Options, 22-Oct):</b> the full option contract — underlying symbol, call/put, strike, and exact expiry — must be preserved end-to-end through alert &rarr; API/webhook &rarr; order submission, with no omission or substitution. If the exact contract isn't found, the system must <b>not place an order and must not fall back</b> to another expiry — it marks the alert not executed, shows a clear reason, and logs the contract it tried to match. The web app and API must show and process the same contract.</div></div>
+    <div class="row"><div class="k">Status</div><div class="v"><span class="pill p-open">Open — not resolved</span> &nbsp;Still requires: (1) exact expiry-date match on resolution, and (2) no order placed + log when no exact-match contract is found. A single-leg Primary alert did trade end-to-end, but this did <b>not</b> verify either behaviour. Retest is also <b>blocked by Defect #2</b> (alerts not reaching the integration). Retest resumes once alert delivery is restored.</div></div>
+    <div class="row"><div class="k">Owner</div><div class="v">Dias.Works</div></div>
+  </div>
+</div>
+
+<!-- Defect 2 -->
+<div class="defect infra">
+  <div class="d-head">
+    <span class="d-title">Item #2 — Alerts not reaching the integration (infrastructure)</span>
+    <span class="d-ids">RCA-002 &middot; 22-Oct-2026</span>
+  </div>
+  <div class="d-body">
+    <div class="row"><div class="k">Trade Scenario</div><div class="v">All alerts on the day were straddle-type (AMAT, AAL, A) — the deferred category. Separately, dev-instance webhook delivery was being validated during market hours.</div></div>
+    <div class="row"><div class="k">Integration Status</div><div class="v">Alerts were <b>present in the database</b> but <b>did not reach the integration via webhook triggers</b> on the dev instance.</div></div>
+    <div class="row"><div class="k">Order Execution Status</div><div class="v">No orders (straddle alerts skipped by design). Webhook-triggered delivery to the integration <b>did not fire</b> for the observed alert rows.</div></div>
+    <div class="row"><div class="k">Observations</div><div class="v">Alerts did not come through the webhook triggers to the integration, despite being recorded in the database.</div></div>
+    <div class="row"><div class="k">Defect</div><div class="v"><span class="pill p-no">No</span> &nbsp;(not a Dias.Works integration defect)</div></div>
+    <div class="row"><div class="k">Defect Description</div><div class="v">Root cause (discussed with Sleek Options): <b>C: drive full on the Dev and DB servers</b> — a Sleek Options infrastructure condition preventing trigger / webhook delivery. Not an integration code issue.</div></div>
+    <div class="row"><div class="k">Fix Required</div><div class="v"><span class="pill p-infra">Yes — Sleek Options side</span></div></div>
+    <div class="row"><div class="k">Fix Description</div><div class="v">Sleek Options to free up / expand disk space on the Dev and DB servers (C: drive). Dias.Works to re-validate webhook delivery once resolved.</div></div>
+    <div class="row"><div class="k">Status</div><div class="v"><span class="pill p-infra">Open — with Sleek Options</span> &nbsp;(infrastructure resolution). This item currently blocks the Defect #1 retest.</div></div>
+    <div class="row"><div class="k">Owner</div><div class="v">Sleek Options — infrastructure; Dias.Works — re-validate after fix</div></div>
+  </div>
+</div>
+
+<!-- Defect 3 -->
+<div class="defect">
+  <div class="d-head">
+    <span class="d-title">Defect #3 — Exit not matched to its corresponding entry (exit read as a buy)</span>
+    <span class="d-ids">RCA-003 &middot; reported 22-Oct-2026</span>
+  </div>
+  <div class="d-body">
+    <div class="row"><div class="k">Trade Scenario</div><div class="v"><b>DELL case.</b> A position showed as an <b>entry (BUY)</b> in the IBKR website / logs on 23-Oct, but the matching alert was <b>not</b> present as an entry in the MTJS alert table. Cross-check with the other provider (TradersPost) webhook logs showed the same alert was actually a <b>SELL (exit)</b>. DELL's last genuine entry on SleekOptions was 15-Oct — nothing on the 21st / 23rd on the website. <span style="color:#616161">(26-Oct MoM §1, §4, §6.)</span></div></div>
+    <div class="row"><div class="k">Integration Status</div><div class="v">Integration <b>mis-classified an exit as an entry</b> — the entry/exit determination in the IBKR webhook logic treated the exit row as a buy. The raw DB payload showed <code>alert type = entry</code>, which is why a buy was triggered.</div></div>
+    <div class="row"><div class="k">Order Execution Status</div><div class="v"><span class="pill p-yes">Placed a BUY</span> when it should have been a <b>SELL / exit</b>. Paper account — no real-money impact. (Separately observed: one qty-3 buy rendered as three qty-1 fills — IBKR data representation / fill-splitting; parked item.)</div></div>
+    <div class="row"><div class="k">Observations</div><div class="v">Exit-to-entry correspondence was not being verified, so an exit leaked through as a new entry. Possible contributing semantics (to confirm vs IBKR docs): call entry = buy / put entry = sell (26-Oct MoM §4).</div></div>
+    <div class="row"><div class="k">Defect</div><div class="v"><span class="pill p-yes">Yes</span></div></div>
+    <div class="row"><div class="k">Defect Description</div><div class="v"><b>Condition missed: the logic did not check Exit-to-Entry correspondence.</b> Two linked gaps — (1) entry/exit classification mis-read the exit as an entry; and (2) <b>no account-match-on-exit</b> check (the system did not confirm a corresponding buy / held position exists in the <b>same account</b> before acting).</div></div>
+    <div class="row"><div class="k">Fix Required</div><div class="v"><span class="pill p-pendv">Yes — applied, pending verification</span></div></div>
+    <div class="row"><div class="k">Fix Description</div><div class="v">Added the missing <b>Exit&rarr;Entry correspondence check</b> (an exit must map to an existing entry, keyed by alert ID / parent ID per the MoM §7 trigger model) and <b>account matching on exit</b> — "no sell without a corresponding buy in the same account" (MoM §6). <b>Fix applied; retested on 27-Oct.</b></div></div>
+    <div class="row"><div class="k">Status</div><div class="v"><span class="pill p-pendv">Fix applied — retest pending (observation WIP)</span> &nbsp;Retested 27-Oct; confirmation is <b>in progress via the daily report</b> / ongoing observation. To close: a full day with exits correctly matched to their entries and no exit mis-fired as an entry.</div></div>
+    <div class="row"><div class="k">Owner</div><div class="v">Dias.Works (Dinesh)</div></div>
+  </div>
+</div>
+
+<div class="callout">
+  <b>Related (26-Oct MoM, not a separate RCA row yet).</b> A higher-priority item was raised — <b>UI-vs-webhook filtering mismatch</b>: an alert not shown on the SleekOptions UI can still be sent to the webhook. Agreed baseline: <i>anything acted upon by the system must be visible on the SleekOptions UI.</i> The UI stored-procedure filtering must be reconciled with the DB/webhook trigger payload filtering (MoM §5, Action #3). The 21st&rarr;23rd timing mismatch is treated as <b>infrastructure / low priority</b>.
+</div>
+
+<!-- Legend -->
+<h2>Status Legend</h2>
+<ul class="legend">
+  <li><b>Open — not resolved</b> — defect confirmed; fix and/or verification still outstanding.</li>
+  <li><b>Yes — applied, pending verification</b> — fix implemented but not yet confirmed by retest.</li>
+  <li><b>Open — with Sleek Options</b> — resolution sits with the client (e.g. infrastructure).</li>
+  <li><b>Closed</b> — fix verified / item resolved.</li>
+  <li><b>No</b> — not a Dias.Works integration defect (correct-by-design, display, or infrastructure).</li>
+</ul>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  RCA / Defect Log — Signals Integration (IBKR) · 27 October 2026 · Client-facing · All activity on the IBKR paper account unless stated otherwise
+</div>
+
+</div>
+</body>
+</html>

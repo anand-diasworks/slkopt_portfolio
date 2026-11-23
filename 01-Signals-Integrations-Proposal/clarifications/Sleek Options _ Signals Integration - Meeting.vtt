@@ -1,0 +1,4563 @@
+WEBVTT
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/8-0
+00:00:03.412 --> 00:00:09.624
+<v Anand Vardhan>Questions, but I was personally,
+you can start recording once Dinesh comes</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/8-1
+00:00:09.624 --> 00:00:15.092
+<v Anand Vardhan>in, or when we get started,
+you can stop it, but before that I...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/12-0
+00:00:17.601 --> 00:00:19.841
+<v Anand Vardhan>Yeah. Hi, Dinesh. Good morning.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/30-0
+00:00:23.201 --> 00:00:26.576
+<v Anand Vardhan>So, Bargav and Shimming,
+are you OK with recording this call?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/30-1
+00:00:26.576 --> 00:00:28.481
+<v Anand Vardhan>Can I take your permission on that?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/35-0
+00:00:28.721 --> 00:00:29.121
+<v Anand Vardhan>Ohh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/31-0
+00:00:29.361 --> 00:00:30.081
+<v Shiming He>Yeah, sure.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/36-0
+00:00:29.641 --> 00:00:30.881
+<v Bhargav Kandula>Yeah, I'm so sure.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/54-0
+00:00:30.961 --> 00:00:34.366
+<v Anand Vardhan>Yeah,
+this is only for our next reference after</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/54-1
+00:00:34.366 --> 00:00:37.983
+<v Anand Vardhan>the call,
+and we'll have some transcript generated</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/54-2
+00:00:37.983 --> 00:00:40.961
+<v Anand Vardhan>from that and use it for nodes, basically.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/55-0
+00:00:43.201 --> 00:00:43.481
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/99-0
+00:00:44.641 --> 00:00:49.867
+<v Anand Vardhan>Yeah, thank you. So, I mean,
+welcome again. So, Bhargav and Chinni,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/99-1
+00:00:49.867 --> 00:00:55.170
+<v Anand Vardhan>we have Prasanna and Dinesh. Dinesh,
+you are meeting now first time.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/99-2
+00:00:55.170 --> 00:00:59.320
+<v Anand Vardhan>The last call,
+I think Dinesh was there for some time</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/99-3
+00:00:59.320 --> 00:01:04.161
+<v Anand Vardhan>and not for a long, longer time.
+Dinesh is our lead developer.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/120-0
+00:01:04.881 --> 00:01:10.753
+<v Anand Vardhan>He leads the team and persona is the
+project coordinator and project manager.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/120-1
+00:01:10.753 --> 00:01:17.001
+<v Anand Vardhan>He deals with the tech tech aspects and
+also and also the coordination part of it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/153-0
+00:01:18.361 --> 00:01:26.435
+<v Anand Vardhan>So let me get started with some
+clarifications basically that we have</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/153-1
+00:01:26.435 --> 00:01:31.856
+<v Anand Vardhan>jotted down.
+And we started working with IBKR,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/153-2
+00:01:31.856 --> 00:01:37.161
+<v Anand Vardhan>how to pull their api and get some
+responses.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/183-0
+00:01:37.521 --> 00:01:42.360
+<v Anand Vardhan>place a request and get some responses.
+With those in place,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/183-1
+00:01:42.360 --> 00:01:47.913
+<v Anand Vardhan>we collected some responses from an order
+status or placing an order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/183-2
+00:01:47.913 --> 00:01:51.403
+<v Anand Vardhan>What does the immediate response look
+like?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/183-3
+00:01:51.403 --> 00:01:56.321
+<v Anand Vardhan>Like an acknowledgement or the confirm
+reply loop and then...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/223-0
+00:01:57.201 --> 00:02:02.983
+<v Anand Vardhan>polling for the order status and we tried
+with the buy and sell everything through</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/223-1
+00:02:02.983 --> 00:02:07.790
+<v Anand Vardhan>some scripts basically we did not write
+code it until we have a good</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/223-2
+00:02:07.790 --> 00:02:13.293
+<v Anand Vardhan>understanding of what is involved from
+what we are reading from the alert that</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/223-3
+00:02:13.293 --> 00:02:17.681
+<v Anand Vardhan>we get from Sleekoptions and what we are
+going to send to IBK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/224-0
+00:02:18.001 --> 00:02:19.041
+<v Anand Vardhan>Ohh, Bob.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/231-0
+00:02:21.721 --> 00:02:24.401
+<v Anand Vardhan>what we are going to send it to IBKL.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/235-0
+00:02:28.321 --> 00:02:29.481
+<v Anand Vardhan>That's the context.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/258-0
+00:02:33.921 --> 00:02:37.963
+<v Anand Vardhan>Sorry, Bhargo, I think you had to drop,
+I think.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/258-1
+00:02:37.963 --> 00:02:44.561
+<v Anand Vardhan>I was just giving an intro of what we
+went through so far from IDKF standpoint.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/263-0
+00:02:46.601 --> 00:02:48.401
+<v Anand Vardhan>And understanding from sleep options.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/285-0
+00:02:49.681 --> 00:02:54.266
+<v Anand Vardhan>So based out of that,
+we have some clarifications. Now, I can,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/285-1
+00:02:54.266 --> 00:03:00.306
+<v Anand Vardhan>can I get started like with that context
+or do you have any questions to me before</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/285-2
+00:03:00.306 --> 00:03:00.961
+<v Anand Vardhan>we start?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/289-0
+00:03:02.961 --> 00:03:04.961
+<v Shiming He>Uh, no, you can start.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/291-0
+00:03:05.761 --> 00:03:06.201
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/294-0
+00:03:07.641 --> 00:03:08.721
+<v Anand Vardhan>Let me share my screen.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/322-0
+00:03:14.641 --> 00:03:20.956
+<v Anand Vardhan>I'm presenting my Excel spreadsheet,
+where we have some clarifications from</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/322-1
+00:03:20.956 --> 00:03:27.604
+<v Anand Vardhan>Sleekoptions alerts, as well as IBKR,
+what we are going to send to the IBKR for</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/322-2
+00:03:27.604 --> 00:03:29.681
+<v Anand Vardhan>getting those data and...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/325-0
+00:03:31.041 --> 00:03:32.721
+<v Anand Vardhan>Responses, basically, and statuses.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/343-0
+00:03:33.961 --> 00:03:37.844
+<v Anand Vardhan>So Dinesh,
+please jump in whenever you have a point</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/343-1
+00:03:37.844 --> 00:03:41.428
+<v Anand Vardhan>to add,
+but I am presenting and walking through</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/343-2
+00:03:41.428 --> 00:03:42.921
+<v Anand Vardhan>these to start with.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/369-0
+00:03:44.321 --> 00:03:46.777
+<v Anand Vardhan>So,
+I will start with IDK or the Vardhan</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/369-1
+00:03:46.777 --> 00:03:49.592
+<v Anand Vardhan>first,
+because that is the target where we are</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/369-2
+00:03:49.592 --> 00:03:52.886
+<v Anand Vardhan>sending the data,
+and that is obviously related to the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/369-3
+00:03:52.886 --> 00:03:55.761
+<v Anand Vardhan>alert that we that is coming from
+Sleekoptions.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/371-0
+00:03:58.001 --> 00:03:58.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/413-0
+00:03:59.361 --> 00:04:03.091
+<v Anand Vardhan>Yeah,
+so the first item is like a connectivity</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/413-1
+00:04:03.091 --> 00:04:07.377
+<v Anand Vardhan>part of it.
+We connected through some Python scripts.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/413-2
+00:04:07.377 --> 00:04:11.425
+<v Anand Vardhan>Basically,
+we did some Python scripts to probe and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/413-3
+00:04:11.425 --> 00:04:16.901
+<v Anand Vardhan>test basically how an order takes in and
+what kind of confirmations,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/413-4
+00:04:16.901 --> 00:04:19.361
+<v Anand Vardhan>acknowledgments, and loops are.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/464-0
+00:04:19.601 --> 00:04:25.401
+<v Anand Vardhan>we are getting through and we have a
+decent understanding on what is going</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/464-1
+00:04:25.401 --> 00:04:29.344
+<v Anand Vardhan>through.
+But the first one comes with connectivity</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/464-2
+00:04:29.344 --> 00:04:33.056
+<v Anand Vardhan>as we discussed actually between TWS and
+OAuth,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/464-3
+00:04:33.056 --> 00:04:38.778
+<v Anand Vardhan>basically the web api and we tried with
+the web api because TWS is mostly</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/464-4
+00:04:38.778 --> 00:04:43.881
+<v Anand Vardhan>concerned with the trading traders part
+and it requires a desktop</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/487-0
+00:04:43.961 --> 00:04:49.013
+<v Anand Vardhan>Application that needs to be running in
+the background. So,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/487-1
+00:04:49.013 --> 00:04:53.897
+<v Anand Vardhan>after going through these,
+we selected Web api and OAuth,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/487-2
+00:04:53.897 --> 00:04:57.601
+<v Anand Vardhan>which is currently one one dot OA
+actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/525-0
+00:04:58.521 --> 00:05:02.960
+<v Anand Vardhan>So we have written to,
+we wrote an e-mail to IB Care checking</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/525-1
+00:05:02.960 --> 00:05:08.758
+<v Anand Vardhan>with them on what are the api options,
+what are the connectivity options that we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/525-2
+00:05:08.758 --> 00:05:12.409
+<v Anand Vardhan>have. Currently,
+the connectivity happens through,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/525-3
+00:05:12.409 --> 00:05:15.702
+<v Anand Vardhan>still happens through,
+from a dev standpoint,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/525-4
+00:05:15.702 --> 00:05:17.921
+<v Anand Vardhan>it happens through the gateway.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/555-0
+00:05:18.481 --> 00:05:24.279
+<v Anand Vardhan>We start the gateway, we run the gateway,
+log in through a browser for one session</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/555-1
+00:05:24.279 --> 00:05:27.423
+<v Anand Vardhan>until it gets robbed or whatever,
+basically.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/555-2
+00:05:27.423 --> 00:05:32.801
+<v Anand Vardhan>But that session will give us opportunity
+to place the request and get this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/572-0
+00:05:35.001 --> 00:05:39.374
+<v Anand Vardhan>So, we are waiting for this,
+and we will work with the on the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/572-1
+00:05:39.374 --> 00:05:42.972
+<v Anand Vardhan>connectivity.
+Anything that you want to add on the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/572-2
+00:05:42.972 --> 00:05:44.241
+<v Anand Vardhan>connectivity part?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/573-0
+00:05:46.921 --> 00:05:47.281
+<v Anand Vardhan>Chinni.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/617-0
+00:05:51.281 --> 00:05:55.653
+<v Shiming He>I'm not sure. It's not,
+I'm not managing this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/617-1
+00:05:55.653 --> 00:06:01.513
+<v Shiming He>From what I understand,
+Bargath has to request for third-party</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/617-2
+00:06:01.513 --> 00:06:07.652
+<v Shiming He>OAuth access. Otherwise,
+everyone has to install your software to</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/617-3
+00:06:07.652 --> 00:06:10.721
+<v Shiming He>run it on their own computer. So.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/623-0
+00:06:10.881 --> 00:06:14.801
+<v Shiming He>Authentication is still something to
+watch for.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/624-0
+00:06:15.761 --> 00:06:16.161
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/654-0
+00:06:16.881 --> 00:06:20.983
+<v Shiming He>A third-party OAuth,
+you have to get it right,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/654-1
+00:06:20.983 --> 00:06:27.005
+<v Shiming He>because once you have this,
+it's a little bit different than the web</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/654-2
+00:06:27.005 --> 00:06:29.361
+<v Shiming He>api gateway you're running.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/688-0
+00:06:30.361 --> 00:06:35.391
+<v Shiming He>particularly with the authentication.
+And the design, I believe,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/662-0
+00:06:34.241 --> 00:06:34.641
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/688-1
+00:06:35.391 --> 00:06:40.654
+<v Shiming He>Bollapragada wants a sort of a
+centralised control that trades many</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/673-0
+00:06:39.841 --> 00:06:40.241
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/688-2
+00:06:40.654 --> 00:06:44.368
+<v Shiming He>accounts.
+So likely this is still something you</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/678-0
+00:06:42.081 --> 00:06:42.441
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/688-3
+00:06:44.368 --> 00:06:45.761
+<v Shiming He>have to watch for.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/731-0
+00:06:46.881 --> 00:06:52.642
+<v Anand Vardhan>Got it. So we are what we have requested.
+I mean that part I say I sent an e-mail</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/731-1
+00:06:52.642 --> 00:06:58.051
+<v Anand Vardhan>requesting for requesting as a third
+party tech solution provider and I have</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/731-2
+00:06:58.051 --> 00:07:01.213
+<v Anand Vardhan>not taken a Sleekoptions name yet into
+that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/731-3
+00:07:01.213 --> 00:07:06.481
+<v Anand Vardhan>I just wanted to take the Bargo's
+permission before going ahead with that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/734-0
+00:07:07.041 --> 00:07:08.241
+<v Anand Vardhan>But what I request.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/736-0
+00:07:07.041 --> 00:07:10.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Sure, go ahead. That's fine. Yeah,
+that's fine.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/781-0
+00:07:09.201 --> 00:07:13.355
+<v Anand Vardhan>Okay, sure. Yeah,
+and what we requested essentially was</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/781-1
+00:07:13.355 --> 00:07:17.657
+<v Anand Vardhan>what are the APIs,
+what is the API solution that they can</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/781-2
+00:07:17.657 --> 00:07:21.439
+<v Anand Vardhan>give us,
+then whether there is an SDK or basically</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/781-3
+00:07:21.439 --> 00:07:27.521
+<v Anand Vardhan>an API URL and public keys available so
+that we can run. The objective is to run.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/810-0
+00:07:29.281 --> 00:07:32.878
+<v Anand Vardhan>Authenticated, unattended, and continuous,
+basically,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/810-1
+00:07:32.878 --> 00:07:37.874
+<v Anand Vardhan>without connexion drops or with proper
+solutions for even if there are any</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/810-2
+00:07:37.874 --> 00:07:42.336
+<v Anand Vardhan>connexion drops, basically,
+so that is what I requested, actually,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/810-3
+00:07:42.336 --> 00:07:44.001
+<v Anand Vardhan>that e-mail already went.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/831-0
+00:07:45.841 --> 00:07:50.390
+<v Anand Vardhan>And I will also try to get a number to
+get access.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/831-1
+00:07:50.390 --> 00:07:57.346
+<v Anand Vardhan>I asked for a demo from their side.
+So I will keep you posted on what happens</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/831-2
+00:07:57.346 --> 00:07:57.881
+<v Anand Vardhan>there.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/860-0
+00:08:00.881 --> 00:08:05.146
+<v Anand Vardhan>Then the other request that is obviously
+for for ID care,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/860-1
+00:08:05.146 --> 00:08:11.027
+<v Anand Vardhan>we want to ask also that whether one one
+licence will support multiple multiple</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/860-2
+00:08:11.027 --> 00:08:16.689
+<v Anand Vardhan>multiple requests being placed from
+different, I don't know what to call it,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/860-3
+00:08:16.689 --> 00:08:19.041
+<v Anand Vardhan>but different sources basically.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/887-0
+00:08:19.761 --> 00:08:25.976
+<v Anand Vardhan>I.B.K.R. I did not see any documentation,
+but it doesn't offer or it does offer,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/887-1
+00:08:25.976 --> 00:08:31.961
+<v Anand Vardhan>so that is the thing that needs to be
+resolved in in a call or in an I.B.K.R.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/889-0
+00:08:32.881 --> 00:08:33.921
+<v Anand Vardhan>That we will confirm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/890-0
+00:08:32.921 --> 00:08:34.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>What is multiple request means?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/908-0
+00:08:35.521 --> 00:08:40.001
+<v Anand Vardhan>So basically you ask for multiple
+licenses, right? Multiple people can use.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/940-0
+00:08:40.721 --> 00:08:45.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, it will be a single license.
+When we say as a software provider,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/916-0
+00:08:44.841 --> 00:08:46.001
+<v Anand Vardhan>Yes, right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/940-1
+00:08:45.601 --> 00:08:51.188
+<v Kandula, Mallikarjun (GE Vernova, consultant)>then obviously not everybody will have
+their own license. Then it will be TWS.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/940-2
+00:08:51.188 --> 00:08:55.290
+<v Kandula, Mallikarjun (GE Vernova, consultant)>If you are a software provider,
+third party, if they say,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/928-0
+00:08:51.921 --> 00:08:52.481
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/940-3
+00:08:55.290 --> 00:08:59.321
+<v Kandula, Mallikarjun (GE Vernova, consultant)>obviously any software company will have
+multiple users.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/933-0
+00:08:55.681 --> 00:08:56.081
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/948-0
+00:09:00.121 --> 00:09:03.761
+<v Anand Vardhan>True, true, and also adding.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/953-0
+00:09:02.721 --> 00:09:06.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Not ticket, you can validate, yeah,
+you can validate with them, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/978-0
+00:09:06.401 --> 00:09:10.037
+<v Anand Vardhan>Yes, and also what we want,
+what we ask for is a production and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/978-1
+00:09:10.037 --> 00:09:13.957
+<v Anand Vardhan>non-production licencing also,
+because non-production generally they</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/978-2
+00:09:13.957 --> 00:09:17.081
+<v Anand Vardhan>they don't charge,
+so they are charging for a product.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/984-0
+00:09:18.241 --> 00:09:20.321
+<v Kandula, Mallikarjun (GE Vernova, consultant)>What is a charge for the production
+license?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/981-0
+00:09:18.641 --> 00:09:18.921
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1007-0
+00:09:21.041 --> 00:09:24.826
+<v Anand Vardhan>They don't have any information about
+licencing fees.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1007-1
+00:09:24.826 --> 00:09:28.961
+<v Anand Vardhan>No licencing fees terms are given
+publicly on the website.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1017-0
+00:09:28.321 --> 00:09:32.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I don't think there'll be any licence fee
+for this because they make.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1020-0
+00:09:31.441 --> 00:09:33.201
+<v Anand Vardhan>Yeah, they said they they're open source.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1060-0
+00:09:32.161 --> 00:09:36.973
+<v Shiming He>There's no,
+there's no licencing fee that I'm well</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1060-1
+00:09:36.973 --> 00:09:41.784
+<v Shiming He>aware of,
+but like technically you do have to like</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1060-2
+00:09:41.784 --> 00:09:48.482
+<v Shiming He>run one loop per user for that third
+party OAuth. I'm not sure if you,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1042-0
+00:09:45.441 --> 00:09:45.881
+<v Anand Vardhan>Both.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1060-3
+00:09:48.482 --> 00:09:52.161
+<v Shiming He>you know, get the architecture of this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1099-0
+00:09:52.561 --> 00:09:58.978
+<v Shiming He>So you cannot run like a single loop that
+you make requests to multiple accounts.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1099-1
+00:09:58.978 --> 00:10:05.082
+<v Shiming He>So each account will be managed by a
+separate loop that has a certain session</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1099-2
+00:10:05.082 --> 00:10:09.855
+<v Shiming He>ID. And with the ID,
+you are only allowed to operate on that</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1089-0
+00:10:07.041 --> 00:10:07.481
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1099-3
+00:10:09.855 --> 00:10:10.481
+<v Shiming He>account.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1095-0
+00:10:11.281 --> 00:10:11.921
+<v Anand Vardhan>Excuse me.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1115-0
+00:10:11.521 --> 00:10:14.895
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay,
+but does it mean that each account will</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1101-0
+00:10:12.801 --> 00:10:13.281
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1115-1
+00:10:14.895 --> 00:10:20.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>have its own api extension or something
+like that? Or it will be still one api?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1151-0
+00:10:22.121 --> 00:10:25.965
+<v Shiming He>It's still the same api,
+the same endpoint,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1119-0
+00:10:22.761 --> 00:10:23.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Around.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1151-1
+00:10:25.965 --> 00:10:32.254
+<v Shiming He>just you have to you have to manage
+session ID and in in your own loop,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1151-2
+00:10:32.254 --> 00:10:39.241
+<v Shiming He>so it's as the number of users grow,
+it could be a big operation, a big server.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1170-0
+00:10:38.441 --> 00:10:42.955
+<v Kandula, Mallikarjun (GE Vernova, consultant)>As a number of users go,
+then will there be a delay if you're</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1170-1
+00:10:42.955 --> 00:10:46.304
+<v Kandula, Mallikarjun (GE Vernova, consultant)>using a single loop or I mean multiple
+loops?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1170-2
+00:10:46.304 --> 00:10:49.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I don't know if you're using only one api.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1166-0
+00:10:47.481 --> 00:10:48.601
+<v Shiming He>My.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1214-0
+00:10:49.961 --> 00:10:55.872
+<v Shiming He>My experience with the web api is that
+it's not really fast for, you know,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1214-1
+00:10:55.872 --> 00:11:01.152
+<v Shiming He>real-time operation because, you know,
+for one thing, you have to,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1214-2
+00:11:01.152 --> 00:11:06.038
+<v Shiming He>once you get to that,
+you have to search for the contract and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1214-3
+00:11:06.038 --> 00:11:11.081
+<v Shiming He>you may have to cache that you like you
+have a primary account.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1243-0
+00:11:11.321 --> 00:11:16.863
+<v Shiming He>that you cache those contract IDs and
+then the operation can be faster,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1243-1
+00:11:16.863 --> 00:11:23.020
+<v Shiming He>but we're still looking at like one to
+two second per round trip for sending an</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1243-2
+00:11:23.020 --> 00:11:23.481
+<v Shiming He>order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1239-0
+00:11:23.641 --> 00:11:24.121
+<v Anand Vardhan>Oh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1285-0
+00:11:24.761 --> 00:11:30.870
+<v Shiming He>And you have to cache the contract IDs
+because searching for contract IDs can be</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1285-1
+00:11:30.870 --> 00:11:36.301
+<v Shiming He>more than a couple of seconds.
+So there is a bit of architecture of the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1285-2
+00:11:36.301 --> 00:11:40.072
+<v Shiming He>server,
+architecture of the service that you have</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1285-3
+00:11:40.072 --> 00:11:44.144
+<v Shiming He>to be aware of.
+And you're going to be talking to the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1285-4
+00:11:44.144 --> 00:11:44.521
+<v Shiming He>same.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1293-0
+00:11:44.921 --> 00:11:48.847
+<v Shiming He>endpoint,
+the same URL but with different session</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1293-1
+00:11:48.847 --> 00:11:49.161
+<v Shiming He>IDs.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1296-0
+00:11:51.721 --> 00:11:52.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1297-0
+00:11:52.281 --> 00:11:52.681
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1340-0
+00:11:53.721 --> 00:11:56.936
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah,
+one to two seconds may not make a big</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1340-1
+00:11:56.936 --> 00:12:02.709
+<v Kandula, Mallikarjun (GE Vernova, consultant)>difference when we are entering the trait,
+but when you are exiting the trait,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1340-2
+00:12:02.709 --> 00:12:08.189
+<v Kandula, Mallikarjun (GE Vernova, consultant)>maybe it may make a little difference.
+But that we can adjust in the logic</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1321-0
+00:12:04.601 --> 00:12:05.081
+<v Anand Vardhan>Tv.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1340-3
+00:12:08.189 --> 00:12:12.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>little bit if we fine tune it,
+maybe that delta we can.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1330-0
+00:12:09.281 --> 00:12:09.401
+<v Anand Vardhan>Play.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1335-0
+00:12:10.841 --> 00:12:11.201
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1343-0
+00:12:12.841 --> 00:12:14.321
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Get it somehow, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1339-0
+00:12:13.561 --> 00:12:13.961
+<v Anand Vardhan>Wait.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1369-0
+00:12:15.201 --> 00:12:20.332
+<v Anand Vardhan>So, there are a couple of ways, basically,
+to basically if it's multiplied by one</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1369-1
+00:12:20.332 --> 00:12:23.961
+<v Anand Vardhan>second, multiplied by so many users,
+right? That will be.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1381-0
+00:12:23.321 --> 00:12:27.458
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Oh, it is a one second,
+one to two seconds per user. This will be,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1381-1
+00:12:27.458 --> 00:12:29.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>we need to multiply this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1383-0
+00:12:28.601 --> 00:12:30.561
+<v Anand Vardhan>But request he sent it to you,
+but request.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1404-0
+00:12:32.321 --> 00:12:35.541
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So then the delay will be multiplied.
+If we have 100,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1404-1
+00:12:35.541 --> 00:12:38.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>then it will be 100 seconds to 200
+seconds delay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1443-0
+00:12:38.601 --> 00:12:44.782
+<v Shiming He>Well, again, you have to, you know,
+design this thing sort of in an</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1443-1
+00:12:44.782 --> 00:12:48.781
+<v Shiming He>asynchronized way,
+if you know what I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1443-2
+00:12:48.781 --> 00:12:55.598
+<v Shiming He>to have like simultaneous access.
+But the web api, as far as I understand,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1443-3
+00:12:55.598 --> 00:12:59.961
+<v Shiming He>can accept simultaneous calls,
+but it's like...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1484-0
+00:13:00.081 --> 00:13:05.910
+<v Shiming He>you do have to design your server in a
+way that your server sends out those</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1484-1
+00:13:05.910 --> 00:13:10.741
+<v Shiming He>simultaneous requests, right? Otherwise,
+you run it in a loop,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1462-0
+00:13:10.121 --> 00:13:10.521
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1484-2
+00:13:10.741 --> 00:13:15.419
+<v Shiming He>you're looping those accounts,
+then each will get, you know,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1484-3
+00:13:15.419 --> 00:13:20.021
+<v Shiming He>like a different order in the same
+request sequence. Again,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1484-4
+00:13:20.021 --> 00:13:21.401
+<v Shiming He>it's architecture.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1483-0
+00:13:22.361 --> 00:13:22.761
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1486-0
+00:13:22.601 --> 00:13:23.481
+<v Shiming He>Part of the thing.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1487-0
+00:13:23.881 --> 00:13:24.281
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1527-0
+00:13:26.041 --> 00:13:29.442
+<v Anand Vardhan>Yeah, I mean,
+basically some part will be will be in</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1527-1
+00:13:29.442 --> 00:13:34.063
+<v Anand Vardhan>the code and some to some extent we will
+play it based on the platform,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1527-2
+00:13:34.063 --> 00:13:38.234
+<v Anand Vardhan>Azure platform or whatever is our
+underlying cloud tool. I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1527-3
+00:13:38.234 --> 00:13:42.661
+<v Anand Vardhan>performance comes in later.
+We can come into that later based on the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1527-4
+00:13:42.661 --> 00:13:44.201
+<v Anand Vardhan>architecture and design.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1567-0
+00:13:44.601 --> 00:13:48.195
+<v Anand Vardhan>As the suggested,
+but what we need to really understand is</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1567-1
+00:13:48.195 --> 00:13:52.824
+<v Anand Vardhan>what the api supports and one one to many,
+or like how how does it support,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1567-2
+00:13:52.824 --> 00:13:57.515
+<v Anand Vardhan>whether it has the P to P connexion or
+point to point connexion or what what</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1567-3
+00:13:57.515 --> 00:14:01.961
+<v Anand Vardhan>does it exactly happen that we will
+determine as we go, basically, so...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1603-0
+00:14:06.361 --> 00:14:13.282
+<v Anand Vardhan>All right, so, so then the contract ID,
+what we learned from what we connected,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1603-1
+00:14:13.282 --> 00:14:18.299
+<v Anand Vardhan>what we did through,
+is the con ID is the contract ID and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1603-2
+00:14:18.299 --> 00:14:24.441
+<v Anand Vardhan>determined using the IDK of segdef search.
+That's an endpoint that we.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1636-0
+00:14:25.241 --> 00:14:32.882
+<v Anand Vardhan>That we actually experienced, basically,
+so the contracts are being determined.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1636-1
+00:14:32.882 --> 00:14:37.180
+<v Anand Vardhan>I mean,
+we are we place a get we place a get</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1636-2
+00:14:37.180 --> 00:14:43.961
+<v Anand Vardhan>there and we are it is resolving the
+contract, the right contract for.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1674-0
+00:14:44.241 --> 00:14:50.172
+<v Anand Vardhan>If I ask for an authenticate or if I
+rather I ask for an order to buy,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1674-1
+00:14:50.172 --> 00:14:54.934
+<v Anand Vardhan>then it is getting me the contract ID,
+some contract ID.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1674-2
+00:14:54.934 --> 00:15:01.700
+<v Anand Vardhan>Even though it is a lower environment,
+I think the contracts are real because we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1674-3
+00:15:01.700 --> 00:15:05.041
+<v Anand Vardhan>have seen some data coming through like.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1687-0
+00:15:05.721 --> 00:15:09.506
+<v Anand Vardhan>When I sell,
+it is showing some PNL data like minus 1.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1687-1
+00:15:09.506 --> 00:15:12.121
+<v Anand Vardhan>67 or whatever is the value basically.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1712-0
+00:15:14.361 --> 00:15:18.994
+<v Anand Vardhan>Contract ID should not be different in
+our working environment than the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1712-1
+00:15:18.994 --> 00:15:24.077
+<v Anand Vardhan>production environment is what we assume.
+But do we need to ask the ID care if</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1712-2
+00:15:24.077 --> 00:15:28.001
+<v Anand Vardhan>there is a different session or can you
+add something there?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1727-0
+00:15:31.161 --> 00:15:34.720
+<v Anand Vardhan>between test data and lower environment
+being the test data and the production</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1727-1
+00:15:34.720 --> 00:15:36.161
+<v Anand Vardhan>environment being the real data.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1759-0
+00:15:40.521 --> 00:15:48.513
+<v Shiming He>I'm not entirely sure what you are asking.
+The contract ID is usually persistent,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1759-1
+00:15:48.513 --> 00:15:53.385
+<v Shiming He>but sometimes you get a stock split.
+For example,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1744-0
+00:15:48.681 --> 00:15:49.081
+<v Anand Vardhan>Book.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1759-2
+00:15:53.385 --> 00:15:56.601
+<v Shiming He>the contract ID changes for ETFs.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1756-0
+00:15:56.201 --> 00:15:56.681
+<v Anand Vardhan>Ohh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1774-0
+00:15:56.921 --> 00:16:03.988
+<v Shiming He>Sometimes there are, you know,
+some kind of events that would cause the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1774-1
+00:16:03.988 --> 00:16:06.441
+<v Shiming He>ETF to trade under a new.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1801-0
+00:16:07.801 --> 00:16:13.750
+<v Shiming He>Cusip, I think, C-U-S-I-P,
+and that change can cause the contract ID</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1801-1
+00:16:13.750 --> 00:16:17.888
+<v Shiming He>to change.
+So there are events that contract ID</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1801-2
+00:16:17.888 --> 00:16:21.853
+<v Shiming He>changes,
+but otherwise it's usually stable or</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1801-3
+00:16:21.853 --> 00:16:22.801
+<v Shiming He>persistent.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1800-0
+00:16:23.721 --> 00:16:24.201
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1836-0
+00:16:35.961 --> 00:16:40.267
+<v Anand Vardhan>You said that is a multiple scenario.
+What was the multiple scenario?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1836-1
+00:16:40.267 --> 00:16:44.634
+<v Anand Vardhan>Remote chances of basically contract ID
+never changes, but one chance.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1836-2
+00:16:44.634 --> 00:16:49.801
+<v Anand Vardhan>Is there a scenario to it? Like you said,
+ETF. I suppose that is a symbol, I think.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1874-0
+00:16:52.521 --> 00:16:58.338
+<v Shiming He>Well, like I said, sometimes for ETF,
+there is a crusive change.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1850-0
+00:16:58.201 --> 00:16:58.681
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1874-1
+00:16:58.338 --> 00:17:04.424
+<v Shiming He>And I'm not sure what that means,
+but maybe the ETF has transferred</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1874-2
+00:17:04.424 --> 00:17:10.241
+<v Shiming He>ownership. Otherwise,
+there is the stock split or reverse split.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1864-0
+00:17:06.441 --> 00:17:06.761
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1878-0
+00:17:10.681 --> 00:17:13.321
+<v Shiming He>That could cause contract ID changes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1875-0
+00:17:11.481 --> 00:17:12.041
+<v Anand Vardhan>Talk.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1889-0
+00:17:17.561 --> 00:17:20.027
+<v Anand Vardhan>Scenario. OK,
+I will I will dig into this scenario.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1889-1
+00:17:20.027 --> 00:17:22.161
+<v Anand Vardhan>No worries,
+but thanks for that information.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1928-0
+00:17:25.321 --> 00:17:29.525
+<v Anand Vardhan>Then the side,
+I mean basically there is a side which</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1928-1
+00:17:29.525 --> 00:17:34.274
+<v Anand Vardhan>says buy and sell.
+So the question is these entry always buy</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1928-2
+00:17:34.274 --> 00:17:40.502
+<v Anand Vardhan>to open and exit always sell to close.
+Is there anything else that like shorts,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1928-3
+00:17:40.502 --> 00:17:42.681
+<v Anand Vardhan>short or sell to open cases?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1930-0
+00:17:42.281 --> 00:17:44.521
+<v Shiming He>Oh, oh, and as far...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1933-0
+00:17:43.081 --> 00:17:44.841
+<v Anand Vardhan>I think this is from a business.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1954-0
+00:17:45.721 --> 00:17:50.604
+<v Shiming He>As far as IPKR is concerned,
+I don't think they have open or close,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1936-0
+00:17:46.281 --> 00:17:46.601
+<v Anand Vardhan>Yep.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1954-1
+00:17:50.604 --> 00:17:54.841
+<v Shiming He>that there is no such flag.
+So there is just buy and sell.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/1952-0
+00:17:53.801 --> 00:17:54.121
+<v Anand Vardhan>Hope.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2006-0
+00:17:56.281 --> 00:17:59.295
+<v Anand Vardhan>OK,
+because one we we requested some</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2006-1
+00:17:59.295 --> 00:18:05.405
+<v Anand Vardhan>different types of transactions,
+even though we do we didn't require that,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2006-2
+00:18:05.405 --> 00:18:12.166
+<v Anand Vardhan>so there was something some codes like 72
+or 7256 or 7295 and 7296 which said open</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2006-3
+00:18:12.166 --> 00:18:16.401
+<v Anand Vardhan>and close,
+but it did not return the data actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2026-0
+00:18:17.641 --> 00:18:21.420
+<v Anand Vardhan>I'm thinking that this is a open and
+close is what,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2011-0
+00:18:20.681 --> 00:18:20.841
+<v Shiming He>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2026-1
+00:18:21.420 --> 00:18:25.561
+<v Anand Vardhan>where did it open in the morning and
+where did it close?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2045-0
+00:18:24.041 --> 00:18:29.563
+<v Shiming He>Well, yeah,
+they do distinguish open and close orders</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2045-1
+00:18:29.563 --> 00:18:37.130
+<v Shiming He>trades in their activity reports,
+but the api doesn't distinguish between</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2045-2
+00:18:37.130 --> 00:18:37.641
+<v Shiming He>that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2083-0
+00:18:39.001 --> 00:18:43.226
+<v Anand Vardhan>API would not actually, yeah, I know,
+I understand that,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2083-1
+00:18:43.226 --> 00:18:49.081
+<v Anand Vardhan>but it would take the data because we by
+transaction, by business transaction,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2083-2
+00:18:49.081 --> 00:18:52.193
+<v Anand Vardhan>we may,
+Bhargav mentioned that we are not</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2083-3
+00:18:52.193 --> 00:18:56.492
+<v Anand Vardhan>interested in open and closed data at
+this point in time,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2083-4
+00:18:56.492 --> 00:18:58.641
+<v Anand Vardhan>but maybe in the future, but.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2115-0
+00:18:59.241 --> 00:19:06.998
+<v Anand Vardhan>However, when I do a sell transaction,
+it automatically is requesting a snapshot</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2115-1
+00:19:06.998 --> 00:19:14.467
+<v Anand Vardhan>and to get what was the sell price at
+that time and get us some PNL data also</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2115-2
+00:19:14.467 --> 00:19:18.201
+<v Anand Vardhan>along with the response basically. All.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2118-0
+00:19:19.361 --> 00:19:21.081
+<v Anand Vardhan>included into the same response.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2159-0
+00:19:22.681 --> 00:19:28.047
+<v Anand Vardhan>So, that's why I so,
+but that answers there is only buy and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2159-1
+00:19:28.047 --> 00:19:32.788
+<v Anand Vardhan>sell is what dot sell to open is not yet
+documented,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2159-2
+00:19:32.788 --> 00:19:40.121
+<v Anand Vardhan>and I did not find any use cases when I
+searched public data posts actually also.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2143-0
+00:19:36.041 --> 00:19:36.681
+<v Shiming He>Um...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2184-0
+00:19:38.601 --> 00:19:43.713
+<v Shiming He>I'm not entirely sure what you're asking,
+but the P&amp;</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2184-1
+00:19:43.713 --> 00:19:48.555
+<v Shiming He>L of the position is tracked differently.
+There is a,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2167-0
+00:19:47.481 --> 00:19:47.801
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2184-2
+00:19:48.555 --> 00:19:53.308
+<v Shiming He>it's reported by the positions.
+You have to request,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2184-3
+00:19:53.308 --> 00:19:57.881
+<v Shiming He>send a request to see your positions.
+And somehow.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2182-0
+00:19:57.161 --> 00:19:57.561
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2187-0
+00:19:57.961 --> 00:19:59.361
+<v Shiming He>I don't.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2227-0
+00:20:00.681 --> 00:20:06.411
+<v Shiming He>I don't remember the P&amp;
+L tracks that good. You know, the P&amp;</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2199-0
+00:20:05.801 --> 00:20:06.441
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2227-1
+00:20:06.411 --> 00:20:12.224
+<v Shiming He>L tracking, if you have an account,
+and you would see that the P&amp;</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2227-2
+00:20:12.224 --> 00:20:17.870
+<v Shiming He>L largely is sort of delayed.
+So sometimes if you have market data,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2227-3
+00:20:17.870 --> 00:20:20.361
+<v Shiming He>we're not working in a system.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2238-0
+00:20:27.641 --> 00:20:28.121
+<v Anand Vardhan>Mhm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2277-0
+00:20:28.161 --> 00:20:34.166
+<v Shiming He>So that's sort of another design issue.
+You can rely on the P&amp;</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2244-0
+00:20:29.441 --> 00:20:29.801
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2277-1
+00:20:34.166 --> 00:20:39.992
+<v Shiming He>L reported by the position,
+but I don't remember if the web api,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2277-2
+00:20:39.992 --> 00:20:44.921
+<v Shiming He>how they report this.
+The TWS api does report P&amp;L.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2274-0
+00:20:45.881 --> 00:20:46.281
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2279-0
+00:20:45.881 --> 00:20:47.641
+<v Shiming He>It's sort of live, I guess.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2321-0
+00:20:48.441 --> 00:20:54.228
+<v Anand Vardhan>Yeah, PNL is reported from the web,
+I mean the OAuth as well,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2321-1
+00:20:54.228 --> 00:20:58.335
+<v Anand Vardhan>whereas I mean it is really giving the
+PNL.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2321-2
+00:20:58.335 --> 00:21:04.215
+<v Anand Vardhan>Let's say I purchased it as an option at
+seventy-five dollars,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2321-3
+00:21:04.215 --> 00:21:08.041
+<v Anand Vardhan>and then when I sold it, I sold it at 70.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2349-0
+00:21:08.361 --> 00:21:12.821
+<v Anand Vardhan>Three or seventy-six,
+the PNL attribute in the response is</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2349-1
+00:21:12.821 --> 00:21:17.507
+<v Anand Vardhan>carrying a value data actually, so,
+but if it is calculating,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2349-2
+00:21:17.507 --> 00:21:22.041
+<v Anand Vardhan>are you are you saying that this might
+hit our performance?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2345-0
+00:21:19.641 --> 00:21:21.881
+<v Shiming He>Yeah, that's yeah, I'm...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2381-0
+00:21:22.681 --> 00:21:26.576
+<v Shiming He>I think you're asking whether this value,
+this P&amp;</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2381-1
+00:21:26.576 --> 00:21:31.264
+<v Shiming He>L value is provided by the trade or the
+order. The answer is no.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2381-2
+00:21:31.264 --> 00:21:36.601
+<v Shiming He>You have to track the position.
+The order doesn't tell you about P&amp;L.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2372-0
+00:21:32.361 --> 00:21:32.761
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2377-0
+00:21:34.521 --> 00:21:34.921
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2379-0
+00:21:36.441 --> 00:21:36.841
+<v Anand Vardhan>EB.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2392-0
+00:21:38.041 --> 00:21:41.881
+<v Anand Vardhan>Got it, and that helps as well, actually,
+even though...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2425-0
+00:21:40.761 --> 00:21:45.034
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And those analytics we can do once we get
+the close position where the at what</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2425-1
+00:21:45.034 --> 00:21:49.253
+<v Kandula, Mallikarjun (GE Vernova, consultant)>price we are buying and what price we're
+selling. All those if we capture it,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2425-2
+00:21:49.253 --> 00:21:53.635
+<v Kandula, Mallikarjun (GE Vernova, consultant)>we can do all the analytics ourselves.
+We don't need to wait and get from my BKR</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2422-0
+00:21:53.001 --> 00:21:53.401
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2425-3
+00:21:53.635 --> 00:21:54.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>on those.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2453-0
+00:21:54.841 --> 00:22:01.121
+<v Anand Vardhan>Okay, got it. But what my question was,
+I mean, the question was the same.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2453-1
+00:22:01.121 --> 00:22:05.643
+<v Anand Vardhan>IBKR is returning some P&amp;
+L when I sell an order,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2467-0
+00:22:05.401 --> 00:22:08.679
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But if it makes it complicated,
+we don't need,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2453-2
+00:22:05.643 --> 00:22:07.401
+<v Anand Vardhan>sell a stock auction.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2467-1
+00:22:08.679 --> 00:22:12.583
+<v Kandula, Mallikarjun (GE Vernova, consultant)>they may throw a bunch of values if it is
+not required.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2455-0
+00:22:09.841 --> 00:22:10.441
+<v Anand Vardhan>Understood.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2467-2
+00:22:12.583 --> 00:22:15.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>We are making our research more
+complicated.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2464-0
+00:22:13.881 --> 00:22:14.281
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2473-0
+00:22:16.601 --> 00:22:22.321
+<v Anand Vardhan>Yes,
+the auto response is for returning the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2473-1
+00:22:22.321 --> 00:22:22.841
+<v Anand Vardhan>PNL.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2478-0
+00:22:24.761 --> 00:22:27.401
+<v Anand Vardhan>We should bowl for it, should ask.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2504-0
+00:22:27.721 --> 00:22:34.142
+<v Kandula, Mallikarjun (GE Vernova, consultant)>You can save it, but we don't use that.
+We look into the data, what we have,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2485-0
+00:22:29.721 --> 00:22:30.121
+<v Anand Vardhan>Yes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2492-0
+00:22:32.681 --> 00:22:33.161
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2504-1
+00:22:34.142 --> 00:22:39.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and then what we're getting,
+the basic ones to do our analytics.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2501-0
+00:22:37.321 --> 00:22:37.801
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2509-0
+00:22:40.601 --> 00:22:44.681
+<v Anand Vardhan>That helps, then.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2548-0
+00:22:46.441 --> 00:22:50.287
+<v Anand Vardhan>Yeah,
+the next one is there is an order type</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2548-1
+00:22:50.287 --> 00:22:54.987
+<v Anand Vardhan>which carries the market and the limit.
+So, basically,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2548-2
+00:22:54.987 --> 00:23:01.738
+<v Anand Vardhan>this is a place for place through the
+alert data is what we resume, basically,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2548-3
+00:23:01.738 --> 00:23:07.121
+<v Anand Vardhan>because order type here did not,
+I did not see the order type.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2586-0
+00:23:07.561 --> 00:23:11.587
+<v Anand Vardhan>in the sample alert.
+We only have one sample alert anyway,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2586-1
+00:23:11.587 --> 00:23:16.910
+<v Anand Vardhan>but we will look at more samples when we
+get that. But in the samples we got,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2586-2
+00:23:16.910 --> 00:23:22.164
+<v Anand Vardhan>we did not see the order type as market
+or limit. So 2 things to understand,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2586-3
+00:23:22.164 --> 00:23:26.121
+<v Anand Vardhan>whether we do get this order type from
+the primary alert.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2599-0
+00:23:26.681 --> 00:23:31.768
+<v Anand Vardhan>alert in some of these in one of these
+structures or how do we get it rather</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2599-1
+00:23:31.768 --> 00:23:35.401
+<v Anand Vardhan>basically whether to place a market or
+limit based on.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2614-0
+00:23:36.521 --> 00:23:40.921
+<v Anand Vardhan>I think that question goes to Vardhan,
+even though I listed it there.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2645-0
+00:23:40.121 --> 00:23:45.402
+<v Kandula, Mallikarjun (GE Vernova, consultant)>That will that will configure in the api
+what we're sending,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2619-0
+00:23:44.081 --> 00:23:44.681
+<v Anand Vardhan>Mm-hmm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2645-1
+00:23:45.402 --> 00:23:51.895
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and but actually this this is the
+marketing limit you can configure in the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2645-2
+00:23:51.895 --> 00:23:56.484
+<v Kandula, Mallikarjun (GE Vernova, consultant)>IBKR only.
+You don't need to configure here that you</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2634-0
+00:23:54.121 --> 00:23:54.681
+<v Anand Vardhan>Ohh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2645-3
+00:23:56.484 --> 00:23:58.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>can specify in the IBKR.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2648-0
+00:23:58.681 --> 00:24:01.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>once you get these orders.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2701-0
+00:24:02.441 --> 00:24:06.705
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And I sent you a logic when to use market,
+when to use limit,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2652-0
+00:24:02.521 --> 00:24:03.001
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2701-1
+00:24:06.705 --> 00:24:12.276
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and when to use stop loss and everything.
+I think I use and stop loss are anyway</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2701-2
+00:24:12.276 --> 00:24:16.883
+<v Kandula, Mallikarjun (GE Vernova, consultant)>baked into it, but I sent you a screen,
+a snippet what we propose.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2701-3
+00:24:16.883 --> 00:24:20.803
+<v Kandula, Mallikarjun (GE Vernova, consultant)>You can look into that.
+It's in the WhatsApp group only.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2693-0
+00:24:20.041 --> 00:24:20.761
+<v Anand Vardhan>Yeah, sure.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2701-4
+00:24:20.803 --> 00:24:22.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>You can cheque it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2716-0
+00:24:22.281 --> 00:24:25.692
+<v Anand Vardhan>Yeah, that I think, yeah,
+you placed the linkage.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2716-1
+00:24:25.692 --> 00:24:28.761
+<v Anand Vardhan>I have gone through that, actually, so I..
+.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2742-0
+00:24:27.881 --> 00:24:30.945
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah,
+it tells when to use market and when to</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2742-1
+00:24:30.945 --> 00:24:36.206
+<v Kandula, Mallikarjun (GE Vernova, consultant)>use limit. Usually market, I would say,
+for all the entries and limits for all</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2726-0
+00:24:31.881 --> 00:24:32.281
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2742-2
+00:24:36.206 --> 00:24:41.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>for exits, but we can look into that,
+what is the recommendation there.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2754-0
+00:24:44.761 --> 00:24:49.807
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And maybe we have to fine tune later once
+we play with it and there is advantages</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2754-1
+00:24:49.807 --> 00:24:50.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>for both.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2755-0
+00:24:51.561 --> 00:24:51.881
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2767-0
+00:24:51.721 --> 00:24:54.870
+<v Anand Vardhan>OK, sure, yeah,
+we'll bring back the details,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2767-1
+00:24:54.870 --> 00:24:57.881
+<v Anand Vardhan>and we can have a decision there,
+actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2789-0
+00:24:58.921 --> 00:25:03.178
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And Chinni can tell which ones is better
+because he is an expert in trading also,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2789-1
+00:25:03.178 --> 00:25:05.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>went to his market and went to his limit
+orders.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2786-0
+00:25:05.241 --> 00:25:05.721
+<v Anand Vardhan>Cool.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2830-0
+00:25:05.481 --> 00:25:11.773
+<v Shiming He>Well, the thing is that if you dig deeper,
+there is another order type called</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2791-0
+00:25:06.601 --> 00:25:07.001
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2830-1
+00:25:11.773 --> 00:25:17.257
+<v Shiming He>relative, R-E-L, relative.
+The relative order is like it's placing,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2802-0
+00:25:12.201 --> 00:25:12.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2805-0
+00:25:14.201 --> 00:25:14.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2830-2
+00:25:17.257 --> 00:25:22.823
+<v Shiming He>for instance, if you're buying,
+it's placing one tick above the ask.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2830-3
+00:25:22.823 --> 00:25:25.081
+<v Shiming He>So it's not hitting the bid.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2823-0
+00:25:23.641 --> 00:25:24.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2875-0
+00:25:25.481 --> 00:25:32.225
+<v Shiming He>So there is another, the opposite side,
+for instance, is sending a market order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2827-0
+00:25:25.801 --> 00:25:26.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2875-1
+00:25:32.225 --> 00:25:38.386
+<v Shiming He>It's going to hit your ask, right?
+So you have a good chance of getting a</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2848-0
+00:25:34.921 --> 00:25:35.481
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2875-2
+00:25:38.386 --> 00:25:43.381
+<v Shiming He>better price than the bid.
+So market orders, in my opinion,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2875-3
+00:25:43.381 --> 00:25:46.961
+<v Shiming He>never works for options because the
+spread</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2907-0
+00:25:47.641 --> 00:25:52.464
+<v Shiming He>the spread could be 10% or even 20% in
+some cases.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2907-1
+00:25:52.464 --> 00:25:59.651
+<v Shiming He>So if you are sending market order,
+you would be losing 10 to 20% depending</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2907-2
+00:25:59.651 --> 00:26:06.081
+<v Shiming He>on the ticker on each trade.
+So that's never a desirable attribute.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2927-0
+00:26:05.801 --> 00:26:09.069
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, yeah,
+you may not sometimes you'll be lucky</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2927-1
+00:26:09.069 --> 00:26:14.428
+<v Kandula, Mallikarjun (GE Vernova, consultant)>that you may make money or sometimes you
+may be lucky unlucky in losing money too</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2927-2
+00:26:14.428 --> 00:26:15.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>on market.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2964-0
+00:26:14.441 --> 00:26:19.001
+<v Shiming He>Yeah, right.
+So this is when you use relative order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2964-1
+00:26:19.001 --> 00:26:22.959
+<v Shiming He>From what I understand is very IBKR
+specific.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2964-2
+00:26:22.959 --> 00:26:28.896
+<v Shiming He>So not every broker has a relative order.
+So this is their strength.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2943-0
+00:26:23.961 --> 00:26:24.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>OFFICE.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2949-0
+00:26:26.601 --> 00:26:26.841
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2964-3
+00:26:28.896 --> 00:26:32.681
+<v Shiming He>Likely you get a better fill and,
+you know,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2967-0
+00:26:32.841 --> 00:26:35.001
+<v Shiming He>have a good chance of profiting.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2985-0
+00:26:35.881 --> 00:26:41.881
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So relative you use for entries and exits
+or only for exits or which one you prefer?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/2971-0
+00:26:36.521 --> 00:26:36.681
+<v Shiming He>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3018-0
+00:26:42.321 --> 00:26:47.648
+<v Shiming He>It works for all. Actually,
+you can use it to replace your market</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3018-1
+00:26:47.648 --> 00:26:53.621
+<v Shiming He>order. Those are relative. I'm sorry,
+I forgot. I forgot how this set up,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3018-2
+00:26:53.621 --> 00:26:55.881
+<v Shiming He>but it's a good replacement.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3027-0
+00:26:53.881 --> 00:26:57.964
+<v Kandula, Mallikarjun (GE Vernova, consultant)>There is a market,
+what is a marketable limit,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3027-1
+00:26:57.964 --> 00:26:59.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and there's also a day.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3019-0
+00:26:58.721 --> 00:26:59.801
+<v Shiming He>And it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3069-0
+00:27:00.761 --> 00:27:05.207
+<v Shiming He>There is a limit,
+there is a limit relative order and the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3032-0
+00:27:05.001 --> 00:27:05.241
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Oh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3069-1
+00:27:05.207 --> 00:27:10.190
+<v Shiming He>market relative order.
+The caveat is that there is a chance that</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3041-0
+00:27:08.601 --> 00:27:08.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3069-2
+00:27:10.190 --> 00:27:14.942
+<v Shiming He>it doesn't execute immediately, right?
+You have to, you know,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3069-3
+00:27:14.942 --> 00:27:20.921
+<v Shiming He>it's still like a limit order a place for
+you automatically adjusting prices.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3057-0
+00:27:16.361 --> 00:27:16.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Wait.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3063-0
+00:27:19.081 --> 00:27:19.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3079-0
+00:27:21.081 --> 00:27:26.441
+<v Shiming He>But there is a good chance the price
+moved away anyway, so you missed that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3107-0
+00:27:27.561 --> 00:27:36.657
+<v Shiming He>good fill. So if the price, for instance,
+moved 50%, even 30% in a second,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3107-1
+00:27:36.657 --> 00:27:46.601
+<v Shiming He>then your 20% entry that might seem bad a
+minute ago, a second ago, could be bad.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3122-0
+00:27:46.681 --> 00:27:50.156
+<v Shiming He>Better than waiting, you know,
+this second,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3122-1
+00:27:50.156 --> 00:27:52.761
+<v Shiming He>so that's uh the fluctuation you.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3140-0
+00:27:51.881 --> 00:27:57.870
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So relative, it gives,
+if let's say if it is $1 contract,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3140-1
+00:27:57.870 --> 00:28:03.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>it'll go ahead and put it $1.
+01 limit like a upper limit.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3144-0
+00:28:05.481 --> 00:28:06.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>About the market.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3182-0
+00:28:05.721 --> 00:28:11.781
+<v Shiming He>You can put in that limit or you can have
+the market order to let it adjust for you.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3182-1
+00:28:11.781 --> 00:28:16.343
+<v Shiming He>So if there is no fill and the price went
+up, it can, you know,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3160-0
+00:28:11.881 --> 00:28:12.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3182-2
+00:28:16.343 --> 00:28:20.121
+<v Shiming He>add another tick to your order until it
+gets filled.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3183-0
+00:28:20.441 --> 00:28:23.241
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So it automatically increases until it
+gets filled.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3185-0
+00:28:23.801 --> 00:28:24.521
+<v Shiming He>Yes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3195-0
+00:28:25.721 --> 00:28:29.881
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But it's always one tick or one point
+about the market order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3189-0
+00:28:26.361 --> 00:28:26.841
+<v Anand Vardhan>In that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3236-0
+00:28:32.361 --> 00:28:38.856
+<v Shiming He>Well, if the, for instance,
+for a buy order, if the price moves down,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3207-0
+00:28:36.561 --> 00:28:36.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3236-1
+00:28:38.856 --> 00:28:44.423
+<v Shiming He>your order doesn't move down,
+your price doesn't move down.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3214-0
+00:28:39.041 --> 00:28:40.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Then it goes down to...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3221-0
+00:28:42.521 --> 00:28:42.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Ohh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3236-2
+00:28:44.423 --> 00:28:50.361
+<v Shiming He>So it's basically very aggressive to get
+a fill, but it's still</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3243-0
+00:28:51.321 --> 00:28:53.241
+<v Shiming He>Usually better.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3254-0
+00:28:51.761 --> 00:28:55.711
+<v Kandula, Mallikarjun (GE Vernova, consultant)>It'll ensure you'll get the fill for sure.
+It is the chance of getting fill is</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3254-1
+00:28:55.711 --> 00:28:57.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>higher, you're saying,
+other than the price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3252-0
+00:28:57.641 --> 00:28:57.961
+<v Shiming He>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3276-0
+00:28:59.121 --> 00:29:03.783
+<v Shiming He>So the chance of getting a fill is higher
+than a limit order,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3276-1
+00:29:03.783 --> 00:29:08.971
+<v Shiming He>than a regular limit order,
+and the chance of getting a better price</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3276-2
+00:29:08.971 --> 00:29:11.001
+<v Shiming He>compared to market is good.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3277-0
+00:29:12.201 --> 00:29:12.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3283-0
+00:29:14.521 --> 00:29:16.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So it's called relative order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3282-0
+00:29:15.201 --> 00:29:15.481
+<v Anand Vardhan>Tv.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3288-0
+00:29:17.001 --> 00:29:19.401
+<v Shiming He>Relative, yes, REL.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3290-0
+00:29:19.961 --> 00:29:21.481
+<v Kandula, Mallikarjun (GE Vernova, consultant)>OK, and.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3305-0
+00:29:22.761 --> 00:29:28.569
+<v Kandula, Mallikarjun (GE Vernova, consultant)>OK, so when I did little chat with you,
+this is the one which it says for entry,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3305-1
+00:29:28.569 --> 00:29:30.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>it says marketable limit.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3328-0
+00:29:31.881 --> 00:29:38.188
+<v Kandula, Mallikarjun (GE Vernova, consultant)>In the day and for exit one and exit 2 it
+said limit cell and exit 3 it says</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3328-1
+00:29:38.188 --> 00:29:42.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>marketable limit or aggressive marketable
+limit.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3349-0
+00:29:43.281 --> 00:29:46.557
+<v Kandula, Mallikarjun (GE Vernova, consultant)>That's what it said.
+But we can look into the relative order,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3349-1
+00:29:46.557 --> 00:29:49.886
+<v Kandula, Mallikarjun (GE Vernova, consultant)>if that makes sense.
+And if you say it's good for both entries</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3349-2
+00:29:49.886 --> 00:29:53.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and exits, we can use the time OK with it.
+You're the expert.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3348-0
+00:29:54.441 --> 00:29:54.841
+<v Anand Vardhan>You should.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3351-0
+00:30:02.041 --> 00:30:02.441
+<v Anand Vardhan>Good.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3392-0
+00:30:04.921 --> 00:30:11.879
+<v Anand Vardhan>So, during this conversation, I,
+I will just flip to the Sleekoptions side</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3392-1
+00:30:11.879 --> 00:30:19.023
+<v Anand Vardhan>of it, because I noted TIF here. So,
+Marga, I heard you saying that the day,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3392-2
+00:30:19.023 --> 00:30:24.404
+<v Anand Vardhan>I mean, basically,
+the tip carries a day or GTC, I guess,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3392-3
+00:30:24.404 --> 00:30:27.001
+<v Anand Vardhan>yeah, GTC, good till cancel.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3416-0
+00:30:27.481 --> 00:30:33.601
+<v Anand Vardhan>So are we saying that when we,
+it should be a combo, right? In that case,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3389-0
+00:30:27.921 --> 00:30:28.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Mm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3416-1
+00:30:33.601 --> 00:30:39.721
+<v Anand Vardhan>in the current conversation for adding a
+relative order, should carry if.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3458-0
+00:30:39.761 --> 00:30:44.569
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But good to cancel is a is a by when you
+had to finish it, yeah,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3458-1
+00:30:44.569 --> 00:30:50.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>it can if it you you want the contract if
+it is low volume then it may take more</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3458-2
+00:30:50.561 --> 00:30:56.553
+<v Kandula, Mallikarjun (GE Vernova, consultant)>time to fill and if it will be task is
+too high then it good to cancel is chance</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3439-0
+00:30:52.681 --> 00:30:53.081
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3458-3
+00:30:56.553 --> 00:30:59.881
+<v Kandula, Mallikarjun (GE Vernova, consultant)>that it'll go it'll fill maybe not the
+same.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3467-0
+00:31:00.121 --> 00:31:03.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Time, it has unlimited time to fill,
+good to cancel.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3483-0
+00:31:03.481 --> 00:31:08.261
+<v Anand Vardhan>It has to wait until the better price
+comes up, actually, or the limit price,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3493-0
+00:31:06.441 --> 00:31:12.184
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Not better price. Yeah, it has, you know,
+it has to have a volume.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3483-1
+00:31:08.261 --> 00:31:09.241
+<v Anand Vardhan>the limit price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3493-1
+00:31:12.184 --> 00:31:16.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Somebody has to buy it at that price, so..
+.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3492-0
+00:31:16.441 --> 00:31:16.921
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3513-0
+00:31:18.281 --> 00:31:22.316
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Good to cancel means it will make sure
+it'll it'll fill on that day or next day</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3502-0
+00:31:18.601 --> 00:31:19.401
+<v Anand Vardhan>Okay, good.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3513-1
+00:31:22.316 --> 00:31:22.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>or whenever.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3520-0
+00:31:23.641 --> 00:31:27.321
+<v Anand Vardhan>It has to wait till that price is seen
+actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3521-0
+00:31:28.361 --> 00:31:28.681
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3564-0
+00:31:29.321 --> 00:31:35.854
+<v Anand Vardhan>Okay, thanks. Then this price limit is,
+I think the same thing, basically.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3564-1
+00:31:35.854 --> 00:31:40.993
+<v Anand Vardhan>If I'm using a LMT,
+then what is the limit price that goes</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3564-2
+00:31:40.993 --> 00:31:46.393
+<v Anand Vardhan>into? I think this is also from,
+it goes to Vardhan, I think.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3564-3
+00:31:46.393 --> 00:31:47.961
+<v Anand Vardhan>What is the field?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3599-0
+00:31:47.001 --> 00:31:51.969
+<v Kandula, Mallikarjun (GE Vernova, consultant)>We gave only the price already at what
+price you have to buy and what price we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3566-0
+00:31:49.881 --> 00:31:50.441
+<v Anand Vardhan>Right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3599-1
+00:31:51.969 --> 00:31:54.798
+<v Kandula, Mallikarjun (GE Vernova, consultant)>have to exit.
+We already giving that prices.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3577-0
+00:31:53.961 --> 00:31:54.521
+<v Anand Vardhan>So.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3599-2
+00:31:54.798 --> 00:31:59.828
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And only the order type is what Shiming
+has said we should use a relative type.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3589-0
+00:31:59.001 --> 00:31:59.401
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3599-3
+00:31:59.828 --> 00:32:04.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>That should be in the api or you can put
+it in the IPKR that type.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3623-0
+00:32:06.041 --> 00:32:10.154
+<v Anand Vardhan>Okay,
+so put it in the IBK means basically we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3623-1
+00:32:10.154 --> 00:32:15.161
+<v Anand Vardhan>are getting this alert for alert and then
+we are using.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3655-0
+00:32:12.961 --> 00:32:16.403
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, no,
+we we we you're getting this JSON and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3655-1
+00:32:16.403 --> 00:32:22.539
+<v Kandula, Mallikarjun (GE Vernova, consultant)>you're converting into IP care right in
+that they will have a a placeholder or or</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3632-0
+00:32:19.001 --> 00:32:20.481
+<v Anand Vardhan>Correct, correct.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3655-2
+00:32:22.539 --> 00:32:28.525
+<v Kandula, Mallikarjun (GE Vernova, consultant)>attribute called type of order in that
+you have to select or you have to choose</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3642-0
+00:32:26.921 --> 00:32:27.161
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3655-3
+00:32:28.525 --> 00:32:32.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>or you have to write the code for
+relative or.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3682-0
+00:32:32.121 --> 00:32:35.710
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Market or limit,
+so whatever way data we're getting the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3682-1
+00:32:35.710 --> 00:32:40.774
+<v Kandula, Mallikarjun (GE Vernova, consultant)>JSON, we have to convert into I.B. data,
+they will have to mention what is the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3682-2
+00:32:40.774 --> 00:32:43.401
+<v Kandula, Mallikarjun (GE Vernova, consultant)>order type. That's what I'm trying to do.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3715-0
+00:32:44.041 --> 00:32:50.325
+<v Anand Vardhan>Okay, understood. So in that case,
+actually, if I'm sending a limit, right,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3715-1
+00:32:50.325 --> 00:32:55.700
+<v Anand Vardhan>is it the alert price that we have to
+fill for that limit price?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3698-0
+00:32:50.441 --> 00:32:50.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3715-2
+00:32:55.700 --> 00:32:57.601
+<v Anand Vardhan>This tag from the JSON.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3723-0
+00:32:58.441 --> 00:33:02.637
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, alert prices,
+so what is the market or is is what we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3717-0
+00:32:59.561 --> 00:32:59.961
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3723-1
+00:33:02.637 --> 00:33:03.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>are thinking.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3724-0
+00:33:04.201 --> 00:33:04.681
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3725-0
+00:33:05.961 --> 00:33:06.441
+<v Anand Vardhan>Boo.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3726-0
+00:33:09.321 --> 00:33:09.641
+<v Anand Vardhan>Boom.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3749-0
+00:33:10.521 --> 00:33:16.260
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But the type of order is doesn't matter
+what the price is. It is irrelevant.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3731-0
+00:33:10.801 --> 00:33:11.321
+<v Anand Vardhan>Oops.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3749-1
+00:33:16.260 --> 00:33:19.241
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Whatever price it is, the type of order.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3743-0
+00:33:16.801 --> 00:33:17.241
+<v Anand Vardhan>Understood.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3768-0
+00:33:20.401 --> 00:33:25.637
+<v Kandula, Mallikarjun (GE Vernova, consultant)>If it's market or if it is limit means
+you're setting this concrete value or</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3768-1
+00:33:25.637 --> 00:33:30.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>relative is little bit above the market
+price or below the market price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3782-0
+00:33:31.561 --> 00:33:35.998
+<v Anand Vardhan>Okay, got it. So Dinesh,
+do you have any questions here,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3782-1
+00:33:35.998 --> 00:33:40.201
+<v Anand Vardhan>particularly about the price limit or the
+order type?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3787-0
+00:33:41.241 --> 00:33:44.641
+<v Anand Vardhan>You had some questions right,
+or are we good here?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3790-0
+00:33:46.521 --> 00:33:47.641
+<v Dinesh Vemana>Not presently more.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3792-0
+00:33:48.681 --> 00:33:49.161
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3828-0
+00:33:52.841 --> 00:33:57.594
+<v Anand Vardhan>All right then, I mean,
+these are the questions that we have,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3828-1
+00:33:57.594 --> 00:34:03.726
+<v Anand Vardhan>clarifications we have jotted down from
+what we wanted to have an understanding</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3828-2
+00:34:03.726 --> 00:34:10.165
+<v Anand Vardhan>from shimming. Again, these are from the,
+particularly from the alert side. I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3828-3
+00:34:10.165 --> 00:34:11.161
+<v Anand Vardhan>you can also.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3844-0
+00:34:11.241 --> 00:34:17.282
+<v Anand Vardhan>or add wherever it is relevant, Chinni.
+It's not that we have to work</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3844-1
+00:34:17.282 --> 00:34:22.201
+<v Anand Vardhan>collectively and get into this basically,
+so solve this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3875-0
+00:34:25.281 --> 00:34:30.236
+<v Anand Vardhan>So, to start with, Bhargav,
+actually we discussed about we need more</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3875-1
+00:34:30.236 --> 00:34:33.395
+<v Anand Vardhan>schema and one schema and the alert
+schema,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3875-2
+00:34:33.395 --> 00:34:36.841
+<v Anand Vardhan>so that we can read certain things,
+what right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3905-0
+00:34:35.161 --> 00:34:37.904
+<v Kandula, Mallikarjun (GE Vernova, consultant)>That,
+for the schema you have to get from</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3905-1
+00:34:37.904 --> 00:34:41.299
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Chandu only.
+Right now it's travelling as you know.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3905-2
+00:34:41.299 --> 00:34:44.629
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Once he hits the ground and he will give
+you that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3883-0
+00:34:42.081 --> 00:34:42.521
+<v Anand Vardhan>Got it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3905-3
+00:34:44.629 --> 00:34:49.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Or Shiming might have had the schema also
+because he got all the data before.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3892-0
+00:34:45.081 --> 00:34:45.721
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3915-0
+00:34:50.761 --> 00:34:54.286
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Assuming,
+do you have any schema or bigger data set</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3915-1
+00:34:54.286 --> 00:34:55.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>which you can share?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3953-0
+00:34:54.921 --> 00:34:59.391
+<v Shiming He>I, I have examples. I might have examples,
+but it's,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3920-0
+00:34:58.041 --> 00:34:58.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3953-1
+00:34:59.391 --> 00:35:05.968
+<v Shiming He>I'm not sure if it qualifies as schema.
+I can send, I can search for, I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3927-0
+00:35:01.721 --> 00:35:01.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3933-0
+00:35:04.041 --> 00:35:04.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Oh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3953-2
+00:35:05.968 --> 00:35:10.521
+<v Shiming He>more than a couple of samples.
+I think you need that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3939-0
+00:35:07.001 --> 00:35:07.481
+<v Anand Vardhan>Cool.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3972-0
+00:35:09.841 --> 00:35:14.022
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, we, you, you know, our data types,
+everything, but I,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3947-0
+00:35:10.041 --> 00:35:10.361
+<v Anand Vardhan>Good.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3972-1
+00:35:14.022 --> 00:35:17.716
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I think we can wait to get the accurate
+one. If not,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3972-2
+00:35:17.716 --> 00:35:20.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Chinni Ming can share what we gave it to
+him.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/3977-0
+00:35:22.601 --> 00:35:23.721
+<v Shiming He>Ohh, sorry.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4018-0
+00:35:22.601 --> 00:35:27.585
+<v Anand Vardhan>I mean, that can help build our scenarios,
+Chinni, if you can share that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4018-1
+00:35:27.585 --> 00:35:31.356
+<v Anand Vardhan>We will not hold on to that because,
+I mean, basically,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4018-2
+00:35:31.356 --> 00:35:36.744
+<v Anand Vardhan>it will help us identify the scenarios
+and code for what is needed until we get</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4018-3
+00:35:36.744 --> 00:35:40.044
+<v Anand Vardhan>a schema.
+And I will work with Chandu closely on</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4018-4
+00:35:40.044 --> 00:35:41.121
+<v Anand Vardhan>the schema part.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4034-0
+00:35:41.801 --> 00:35:45.239
+<v Anand Vardhan>But, Vardhan,
+if you can get a hold from the developer,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4034-1
+00:35:45.239 --> 00:35:47.081
+<v Anand Vardhan>is also good, actually, but...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4054-0
+00:35:45.721 --> 00:35:49.744
+<v Kandula, Mallikarjun (GE Vernova, consultant)>The developer is not available today and
+is not available tomorrow.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4041-0
+00:35:48.681 --> 00:35:49.161
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4054-1
+00:35:49.744 --> 00:35:53.590
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Only on Saturday is available.
+Saturday my time. Saturday night,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4051-0
+00:35:52.921 --> 00:35:53.321
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4054-2
+00:35:53.590 --> 00:35:55.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>which is Sunday morning your time.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4056-0
+00:35:56.481 --> 00:35:57.601
+<v Anand Vardhan>Sure, sure, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4080-0
+00:35:58.121 --> 00:36:03.137
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But you can post the questions to him if
+he responds. That's also well input.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4080-1
+00:36:03.137 --> 00:36:05.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But Chandu should be able to.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4092-0
+00:36:03.401 --> 00:36:07.872
+<v Anand Vardhan>I will copy him in my question section.
+Yeah, sure. Yeah. I understood. I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4081-0
+00:36:06.641 --> 00:36:06.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4092-1
+00:36:07.872 --> 00:36:11.001
+<v Anand Vardhan>I'll work with Chandu closely on this one.
+Chandu will.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4089-0
+00:36:10.121 --> 00:36:10.321
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4099-0
+00:36:12.281 --> 00:36:16.441
+<v Anand Vardhan>The schema right under developer can
+answer questions.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4111-0
+00:36:20.121 --> 00:36:24.441
+<v Anand Vardhan>Can will you be able to share the
+developer's e-mail ID or contact us?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4121-0
+00:36:24.761 --> 00:36:28.681
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, he's in the group itself,
+but I can share his e-mail.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4114-0
+00:36:25.561 --> 00:36:25.881
+<v Anand Vardhan>Look.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4131-0
+00:36:29.201 --> 00:36:31.641
+<v Anand Vardhan>Oh, he's in the group. OK, OK, great.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4153-0
+00:36:34.681 --> 00:36:39.649
+<v Anand Vardhan>I mean, I, I can send some, I mean,
+I can I can copy in my questions,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4153-1
+00:36:39.649 --> 00:36:43.765
+<v Anand Vardhan>basically, through emails or what,
+that way we can track,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4153-2
+00:36:43.765 --> 00:36:45.681
+<v Anand Vardhan>that's that's my intention.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4192-0
+00:36:48.441 --> 00:36:52.930
+<v Anand Vardhan>Anyways, thanks for that.
+And the next one is quantity.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4192-1
+00:36:52.930 --> 00:36:56.457
+<v Anand Vardhan>So we discussed on this, Vardhan.
+Quantity,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4192-2
+00:36:56.457 --> 00:37:01.026
+<v Anand Vardhan>you already told me that it will be a
+multiple of three.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4175-0
+00:37:00.281 --> 00:37:00.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4192-3
+00:37:01.026 --> 00:37:05.915
+<v Anand Vardhan>So a follow up question on that is,
+if you send quantity as,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4192-4
+00:37:05.915 --> 00:37:09.041
+<v Anand Vardhan>if you send quantity as one, let's say.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4205-0
+00:37:09.441 --> 00:37:13.553
+<v Anand Vardhan>So with that translating to three,
+because it's a multiple of three,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4205-1
+00:37:13.553 --> 00:37:15.281
+<v Anand Vardhan>or the other way if you send.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4232-0
+00:37:13.961 --> 00:37:18.913
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, usually use quantity as three,
+not multiple of three,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4232-1
+00:37:18.913 --> 00:37:24.462
+<v Kandula, Mallikarjun (GE Vernova, consultant)>to simplicity use of #3.
+You always get buyers #3, three orders,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4218-0
+00:37:21.761 --> 00:37:22.281
+<v Anand Vardhan>Number 3.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4232-2
+00:37:24.462 --> 00:37:26.681
+<v Kandula, Mallikarjun (GE Vernova, consultant)>3 quantity for each alert.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4229-0
+00:37:26.601 --> 00:37:27.001
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4248-0
+00:37:28.361 --> 00:37:34.801
+<v Anand Vardhan>And it has three only that means we hard
+code it actually is what I understand.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4235-0
+00:37:30.401 --> 00:37:30.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4264-0
+00:37:34.041 --> 00:37:39.318
+<v Kandula, Mallikarjun (GE Vernova, consultant)>It's hardcoded for now as three and later
+we can do it scaling up to multiples of</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4264-1
+00:37:39.318 --> 00:37:42.471
+<v Kandula, Mallikarjun (GE Vernova, consultant)>three.
+That will be a feature which will develop</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4264-2
+00:37:42.471 --> 00:37:42.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>in the.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4265-0
+00:37:44.841 --> 00:37:45.481
+<v Kandula, Mallikarjun (GE Vernova, consultant)>UI.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4266-0
+00:37:46.521 --> 00:37:46.921
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4279-0
+00:37:46.881 --> 00:37:51.652
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Where,
+where the user can do multiples of three,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4279-1
+00:37:51.652 --> 00:37:54.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>6, 12, whichever they want.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4289-0
+00:37:56.601 --> 00:37:59.801
+<v Anand Vardhan>So it's from the UI, from the user, right,
+from the user.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4315-0
+00:37:59.481 --> 00:38:04.291
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, right now,
+three is 3 or three we are buying at,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4315-1
+00:38:04.291 --> 00:38:10.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and then we're selling at exit one,
+exit two, exit three. I call as 3111.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4350-0
+00:38:11.801 --> 00:38:16.142
+<v Kandula, Mallikarjun (GE Vernova, consultant)>All we can do 4, which will be two, one,
+one, means two,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4314-0
+00:38:12.441 --> 00:38:12.881
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4350-1
+00:38:16.142 --> 00:38:20.331
+<v Kandula, Mallikarjun (GE Vernova, consultant)>it will be exiting 2 on exit one and one
+and exit one,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4350-2
+00:38:20.331 --> 00:38:26.348
+<v Kandula, Mallikarjun (GE Vernova, consultant)>exit 2 and one at exit three. So those,
+there are some variations, advantages,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4337-0
+00:38:24.121 --> 00:38:24.601
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4350-3
+00:38:26.348 --> 00:38:30.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>disadvantages, but for now,
+for simplicity, you use three.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4352-0
+00:38:31.161 --> 00:38:32.681
+<v Kandula, Mallikarjun (GE Vernova, consultant)>One, one, one.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4353-0
+00:38:37.001 --> 00:38:37.561
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4355-0
+00:38:48.361 --> 00:38:49.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>One-one.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4360-0
+00:38:49.961 --> 00:38:51.681
+<v Anand Vardhan>One, OK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4368-0
+00:38:51.481 --> 00:38:55.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, each one represents one exit,
+exit one, exit two, exit three.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4370-0
+00:38:56.841 --> 00:38:57.881
+<v Anand Vardhan>Oh, okay, stages.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4386-0
+00:39:00.281 --> 00:39:04.481
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I don't know status,
+but entries are three and three and three</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4381-0
+00:39:02.441 --> 00:39:03.801
+<v Anand Vardhan>I mean, exit one, exit.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4386-1
+00:39:04.481 --> 00:39:05.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>exits, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4385-0
+00:39:05.081 --> 00:39:05.361
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4393-0
+00:39:07.401 --> 00:39:10.281
+<v Anand Vardhan>Okay, three entries and three.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4392-0
+00:39:10.041 --> 00:39:10.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4398-0
+00:39:15.961 --> 00:39:18.801
+<v Anand Vardhan>I will translate that later.
+That is helpful.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4397-0
+00:39:17.721 --> 00:39:17.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4449-0
+00:39:20.241 --> 00:39:25.146
+<v Anand Vardhan>Where does the base number come from?
+Actually, yeah, this is one question.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4449-1
+00:39:25.146 --> 00:39:29.600
+<v Anand Vardhan>I know we are hard coding,
+but we understood that it will be sent in</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4449-2
+00:39:29.600 --> 00:39:33.988
+<v Anand Vardhan>the alert in the real time,
+meaning that when we get to production,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4426-0
+00:39:33.081 --> 00:39:33.401
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4449-3
+00:39:33.988 --> 00:39:36.893
+<v Anand Vardhan>right,
+we are understanding that this alert,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4449-4
+00:39:36.893 --> 00:39:41.281
+<v Anand Vardhan>we should have a quantity also.
+Is that the real scenario, Vardhan?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4450-0
+00:39:39.961 --> 00:39:42.293
+<v Kandula, Mallikarjun (GE Vernova, consultant)>It will,
+it will have it when you look into the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4450-1
+00:39:42.293 --> 00:39:44.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>actual api, it will have everything.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4459-0
+00:39:45.641 --> 00:39:48.281
+<v Anand Vardhan>Okay, I did not see anything.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4468-0
+00:39:47.161 --> 00:39:51.428
+<v Kandula, Mallikarjun (GE Vernova, consultant)>When you look into our web api,
+when Chandu comes, he will,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4466-0
+00:39:49.721 --> 00:39:51.321
+<v Anand Vardhan>Okay. Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4468-1
+00:39:51.428 --> 00:39:52.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>you can see all that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4476-0
+00:39:53.801 --> 00:39:57.161
+<v Anand Vardhan>Okay, Web api will clarify more on this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4477-0
+00:39:58.001 --> 00:39:58.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yep.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4490-0
+00:40:00.561 --> 00:40:05.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>You should ask for api documentation from
+Vardhan, it will clarify everything.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4485-0
+00:40:00.601 --> 00:40:01.961
+<v Anand Vardhan>More on the sourcing.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4493-0
+00:40:07.481 --> 00:40:08.201
+<v Anand Vardhan>Dogs.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4495-0
+00:40:11.281 --> 00:40:12.121
+<v Anand Vardhan>Deprecated.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4508-0
+00:40:13.481 --> 00:40:15.802
+<v Anand Vardhan>OK, yeah,
+I asked this question to Chandra.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4508-1
+00:40:15.802 --> 00:40:18.281
+<v Anand Vardhan>Actually,
+he said there is some documentation.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4509-0
+00:40:19.561 --> 00:40:19.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4523-0
+00:40:19.921 --> 00:40:25.426
+<v Anand Vardhan>Yeah, we'll get that.
+Either I'll send a send a question to</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4523-1
+00:40:25.426 --> 00:40:28.361
+<v Anand Vardhan>Vardhan and copy Chandu because.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4524-0
+00:40:30.321 --> 00:40:30.641
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4526-0
+00:40:33.161 --> 00:40:33.561
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4579-0
+00:40:34.441 --> 00:40:38.721
+<v Anand Vardhan>Order type we discussed actually,
+where I will carry that information here.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4579-1
+00:40:38.721 --> 00:40:41.874
+<v Anand Vardhan>But let me cheque if there is a specific
+question here.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4579-2
+00:40:41.874 --> 00:40:46.322
+<v Anand Vardhan>Incoming alert does not have, again,
+it's about we don't have market or limit.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4579-3
+00:40:46.322 --> 00:40:49.982
+<v Anand Vardhan>You said that we will configure through
+the api. For each order,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4579-4
+00:40:49.982 --> 00:40:53.641
+<v Anand Vardhan>should we place a mark?
+How do we know is the configurable tail?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4595-0
+00:40:54.681 --> 00:40:57.604
+<v Anand Vardhan>If limit,
+does the price come from the alert?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4595-1
+00:40:57.604 --> 00:41:02.116
+<v Anand Vardhan>We answered this one, or elsewhere,
+actually, yes, is alert placement,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4595-2
+00:41:02.116 --> 00:41:04.721
+<v Anand Vardhan>same thing, basically, yeah, we are good.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4630-0
+00:41:12.601 --> 00:41:16.887
+<v Anand Vardhan>And Dinesh,
+do you have any other question from order</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4630-1
+00:41:16.887 --> 00:41:21.650
+<v Anand Vardhan>type, market or limit?
+We discussed some more options here,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4630-2
+00:41:21.650 --> 00:41:27.126
+<v Anand Vardhan>relevant and few other values when Chinni
+shared the clarifications.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4630-3
+00:41:27.126 --> 00:41:32.761
+<v Anand Vardhan>Do you have any other question?
+It is regarding you asked regarding...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4641-0
+00:41:33.001 --> 00:41:37.345
+<v Anand Vardhan>market limit,
+then where does the alert price comes</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4641-1
+00:41:37.345 --> 00:41:41.521
+<v Anand Vardhan>from? Other than that,
+do you have anything else?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4645-0
+00:41:44.361 --> 00:41:45.561
+<v Anand Vardhan>What do we cover?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4661-0
+00:41:44.761 --> 00:41:52.041
+<v Dinesh Vemana>No, no, no, but I will, I will,
+while I test it, I will not stop.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4648-0
+00:41:46.721 --> 00:41:47.001
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4664-0
+00:41:53.001 --> 00:41:53.481
+<v Dinesh Vemana>By that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4694-0
+00:41:53.161 --> 00:41:56.430
+<v Anand Vardhan>Yes, yeah,
+if you have any follow-up questions,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4694-1
+00:41:56.430 --> 00:42:01.402
+<v Anand Vardhan>please, please add more clarifications,
+more entries into this into this</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4675-0
+00:41:59.801 --> 00:42:00.201
+<v Dinesh Vemana>Yep.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4694-2
+00:42:01.402 --> 00:42:05.011
+<v Anand Vardhan>spreadsheet,
+and then this is more important, Virgo,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4694-3
+00:42:05.011 --> 00:42:08.757
+<v Anand Vardhan>the strike description.
+There is a field called strike</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4694-4
+00:42:08.757 --> 00:42:11.481
+<v Anand Vardhan>description apart from the strike price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4691-0
+00:42:12.521 --> 00:42:12.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4720-0
+00:42:12.521 --> 00:42:17.889
+<v Anand Vardhan>This one carries a string like this one,
+December 1975 calls P.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4720-1
+00:42:17.889 --> 00:42:22.921
+<v Anand Vardhan>So I can show you that here.
+So if you see this one, right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4709-0
+00:42:19.721 --> 00:42:20.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Mm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4713-0
+00:42:22.041 --> 00:42:22.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4719-0
+00:42:23.881 --> 00:42:24.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Mhm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4747-0
+00:42:24.121 --> 00:42:28.177
+<v Anand Vardhan>In the dip alert,
+it says something calls in C,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4747-1
+00:42:28.177 --> 00:42:33.247
+<v Anand Vardhan>but in this main alert,
+it is saying December 1975 calls C,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4747-2
+00:42:33.247 --> 00:42:39.161
+<v Anand Vardhan>and sometimes P also, I guess. Yeah.
+In the primary alert, it says...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4746-0
+00:42:37.961 --> 00:42:40.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>PP for the oh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4748-0
+00:42:40.681 --> 00:42:41.241
+<v Anand Vardhan>Put.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4758-0
+00:42:41.801 --> 00:42:45.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>P for primary, I think. P for...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4757-0
+00:42:44.201 --> 00:42:45.161
+<v Anand Vardhan>He is a primary.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4776-0
+00:42:48.201 --> 00:42:52.437
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I don't know,
+we have to see why it says calls and puts</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4776-1
+00:42:52.437 --> 00:42:56.370
+<v Kandula, Mallikarjun (GE Vernova, consultant)>is there,
+but I don't know what is call C and calls</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4776-2
+00:42:56.370 --> 00:42:56.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>B.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4777-0
+00:42:58.121 --> 00:42:58.761
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4823-0
+00:43:00.361 --> 00:43:04.440
+<v Anand Vardhan>This one is cradle,
+so we understood this as it's a combo,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4787-0
+00:43:02.921 --> 00:43:03.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4823-1
+00:43:04.440 --> 00:43:08.658
+<v Anand Vardhan>but it does not say P here,
+because we we what we need is an</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4794-0
+00:43:08.041 --> 00:43:08.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Ohh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4823-2
+00:43:08.658 --> 00:43:14.050
+<v Anand Vardhan>understanding of what is this string say,
+basically. Do we have to pass this,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4823-3
+00:43:14.050 --> 00:43:17.161
+<v Anand Vardhan>send some data relevant data into the
+order?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4836-0
+00:43:15.481 --> 00:43:20.194
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, you don't need to parse that.
+I don't think you'll parse that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4836-1
+00:43:20.194 --> 00:43:23.570
+<v Kandula, Mallikarjun (GE Vernova, consultant)>It already gives the expiry.
+It has everything.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4836-2
+00:43:23.570 --> 00:43:25.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I don't think you should parse it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4831-0
+00:43:24.121 --> 00:43:24.481
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4879-0
+00:43:25.881 --> 00:43:31.060
+<v Anand Vardhan>Okay, so what we wanted to understand is,
+is this going to be sent? I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4879-1
+00:43:31.060 --> 00:43:35.829
+<v Anand Vardhan>any part of this string should be sent to
+order into the IBKR, right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4879-2
+00:43:35.829 --> 00:43:40.394
+<v Anand Vardhan>That is where we are coming from.
+So probably I'll cheque with the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4864-0
+00:43:39.721 --> 00:43:40.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4879-3
+00:43:40.394 --> 00:43:41.961
+<v Anand Vardhan>developers on this one.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4893-0
+00:43:41.801 --> 00:43:45.669
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Because it has expedited below,
+that is the December 19th, the same thing,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4882-0
+00:43:44.721 --> 00:43:45.161
+<v Anand Vardhan>Yes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4893-1
+00:43:45.669 --> 00:43:48.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and the strike price is already there,
+right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4889-0
+00:43:46.601 --> 00:43:47.081
+<v Anand Vardhan>Correct.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4906-0
+00:43:48.761 --> 00:43:54.441
+<v Anand Vardhan>Right, sorry, where is the strike place?
+This one, no alert price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4903-0
+00:43:53.561 --> 00:43:54.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>In that place.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4910-0
+00:43:55.681 --> 00:43:57.801
+<v Anand Vardhan>Exit, I think exit will have strike twice,
+I think.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4913-0
+00:43:59.401 --> 00:44:01.801
+<v Anand Vardhan>Ah, exit has the straight face.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4921-0
+00:44:02.601 --> 00:44:04.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Entry also will have the strike price,
+why not?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4935-0
+00:44:05.481 --> 00:44:11.855
+<v Anand Vardhan>Yeah, okay. Yeah, it should be,
+but strike press I did not see in the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4935-1
+00:44:11.855 --> 00:44:12.401
+<v Anand Vardhan>entry.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4938-0
+00:44:12.361 --> 00:44:14.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Every alert will have a strike, please.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4941-0
+00:44:16.121 --> 00:44:17.001
+<v Anand Vardhan>Oh, okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4948-0
+00:44:18.201 --> 00:44:21.721
+<v Anand Vardhan>OK, so strike description to be clarified.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4967-0
+00:44:23.081 --> 00:44:28.988
+<v Kandula, Mallikarjun (GE Vernova, consultant)>That 75 is a strike price only in that
+and then there's a contract value of</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4952-0
+00:44:23.521 --> 00:44:24.201
+<v Anand Vardhan>Hello.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4967-1
+00:44:28.988 --> 00:44:31.241
+<v Kandula, Mallikarjun (GE Vernova, consultant)>contract price will be there.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4968-0
+00:44:33.801 --> 00:44:34.921
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4970-0
+00:44:37.161 --> 00:44:39.321
+<v Anand Vardhan>Fake writes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4971-0
+00:44:42.801 --> 00:44:43.241
+<v Anand Vardhan>What?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4973-0
+00:44:55.961 --> 00:44:56.281
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4986-0
+00:45:00.121 --> 00:45:04.665
+<v Anand Vardhan>Probably I can reach out to,
+I will put into this question into my for</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4986-1
+00:45:04.665 --> 00:45:05.561
+<v Anand Vardhan>the developer.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/4987-0
+00:45:06.601 --> 00:45:06.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5008-0
+00:45:08.841 --> 00:45:11.300
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No,
+you can see when you look into the slick</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5008-1
+00:45:11.300 --> 00:45:15.180
+<v Kandula, Mallikarjun (GE Vernova, consultant)>option website. I can show you, right?
+It's very simple to understand.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5003-0
+00:45:13.401 --> 00:45:13.801
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5008-2
+00:45:15.180 --> 00:45:16.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>It's not that complicated.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5009-0
+00:45:17.401 --> 00:45:19.161
+<v Anand Vardhan>OKOK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5030-0
+00:45:20.161 --> 00:45:23.972
+<v Anand Vardhan>And then expiry date,
+I think it is part of the same question,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5030-1
+00:45:23.972 --> 00:45:26.935
+<v Anand Vardhan>basically.
+Do you want to show us that about the</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5030-2
+00:45:26.935 --> 00:45:27.721
+<v Anand Vardhan>strike place?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5032-0
+00:45:28.721 --> 00:45:29.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Sure, I cancel.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5036-0
+00:45:29.161 --> 00:45:31.721
+<v Anand Vardhan>Or do you want to do that later? Actually,
+is also fine.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5039-0
+00:45:32.441 --> 00:45:33.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>I am showing it right now.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5062-0
+00:45:35.081 --> 00:45:40.077
+<v Anand Vardhan>Uh, I cannot see your screen.
+I think I'm sharing my screen. You can,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5063-0
+00:45:38.761 --> 00:45:42.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, not yet. I will when it loads up,
+I'll show it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5062-1
+00:45:40.077 --> 00:45:41.361
+<v Anand Vardhan>you can share. OK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5064-0
+00:45:43.641 --> 00:45:43.881
+<v Anand Vardhan>Oh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5065-0
+00:45:45.081 --> 00:45:45.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>The.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5069-0
+00:45:59.641 --> 00:46:01.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Still taking time to load.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5071-0
+00:46:02.041 --> 00:46:02.601
+<v Anand Vardhan>Noise.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5075-0
+00:46:03.881 --> 00:46:05.721
+<v Anand Vardhan>We have time 10 minutes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5080-0
+00:46:19.001 --> 00:46:20.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Do you have access to the website, right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5087-0
+00:46:22.441 --> 00:46:26.881
+<v Anand Vardhan>Ohh, yes, I no, if you can send me that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5093-0
+00:46:28.521 --> 00:46:31.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>That is one thing you should ask them to,
+yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5092-0
+00:46:29.561 --> 00:46:30.401
+<v Anand Vardhan>Sleekoptions.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5094-0
+00:46:32.121 --> 00:46:32.441
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5098-0
+00:46:36.801 --> 00:46:38.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And why it is taking so much time?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5100-0
+00:46:38.521 --> 00:46:39.801
+<v Anand Vardhan>But that's a prod, right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5105-0
+00:46:42.521 --> 00:46:44.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>This is a production only.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5106-0
+00:46:44.681 --> 00:46:45.121
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5111-0
+00:46:47.361 --> 00:46:49.352
+<v Anand Vardhan>Yeah,
+just to be careful with when I am using</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5111-1
+00:46:49.352 --> 00:46:49.481
+<v Anand Vardhan>it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5112-0
+00:46:50.121 --> 00:46:50.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>What?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5126-0
+00:46:54.361 --> 00:47:02.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So, for example, this one.
+This is a symbol. This is expiry date.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5158-0
+00:47:03.721 --> 00:47:08.898
+<v Kandula, Mallikarjun (GE Vernova, consultant)>This is a, this is a strike price,
+and this is calls,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5145-0
+00:47:03.881 --> 00:47:07.321
+<v Anand Vardhan>OK, yeah, Chandra showed me this one.
+Actually, yeah, I can relate to this now.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5158-1
+00:47:08.898 --> 00:47:15.321
+<v Kandula, Mallikarjun (GE Vernova, consultant)>and and this is the alert price,
+and this is the peak price event.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5150-0
+00:47:10.841 --> 00:47:11.241
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5183-0
+00:47:16.601 --> 00:47:21.449
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And the latest prize, it will be... No,
+you should see this more often. If not,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5160-0
+00:47:17.001 --> 00:47:17.401
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5183-1
+00:47:21.449 --> 00:47:24.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>they won't understand, right?
+You should have access.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5183-2
+00:47:24.721 --> 00:47:26.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And this is the latest prize. Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5179-0
+00:47:24.961 --> 00:47:25.881
+<v Anand Vardhan>True, true, true, true.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5186-0
+00:47:28.761 --> 00:47:29.801
+<v Anand Vardhan>But actually, the...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5188-0
+00:47:28.761 --> 00:47:30.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So, everything, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5189-0
+00:47:31.241 --> 00:47:31.481
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5211-0
+00:47:33.161 --> 00:47:37.731
+<v Anand Vardhan>What is what is written under that?
+If you can zoom that a little bit,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5202-0
+00:47:36.841 --> 00:47:37.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>This one?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5211-1
+00:47:37.731 --> 00:47:40.241
+<v Anand Vardhan>actually, under that description, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5206-0
+00:47:40.201 --> 00:47:40.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5235-0
+00:47:41.601 --> 00:47:44.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>This is a high risk,
+whatever we are selecting,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5216-0
+00:47:41.881 --> 00:47:43.561
+<v Anand Vardhan>Yeah, yeah, okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5235-1
+00:47:44.641 --> 00:47:48.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>it's just writing that, that's all.
+We have two algorithms.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5239-0
+00:47:47.081 --> 00:47:49.937
+<v Anand Vardhan>Oh,
+it is giving dip 70 or dip 40 or whatever.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5243-0
+00:47:49.721 --> 00:47:52.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, we had dip 40, dip 70.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5239-1
+00:47:49.937 --> 00:47:50.241
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5244-0
+00:47:52.921 --> 00:47:53.321
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5263-0
+00:47:54.521 --> 00:47:59.343
+<v Kandula, Mallikarjun (GE Vernova, consultant)>So, order selection,
+so we are selecting all that is writing</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5250-0
+00:47:55.241 --> 00:47:55.641
+<v Anand Vardhan>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5251-0
+00:47:55.761 --> 00:47:55.881
+<v Shiming He>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5257-0
+00:47:59.081 --> 00:47:59.401
+<v Anand Vardhan>Mm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5263-1
+00:47:59.343 --> 00:48:01.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>as a description there.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5277-0
+00:48:02.041 --> 00:48:06.214
+<v Anand Vardhan>Okay, okay, okay. Actually,
+Chandu showed me this one actually. Yeah,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5272-0
+00:48:06.121 --> 00:48:06.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5277-1
+00:48:06.214 --> 00:48:08.121
+<v Anand Vardhan>right. Now I can relate to that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5301-0
+00:48:09.801 --> 00:48:13.043
+<v Anand Vardhan>But he was accessing that, and I, can I?
+I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5301-1
+00:48:13.043 --> 00:48:16.284
+<v Anand Vardhan>I will request Chandu to give me access
+on that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5287-0
+00:48:15.561 --> 00:48:16.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Thank you, bye.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5301-2
+00:48:16.284 --> 00:48:20.121
+<v Anand Vardhan>Is Chandu is Chandu the one going to give
+the access? OK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5306-0
+00:48:18.601 --> 00:48:22.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, yeah, yeah. There's nobody else.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5304-0
+00:48:21.361 --> 00:48:22.761
+<v Anand Vardhan>No, I'll reach you.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5313-0
+00:48:23.881 --> 00:48:27.121
+<v Anand Vardhan>OK, sure, I'll get to Chandra on that,
+actually, sure.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5338-0
+00:48:27.321 --> 00:48:30.000
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay,
+so is it clear this one or still you're</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5338-1
+00:48:30.000 --> 00:48:32.853
+<v Kandula, Mallikarjun (GE Vernova, consultant)>not sure about the strike price and alert
+price?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5338-2
+00:48:32.853 --> 00:48:35.881
+<v Kandula, Mallikarjun (GE Vernova, consultant)>This is the alert price and this is a
+strike price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5364-0
+00:48:36.201 --> 00:48:38.573
+<v Anand Vardhan>No,
+I can see from the columns that it has a</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5364-1
+00:48:38.573 --> 00:48:41.156
+<v Anand Vardhan>price alerted and I mean basically strike
+price.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5364-2
+00:48:41.156 --> 00:48:45.161
+<v Anand Vardhan>I understand from what the string that
+contains. Now I can relate to, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5358-0
+00:48:43.881 --> 00:48:44.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5370-0
+00:48:46.201 --> 00:48:48.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>You know,
+you understand what's alot praise, right?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5368-0
+00:48:46.921 --> 00:48:47.561
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5383-0
+00:48:48.761 --> 00:48:53.207
+<v Anand Vardhan>Right, I think then in that case,
+the strike price for an alert for an</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5383-1
+00:48:53.207 --> 00:48:55.961
+<v Anand Vardhan>entry,
+we always get from that string only.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5384-0
+00:48:57.321 --> 00:48:57.561
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5389-0
+00:48:58.441 --> 00:49:00.041
+<v Anand Vardhan>I think then we have to pass that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5392-0
+00:49:01.721 --> 00:49:02.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5401-0
+00:49:03.321 --> 00:49:08.361
+<v Anand Vardhan>Yeah, I think so. Yeah.
+I will write it down and then, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5402-0
+00:49:09.721 --> 00:49:10.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>All right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5416-0
+00:49:12.841 --> 00:49:16.487
+<v Anand Vardhan>I think that is all.
+The next question was about TIFF and we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5416-1
+00:49:16.487 --> 00:49:17.801
+<v Anand Vardhan>already answered that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5430-0
+00:49:21.321 --> 00:49:27.006
+<v Anand Vardhan>If yeah,
+the alert sample does not contain if day</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5430-1
+00:49:27.006 --> 00:49:27.801
+<v Anand Vardhan>or GTC.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5435-0
+00:49:27.641 --> 00:49:30.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Are you sharing a screen? I can see it,
+yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5436-0
+00:49:29.801 --> 00:49:30.521
+<v Anand Vardhan>No, not yet.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5437-0
+00:49:30.041 --> 00:49:31.161
+<v Prasanna>Please share your screen.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5438-0
+00:49:31.801 --> 00:49:32.601
+<v Anand Vardhan>No, not yet.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5440-0
+00:49:35.081 --> 00:49:35.441
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5442-0
+00:49:36.521 --> 00:49:38.121
+<v Anand Vardhan>Yeah, so, so...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5444-0
+00:49:40.201 --> 00:49:41.001
+<v Anand Vardhan>I'm cheating now.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5446-0
+00:49:41.681 --> 00:49:41.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Mm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5447-0
+00:49:42.601 --> 00:49:43.081
+<v Prasanna>Yes, we can.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5466-0
+00:49:43.961 --> 00:49:47.163
+<v Anand Vardhan>Okay,
+so the alert sample does not contain TIFs.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5466-1
+00:49:47.163 --> 00:49:51.801
+<v Anand Vardhan>This is more about sourcing,
+whether we get TIF from the alert or not.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5469-0
+00:49:51.281 --> 00:49:53.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>What is stiff means?
+I don't know what is stiff means.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5491-0
+00:49:53.361 --> 00:50:00.124
+<v Anand Vardhan>It is time in force, time in force,
+which will say whether it is a day order</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5491-1
+00:50:00.124 --> 00:50:05.481
+<v Anand Vardhan>or what should we do if it is good till
+cancelled, and we...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5501-0
+00:50:05.041 --> 00:50:10.130
+<v Kandula, Mallikarjun (GE Vernova, consultant)>He always is, he always is GTC only.
+You don't need to put a date,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5501-1
+00:50:10.130 --> 00:50:11.801
+<v Kandula, Mallikarjun (GE Vernova, consultant)>day order or anything.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5504-0
+00:50:12.361 --> 00:50:14.281
+<v Anand Vardhan>Okay, let me cheque that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5516-0
+00:50:16.241 --> 00:50:19.961
+<v Anand Vardhan>We don't, we don't have TIF here,
+but TIF is.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5521-0
+00:50:19.001 --> 00:50:22.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah, if you don't have tape,
+you take us GTC for everything.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5520-0
+00:50:22.521 --> 00:50:22.921
+<v Anand Vardhan>Book.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5522-0
+00:50:30.281 --> 00:50:30.641
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5542-0
+00:50:32.841 --> 00:50:35.972
+<v Anand Vardhan>Okay, yeah,
+I think those are the questions we have.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5542-1
+00:50:35.972 --> 00:50:40.637
+<v Anand Vardhan>And let's go through this connectivity
+notes also if there is anything else to</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5542-2
+00:50:40.637 --> 00:50:41.641
+<v Anand Vardhan>take with Chinni.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5577-0
+00:50:43.321 --> 00:50:49.198
+<v Anand Vardhan>Connectivity Web API trading is now,
+it's a component of trading in all API</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5577-1
+00:50:49.198 --> 00:50:55.383
+<v Anand Vardhan>requests must use HTTPS, use private keys.
+These are obvious information. Yeah,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5577-2
+00:50:55.383 --> 00:50:59.481
+<v Anand Vardhan>Shimming actually,
+it says JWT tokens basically. So.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5605-0
+00:51:00.441 --> 00:51:05.026
+<v Anand Vardhan>Does the runtime necessarily have to have
+JRE basically?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5605-1
+00:51:05.026 --> 00:51:11.139
+<v Anand Vardhan>We are requesting for JWT tokens or is it
+will it be only on the IBKR side?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5605-2
+00:51:11.139 --> 00:51:15.401
+<v Anand Vardhan>Any dependency on the environment side?
+Do you know?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5606-0
+00:51:17.321 --> 00:51:18.881
+<v Shiming He>I'm sorry, I don't.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5612-0
+00:51:19.641 --> 00:51:22.001
+<v Shiming He>I don't remember that offhand.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5631-0
+00:51:22.761 --> 00:51:28.767
+<v Anand Vardhan>Okay, no problem. Yeah,
+that was from a design standpoint and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5631-1
+00:51:28.767 --> 00:51:30.801
+<v Anand Vardhan>from the information.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5633-0
+00:51:29.201 --> 00:51:32.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>What is that means?
+I didn't understand the question.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5694-0
+00:51:33.321 --> 00:51:36.649
+<v Anand Vardhan>So basically when we try to place an
+order, right,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5694-1
+00:51:36.649 --> 00:51:40.368
+<v Anand Vardhan>every request will contain an
+authentication step first.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5644-0
+00:51:37.801 --> 00:51:38.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5694-2
+00:51:40.368 --> 00:51:45.261
+<v Anand Vardhan>So it will place our credentials like
+what we have the IBK or username and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5655-0
+00:51:42.601 --> 00:51:43.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5694-3
+00:51:45.261 --> 00:51:48.849
+<v Anand Vardhan>password, right?
+So it will send through the order and</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5671-0
+00:51:47.961 --> 00:51:48.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Mm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5694-4
+00:51:48.849 --> 00:51:53.481
+<v Anand Vardhan>first thing it will authenticate and it
+will use a JWT token for that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5698-0
+00:51:53.961 --> 00:51:56.201
+<v Anand Vardhan>So it will return a JWT token.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5691-0
+00:51:54.361 --> 00:51:54.521
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Mm.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5724-0
+00:51:54.961 --> 00:51:58.466
+<v Shiming He>Oh no,
+that's that authentication part is not</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5724-1
+00:51:58.466 --> 00:52:01.894
+<v Shiming He>your concern.
+IBK passes like 2 keys to you.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5708-0
+00:52:00.361 --> 00:52:00.841
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5724-2
+00:52:01.894 --> 00:52:06.921
+<v Shiming He>You only have to remember that.
+There's no encryption after that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5722-0
+00:52:05.801 --> 00:52:06.561
+<v Anand Vardhan>Oh, okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5725-0
+00:52:08.361 --> 00:52:08.961
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5728-0
+00:52:11.161 --> 00:52:12.681
+<v Anand Vardhan>I'll be careful since the keys.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5751-0
+00:52:15.761 --> 00:52:21.537
+<v Anand Vardhan>So is these keys are at every transaction
+level or is generally they are assigned</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5751-1
+00:52:21.537 --> 00:52:25.481
+<v Anand Vardhan>to the account?
+What type of keys are we talking about?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5753-0
+00:52:26.441 --> 00:52:27.321
+<v Shiming He>It's...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5756-0
+00:52:26.641 --> 00:52:29.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Looks like this has session case when the
+session is initiated.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5758-0
+00:52:29.921 --> 00:52:30.441
+<v Anand Vardhan>Sessions.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5762-0
+00:52:30.841 --> 00:52:32.841
+<v Shiming He>It's only a session ID.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5760-0
+00:52:31.801 --> 00:52:31.921
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5767-0
+00:52:34.281 --> 00:52:35.801
+<v Anand Vardhan>Yeah, session ID is OK, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5772-0
+00:52:37.081 --> 00:52:38.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Not for each transaction.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5771-0
+00:52:37.561 --> 00:52:37.921
+<v Anand Vardhan>OK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5776-0
+00:52:41.801 --> 00:52:42.201
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5795-0
+00:52:42.041 --> 00:52:46.327
+<v Shiming He>Yeah, it's like a login. It's like cookie.
+It's like your app.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5795-1
+00:52:46.327 --> 00:52:50.681
+<v Shiming He>There's a live login session and you can
+only have one session.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5801-0
+00:52:51.481 --> 00:52:53.561
+<v Anand Vardhan>Okay, right. I understand. Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5828-0
+00:52:51.841 --> 00:52:56.062
+<v Shiming He>And then server,
+the server recognise your login.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5828-1
+00:52:56.062 --> 00:53:00.114
+<v Shiming He>So that's the only ID that's being
+transferred,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5828-2
+00:53:00.114 --> 00:53:04.841
+<v Shiming He>not on a per transaction basis.
+It's just a live login.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5827-0
+00:53:04.041 --> 00:53:04.441
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5830-0
+00:53:05.961 --> 00:53:06.561
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5846-0
+00:53:07.401 --> 00:53:10.899
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But we don't need all that, right?
+If Ivika is managing that,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5846-1
+00:53:10.899 --> 00:53:12.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>we don't need to manage all that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5845-0
+00:53:12.001 --> 00:53:12.761
+<v Anand Vardhan>Idicators.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5849-0
+00:53:16.601 --> 00:53:17.721
+<v Anand Vardhan>Yes, right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5851-0
+00:53:23.481 --> 00:53:23.921
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5862-0
+00:53:27.281 --> 00:53:30.990
+<v Anand Vardhan>Yeah, that is, yeah,
+there are no no questions,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5862-1
+00:53:30.990 --> 00:53:32.921
+<v Anand Vardhan>only my notes here, yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5882-0
+00:53:36.441 --> 00:53:39.051
+<v Anand Vardhan>Dinesh,
+any questions that you had some more</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5882-1
+00:53:39.051 --> 00:53:43.401
+<v Anand Vardhan>requirement level question, right?
+Is there anything that you want to ask?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5899-0
+00:53:47.601 --> 00:53:50.580
+<v Anand Vardhan>Because that is the transaction is the
+only the order here.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5899-1
+00:53:50.580 --> 00:53:53.161
+<v Anand Vardhan>We are not doing straightens at this
+point in time.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5917-0
+00:53:55.081 --> 00:53:58.013
+<v Anand Vardhan>But from your coding standpoint or design
+standpoint,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5917-1
+00:53:58.013 --> 00:54:00.401
+<v Anand Vardhan>do you have any requirement level
+question?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5925-0
+00:54:01.721 --> 00:54:04.601
+<v Anand Vardhan>Or even technical, basically,
+or if you have to.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5923-0
+00:54:03.481 --> 00:54:03.801
+<v Dinesh Vemana>S.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5926-0
+00:54:05.081 --> 00:54:05.521
+<v Dinesh Vemana>Just.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5928-0
+00:54:06.281 --> 00:54:06.841
+<v Anand Vardhan>Bring up.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5969-0
+00:54:08.601 --> 00:54:14.355
+<v Dinesh Vemana>I, I, based on these questions,
+I have some clarity about that one while</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5969-1
+00:54:14.355 --> 00:54:20.975
+<v Dinesh Vemana>I cheque the cheque that the responses on
+me figured out I have any question. I, I,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5949-0
+00:54:15.961 --> 00:54:16.361
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/5969-2
+00:54:20.975 --> 00:54:24.521
+<v Dinesh Vemana>I'm stuck in anyway,
+I can clarity for that.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6008-0
+00:54:26.521 --> 00:54:31.440
+<v Anand Vardhan>Okay, I think apart from that, Dinesh,
+when you are working on this,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6008-1
+00:54:31.440 --> 00:54:35.574
+<v Anand Vardhan>we also have to,
+if there is something that is not coming</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6008-2
+00:54:35.574 --> 00:54:40.135
+<v Anand Vardhan>from the alert side and the order
+requests, I think we have to,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6008-3
+00:54:40.135 --> 00:54:45.481
+<v Anand Vardhan>you have to cheque if that particular
+element accepts any default is what.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6017-0
+00:54:46.401 --> 00:54:49.997
+<v Anand Vardhan>Uh, I wanted to share with you,
+but we can discuss later also,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6017-1
+00:54:49.997 --> 00:54:50.681
+<v Anand Vardhan>but offline.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6029-0
+00:54:53.241 --> 00:54:57.561
+<v Anand Vardhan>Yeah, that is all, Vardhan, and actually,
+any questions from your side?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6028-0
+00:54:56.601 --> 00:54:57.081
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6055-0
+00:54:58.761 --> 00:55:04.030
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, I think we should be good. Yeah.
+So we'll be meeting tomorrow.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6044-0
+00:55:02.041 --> 00:55:04.401
+<v Anand Vardhan>Yeah, it's like it's all as this.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6055-1
+00:55:04.030 --> 00:55:08.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Tomorrow we'll be having a follow-up
+every day or.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6089-0
+00:55:07.681 --> 00:55:10.998
+<v Anand Vardhan>Right now,
+I don't see a need for tomorrow,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6089-1
+00:55:10.998 --> 00:55:15.294
+<v Anand Vardhan>unless it is, I mean,
+at least from shimming standpoint,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6063-0
+00:55:12.121 --> 00:55:12.601
+<v Kandula, Mallikarjun (GE Vernova, consultant)>OK.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6089-2
+00:55:15.294 --> 00:55:19.816
+<v Anand Vardhan>we don't need shimming tomorrow,
+but if there is a sync up,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6089-3
+00:55:19.816 --> 00:55:23.961
+<v Anand Vardhan>you and I can do that, Gargo, I mean,
+probably Dinesh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6078-0
+00:55:21.721 --> 00:55:22.121
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6082-0
+00:55:23.241 --> 00:55:23.961
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Sure, sure.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6095-0
+00:55:25.641 --> 00:55:28.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And we'll do one more on Saturday, just.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6090-0
+00:55:25.721 --> 00:55:26.121
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6094-0
+00:55:28.361 --> 00:55:28.841
+<v Anand Vardhan>Yes, yes.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6113-0
+00:55:31.041 --> 00:55:34.210
+<v Anand Vardhan>Correct. I mean,
+when I say tomorrow is my is tomorrow</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6098-0
+00:55:31.241 --> 00:55:31.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>But.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6113-1
+00:55:34.210 --> 00:55:35.881
+<v Anand Vardhan>that is Saturday. Yeah, true.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6116-0
+00:55:34.841 --> 00:55:37.641
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Your Sunday morning and Sunday night,
+or Saturday night.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6120-0
+00:55:40.761 --> 00:55:42.041
+<v Anand Vardhan>Yes, your Saturday night.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6123-0
+00:55:45.481 --> 00:55:46.521
+<v Anand Vardhan>Your Saturday night.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6126-0
+00:55:46.921 --> 00:55:47.161
+<v Anand Vardhan>But.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6136-0
+00:55:48.041 --> 00:55:51.264
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah,
+then we can have it done on that for any</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6136-1
+00:55:51.264 --> 00:55:52.361
+<v Kandula, Mallikarjun (GE Vernova, consultant)>other questions.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6149-0
+00:55:53.001 --> 00:55:55.113
+<v Anand Vardhan>Oh, okay, great.
+That will be great actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6149-1
+00:55:55.113 --> 00:55:58.281
+<v Anand Vardhan>So if we can include Vardhan,
+we can answer some questions actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6174-0
+00:56:00.361 --> 00:56:04.848
+<v Anand Vardhan>But I will let you know if there are any
+additional questions or anything that we</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6174-1
+00:56:04.848 --> 00:56:07.474
+<v Anand Vardhan>need to clarify about clarifying it.
+Otherwise,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6167-0
+00:56:06.921 --> 00:56:07.401
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6174-2
+00:56:07.474 --> 00:56:09.881
+<v Anand Vardhan>I will send a note before we meet
+actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6186-0
+00:56:10.681 --> 00:56:13.413
+<v Kandula, Mallikarjun (GE Vernova, consultant)>And IBKR,
+if you have any problem in reaching out,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6186-1
+00:56:13.413 --> 00:56:17.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>let me know where we have,
+we'll see what we can do from our end too.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6217-0
+00:56:18.441 --> 00:56:21.160
+<v Anand Vardhan>Yeah,
+you reminded me of a question actually.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6217-1
+00:56:21.160 --> 00:56:25.238
+<v Anand Vardhan>So, do we have a, I mean, do you have,
+do you already have a working</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6217-2
+00:56:25.238 --> 00:56:28.961
+<v Anand Vardhan>relationship with the IBKR or you are yet
+to do that, Vardhan?</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6220-0
+00:56:28.521 --> 00:56:30.310
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No,
+I don't have any working relationship</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6220-1
+00:56:30.310 --> 00:56:31.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>with that because...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6245-0
+00:56:30.841 --> 00:56:35.264
+<v Anand Vardhan>OK, yeah, because the reason I asked is,
+like, if I, I mean,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6245-1
+00:56:35.264 --> 00:56:40.121
+<v Anand Vardhan>I'm trying to find a call number so that
+I can reach out to the...</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6262-0
+00:56:39.241 --> 00:56:42.947
+<v Kandula, Mallikarjun (GE Vernova, consultant)>No, we can say Sleekoptions only,
+that's fine, and and take it.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6247-0
+00:56:42.281 --> 00:56:42.681
+<v Anand Vardhan>Help.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6262-1
+00:56:42.947 --> 00:56:46.941
+<v Kandula, Mallikarjun (GE Vernova, consultant)>You have all the account details or
+anything, and whatever you need,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6262-2
+00:56:46.941 --> 00:56:48.041
+<v Kandula, Mallikarjun (GE Vernova, consultant)>we can provide you.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6266-0
+00:56:48.841 --> 00:56:49.721
+<v Anand Vardhan>We do, yeah, right.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6267-0
+00:56:49.081 --> 00:56:51.161
+<v Kandula, Mallikarjun (GE Vernova, consultant)>It can, it can just leak options only.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6269-0
+00:56:51.881 --> 00:56:52.241
+<v Anand Vardhan>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6308-0
+00:56:54.521 --> 00:56:58.008
+<v Anand Vardhan>Fantastic then.
+So thank you so much for your time,</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6271-0
+00:56:54.681 --> 00:56:55.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6276-0
+00:56:56.081 --> 00:56:56.281
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6308-1
+00:56:58.008 --> 00:57:02.097
+<v Anand Vardhan>Shimming and Bhagav.
+We'll come back if there are additional</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6282-0
+00:56:59.881 --> 00:57:00.201
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Yeah.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6308-2
+00:57:02.097 --> 00:57:06.321
+<v Anand Vardhan>questions. And yeah,
+for tomorrow's definitely Shimming is not</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6288-0
+00:57:02.601 --> 00:57:03.001
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6308-3
+00:57:06.321 --> 00:57:11.081
+<v Anand Vardhan>required. And Monday or Sunday night,
+yeah, right. We'll let you know.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6296-0
+00:57:07.481 --> 00:57:07.721
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6302-0
+00:57:10.361 --> 00:57:10.761
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6305-0
+00:57:12.041 --> 00:57:12.441
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Thank you.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6312-0
+00:57:12.921 --> 00:57:13.721
+<v Anand Vardhan>Thank you so much.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6307-0
+00:57:13.401 --> 00:57:13.961
+<v Shiming He>Okay.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6327-0
+00:57:14.801 --> 00:57:16.841
+<v Kandula, Mallikarjun (GE Vernova, consultant)>Right, thank you, Chinni. Thank you,
+everyone.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6326-0
+00:57:15.121 --> 00:57:16.681
+<v Shiming He>Thanks, bye.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6320-0
+00:57:15.641 --> 00:57:16.041
+<v Anand Vardhan>Like.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6330-0
+00:57:15.721 --> 00:57:17.601
+<v Prasanna>Thank you. Thank you, Sharma. Thank you,
+Vardhan.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6333-0
+00:57:17.401 --> 00:57:18.281
+<v Anand Vardhan>Nice meeting you, Chinni.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6331-0
+00:57:17.961 --> 00:57:18.121
+<v Shiming He>Oh.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6340-0
+00:57:19.321 --> 00:57:20.761
+<v Shiming He>Yeah, thanks. Bye.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6338-0
+00:57:20.121 --> 00:57:20.601
+<v Prasanna>But.</v>
+
+0e74acad-3594-4005-b8b3-1ee6ec33486c/6341-0
+00:57:21.481 --> 00:57:21.881
+<v Anand Vardhan>Like.</v>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Margin Analysis — SleekOptions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.5; color: #212121; max-width: 1000px; margin: 0 auto; padding: 30px 24px; background: #fff; font-size: 13px; }
+        .confidential { display: inline-block; background: #c53030; color: #fff; padding: 3px 10px; border-radius: 3px; font-size: 0.72em; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 8px; }
+        h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .subtitle { font-size: 0.9em; color: #616161; margin-bottom: 16px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 28px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 18px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin: 8px 0 14px 0; font-size: 0.84em; }
+        th, td { border: 1px solid #e0e0e0; padding: 6px 8px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 600; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: Consolas, monospace; }
+        td.pct { text-align: center; font-weight: 600; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .margin-high { color: #1b5e20; }
+        .margin-med { color: #e65100; }
+        .margin-low { color: #c53030; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.85em; border-radius: 0 4px 4px 0; }
+        .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid #e0e0e0; font-size: 0.75em; color: #9e9e9e; }
+    </style>
+</head>
+<body>
+
+<span class="confidential">INTERNAL — CONFIDENTIAL</span>
+<h1>Margin Analysis — SleekOptions Engagement</h1>
+<p class="subtitle">Open Sprint Model vs. Fixed Timeline Model | Kiro-Driven Development</p>
+
+<h2>1. Key Assumptions</h2>
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Development approach</td><td><strong>Kiro-driven</strong> (AI-augmented)</td></tr>
+    <tr><td>Kiro productivity multiplier</td><td>2× effective output (conservative)</td></tr>
+    <tr><td>Resource salary (annual)</td><td>₹3.75L (midpoint of ₹3.5–4.0L)</td></tr>
+    <tr><td>Resource salary (monthly)</td><td>₹31,250</td></tr>
+    <tr><td>Working hours/month</td><td>176</td></tr>
+    <tr><td>Billable hours/month (75% utilization)</td><td>132</td></tr>
+    <tr><td>Client billing rate</td><td>₹650/hr</td></tr>
+    <tr><td>Kiro tooling cost</td><td>~₹2,000/month (absorbed by Dias.Works)</td></tr>
+</table>
+
+<h2>2. Cost Structure (Per Resource)</h2>
+<table>
+    <tr><th>Component</th><th>Monthly (INR)</th><th>Per Billable Hr (INR)</th><th>% of Rate</th></tr>
+    <tr><td>Base salary</td><td class="currency">₹31,250</td><td class="currency">₹237</td><td class="pct">36%</td></tr>
+    <tr><td>Employer overheads (PF, insurance, compliance)</td><td class="currency">₹6,250</td><td class="currency">₹47</td><td class="pct">7%</td></tr>
+    <tr><td>Tools, infra, workstation</td><td class="currency">₹4,000</td><td class="currency">₹30</td><td class="pct">5%</td></tr>
+    <tr><td>Kiro IDE subscription</td><td class="currency">₹2,000</td><td class="currency">₹15</td><td class="pct">2%</td></tr>
+    <tr><td>Management & coordination overhead</td><td class="currency">₹5,000</td><td class="currency">₹38</td><td class="pct">6%</td></tr>
+    <tr><td>Non-billable buffer (admin, learning)</td><td class="currency">₹3,500</td><td class="currency">₹27</td><td class="pct">4%</td></tr>
+    <tr class="total-row"><td><strong>Total Loaded Cost</strong></td><td class="currency"><strong>₹52,000</strong></td><td class="currency"><strong>₹394</strong></td><td class="pct"><strong>61%</strong></td></tr>
+    <tr><td><strong>Margin per hour</strong></td><td></td><td class="currency"><strong>₹256</strong></td><td class="pct margin-high"><strong>39%</strong></td></tr>
+</table>
+
+<h2>3. Open Sprint Model — Margin Analysis</h2>
+
+<h3>Monthly Margin by Utilization</h3>
+<table>
+    <tr><th>Utilization</th><th>Hours</th><th>Revenue (INR)</th><th>Cost (INR)</th><th>Margin (INR)</th><th>Margin %</th></tr>
+    <tr><td>Minimum (guaranteed)</td><td class="num">80</td><td class="currency">₹52,000</td><td class="currency">₹52,000</td><td class="currency">₹0</td><td class="pct margin-low">0%</td></tr>
+    <tr><td>Low</td><td class="num">90</td><td class="currency">₹58,500</td><td class="currency">₹52,000</td><td class="currency">₹6,500</td><td class="pct margin-med">11%</td></tr>
+    <tr><td>Average</td><td class="num">100</td><td class="currency">₹65,000</td><td class="currency">₹52,000</td><td class="currency">₹13,000</td><td class="pct margin-med">20%</td></tr>
+    <tr><td>Good</td><td class="num">115</td><td class="currency">₹74,750</td><td class="currency">₹52,000</td><td class="currency">₹22,750</td><td class="pct margin-high">30%</td></tr>
+    <tr><td>Full capacity</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Break-even:</strong> At minimum 80 hrs, revenue matches loaded cost (₹52k). Margin starts from hour 81 onward. Every hour above 80 = ₹650 pure contribution (cost is fixed/salaried).
+</div>
+
+<h3>Effort Margin (Kiro Effect)</h3>
+<p>With Kiro-driven delivery, 1 billed hour produces ~2 hours of traditional output. The client pays for 1 hour but receives value equivalent to 2.</p>
+<table>
+    <tr><th>Metric</th><th>Traditional</th><th>Kiro-Driven</th><th>Advantage</th></tr>
+    <tr><td>Billed hours to deliver 100 hrs of work</td><td class="num">100 hrs</td><td class="num">50 hrs</td><td class="pct margin-high">50% less billing</td></tr>
+    <tr><td>Actual resource time for 100 billed hrs</td><td class="num">100 hrs</td><td class="num">100 hrs</td><td class="pct">Same (billed = worked)</td></tr>
+    <tr><td>Value delivered per billed hour</td><td class="num">1×</td><td class="num">2×</td><td class="pct margin-high">2× throughput</td></tr>
+    <tr><td>Effective cost per unit of value to us</td><td class="currency">₹394</td><td class="currency">₹197</td><td class="pct margin-high">50% lower</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Effort margin insight:</strong> We bill ₹650/hr. Our cost per hour of work is ₹394. But each hour produces 2× the output — so our effective cost per "unit of value delivered" is ₹197. The <strong>effective margin per unit of delivered value is 70%</strong>, not the visible 39%.
+</div>
+
+<h3>6-Month Margin Projection (Open Sprint)</h3>
+<table>
+    <tr><th>Month</th><th>Hours (Est.)</th><th>Revenue (INR)</th><th>Cost (INR)</th><th>Margin (INR)</th><th>Margin %</th></tr>
+    <tr><td>Month 1 (transition)</td><td class="num">100</td><td class="currency">₹65,000</td><td class="currency">₹52,000</td><td class="currency">₹13,000</td><td class="pct margin-med">20%</td></tr>
+    <tr><td>Month 2</td><td class="num">110</td><td class="currency">₹71,500</td><td class="currency">₹52,000</td><td class="currency">₹19,500</td><td class="pct margin-high">27%</td></tr>
+    <tr><td>Month 3</td><td class="num">115</td><td class="currency">₹74,750</td><td class="currency">₹52,000</td><td class="currency">₹22,750</td><td class="pct margin-high">30%</td></tr>
+    <tr><td>Month 4</td><td class="num">120</td><td class="currency">₹78,000</td><td class="currency">₹52,000</td><td class="currency">₹26,000</td><td class="pct margin-high">33%</td></tr>
+    <tr><td>Month 5</td><td class="num">120</td><td class="currency">₹78,000</td><td class="currency">₹52,000</td><td class="currency">₹26,000</td><td class="pct margin-high">33%</td></tr>
+    <tr><td>Month 6</td><td class="num">125</td><td class="currency">₹81,250</td><td class="currency">₹52,000</td><td class="currency">₹29,250</td><td class="pct margin-high">36%</td></tr>
+    <tr class="total-row"><td><strong>6-Month Total</strong></td><td class="num"><strong>690</strong></td><td class="currency"><strong>₹4,48,500</strong></td><td class="currency"><strong>₹3,12,000</strong></td><td class="currency"><strong>₹1,36,500</strong></td><td class="pct margin-high"><strong>30%</strong></td></tr>
+</table>
+
+<h2>4. Fixed Timeline Model — Margin Analysis</h2>
+
+<h3>Monthly Margin (Full Capacity)</h3>
+<table>
+    <tr><th>Month</th><th>Hours</th><th>Revenue (INR)</th><th>Cost (INR)</th><th>Margin (INR)</th><th>Margin %</th></tr>
+    <tr><td>Month 1 (transition + partial production)</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+    <tr><td>Month 2</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+    <tr><td>Month 3</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+    <tr><td>Month 4</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+    <tr><td>Month 5</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+    <tr><td>Month 6</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹33,800</td><td class="pct margin-high">39%</td></tr>
+    <tr class="total-row"><td><strong>6-Month Total</strong></td><td class="num"><strong>792</strong></td><td class="currency"><strong>₹5,14,800</strong></td><td class="currency"><strong>₹3,12,000</strong></td><td class="currency"><strong>₹2,02,800</strong></td><td class="pct margin-high"><strong>39%</strong></td></tr>
+</table>
+
+<h3>Effort Margin (Kiro Effect) — Fixed Timeline</h3>
+<table>
+    <tr><th>Metric</th><th>Without Kiro</th><th>With Kiro</th><th>Impact</th></tr>
+    <tr><td>All features (F1–F4) total effort</td><td class="num">760 hrs</td><td class="num">428 hrs</td><td class="pct margin-high">44% effort saved</td></tr>
+    <tr><td>All features delivery timeline</td><td class="num">~10 months</td><td class="num">~6 months</td><td class="pct margin-high">4 months faster</td></tr>
+    <tr><td>Revenue from feature hours (at 760 hrs billed)</td><td class="currency">₹4,94,000</td><td class="currency">₹4,94,000</td><td class="pct">Same billing</td></tr>
+    <tr><td>Actual effort cost (at 428 hrs real work)</td><td class="currency">₹2,99,440</td><td class="currency">₹1,68,632</td><td class="pct margin-high">₹1,30,808 saved</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Effort margin in Fixed Timeline:</strong> Client is billed for 132 hrs/month (full capacity). Kiro means the resource completes 132 hrs of billed work but only invests ~80–90 hrs of cognitive effort. The remaining working hours are available for quality, documentation, and proactive improvements — or represent pure efficiency gain.
+</div>
+
+<h3>Post-Feature Transition (Month 9+ onward)</h3>
+<table>
+    <tr><th>Scenario</th><th>Hours</th><th>Revenue (INR)</th><th>Cost (INR)</th><th>Margin (INR)</th><th>Margin %</th></tr>
+    <tr><td>Track 1 only (maintenance)</td><td class="num">55</td><td class="currency">₹35,750</td><td class="currency">₹52,000</td><td class="currency currency" style="color:#c53030;">-₹16,250</td><td class="pct margin-low">-45%</td></tr>
+    <tr><td>Track 1 + new features added</td><td class="num">100–132</td><td class="currency">₹65,000–₹85,800</td><td class="currency">₹52,000</td><td class="currency">₹13,000–₹33,800</td><td class="pct margin-high">20–39%</td></tr>
+</table>
+
+<div class="callout" style="border-left-color:#c53030; background:#ffebee;">
+    <strong>Risk:</strong> If engagement drops to Track 1 maintenance only (55 hrs/month) post all features, monthly revenue (₹35,750) falls below loaded cost (₹52,000). Mitigation: (1) Ensure new feature backlog exists, (2) Reallocate resource partially to another engagement, or (3) Renegotiate minimum hours.
+</div>
+
+<h2>5. Model Comparison — Margin Summary</h2>
+
+<table>
+    <tr><th>Metric</th><th>Open Sprint</th><th>Fixed Timeline</th></tr>
+    <tr><td>Monthly revenue (typical)</td><td class="currency">₹65,000–₹78,000</td><td class="currency">₹85,800</td></tr>
+    <tr><td>Monthly cost (fixed)</td><td class="currency">₹52,000</td><td class="currency">₹52,000</td></tr>
+    <tr><td>Monthly margin (typical)</td><td class="currency">₹13,000–₹26,000</td><td class="currency">₹33,800</td></tr>
+    <tr><td>Margin % (typical)</td><td class="pct margin-med">20–33%</td><td class="pct margin-high">39%</td></tr>
+    <tr><td>6-month total margin</td><td class="currency">₹1,36,500</td><td class="currency">₹2,02,800</td></tr>
+    <tr><td>Annual margin (projected)</td><td class="currency">₹2,73,000</td><td class="currency">₹4,05,600</td></tr>
+    <tr><td>Break-even hours/month</td><td class="num">80 hrs</td><td class="num">80 hrs</td></tr>
+    <tr><td>Revenue predictability</td><td>Variable (band)</td><td>Stable (full capacity)</td></tr>
+    <tr><td>Effort margin (Kiro — effective)</td><td class="pct margin-high">~70% per value unit</td><td class="pct margin-high">~70% per value unit</td></tr>
+    <tr><td>Risk of under-utilization</td><td class="pct margin-med">Medium (client may stay at min)</td><td class="pct margin-low">Low (full capacity committed)</td></tr>
+    <tr><td>Risk post-features</td><td class="pct margin-low">Low (flexible — new priorities added)</td><td class="pct margin-low">High (drops to maintenance only)</td></tr>
+</table>
+
+<h2>6. Recommendation</h2>
+
+<table>
+    <tr><th>Preference</th><th>Choose</th><th>Why</th></tr>
+    <tr><td>Maximize margin certainty</td><td><strong>Fixed Timeline</strong></td><td>39% margin locked in every month at full capacity</td></tr>
+    <tr><td>Lower client commitment barrier</td><td><strong>Open Sprint</strong></td><td>Easier sell; client controls spend; relationship grows into full capacity</td></tr>
+    <tr><td>Long-term sustainability</td><td><strong>Open Sprint</strong></td><td>Survives post-feature period; flexible backlog keeps engagement alive</td></tr>
+    <tr><td>Short-term revenue maximization</td><td><strong>Fixed Timeline</strong></td><td>Higher guaranteed monthly billing for first 8–9 months</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Best of both:</strong> Start with Open Sprint model (lower barrier, builds trust), target 100–120 hrs/month utilization. As client sees value delivered, naturally gravitates toward full capacity. Post-feature, the open model flexes into new priorities without a billing cliff.
+</div>
+
+<div class="footer">
+    INTERNAL DOCUMENT — NOT FOR DISTRIBUTION | Dias.Works | August 2026
+</div>
+
+</body>
+</html>

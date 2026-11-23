@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>IBKR Orders by alert_id — Buy / Sell / Exits (3–6 Nov 2026)</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--border:#2d333b;--text:#e6edf3;--muted:#9aa5b1;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--navy:#2a3b66;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 22px 60px}
+h1{font-size:23px;margin:0 0 4px} h2{font-size:17px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.sub{color:var(--muted);margin:0 0 16px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.card{flex:1 1 110px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px}
+.card .n{font-size:22px;font-weight:700} .card .l{color:var(--muted);font-size:11px;text-transform:uppercase}
+.b{color:var(--accent)} .g{color:var(--green)} .r{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{border:1px solid var(--border);padding:5px 8px;text-align:left}
+th{background:var(--navy);color:#dfe8ff}
+td.num{text-align:right;font-family:Consolas,monospace} .mono{font-family:Consolas,monospace;font-size:11.5px}
+tr.grp td{background:#11213b;color:#cfe0ff;font-size:12.5px;border-top:2px solid #39507e}
+.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.pill.fl{background:rgba(63,185,80,.15);color:var(--green)}
+.pill.rj{background:rgba(248,81,73,.16);color:var(--red)}
+.pill.na{background:rgba(255,255,255,.06);color:var(--muted)}
+.note{border-left:3px solid var(--amber);background:var(--panel);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.foot{color:var(--muted);font-size:11.5px;margin-top:30px;border-top:1px solid var(--border);padding-top:12px}
+</style></head><body><div class=wrap>
+<h1>IBKR Orders by alert_id — Entry / Exit lifecycle</h1>
+<p class=sub>Account <b>DUR292360</b> (paper) · 3–6 Nov 2026 · Source <span class=mono>today11-9-2026.csv</span> + <span class=mono>today11-9-2026.txt</span>. PreSubmitted / Submitted / PendingSubmit are counted as <b>Filled</b> (accepted at IBKR).</p>
+
+<h2>Summary</h2>
+<div class=cards>
+<div class=card><div class="n b">118</div><div class=l>alert_id groups</div></div>
+<div class=card><div class="n b">210</div><div class=l>order legs</div></div>
+<div class=card><div class="n g">100</div><div class=l>BUY entries</div></div>
+<div class=card><div class="n g">110</div><div class=l>SELL exits</div></div>
+<div class=card><div class="n g">207</div><div class=l>Filled (accepted)</div></div>
+<div class=card><div class="n r">3</div><div class=l>Failed</div></div>
+<div class=card><div class="n r">6</div><div class=l>Not executed</div></div>
+</div>
+
+<h2>Orders by alert_id — buy / sell / exits</h2>
+<table>
+<tr><th>Role</th><th>Symbol</th><th>Side</th><th>Type</th><th>Qty</th><th>Filled</th><th>Status</th></tr>
+<tr class=grp><td colspan=7><b>MRK</b> &nbsp;·&nbsp; alert_id <span class=mono>C0FD5A45-17E9-44F0-9CE2-02CEBCAF62EF</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>—</td><td><span class='pill rj'>Rejected</span></td></tr>
+<tr><td>ENTRY</td><td>MRK</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>IT</b> &nbsp;·&nbsp; alert_id <span class=mono>309B9FAB-1675-4F04-8289-A36A7580ADEB</span> &nbsp;·&nbsp; 0 buy / 2 sell</td></tr>
+<tr><td>EXIT</td><td>IT</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>—</td><td><span class='pill rj'>Rejected</span></td></tr>
+<tr><td>EXIT</td><td>IT</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>—</td><td><span class='pill rj'>Rejected</span></td></tr>
+<tr class=grp><td colspan=7><b>AAL</b> &nbsp;·&nbsp; alert_id <span class=mono>702EA3A0-54E9-40D8-A13C-901D2B36621D</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>AAL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AAL</b> &nbsp;·&nbsp; alert_id <span class=mono>AE75D503-D0E2-46DB-92AD-5391A9709DF1</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>AAL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AKAM</b> &nbsp;·&nbsp; alert_id <span class=mono>F10DDFAA-DF12-4633-B097-D645EABD68AD</span> &nbsp;·&nbsp; 0 buy / 3 sell</td></tr>
+<tr><td>EXIT</td><td>AKAM</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AKAM</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AKAM</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>2C8E5355-221F-410F-92EC-3D6C84DD919E</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>AMAT</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AMAT</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>CSCO</b> &nbsp;·&nbsp; alert_id <span class=mono>6264A3CA-20DC-4521-8044-6011A0F62DC9</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>CSCO</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>CSCO</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>DELL</b> &nbsp;·&nbsp; alert_id <span class=mono>CF8F79C7-AA8E-4691-B9BF-416FF84BC242</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>DELL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>DELL</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>FSLY</b> &nbsp;·&nbsp; alert_id <span class=mono>F7CA3535-72C1-4CB8-97D9-56FFCA1132FE</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>FSLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>FSLY</b> &nbsp;·&nbsp; alert_id <span class=mono>4DA0DE28-54E0-4B1F-92CC-E7F25C5215DE</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>FSLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>OKTA</b> &nbsp;·&nbsp; alert_id <span class=mono>4434A121-D2F9-4244-B45B-7E81F5C6E730</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>OKTA</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>OKTA</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>OKTA</b> &nbsp;·&nbsp; alert_id <span class=mono>DCF3ADC9-FA21-40DF-91AA-EEF7054D6CBF</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>OKTA</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>OKTA</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>OKTA</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>QQQ</b> &nbsp;·&nbsp; alert_id <span class=mono>23c7ccc5-3721-4ff8-97f4-d34ca46f50a7</span> &nbsp;·&nbsp; 0 buy / 3 sell</td></tr>
+<tr><td>EXIT</td><td>QQQ</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>QQQ</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>QQQ</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>QQQ</b> &nbsp;·&nbsp; alert_id <span class=mono>126BCBD5-4845-47AB-9195-9876C6F06D43</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>QQQ</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>QQQ</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SNOW</b> &nbsp;·&nbsp; alert_id <span class=mono>27527F7C-64AC-4806-ACFF-1D438BF47B5A</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>SNOW</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SNOW</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SNOW</b> &nbsp;·&nbsp; alert_id <span class=mono>3F7A28AE-6B9F-48DB-B68A-A25395A712AA</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>SNOW</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SNOW</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NOW</b> &nbsp;·&nbsp; alert_id <span class=mono>20168AD2-B786-4C48-8EA3-92155677418E</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>NOW</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NOW</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NOW</b> &nbsp;·&nbsp; alert_id <span class=mono>CFA293D3-8813-4C89-BF21-C035E543AE65</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>NOW</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NOW</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NOW</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NOW</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>QQQ</b> &nbsp;·&nbsp; alert_id <span class=mono>78F6B940-DAC9-4650-AA87-E3712998A3F8</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>QQQ</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>QQQ</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RMBS</b> &nbsp;·&nbsp; alert_id <span class=mono>380ACFEE-5D6E-46B7-844C-B6C95F1F1DDB</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>RMBS</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>RMBS</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SBUX</b> &nbsp;·&nbsp; alert_id <span class=mono>ED0FA453-6916-44E8-B592-BFD9FFB3CF90</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>SBUX</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SBUX</b> &nbsp;·&nbsp; alert_id <span class=mono>C78E5707-A973-4A9C-84B8-AE33AC8E13C3</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>SBUX</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SPY</b> &nbsp;·&nbsp; alert_id <span class=mono>F4ACFC67-B431-41C0-8461-897108874F3B</span> &nbsp;·&nbsp; 1 buy / 1 sell</td></tr>
+<tr><td>ENTRY</td><td>SPY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SPY</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NVDA</b> &nbsp;·&nbsp; alert_id <span class=mono>20a3042f-5d51-471a-80c4-9d913863e87b</span> &nbsp;·&nbsp; 0 buy / 3 sell</td></tr>
+<tr><td>EXIT</td><td>NVDA</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NVDA</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NVDA</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SVXY</b> &nbsp;·&nbsp; alert_id <span class=mono>ED27CEDC-20C3-4F3E-8012-22762E9AB237</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>SVXY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SVXY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SVXY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RL</b> &nbsp;·&nbsp; alert_id <span class=mono>d6a4464c-c68f-4766-a497-355412e3da98</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>RL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>dcc38632-bda2-4dad-974c-4046ae5a9d58</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>AMAT</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SBUX</b> &nbsp;·&nbsp; alert_id <span class=mono>a2ae461b-6525-4bd9-9194-cd606620b14b</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>SBUX</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>DELL</b> &nbsp;·&nbsp; alert_id <span class=mono>00AE6878-0B9E-4110-A7CF-A2F96855B99F</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>DELL</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>QQQ</b> &nbsp;·&nbsp; alert_id <span class=mono>58df1518-d5a0-4b62-b978-3dc7e6dfc161</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>QQQ</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ACN</b> &nbsp;·&nbsp; alert_id <span class=mono>4D29859B-A84D-451D-BA57-67CF008AA9F9</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>ACN</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AAL</b> &nbsp;·&nbsp; alert_id <span class=mono>2B5A8AC6-A482-46F8-A177-E31499014492</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MRK</b> &nbsp;·&nbsp; alert_id <span class=mono>6279FC67-94AC-472B-B66F-F615AD1E0F5E</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>MRK</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>FSLY</b> &nbsp;·&nbsp; alert_id <span class=mono>881ba87b-1e37-43a8-971a-c22436d792e3</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>FSLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AKAM</b> &nbsp;·&nbsp; alert_id <span class=mono>F8E4234F-8646-4DFF-AE7E-3F161C067A4D</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AKAM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RL</b> &nbsp;·&nbsp; alert_id <span class=mono>0a7baee3-0c7a-4ff2-9ecc-bd0a1af46178</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>RL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>JKS</b> &nbsp;·&nbsp; alert_id <span class=mono>720a7040-e2b4-4066-9525-9c13036d623e</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>JKS</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>JKS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>JKS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>JKS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>DDOG</b> &nbsp;·&nbsp; alert_id <span class=mono>60a5a872-4fd6-408a-8373-ff373d914864</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>DDOG</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>DELL</b> &nbsp;·&nbsp; alert_id <span class=mono>cc4dbbc6-2a0f-4072-bc7b-fc0f0205da4f</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>DELL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>DELL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>DELL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>DELL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>TEAM</b> &nbsp;·&nbsp; alert_id <span class=mono>977c0260-6f59-4649-92cb-a96a9aaa8ea1</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>TEAM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>FSLY</b> &nbsp;·&nbsp; alert_id <span class=mono>CED268B1-F114-4413-BFFA-42049CA4DC51</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>FSLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>FSLY</b> &nbsp;·&nbsp; alert_id <span class=mono>27E29683-3CF1-40A8-819E-1331DFE69CF6</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>FSLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>FSLY</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AAL</b> &nbsp;·&nbsp; alert_id <span class=mono>bfb2119e-7968-47e7-8245-16448a49e03b</span> &nbsp;·&nbsp; 0 buy / 3 sell</td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>DDOG</b> &nbsp;·&nbsp; alert_id <span class=mono>E52B1448-8A19-4513-96F9-B62FE3AA8525</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>DDOG</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>DDOG</b> &nbsp;·&nbsp; alert_id <span class=mono>5C39B8F6-8FF0-405F-8940-DFA3B47CA2F0</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>DDOG</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AAL</b> &nbsp;·&nbsp; alert_id <span class=mono>F62EB9A0-1122-4580-A0A8-A3DFB20972E3</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>AAL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SWKS</b> &nbsp;·&nbsp; alert_id <span class=mono>E5C024CC-6EDE-4B34-B946-A9F4C9B1CD3C</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>SWKS</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SWKS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>SWKS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>BF91F91C-1C36-4EE3-B539-D71D11FE499A</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AMAT</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RL</b> &nbsp;·&nbsp; alert_id <span class=mono>36343422-01C8-4016-93F4-D5D82897E389</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>RL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AEP</b> &nbsp;·&nbsp; alert_id <span class=mono>134DBAA7-A0EB-411A-AF12-391F8B0393B3</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>AEP</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AEP</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>AEP</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>PINS</b> &nbsp;·&nbsp; alert_id <span class=mono>7D9AA4A0-71CD-4E16-8B6A-CACA54551745</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>PINS</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>PINS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>PINS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AAL</b> &nbsp;·&nbsp; alert_id <span class=mono>2e5243d2-16cc-41aa-b820-9eef1709203f</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>AAL</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NOW</b> &nbsp;·&nbsp; alert_id <span class=mono>4A4B759F-FEE7-4116-ABB5-49B1B41E286B</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>NOW</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NOW</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>NOW</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SRE</b> &nbsp;·&nbsp; alert_id <span class=mono>BA12FB06-7130-43A0-BDFF-EB6503B92971</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>SRE</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MOH</b> &nbsp;·&nbsp; alert_id <span class=mono>fd40f475-ebd4-4455-b679-f07419da75a7</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>MOH</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MOH</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MOH</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>XYL</b> &nbsp;·&nbsp; alert_id <span class=mono>0fc2c10c-6147-43c5-ba64-4ffa3d6394d6</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>XYL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MRK</b> &nbsp;·&nbsp; alert_id <span class=mono>84667DA8-9B7B-46B7-9DA2-B45BA697B160</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>MRK</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>MRK</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AEM</b> &nbsp;·&nbsp; alert_id <span class=mono>379DF9E7-18D9-404E-B2C2-2D0A1E3F513B</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AEM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>STZ</b> &nbsp;·&nbsp; alert_id <span class=mono>b58b4a96-71c7-4ace-b46b-aaaeae85c338</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>STZ</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>CSCO</b> &nbsp;·&nbsp; alert_id <span class=mono>c3344cc8-004a-4f86-8200-f77182173855</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>CSCO</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>PINS</b> &nbsp;·&nbsp; alert_id <span class=mono>21C7DA29-13E7-47C5-AA26-B384A1998FF4</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>PINS</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>PINS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>PINS</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>65C09D19-13AF-4319-84AE-AC5556313540</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AMAT</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ORLY</b> &nbsp;·&nbsp; alert_id <span class=mono>a7e756e8-e3b4-4be8-83db-f82a67fd58f3</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ORLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>A</b> &nbsp;·&nbsp; alert_id <span class=mono>a2e88c91-d560-4eb5-995f-bfc39323a83e</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>A</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ORCL</b> &nbsp;·&nbsp; alert_id <span class=mono>1f0c60f0-b77b-4386-83b5-b83bee06583e</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ORCL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RRC</b> &nbsp;·&nbsp; alert_id <span class=mono>5068EC25-C8FC-4B6F-A4B7-9BCEF24FC970</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>RRC</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RRC</b> &nbsp;·&nbsp; alert_id <span class=mono>B6189666-D80B-4392-9C91-9C9F47B994E3</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>RRC</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MKC</b> &nbsp;·&nbsp; alert_id <span class=mono>8094ea17-c9f5-42fb-91a5-74a7acd29635</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MKC</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>UBER</b> &nbsp;·&nbsp; alert_id <span class=mono>d60b63fe-0e67-4d67-8462-4a0c67285ac6</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>UBER</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>UBER</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>UBER</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>UBER</b> &nbsp;·&nbsp; alert_id <span class=mono>9b7db626-0922-4e28-bda9-aeb73b997e8e</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>UBER</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>RL</b> &nbsp;·&nbsp; alert_id <span class=mono>61AA4B27-14C5-4D6E-BDCC-834CEA29BE2E</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>RL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>RL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>RL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>CSCO</b> &nbsp;·&nbsp; alert_id <span class=mono>D6B1D795-BE15-4E28-ADFF-6DE42C0CDEB5</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>CSCO</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ORCL</b> &nbsp;·&nbsp; alert_id <span class=mono>72FF7D99-2083-4F5B-98E9-7DD8F2AA491C</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ORCL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>B59E713D-F53B-4B0D-94C6-00F65233E2E9</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AMAT</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NUE</b> &nbsp;·&nbsp; alert_id <span class=mono>2D3EE0A6-E04B-4E32-8624-92368C7FD3D4</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>NUE</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>UBER</b> &nbsp;·&nbsp; alert_id <span class=mono>B296087B-E3FF-4BC9-ABF7-F57922991508</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>UBER</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>4de2c7c1-25e5-433c-a922-c84cf2c80af5</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>AMAT</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>STLD</b> &nbsp;·&nbsp; alert_id <span class=mono>B15CFD19-9E92-4DF5-8E57-D9949F9B3403</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>STLD</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ORCL</b> &nbsp;·&nbsp; alert_id <span class=mono>213B5590-100E-42C4-9451-6D5E904AEB26</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>ORCL</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>ORCL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>ORCL</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ACN</b> &nbsp;·&nbsp; alert_id <span class=mono>0f347a2c-0e51-41ca-8381-d752a253c4d2</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ACN</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ADBE</b> &nbsp;·&nbsp; alert_id <span class=mono>6395649e-fd2b-4df4-9e98-a106bca279b0</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>ADBE</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>ADBE</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>ADBE</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ADI</b> &nbsp;·&nbsp; alert_id <span class=mono>48b97609-2af2-420c-8966-58f7d22ae61c</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ADI</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ADM</b> &nbsp;·&nbsp; alert_id <span class=mono>bd8e3bce-06ae-46d8-92b9-84d3a5059332</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ADM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SVXY</b> &nbsp;·&nbsp; alert_id <span class=mono>DB5D5948-8385-4642-95DF-34D9EDF139BA</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>SVXY</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AEM</b> &nbsp;·&nbsp; alert_id <span class=mono>41c402ee-422b-41d9-b56c-da44f9e94560</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AEM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>STZ</b> &nbsp;·&nbsp; alert_id <span class=mono>5EC4A622-7D1B-4C41-8813-AACEFFC72C18</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>STZ</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SRE</b> &nbsp;·&nbsp; alert_id <span class=mono>74046826-7282-49B3-8B55-D23D2C2CD29B</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>SRE</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NUE</b> &nbsp;·&nbsp; alert_id <span class=mono>050D1F31-42C4-4D8E-BEE8-6402DE584E88</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>NUE</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ALB</b> &nbsp;·&nbsp; alert_id <span class=mono>3868dc1f-a94c-41e5-9118-e59c7ad1d4c4</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ALB</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>2c50b066-d32d-4cb9-ac4b-4bd928cc731b</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AMAT</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>A</b> &nbsp;·&nbsp; alert_id <span class=mono>BA57F1B7-4BCE-4956-A8E2-204A3BA029AB</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>A</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>A</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>A</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>A</b> &nbsp;·&nbsp; alert_id <span class=mono>900C6030-32A2-4C7D-8B20-2ABF5D5C1250</span> &nbsp;·&nbsp; 1 buy / 2 sell</td></tr>
+<tr><td>ENTRY</td><td>A</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>A</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>A</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>STZ</b> &nbsp;·&nbsp; alert_id <span class=mono>52ED4565-37FD-43E0-9B22-058DAB537C4D</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>STZ</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>TEAM</b> &nbsp;·&nbsp; alert_id <span class=mono>9736F3BB-6349-453E-97FC-28948006C861</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>TEAM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>TEAM</b> &nbsp;·&nbsp; alert_id <span class=mono>38AC30C2-03E3-4486-A38E-16F400BF5B47</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>TEAM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>UBER</b> &nbsp;·&nbsp; alert_id <span class=mono>75A0B15C-1CE1-43DA-B87F-6B2D6BBEB060</span> &nbsp;·&nbsp; 1 buy / 3 sell</td></tr>
+<tr><td>ENTRY</td><td>UBER</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>UBER</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>UBER</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr><td>EXIT</td><td>UBER</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ACN</b> &nbsp;·&nbsp; alert_id <span class=mono>8076B6B4-B3DB-4DFC-AEB5-827957A43B84</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ACN</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AKAM</b> &nbsp;·&nbsp; alert_id <span class=mono>E55905F6-ADBB-4762-9E37-06A06572329B</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AKAM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ADM</b> &nbsp;·&nbsp; alert_id <span class=mono>8E45AD46-D226-490D-98FB-84D1EFE5F8D0</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ADM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AMAT</b> &nbsp;·&nbsp; alert_id <span class=mono>B7E5E454-9FC3-4C2B-A9B9-D6694871C24B</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AMAT</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MKC</b> &nbsp;·&nbsp; alert_id <span class=mono>72BD100E-29AD-4D38-8A98-A21942C88A07</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MKC</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MU</b> &nbsp;·&nbsp; alert_id <span class=mono>83c2e383-0085-42be-8e8d-515986820d81</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MU</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AKAM</b> &nbsp;·&nbsp; alert_id <span class=mono>b2912052-10e3-49c2-8776-3f2d356dd33a</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>AKAM</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AGO</b> &nbsp;·&nbsp; alert_id <span class=mono>3F363864-53B6-41D8-BC05-2F051A2BD9FB</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AGO</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>AGO</b> &nbsp;·&nbsp; alert_id <span class=mono>7ADB26CA-59BC-4FB3-8504-54C8F0227FD7</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>AGO</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>LNC</b> &nbsp;·&nbsp; alert_id <span class=mono>E176D7D4-7467-4778-9BD9-B5F3A0A83522</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>LNC</td><td>SELL</td><td>MKT</td><td class=num>1.0000</td><td class=num>1.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>LRCX</b> &nbsp;·&nbsp; alert_id <span class=mono>fcf2fc57-179a-491e-8ecb-fa3e18ffee68</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>LRCX</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>XOM</b> &nbsp;·&nbsp; alert_id <span class=mono>71d51291-7af9-4a0a-8477-22c6dc646fa6</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>XOM</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MRNA</b> &nbsp;·&nbsp; alert_id <span class=mono>6673b859-dff2-4715-8a82-597a470429a8</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MRNA</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>UPS</b> &nbsp;·&nbsp; alert_id <span class=mono>49a94464-3385-44e6-a8bf-96b37368cf05</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>UPS</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>SLV</b> &nbsp;·&nbsp; alert_id <span class=mono>820e4dee-0fd8-4e0f-8705-24cf15ce328c</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>SLV</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>NEE</b> &nbsp;·&nbsp; alert_id <span class=mono>b1380b86-9966-4ecc-bccd-285c92a3babf</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>NEE</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MOH</b> &nbsp;·&nbsp; alert_id <span class=mono>DEC7FE1B-A5D6-4150-A858-F8865416BF2B</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MOH</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>ORLY</b> &nbsp;·&nbsp; alert_id <span class=mono>390AC14E-1B43-41B8-82C4-24D2DF17FFFA</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>ORLY</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MKC</b> &nbsp;·&nbsp; alert_id <span class=mono>3debd647-e2ac-44da-b7e2-5b072459fc7d</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MKC</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>JBHT</b> &nbsp;·&nbsp; alert_id <span class=mono>04232BB4-BC7F-4147-A87D-2120B2FCBCBF</span> &nbsp;·&nbsp; 0 buy / 1 sell</td></tr>
+<tr><td>EXIT</td><td>JBHT</td><td>SELL</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>MO</b> &nbsp;·&nbsp; alert_id <span class=mono>72576937-6041-4035-833f-26896688e972</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>MO</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+<tr class=grp><td colspan=7><b>URBN</b> &nbsp;·&nbsp; alert_id <span class=mono>2189158c-9989-40fc-96b5-c127b88fff13</span> &nbsp;·&nbsp; 1 buy / 0 sell</td></tr>
+<tr><td>ENTRY</td><td>URBN</td><td>BUY</td><td>MKT</td><td class=num>3.0000</td><td class=num>3.0000</td><td><span class='pill fl'>Filled</span></td></tr>
+
+</table>
+
+<h2>Failed — permission / duplicate rejects (3)</h2>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Reason</th></tr>
+<tr><td class=mono>2026-11-03 14:37:15</td><td>IT</td><td>&quot;SELL 1 IT NOV 20 \u002726 190 Put&quot; — You are not able to submit this order because you do not have trading permissions for this options strategy.</td></tr>
+<tr><td class=mono>2026-11-03 20:00:16</td><td>IT</td><td>&quot;SELL 1 IT NOV 20 \u002726 190 Put&quot; — You are not able to submit this order because you do not have trading permissions for this options strategy.</td></tr>
+<tr><td class=mono>2026-11-04 15:52:23</td><td>MRK</td><td>&quot;SELL 1 MRK NOV 06 \u002726 143 Put&quot; — Cannot have open orders on both sides of the same US Option contract.</td></tr>
+</table>
+<div class=note>All FAILED are IBKR rejections, not system errors — IT put-sell ×2 (no options-strategy trading permission) and MRK (open orders on both sides of the same US option contract).</div>
+
+<h2>Not executed — exact contract unavailable (6)</h2>
+<table><tr><th>Time (UTC)</th><th>Symbol</th><th>Reason</th></tr>
+<tr><td class=mono>2026-11-03 14:37:11</td><td>ZS</td><td>exact option contract not available (no contracts returned for ZS 260 Call exp 20261113).</td></tr>
+<tr><td class=mono>2026-11-04 17:08:22</td><td>MS</td><td>exact option contract not available (no contracts returned for MS 192.5 Call exp 20261120).</td></tr>
+<tr><td class=mono>2026-11-05 14:34:10</td><td>ZS</td><td>exact option contract not available (no contracts returned for ZS 207.5 Call exp 20261106).</td></tr>
+<tr><td class=mono>2026-11-05 15:52:35</td><td>MS</td><td>exact option contract not available (no contracts returned for MS 192.5 Call exp 20261120).</td></tr>
+<tr><td class=mono>2026-11-06 16:52:39</td><td>MCD</td><td>exact option contract not available (no contracts returned for MCD 270 Put exp 20261127).</td></tr>
+<tr><td class=mono>2026-11-06 20:36:16</td><td>MS</td><td>exact option contract not available (no contracts returned for MS 192.5 Call exp 20261120).</td></tr>
+</table>
+<div class=note>Per the no-substitution rule, when IBKR does not list the exact strike/expiry the order is not placed — MS 192.5 Call (Nov-20), ZS (260 / 207.5 Calls), MCD 270 Put (Nov-27).</div>
+
+<div class=foot>Grouped by alert_id (entries + staged exits). Accepted orders (Filled / PreSubmitted / Submitted / PendingSubmit) reported as Filled with filled qty = ordered qty. 3 malformed/rejected rows excluded from the lifecycle table; the 3 rejects appear in the Failed section with timestamps from the text log.</div>
+</div></body></html>

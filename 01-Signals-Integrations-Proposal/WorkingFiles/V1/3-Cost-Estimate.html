@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Cost Estimate — Signals Pipeline | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 160px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .highlight-box { border: 2px solid #1a237e; border-radius: 8px; padding: 16px 20px; margin: 16px 0; background: #f5f5f5; text-align: center; }
+        .highlight-box .amount { font-size: 1.8em; color: #1a237e; font-weight: 700; }
+        .highlight-box .label { font-size: 0.9em; color: #616161; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Cost Estimate — Signals Pipeline</span>
+</div>
+
+<div class="header">
+    <h1>Cost Estimate</h1>
+    <p>Signals Pipeline Integration — Stock Alerts Platform to IBKR</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Model</td><td>Fixed Bid</td></tr>
+        <tr><td>Resource</td><td>1 .NET Developer</td></tr>
+    </table>
+</div>
+
+<h2>1. Fixed Bid Summary</h2>
+
+<div class="highlight-box">
+    <div class="amount">₹1,95,000</div>
+    <div class="label">Fixed Project Cost (exclusive of GST)</div>
+    <div class="label" style="margin-top:4px;">~$2,030 USD (@ ₹96/USD)</div>
+</div>
+
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Total effort</td><td class="num">260 hours</td></tr>
+    <tr><td>Rate</td><td class="num">₹750/hr</td></tr>
+    <tr><td>Project cost (excl. GST)</td><td class="currency">₹1,95,000</td></tr>
+    <tr><td>GST @ 18% (per Govt. of TG/India compliance)</td><td class="currency">₹35,100</td></tr>
+    <tr><td><strong>Total with GST</strong></td><td class="currency"><strong>₹2,30,100</strong></td></tr>
+    <tr><td>Timeline</td><td class="num">8–9 weeks</td></tr>
+    <tr><td>Resource</td><td>1 .NET Developer (dedicated)</td></tr>
+</table>
+
+<h2>2. Phase-Wise Cost Breakdown</h2>
+
+<table>
+    <tr><th>#</th><th>Phase</th><th>Hours</th><th>Cost (INR)</th></tr>
+    <tr><td>1</td><td>Discovery & Design</td><td class="num">24</td><td class="currency">₹18,000</td></tr>
+    <tr><td>2</td><td>Signal Ingestion (Webhook Receiver + Processor)</td><td class="num">52</td><td class="currency">₹39,000</td></tr>
+    <tr><td>3</td><td>User Validation</td><td class="num">12</td><td class="currency">₹9,000</td></tr>
+    <tr><td>4</td><td>Recommendation Engine Integration</td><td class="num">24</td><td class="currency">₹18,000</td></tr>
+    <tr><td>5</td><td>Data Sync Builder</td><td class="num">16</td><td class="currency">₹12,000</td></tr>
+    <tr><td>6</td><td>IBKR API Integration</td><td class="num">40</td><td class="currency">₹30,000</td></tr>
+    <tr><td>7</td><td>Database Schema & Logging</td><td class="num">28</td><td class="currency">₹21,000</td></tr>
+    <tr><td>8</td><td>Testing & QA</td><td class="num">32</td><td class="currency">₹24,000</td></tr>
+    <tr><td>9</td><td>Deployment & Configuration</td><td class="num">12</td><td class="currency">₹9,000</td></tr>
+    <tr><td>10</td><td>Production Hypercare (1 week)</td><td class="num">20</td><td class="currency">₹15,000</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>260</strong></td><td class="currency"><strong>₹1,95,000</strong></td></tr>
+</table>
+
+<h2>3. Payment Schedule</h2>
+
+<table>
+    <tr><th>Milestone</th><th>% of Total</th><th>Amount (INR)</th><th>Trigger</th></tr>
+    <tr><td>Project kickoff</td><td class="num">20%</td><td class="currency">₹39,000</td><td>Upon SOW sign-off</td></tr>
+    <tr><td>Mid-project (end-to-end pipeline working)</td><td class="num">40%</td><td class="currency">₹78,000</td><td>End of Week 6</td></tr>
+    <tr><td>Production deployment</td><td class="num">30%</td><td class="currency">₹58,500</td><td>Week 8</td></tr>
+    <tr><td>Hypercare complete & handover</td><td class="num">10%</td><td class="currency">₹19,500</td><td>End of Week 9</td></tr>
+    <tr class="total-row"><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="currency"><strong>₹1,95,000</strong></td><td></td></tr>
+</table>
+
+<div class="callout">
+    GST (18%) per Govt. of TG/India compliance will be added on each milestone invoice. Payment terms: Net 15 days from invoice date.
+</div>
+
+<h2>4. What's Included</h2>
+
+<table>
+    <tr><th>Included</th><th>Not Included</th></tr>
+    <tr><td>Solution architecture & design</td><td>Auto-trade execution logic (IBKR side)</td></tr>
+    <tr><td>Webhook integration (signal ingestion)</td><td>Upstream provider onboarding/contract</td></tr>
+    <tr><td>Signal processing & validation</td><td>UI redesign or new front-end pages</td></tr>
+    <tr><td>User validation module</td><td>Historical signal backfill/migration</td></tr>
+    <tr><td>Recommendation engine integration</td><td>New recommendation logic (uses existing)</td></tr>
+    <tr><td>Data sync layer</td><td>IBKR account setup for end users</td></tr>
+    <tr><td>IBKR API integration (data push)</td><td>Third-party vendor management</td></tr>
+    <tr><td>Database schema additions</td><td>Infrastructure upgrades (if needed)</td></tr>
+    <tr><td>Logging & audit framework</td><td>Ongoing maintenance post-hypercare</td></tr>
+    <tr><td>Testing (unit, integration, E2E)</td><td></td></tr>
+    <tr><td>Deployment to GoDaddy</td><td></td></tr>
+    <tr><td>1 week production hypercare</td><td></td></tr>
+</table>
+
+<h2>5. Commercial Terms</h2>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Engagement type</td><td>Fixed Bid — Project Delivery</td></tr>
+    <tr><td>Fixed price</td><td>₹1,95,000 (excl. GST)</td></tr>
+    <tr><td>GST</td><td>18% added per Govt. of TG/India compliance</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from milestone invoice</td></tr>
+    <tr><td>Currency</td><td>INR</td></tr>
+    <tr><td>Change requests</td><td>Scope changes beyond this estimate will be quoted separately</td></tr>
+    <tr><td>Validity</td><td>This estimate is valid for 30 days from date of issue</td></tr>
+</table>
+
+<h2>6. Assumptions</h2>
+
+<ul>
+    <li>Scope is as defined in the Requirement Context document</li>
+    <li>IBKR sandbox/test environment access provided by Sleek Options</li>
+    <li>Upstream webhook specification available at project start</li>
+    <li>Existing platform recommendation logic is accessible</li>
+    <li>Client provides feedback within 2 business days on design decisions</li>
+    <li>No infrastructure upgrades required on GoDaddy</li>
+    <li>Delays caused by client or third-party availability may extend timeline (not cost)</li>
+</ul>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.
+</div>
+
+</body>
+</html>

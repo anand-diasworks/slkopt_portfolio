@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Shimming He — IBKR Connectivity Tech Approach (Demonstration) | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 940px; margin: 0 auto; padding: 0 24px 40px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #424242; margin: 18px 0 6px 0; }
+        p, li { font-size: 0.92em; }
+        p { margin: 4px 0 8px 0; }
+        ul, ol { margin: 6px 0 12px 22px; }
+        li { margin: 4px 0; }
+        code { font-family: Consolas, monospace; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 1px 5px; font-size: 0.9em; color: #1a237e; }
+        .meta-table { border: none; margin: 8px 0 16px 0; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; font-size: 0.9em; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        .step { background: #f5f5f5; border-left: 4px solid #22c186; padding: 8px 14px; margin: 8px 0; }
+        .callout { background: #f5f5f5; border-left: 4px solid #1a237e; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+        .callout.warn { border-left-color: #ff6f00; background: #fff7ef; }
+        .diagram { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px; margin: 12px 0; font-family: Consolas, monospace; font-size: 0.82em; color: #333; line-height: 1.5; white-space: pre; overflow-x: auto; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Technical Approach — Demonstration</span>
+</div>
+
+<div class="header">
+    <h1>IBKR Connectivity — Shimming He's Demonstrated Approach</h1>
+    <p>Headless IB Gateway in Docker for TWS-API trading · captured from the live demonstration</p>
+    <table class="meta-table">
+        <tr><td>Demonstrated by</td><td>Shimming He (SME, Sleek Options side)</td></tr>
+        <tr><td>Captured for</td><td>Dias.Works delivery (Dinesh to explore + implement)</td></tr>
+        <tr><td>Shared assets</td><td>Short video + documentation + public repo (his name on it; "IPGA…" project) — links shared in chat</td></tr>
+        <tr><td>Status</td><td>Reference — to be reproduced by the team</td></tr>
+    </table>
+</div>
+
+<h2>1. What was demonstrated</h2>
+<p>Shimming showed a working, <strong>headless</strong> way to run IBKR's <strong>IB Gateway inside a Docker container</strong> on a server, authenticate automatically (including the mandatory second factor), and manage <strong>multiple accounts</strong> — each in its own container — via a control script. This is the model he and his team use to support automated trading.</p>
+
+<div class="callout">
+The demonstration proves the <strong>headless connectivity is achievable</strong>. The requirement it does <strong>not</strong> remove: the client must still provide <strong>username + password + second-factor private key</strong> for the container to log in on their behalf.
+</div>
+
+<h2>2. The approach — components</h2>
+<div class="diagram">  ┌───────────────────────────── Server / Host ─────────────────────────────┐
+  │                                                                          │
+  │   Control script (start / restart / keep-alive)                          │
+  │        │                                                                 │
+  │        ├──► Docker container  ── IB Gateway ──► IBKR (TWS API, socket)    │  Account 1
+  │        ├──► Docker container  ── IB Gateway ──► IBKR                      │  Account 2
+  │        └──► Docker container  ── IB Gateway ──► IBKR                      │  Account N
+  │                                                                          │
+  │   Each container: username + password + second-factor private key        │
+  │   (supplied via Docker Compose / config)                                 │
+  └──────────────────────────────────────────────────────────────────────────┘</div>
+
+<ul>
+    <li><strong>IB Gateway in a container</strong> — his project packages IB Gateway into Docker; the repo documents how to configure it.</li>
+    <li><strong>Control script</strong> — starts/restarts the gateway persistently; no manual interaction needed for login once configured.</li>
+    <li><strong>One container per account</strong> — multiple accounts run as multiple containers on a single server, each with its own session.</li>
+    <li><strong>Credentials via config</strong> — username, password, and the key are placed in a Docker Compose file (or defined differently if preferred). His live config was not shown on screen because it contains the password.</li>
+</ul>
+
+<h2>3. The authentication flow (as shown)</h2>
+<ol>
+    <li>Container starts → IB Gateway starts.</li>
+    <li>Enter <strong>username</strong> + <strong>password</strong>.</li>
+    <li>Gateway asks for the <strong>mobile authenticator app code</strong> (second factor) → satisfied using the <strong>private key</strong> that must be obtained/extracted beforehand.</li>
+    <li>Login completes automatically; the session is live. On Docker restart, the container logs in again <strong>without manual touch</strong>.</li>
+</ol>
+<div class="callout warn">
+<strong>Second factor is the hard part.</strong> Even with username + password, you must extract the TOTP <strong>private key</strong> (mobile authenticator) to automate login. Paper accounts skip second factor; live accounts require it (no bypass). The method to obtain the key is in Shimming's documentation.
+</div>
+
+<h2>4. Multi-account management</h2>
+<ul>
+    <li>Multiple accounts are logged in / managed via Docker on one server; a script restarts them as needed.</li>
+    <li>Same IBKR API endpoint for all; each container/session is isolated and operates only on its own account.</li>
+    <li>This directly supports the project's multi-client need (one session per client account).</li>
+</ul>
+
+<h2>5. Points to reproduce / verify (Dias.Works)</h2>
+<table>
+    <tr><th>#</th><th>Item</th><th>Why it matters</th></tr>
+    <tr><td>1</td><td>Follow the repo/documentation to run IB Gateway in a container and auto-login (paper first — no second factor)</td><td>Establish the headless baseline</td></tr>
+    <tr><td>2</td><td>Confirm how the <strong>private key</strong> is obtained/extracted (per his docs) for the live second factor</td><td>Required for production (live) automation</td></tr>
+    <tr><td>3</td><td>Check whether the <strong>per-container session URL/port is stable or changes</strong> per login</td><td>Decides if a session→account mapping table is needed (container approach)</td></tr>
+    <tr><td>4</td><td>Compare with the <strong>DB-persisted session</strong> approach; assess scalability (100–200 users)</td><td>A vs B decision for multi-client</td></tr>
+    <tr><td>5</td><td>Session keep-alive (tickle) + health check + re-auth-on-drop</td><td>Sessions last ~hours; must self-heal or alert</td></tr>
+</table>
+
+<h2>6. Constraints carried from the demonstration</h2>
+<ul>
+    <li>Requires client to surrender <strong>username + password + private key</strong> — a trust/consent matter, not a technical one.</li>
+    <li><strong>One active session per account</strong> (competing session) — client can't use the same login while the container is trading.</li>
+    <li>His shared database (SQLite of past Sleek Options alerts) was from a <strong>prior experiment</strong> — useful as reference, but current representative alert samples are still needed from Sleek Options.</li>
+    <li>Config files with secrets are not shareable — rely on the <strong>documentation</strong> for the how-to.</li>
+</ul>
+
+<h2>7. Takeaway</h2>
+<div class="callout">
+Shimming's approach — <strong>containerized IB Gateway + control script + credentials/second-factor via config</strong> — is a proven, headless template the team can reproduce. It confirms feasibility of the TWS-API route; the remaining work is (a) obtaining the private key for live second factor, (b) choosing container-per-session vs DB-persisted sessions for scale, and (c) the client credential/consent process.
+</div>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved. — INTERNAL REFERENCE
+</div>
+
+</body>
+</html>

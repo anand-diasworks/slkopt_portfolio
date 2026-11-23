@@ -1,0 +1,49 @@
+=== IBKR Option A: FX Convert + Order (08/31/2026 15:43:56) ===
+
+[1] POST /iserver/account/DUR996658/orders  (FX convert INR->USD 6000)
+{
+  "orders": [
+    {
+      "conid": 42292708,
+      "orderType": "MKT",
+      "side": "BUY",
+      "isCcyConv": true,
+      "fxQty": 6000,
+      "tif": "DAY",
+      "cOID": "research-fx-usd-001"
+    }
+  ]
+}
+RESPONSE:
+{"error":"\"SELL 6,000 BGN USD.BGN Forex\"\nNo Trading Permission, Regulatory Restriction. Please contact customer service for assistance.","cqe":{"post_payload":{"snapshots":[{"balances":{"USD":"-3197.0","INR":"1000000.0","BASE":"695070.1371"}}],"side":"b","rejections":["No Trading Permission, Regulatory Restriction. Please contact customer service for assistance."],"account_id":"DUR996658","order_currency":"BGN","sec_type":"CASH","clams_tags":["B__^No_Trading_Permission,_Regulatory_Restriction\\._Please_contact_customer_service_for_assistance\\.$"],"order_total":"7500.82482814788818359375","conid":"42292708","exchange":"IDEALPRO","order_id":"0"},"request_method":"POST"},"action":"order_submit_issue"}
+
+[2] GET /portfolio/DUR996658/ledger  (USD balance after conversion)
+USD cashbalance = -3197.0 ; settledcash = -3197.0
+INR cashbalance = 1000000.0
+
+[3] GET /iserver/secdef/search?symbol=AAPL
+-> AAPL conid = 265598
+
+[4] POST /iserver/account/DUR996658/orders  (BUY 10 AAPL MKT)
+{
+  "orders": [
+    {
+      "conid": 265598,
+      "orderType": "MKT",
+      "side": "BUY",
+      "quantity": 10,
+      "tif": "DAY",
+      "cOID": "research-mock-002"
+    }
+  ]
+}
+RESPONSE:
+{"error":"\"BUY 10 AAPL NASDAQ.NMS\"\nCASH AVAILABLE: -3197.00; CASH NEEDED FOR THIS ORDER AND OTHER PENDING ORDERS: 3356.26; THERE IS 7287.38 USD CASH ACROSS ALL CURRENCIES; PLEASE CONSIDER CONVERTING FUNDS TO USD AND TRYING ORDER AGAIN.","cqe":{"query":{"account_id":"DUR996658","sec_type":"STK","order_currency":"USD","exchange":"SMART","conid":"265598","order_total":"3195.2999879999997574486769735813140869140625","order_id":"028b7397.0002ede4.6a949b27.0001"},"request_method":"GET"},"action":"convert_from_base_currency"}
+
+[5] GET /iserver/account/orders
+{"orders":[],"snapshot":false}
+
+[6] GET /portfolio/DUR996658/positions/0
+[{"acctId":"DUR996658","conid":265598,"contractDesc":"AAPL","position":10.0,"mktPrice":319.5299988,"mktValue":3195.3,"currency":"USD","avgCost":319.700003,"avgPrice":319.700003,"realizedPnl":0.0,"unrealizedPnl":-1.7,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""}]
+
+=== done ===

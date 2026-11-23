@@ -1,0 +1,43 @@
+Meeting between Dias.Works and  Sleek Options 
+Date: 14-June-2026
+Participants: Anand Kasiraju, Vinod Achanta,  Chandrasekhar Vinnakota (Chandu)
+
+Domain: Signal alerts for stocks 
+
+Topics:
+1. Understand Sleek options business and problem statement
+2. Dias works - Suggest options to provide application maintenance service
+
+
+Current customers are those who interested in options trading. They come for monitoring the best symbols. 
+Business initially started with B2C but now moving to B2B. 
+Operational costs are intact with 5 Customers with annual subscriptions at $999. They use this service for daily signals. Currently there is no set limit for daily signals (alerts).
+Signals success rate - 90%
+
+Tech stack details: 
+- Website deployment is Go Daddy CPanel + SQL Server + DBMart (data pipeline)
+- Front end: Dot Net
+
+Goal: Start with maintaining existing portal. 
+Next goal: Modernization options
+Future independent projects: Explore cloud migration from Azure and platform modernization
+
+Company structure: 
+- Tech partner: Chandu 
+- Other partners: +3 partners 
+- Requirement: Dotnet, React, SQL server
+
+Dias.Works suggestions to Sleek Options
+- Draft the scope of work with tech stack details and the services expected
+- Instead of thinking about 1 resource, it is suggested to go with the scope and deliverables. Then Dias.Works will plan for the resourcing needed.
+- Arrangement to be made for a monthly payment model by Sleek Options
+
+
+Action items
+1. Indicate a budget - Chandu
+2. NDA - TBD
+3. Scope Draft - Chandu
+4. Share Anand’s Dias.Works email - Anand - Completed
+5. Dias.Works Legal signatory - Vinod Achanta
+6. Project Decisions - Anand Kasiraju
+7. Statement of work preparation based on all above - Anand

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kickoff Cheat Sheet — Signals Integration</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2430; font-size: 10.5px; line-height: 1.35; }
+  .topbar { background: #1a237e; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar .brand { font-weight: 700; letter-spacing: 0.5px; font-size: 12px; }
+  .topbar .doc { font-size: 10px; opacity: 0.9; }
+  .meta { background: #eef2ff; padding: 5px 14px; font-size: 9.5px; color: #333; display: flex; justify-content: space-between; }
+  .wrap { padding: 10px 14px; }
+  h2 { font-size: 11px; color: #1a237e; border-bottom: 1.5px solid #c5cae9; padding-bottom: 2px; margin: 9px 0 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .cols { display: flex; gap: 14px; }
+  .col { flex: 1; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 12px; margin: 2.5px 0; }
+  li::before { content: "\25B8"; position: absolute; left: 0; color: #1a237e; }
+  .hl { font-weight: 700; color: #1a237e; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0; font-size: 9.5px; }
+  th, td { border: 1px solid #d0d5dd; padding: 3px 5px; text-align: left; vertical-align: top; }
+  th { background: #f4f6f8; font-weight: 600; }
+  .ok { color: #2e7d32; font-weight: 600; }
+  .warn { color: #c62828; font-weight: 600; }
+  .box { border: 1px solid #e0b84c; background: #fff8e6; padding: 5px 8px; border-radius: 4px; margin: 4px 0; font-size: 9.5px; }
+  .flow { font-family: Consolas, monospace; font-size: 9px; background: #f4f6f8; padding: 3px 6px; border-radius: 3px; display: inline-block; }
+  .footer { text-align: center; font-size: 8.5px; color: #888; margin-top: 8px; border-top: 1px solid #ddd; padding-top: 4px; }
+  .time { font-weight: 700; color: #1a237e; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">DIAS WORKS</span>
+  <span class="doc">Kickoff Cheat Sheet — Signals Integration (Phase 1)</span>
+</div>
+<div class="meta">
+  <span>Internal presenter aid &bull; Client: Sleek Options</span>
+  <span>Duration: 90 min &bull; INTERNAL — not for distribution</span>
+</div>
+
+<div class="wrap">
+
+  <div class="cols">
+    <div class="col">
+      <h2>Agenda &amp; Timing</h2>
+      <ul>
+        <li><span class="time">5m</span> — Welcome &amp; objectives</li>
+        <li><span class="time">20m</span> — IBKR research updates</li>
+        <li><span class="time">30m</span> — POC results walkthrough</li>
+        <li><span class="time">30m</span> — Schedule &amp; dependencies</li>
+        <li><span class="time">5m</span> — Wrap-up &amp; actions</li>
+      </ul>
+      <div class="box"><span class="hl">Frame:</span> Feasibility is <span class="ok">proven</span>. Today is about readiness &amp; dependencies — not whether it can be done.</div>
+    </div>
+    <div class="col">
+      <h2>1. IBKR Research (headlines)</h2>
+      <ul>
+        <li>API = <span class="hl">Client Portal Web API</span> (REST via local Gateway)</li>
+        <li>Order = a <span class="hl">sequence</span>, not one call:</li>
+      </ul>
+      <span class="flow">auth &rarr; resolve conid &rarr; submit &rarr; (reply/confirm) &rarr; status</span>
+      <ul>
+        <li>Symbol returns <span class="hl">multiple listings</span> — pick exchange + secType</li>
+        <li>Trade in <span class="hl">account's funded currency</span> (USD&rarr;USD); no auto-FX in Phase 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2. POC Results — what we proved (live)</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li><span class="ok">&#10003;</span> Authenticated IBKR session (paper acct)</li>
+        <li><span class="ok">&#10003;</span> Contract resolution — SYF, HOOD, CCJ, ENPH</li>
+        <li><span class="ok">&#10003;</span> Live market data (last / bid / ask / volume)</li>
+        <li><span class="ok">&#10003;</span> Order <span class="hl">accepted</span> (INR, same-currency) — Submitted + order_id</li>
+        <li><span class="ok">&#10003;</span> USD order rejection captured (Scenario 2, parseable reason)</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="warn">Be precise:</span><br>
+        &bull; Accepted (Submitted) &ne; <span class="hl">filled</span> (fill = market-hours)<br>
+        &bull; INR proves <span class="hl">mechanics only</span>, not USD domain<br>
+        &bull; Paper account — no real money
+      </div>
+      <ul>
+        <li><span class="warn">Blocked:</span> USD fill + FX conversion (account funding / permission)</li>
+        <li>&rarr; <span class="hl">Proof-of-need:</span> a USD-funded, US-permissioned account</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3. Schedule &amp; Dependencies (the decision part)</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li><span class="hl">W1</span> Discovery &amp; Design (walkthrough, SME, ingest schema)</li>
+        <li><span class="hl">W2–3</span> Build (DataMapper + IBKR client + response + logging)</li>
+        <li><span class="hl">W4</span> Testing (Scenarios 1–4 + E2E, USD-funded acct)</li>
+        <li><span class="hl">W5</span> Go-live + 3-day hypercare</li>
+      </ul>
+      <div class="box">All relative to <span class="hl">T</span> (sign-off/kickoff). <span class="warn">25–30%</span> timeline variance possible — <span class="ok">fixed price unaffected</span>.</div>
+    </div>
+    <div class="col">
+      <table>
+        <tr><th>Dependency (from Sleek Options)</th><th>By</th></tr>
+        <tr><td>Git repo access + codebase walkthrough</td><td>T</td></tr>
+        <tr><td>SME deep-dive session(s)</td><td>W1</td></tr>
+        <tr><td>Sample request/response JSON</td><td>T</td></tr>
+        <tr><td><span class="hl">Defined ingest schema</span> (semantic)</td><td>W1</td></tr>
+        <tr><td>IBKR docs + sandbox access</td><td>W1</td></tr>
+        <tr><td><span class="hl">USD-funded / permissioned acct</span></td><td>W3</td></tr>
+        <tr><td>Azure access</td><td>W4</td></tr>
+        <tr><td>Design feedback</td><td>2 biz days</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box">
+    <span class="hl">Two hard dependencies to push on:</span>
+    &nbsp; <b>(1) Ingest schema</b> — lifts entry-alert mapping ~55% &rarr; ~90%+; drives DataMapper.
+    &nbsp; <b>(2) USD-funded account</b> — needed for fill validation (W3) &amp; prod.
+  </div>
+
+  <h2>4. Wrap-up — get these before you close</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li>Confirm <span class="hl">T</span> (kickoff/sign-off date) or path to it</li>
+        <li>Owners + dates for dependencies (esp. schema &amp; USD account)</li>
+        <li>Schedule SME deep-dive + codebase walkthrough (W1)</li>
+        <li>Client <span class="hl">.NET version</span>? Position-sizing / side / order-type policy?</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="box">
+        <span class="warn">Don't say:</span><br>
+        &bull; INR order "traded / executed" &rarr; say <span class="hl">accepted (Submitted)</span><br>
+        &bull; "USD will work" &rarr; <span class="hl">pending provisioned account</span><br>
+        &bull; Exact calendar dates &rarr; keep <span class="hl">relative to T</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Dias Works &mdash; internal kickoff aid. Full detail: Meetings/Kickoff-Talking-Points.md</div>
+
+</div>
+</body>
+</html>

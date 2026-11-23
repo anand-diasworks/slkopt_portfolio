@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Reconciliation — Website vs System vs IBKR (11–16 Nov 2026)</title>
+<style>
+:root{--bg:#0e1117;--panel:#161b22;--border:#2d333b;--text:#e6edf3;--muted:#9aa5b1;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--amber:#d29922;--purple:#bc8cff;--navy:#2a3b66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55}
+.wrap{max-width:1050px;margin:0 auto;padding:30px 22px 60px}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+h3{font-size:15px;margin:22px 0 6px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 16px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.card{flex:1 1 130px;background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px}
+.card .n{font-size:22px;font-weight:700}.card .l{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+.b{color:var(--accent)}.g{color:var(--green)}.a{color:var(--amber)}.p{color:var(--purple)}.r{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+th,td{border:1px solid var(--border);padding:6px 9px;text-align:left}th{background:var(--navy);color:#dfe8ff}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.pill.ok{background:rgba(63,185,80,.15);color:var(--green)}
+.pill.ne{background:rgba(210,153,34,.15);color:var(--amber)}
+.pill.sk{background:rgba(188,140,255,.15);color:var(--purple)}
+.pill.rj{background:rgba(248,81,73,.15);color:var(--red)}
+.mono{font-family:Consolas,monospace}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.good{border-left-color:var(--green)}.bad{border-left-color:var(--red)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.nav a{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:7px 14px;color:var(--accent);text-decoration:none;font-weight:600}
+.nav a:hover{border-color:var(--accent)}
+.daybar{background:var(--navy);color:#dfe8ff;padding:8px 14px;border-radius:7px;margin:34px 0 6px;font-size:16px;font-weight:700}
+.foot{color:var(--muted);font-size:11.5px;margin-top:30px;border-top:1px solid var(--border);padding-top:12px}
+</style></head><body><div class=wrap>
+<h1>Reconciliation — Sleek Options website vs System vs IBKR</h1>
+<p class=sub>Trading days <b>11, 12, 13, 16 Nov 2026</b> · account <b>DUR337741</b> · sources: website dashboards (<span class=mono>Website-Alerts-*.csv</span>), <span class=mono>wehook.csv</span>, <span class=mono>orders.csv</span>, <span class=mono>webhook_900_log.txt</span>. All counts derived from the logs and grouped by alert ID.</p>
+
+<div class=nav>
+<a href="#overview">Overview</a>
+<a href="#d11">11 Nov</a>
+<a href="#d12">12 Nov</a>
+<a href="#d13">13 Nov</a>
+<a href="#d16">16 Nov</a>
+</div>
+
+<h2 id=overview>Cross-day overview</h2>
+<table>
+<tr><th>Day</th><th>Website alerts</th><th>System webhooks</th><th class=g>SUCCESS</th><th class=p>SKIPPED</th><th class=a>NOT_EXEC</th><th>IBKR orders</th><th>Buy / Sell</th><th class=r>Rejects</th></tr>
+<tr><td><b>Tue 11/11</b></td><td>16</td><td>59</td><td class=g>16</td><td class=p>42</td><td class=a>1</td><td>16</td><td>12 / 4</td><td>0</td></tr>
+<tr><td><b>Wed 11/12</b></td><td>27</td><td>63</td><td class=g>23</td><td class=p>40</td><td class=a>0</td><td>23</td><td>18 / 5</td><td>0</td></tr>
+<tr><td><b>Thu 11/13</b></td><td>26</td><td>101</td><td class=g>30</td><td class=p>71</td><td class=a>0</td><td>30</td><td>17 / 13</td><td>0</td></tr>
+<tr><td><b>Mon 11/16</b></td><td>28</td><td>109</td><td class=g>50</td><td class=p>59</td><td class=a>0</td><td>50</td><td>19 / 31</td><td class=r>2</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total</td><td style='font-weight:700'>97</td><td style='font-weight:700'>332</td><td style='font-weight:700' class=g>119</td><td style='font-weight:700' class=p>212</td><td style='font-weight:700' class=a>1</td><td style='font-weight:700'>119</td><td style='font-weight:700'>66 / 53</td><td style='font-weight:700' class=r>2</td></tr>
+</table>
+<div class=note>The two dominant SKIPPED reasons across all days are <b>straddles disabled</b> (<code>IbkrEnableStraddles=false</code>, 60 legs) and <b>exit alerts with no prior BUY</b> on this account (149). Both are expected guard-rails. The only genuine broker rejects were two duplicate-side sells on 11/16.</div>
+
+<!-- ================= 11 NOV ================= -->
+<div class=daybar id=d11>Tuesday, 11 Nov 2026</div>
+<div class=cards>
+<div class=card><div class="n b">16</div><div class=l>Website alerts (incl. straddles)</div></div>
+<div class=card><div class="n p">6</div><div class=l>Straddle legs skipped</div></div>
+<div class=card><div class="n g">13</div><div class=l>IBKR alert groups placed</div></div>
+<div class=card><div class="n a">1</div><div class=l>Not executed (no contract)</div></div>
+<div class=card><div class="n r">0</div><div class=l>IBKR rejects</div></div>
+</div>
+<p class=sub>System: 59 webhooks · 16 SUCCESS · 42 SKIPPED (6 straddle legs + 36 exit-no-prior-buy) · 1 NOT_EXECUTED. IBKR: 13 groups / 16 orders (12 buy + 4 sell).</p>
+<h3>IBKR orders — grouped by alert ID (13 groups · 16 orders)</h3>
+<table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th></tr>
+<tr><td>XOM</td><td class=mono>3B2837D8-…388F9E</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>UPWK</td><td class=mono>80B25434-…1D0F5E</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>MU</td><td class=mono>E22E5A7F-…D18E2</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>XOM</td><td class=mono>C529DCE3-…54594</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MU</td><td class=mono>F200C5DB-…67A12E</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>XYL</td><td class=mono>64B1957B-…E8624</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>TAP</td><td class=mono>1630f9ec-…7028f</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>JKS</td><td class=mono>53FD1954-…A5C1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MRNA</td><td class=mono>AFFEB746-…3B55</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>CLX</td><td class=mono>bf7c3206-…52448</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>MO</td><td class=mono>A046A2CA-…2617F</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ARE</td><td class=mono>5a5540fe-…21cbf</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>UPS</td><td class=mono>F9A8162C-…01CC3B</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (13 groups)</td><td></td><td style='font-weight:700'>12</td><td style='font-weight:700'>4</td><td style='font-weight:700'>16</td></tr></table>
+<h3>Not executed (1)</h3>
+<table><tr><th>Time</th><th>Symbol</th><th>Reason</th></tr>
+<tr><td class=mono>19:47:27</td><td>MS</td><td><span class='pill ne'>No contract — MS 180 Put exp 20261127 not available at IBKR</span></td></tr></table>
+<div class="note good">All 13 single-leg groups placed; the only miss was MS (contract unavailable). 6 straddle legs skipped by design. 0 rejects.</div>
+
+<!-- ================= 12 NOV ================= -->
+<div class=daybar id=d12>Wednesday, 12 Nov 2026</div>
+<div class=cards>
+<div class=card><div class="n b">27</div><div class=l>Website alerts (11 straddle / 16 single)</div></div>
+<div class=card><div class="n p">22</div><div class=l>Straddle legs skipped</div></div>
+<div class=card><div class="n g">20</div><div class=l>IBKR alert groups placed</div></div>
+<div class=card><div class="n a">0</div><div class=l>Not executed</div></div>
+<div class=card><div class="n r">0</div><div class=l>IBKR rejects</div></div>
+</div>
+<p class=sub>System: 63 webhooks · 23 SUCCESS · 40 SKIPPED (22 straddle legs + 18 exit-no-prior-buy) · 0 NOT_EXECUTED. IBKR: 20 groups / 23 orders (18 buy + 5 sell).</p>
+<h3>IBKR orders — grouped by alert ID (20 groups · 23 orders)</h3>
+<table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th></tr>
+<tr><td>SLV</td><td class=mono>993B0953-…D99E19</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ALK</td><td class=mono>e475f8dc-…395955</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ALB</td><td class=mono>C14E7090-…B25738</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>REAL</td><td class=mono>9169B326-…8F5C19</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MO</td><td class=mono>300E8252-…5241D0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>d3b8e5d8-…26a205</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>573848b5-…c12536</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>FVRR</td><td class=mono>CC39593A-…1A36E6</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AVGO</td><td class=mono>69d11ac2-…07d80a</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>EPAM</td><td class=mono>fe9b084b-…2920e374</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>TMUS</td><td class=mono>f978c35d-…706ec24</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>EW</td><td class=mono>9cdff7e2-…50c97f</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ZBH</td><td class=mono>d778a8fa-…3677e0a</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>SEDG</td><td class=mono>ebaeab50-…4498ce</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MOS</td><td class=mono>02ac4ffb-…086a3b8</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>CHTR</td><td class=mono>10c3fac9-…e45e7db5</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>FOXA</td><td class=mono>08C87464-…51F8F7</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ADM</td><td class=mono>2C94CDF9-…1ABFA</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>TAP</td><td class=mono>8B7769D0-…8CE06D</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>UPWK</td><td class=mono>80B25434-…1D0F5E</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (20 groups)</td><td></td><td style='font-weight:700'>18</td><td style='font-weight:700'>5</td><td style='font-weight:700'>23</td></tr></table>
+<div class="note good">All entries that passed the rules placed cleanly. 22 straddle legs skipped by design; 18 exits skipped (no matching open position). 0 rejects, 0 not-executed.</div>
+
+<!-- ================= 13 NOV ================= -->
+<div class=daybar id=d13>Thursday, 13 Nov 2026</div>
+<div class=cards>
+<div class=card><div class="n b">26</div><div class=l>Website alerts (8 straddle / 18 single)</div></div>
+<div class=card><div class="n p">14</div><div class=l>Straddle legs skipped</div></div>
+<div class=card><div class="n g">25</div><div class=l>IBKR alert groups placed</div></div>
+<div class=card><div class="n a">0</div><div class=l>Not executed</div></div>
+<div class=card><div class="n r">0</div><div class=l>IBKR rejects</div></div>
+</div>
+<p class=sub>System: 101 webhooks · 30 SUCCESS · 71 SKIPPED (14 straddle legs + 54 exit-no-prior-buy) · 0 NOT_EXECUTED. IBKR: 25 groups / 30 orders (17 buy + 13 sell). Heavier exit activity as several positions were closed.</p>
+<h3>IBKR orders — grouped by alert ID (25 groups · 30 orders)</h3>
+<table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th></tr>
+<tr><td>AEM</td><td class=mono>5DFC8663-…E11455</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AEM</td><td class=mono>58597EAF-…492C54</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>82EA62A0-…21273C</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AVGO</td><td class=mono>40CCBBE3-…830A6E</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AVGO</td><td class=mono>31995d96-…3edfcc</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>AMD</td><td class=mono>19558c81-…20341c</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>8c1dbf2d-…f507c5</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>41D4ECF4-…E25BA2</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>SEDG</td><td class=mono>FFAD6751-…5D4E8</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>88CBFC3F-…BA3214</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MRNA</td><td class=mono>B623674C-…C0A8E2</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>AEM</td><td class=mono>7ca9bd7d-…82cecbb</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>SLV</td><td class=mono>4F4135F1-…F329CC</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>CHTR</td><td class=mono>10c3fac9-…e45e7db5</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>MU</td><td class=mono>F200C5DB-…67A12E</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>TMUS</td><td class=mono>344221B4-…6F6694</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>EXC</td><td class=mono>DB89E129-…F2C48</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>TTWO</td><td class=mono>e9094aaa-…f857af</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>VST</td><td class=mono>5b85ba65-…c10b66d8</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>KLAC</td><td class=mono>03772390-…92dbcc</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>FOXA</td><td class=mono>08C87464-…51F8F7</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>XOM</td><td class=mono>3B2837D8-…388F9E</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>XOM</td><td class=mono>C529DCE3-…54594</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>MRNA</td><td class=mono>AFFEB746-…3B55</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>MRK</td><td class=mono>1A05ED3D-…D1E04F</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (25 groups)</td><td></td><td style='font-weight:700'>17</td><td style='font-weight:700'>13</td><td style='font-weight:700'>30</td></tr></table>
+<div class="note good">Mix of entries and exits; everything routed placed. 14 straddle legs skipped by design; 54 exits skipped (no matching open position). 0 rejects, 0 not-executed.</div>
+
+<!-- ================= 16 NOV ================= -->
+<div class=daybar id=d16>Monday, 16 Nov 2026</div>
+<div class=cards>
+<div class=card><div class="n b">28</div><div class=l>Website alerts (9 straddle / 19 single)</div></div>
+<div class=card><div class="n p">18</div><div class=l>Straddle legs skipped</div></div>
+<div class=card><div class="n g">43</div><div class=l>IBKR alert groups placed</div></div>
+<div class=card><div class="n a">0</div><div class=l>Not executed</div></div>
+<div class=card><div class="n r">2</div><div class=l>IBKR rejects</div></div>
+</div>
+<p class=sub>System: 109 webhooks · 50 SUCCESS · 59 SKIPPED (18 straddle legs + 41 exit-no-prior-buy) · 0 NOT_EXECUTED. IBKR: 43 groups / 50 orders (19 buy + 31 sell). Heaviest exit day of the four.</p>
+<h3>IBKR rejects (2)</h3>
+<table><tr><th>Symbol</th><th>Side</th><th>Reason</th></tr>
+<tr><td>AMD</td><td>SELL (Nov-27 575 Call)</td><td><span class='pill rj'>Cannot have open orders on both sides of the same US Option contract</span></td></tr>
+<tr><td>TAP</td><td>SELL (Dec-18 37.5 Put)</td><td><span class='pill rj'>Cannot have open orders on both sides of the same US Option contract</span></td></tr></table>
+<div class="note bad">Both rejects are duplicate-side conflicts: a working BUY on the same contract blocked the SELL. 32 of the 50 orders were still pending/working at capture (heavy end-of-day exits, some outside RTH). 18 straddle legs skipped by design; 41 exits skipped (no matching open position).</div>
+<h3>IBKR order groups (43 groups · 50 orders) — top activity</h3>
+<p class=sub>Large exit day; full per-group buy/sell counts below.</p>
+<table><tr><th>Symbol</th><th>Alert ID</th><th>Buy</th><th>Sell</th><th>Orders</th></tr>
+<tr><td>UBER</td><td class=mono>C5225D0D-…286D04</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>REAL</td><td class=mono>9169B326-…8F5C19</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>MOH</td><td class=mono>4281EDF7-…82DD6C</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>MU</td><td class=mono>E22E5A7F-…D18E2</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>KLAC</td><td class=mono>03772390-…92dbcc</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>AMD</td><td class=mono>8c1dbf2d-…f507c5</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>MOH</td><td class=mono>E5974F6E-…286D04</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AMD</td><td class=mono>4E81B33F-…DD6551</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>AVGO</td><td class=mono>12D54300-…B54050</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>SLV</td><td class=mono>86cc62cf-…6221c2</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>EXC</td><td class=mono>631C5303-…E429C</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>VST</td><td class=mono>FD0DDDA5-…E0ECD4E</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>SEDG</td><td class=mono>E2FE7A87-…C8931</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>TAP</td><td class=mono>CF6E8B79-…A78D4E</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>RMD</td><td class=mono>6146292b-…1cde0b1f</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ADBE</td><td class=mono>4318032E-…92CCE79</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>SPY</td><td class=mono>fe1a682a-…2fb4cfd</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MOH</td><td class=mono>02b6a150-…709b485f</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>UBER</td><td class=mono>dc440cf3-…a77d8d</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>UBER</td><td class=mono>f5063f96-…3db61d16</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>TTWO</td><td class=mono>9be0d537-…b44f2d4d</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>ADBE</td><td class=mono>023b4f87-…2611a3e0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>HUBS</td><td class=mono>8ad423ab-…f183742b</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>TTWO</td><td class=mono>A1CB69F0-…55376F</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td colspan=2 style='font-weight:700;background:rgba(88,166,255,.08)'>+ remaining exit-only groups (FOXA, AVGO, SLV, ALB×2, SEDG, XYL×2, ZBH, MO, REAL, FVRR×2, AMD×4)</td><td style='font-weight:700'>—</td><td style='font-weight:700'>—</td><td style='font-weight:700'>…</td></tr>
+<tr><td style='font-weight:700;background:rgba(88,166,255,.08)'>Total (43 groups)</td><td></td><td style='font-weight:700'>19</td><td style='font-weight:700'>31</td><td style='font-weight:700'>50</td></tr></table>
+
+<div class=foot>
+11–16 Nov 2026 reconciliation (grouped by alert ID) · account DUR337741.<br>
+Totals: website 97 alerts · system 332 webhooks (119 SUCCESS / 212 SKIPPED / 1 NOT_EXECUTED) · IBKR 119 orders across 101 alert groups (66 buy + 53 sell) · 2 rejects (both 16 Nov, duplicate-side) · 60 straddle legs skipped by design · 149 exits skipped (no prior entry on account). Counts computed programmatically from wehook.csv and orders.csv; website counts from the four Website-Alerts CSVs.
+</div>
+</div></body></html>

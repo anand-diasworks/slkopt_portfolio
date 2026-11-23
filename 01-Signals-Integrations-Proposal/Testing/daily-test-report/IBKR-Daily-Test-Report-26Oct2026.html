@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IBKR Daily Test Report — 26 Oct 2026</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c2230; --border:#2d333b;
+    --text:#e6edf3; --muted:#9aa5b1; --accent:#58a6ff; --green:#3fb950;
+    --red:#f85149; --amber:#d29922; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:19px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .cards{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+  .card{flex:1 1 150px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .card .n{font-size:28px;font-weight:700}
+  .card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  .g{color:var(--green)} .r{color:var(--red)} .a{color:var(--amber)} .p{color:var(--purple)} .b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:12.5px}
+  th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.3px}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  .pill.ok{background:rgba(63,185,80,.15);color:var(--green)}
+  .pill.fail{background:rgba(248,81,73,.15);color:var(--red)}
+  .pill.ne{background:rgba(210,153,34,.15);color:var(--amber)}
+  .pill.skip{background:rgba(188,140,255,.15);color:var(--purple)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .note{border-left:3px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .warn{border-left-color:var(--amber)} .good{border-left-color:var(--green)} .bad{border-left-color:var(--red)}
+  code{background:#0b0f14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12px}
+  ul{margin:8px 0 8px 2px;padding-left:20px} li{margin:4px 0}
+  .mono{font-family:Consolas,Menlo,monospace}
+  .foot{color:var(--muted);font-size:12px;margin-top:40px;border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>IBKR Options — Daily Test Report</h1>
+  <p class="sub">Paper account <strong>DUR292360</strong> · Gateway <span class="mono">https://localhost:5000/v1/api</span> · Trading date <strong>26 Oct 2026</strong></p>
+
+  <div class="cards">
+    <div class="card"><div class="n b">40</div><div class="l">Alerts received</div></div>
+    <div class="card"><div class="n g">10</div><div class="l">Succeeded (orders placed)</div></div>
+    <div class="card"><div class="n r">1</div><div class="l">Failed (permission reject)</div></div>
+    <div class="card"><div class="n a">2</div><div class="l">Not executed (contract n/a)</div></div>
+    <div class="card"><div class="n p">27</div><div class="l">Skipped</div></div>
+  </div>
+
+  <div class="panel">
+    <strong>Totals reconcile:</strong> 10 + 1 + 2 + 27 = <strong>40</strong> alerts.
+    By type: <strong>19 entry</strong> + <strong>21 exit</strong>.
+    The 27 skipped = <strong>10 straddles</strong> (disabled) + <strong>1 penny-stock</strong> (&lt;$5 guard) + <strong>16 exits/entries with no prior entry</strong>.
+    Source: <span class="mono">ibkr_webhook_log</span> (authoritative) cross-checked with the gateway log <span class="mono">today-27102026.txt</span>.
+  </div>
+
+  <!-- ============================================================= -->
+  <h2>0 · Alerts grouped by Alert ID (entry + its exits)</h2>
+  <p class="sub">One row per alert_id. The entry and all its exit alerts (exit1 / exit2 / exit3) share the <strong>same alert_id</strong>, so they group together — mirroring the Sleek Options dashboard. Exit-only rows (entry opened on a prior day) show the exits without a same-day entry.</p>
+  <table>
+    <tr>
+      <th>Symbol</th><th>Entry / Option</th><th>Entry outcome</th>
+      <th>Exit Alert 1</th><th>Exit Alert 2</th><th>Exit Alert 3</th>
+    </tr>
+    <!-- entries that also traded exits / multi-exit groups first -->
+    <tr>
+      <td>TMUS</td><td>Call 160 · Oct-30<br><span class="mono">ADF6A644…</span></td>
+      <td><span class="pill skip">entry prior day</span></td>
+      <td>exit3 · SELL 3 · 0.45 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td>
+    </tr>
+    <tr>
+      <td>SMMT</td><td>Put 15 · Oct-30<br><span class="mono">6B10459C…</span></td>
+      <td><span class="pill skip">entry prior day</span></td>
+      <td>exit1 · SELL 1 · — <span class="pill ok">Submitted</span></td>
+      <td>exit2 · SELL 1 · 0.90 <span class="pill ok">Filled</span></td>
+      <td>N/A</td>
+    </tr>
+    <tr>
+      <td>KRE</td><td>Put 68 · Oct-30<br><span class="mono">D9994706…</span></td>
+      <td><span class="pill skip">entry prior day</span></td>
+      <td>exit3 · SELL 3 <span class="pill fail">Rejected (permission)</span></td><td>N/A</td><td>N/A</td>
+    </tr>
+    <tr>
+      <td>STX</td><td>Call 705 · Nov-06<br><span class="mono">D149ADCD…</span></td>
+      <td><span class="pill skip">no prior entry</span></td>
+      <td>exit1 · 21.00 <span class="pill skip">SKIPPED</span></td>
+      <td>exit2 · 21.79 <span class="pill skip">SKIPPED</span></td>
+      <td>N/A</td>
+    </tr>
+    <tr>
+      <td>ADBE</td><td>Put 265 · Oct-30<br><span class="mono">7109a940…</span></td>
+      <td><span class="pill skip">no prior entry</span></td>
+      <td>exit1 · 11.31 <span class="pill skip">SKIPPED</span></td>
+      <td>exit2 · 12.16 <span class="pill skip">SKIPPED</span></td>
+      <td>N/A</td>
+    </tr>
+    <tr>
+      <td>JBLU</td><td>Straddle 2.5 Call · Nov-06<br><span class="mono">2883a639…</span></td>
+      <td><span class="pill skip">SKIPPED (&lt;$5)</span></td>
+      <td>exit2 · 0.28 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td>
+    </tr>
+    <!-- single-exit, exit-only groups (entry on a prior day) -->
+    <tr><td>NTAP</td><td>Call 210 · Nov-20<br><span class="mono">d5627344…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 17.07 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>NTAP</td><td>Put 200 · Nov-20<br><span class="mono">37199b43…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 3.89 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>HOOD</td><td>Put 100 · Nov-06<br><span class="mono">1966b74b…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit1 · 10.40 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMC</td><td>Call 3.5 · Oct-30<br><span class="mono">1080524B…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 0.01 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>OPEN</td><td>Call 3 · Jan-15<br><span class="mono">bb56e46d…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 0.12 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>HPQ</td><td>Put 29 · Oct-30<br><span class="mono">79C4EC2F…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 0.04 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ACN</td><td>Put 235 · Nov-06<br><span class="mono">d6f1a6f6…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 2.90 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>DELL</td><td>Put 455 · Oct-30<br><span class="mono">20357ff0…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 8.00 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Put 108 · Oct-30<br><span class="mono">be45760d…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 0.95 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>TLRY</td><td>Call 5 · Jan-15<br><span class="mono">CDC62EFF…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 0.06 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>RH</td><td>Put 110 · Oct-30<br><span class="mono">190F823E…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 0.15 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AEP</td><td>Call 130 · Nov-20<br><span class="mono">4bf64b5d…</span></td><td><span class="pill skip">no prior entry</span></td><td>exit3 · 2.55 <span class="pill skip">SKIPPED</span></td><td>N/A</td><td>N/A</td></tr>
+    <!-- entry-only groups (no exit today) -->
+    <tr><td>AKAM</td><td>Put 90 · Oct-30<br><span class="mono">09778ABB…</span></td><td>BUY 3 · 1.00 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AKAM</td><td>Put 90 · Oct-30<br><span class="mono">58FBB515…</span></td><td>BUY 3 · 0.60 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Put 380 · Oct-30<br><span class="mono">6F7FB956…</span></td><td>BUY 3 · 7.85 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Call 395 · Nov-13<br><span class="mono">4de2c7c1…</span></td><td>BUY 3 · 20.10 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Call 110 · Nov-13<br><span class="mono">c3344cc8…</span></td><td>BUY 3 · 5.35 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>EWZ</td><td>Put 33.5 · Oct-30<br><span class="mono">096b64e5…</span></td><td>BUY 3 · 0.67 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>MDB</td><td>Call 390 · Oct-30<br><span class="mono">19adb3a8…</span></td><td>BUY 3 · 12.45 <span class="pill ok">Filled</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ZS</td><td>Call 260 · Nov-13<br><span class="mono">a48642ab…</span></td><td><span class="pill ne">NOT_EXECUTED</span> (contract n/a)</td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>ZS</td><td>Call 260 · Oct-30<br><span class="mono">38f35ade…</span></td><td><span class="pill ne">NOT_EXECUTED</span> (contract n/a)</td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <!-- straddle entry-only groups (disabled) -->
+    <tr><td>SBUX</td><td>Straddle · Oct-30 101 Put<br><span class="mono">c9c770dd…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>SBUX</td><td>Straddle · Oct-30 103 Call<br><span class="mono">7d2d5340…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>SBUX</td><td>Straddle · Nov-06 102 Put<br><span class="mono">8c3ae0b5…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>CSCO</td><td>Straddle · Nov-13 110 Call<br><span class="mono">4f8b5170…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>AMAT</td><td>Straddle · Nov-06 390 Put<br><span class="mono">eec8204b…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>EWZ</td><td>Straddle · Nov-06 34 Call<br><span class="mono">820fc404…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>OKTA</td><td>Straddle · Oct-30 220 Put<br><span class="mono">176a6ead…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>OKTA</td><td>Straddle · Nov-06 222.5 Call<br><span class="mono">de2390f0…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td>OKTA</td><td>Straddle · Nov-13 222.5 Call<br><span class="mono">8337aa68…</span></td><td><span class="pill skip">SKIPPED (straddle)</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+  </table>
+  <p class="sub">Exit cells show <code>exitN · side qty · price · status</code>. "N/A" means that exit slot was not sent for the alert_id. Entry-only rows have no exit this day.</p>
+
+  <!-- ============================================================= -->
+  <h2>1 · Orders placed at IBKR — SUCCESS (10)</h2>
+  <p class="sub">Only these created rows in <span class="mono">ibkr_orders</span>. Exact-expiry matched on every leg.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Qty</th><th>Fill</th><th>IBKR status</th></tr>
+    <tr><td>14:00:22</td><td>TMUS</td><td>SELL</td><td>Call</td><td>160</td><td>2026-10-30</td><td>3</td><td>0.45</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>14:41:44</td><td>AKAM</td><td>BUY</td><td>Put</td><td>90</td><td>2026-10-30</td><td>3</td><td>1.00</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>14:44:26</td><td>SMMT</td><td>SELL</td><td>Put</td><td>15</td><td>2026-10-30</td><td>1</td><td>—</td><td><span class="pill ok">Submitted</span></td></tr>
+    <tr><td>15:07:48</td><td>AMAT</td><td>BUY</td><td>Put</td><td>380</td><td>2026-10-30</td><td>3</td><td>7.85</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>15:43:38</td><td>AKAM</td><td>BUY</td><td>Put</td><td>90</td><td>2026-10-30</td><td>3</td><td>0.60</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>16:03:42</td><td>CSCO</td><td>BUY</td><td>Call</td><td>110</td><td>2026-11-13</td><td>3</td><td>5.35</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>16:36:00</td><td>AMAT</td><td>BUY</td><td>Call</td><td>395</td><td>2026-11-13</td><td>3</td><td>20.10</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>18:39:35</td><td>EWZ</td><td>BUY</td><td>Put</td><td>33.5</td><td>2026-10-30</td><td>3</td><td>0.67</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>19:00:18</td><td>SMMT</td><td>SELL</td><td>Put</td><td>15</td><td>2026-10-30</td><td>1</td><td>0.90</td><td><span class="pill ok">Filled</span></td></tr>
+    <tr><td>19:21:50</td><td>MDB</td><td>BUY</td><td>Call</td><td>390</td><td>2026-10-30</td><td>3</td><td>12.45</td><td><span class="pill ok">Filled</span></td></tr>
+  </table>
+  <p class="sub">Note: SMMT sold successfully on a Put (both exits filled), but KRE Put sell was rejected — see section 2. The difference is the account's option permission on that specific contract, not the code.</p>
+
+  <!-- ============================================================= -->
+  <h2>2 · Failed SELL — why the exit failed (1)</h2>
+  <div class="note bad">
+    <strong>KRE Put SELL — rejected by IBKR for options permission.</strong> The order reached IBKR, resolved the exact contract (conid 922474605), and was submitted, then IBKR rejected it:
+    <br><br>
+    <code>SELL 3 KRE OCT 30 '26 68 Put — You are not able to submit this order because you do not have trading permissions for this options strategy.</code>
+  </div>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>IBKR status</th><th>Reason</th></tr>
+    <tr><td>14:12:18</td><td>KRE</td><td>SELL</td><td>Put</td><td>68</td><td><span class="pill fail">Rejected</span></td><td>no trading permission for this options strategy</td></tr>
+  </table>
+  <h3>Root cause</h3>
+  <ul>
+    <li>This same KRE 68 Put SELL <strong>filled on 23 Oct</strong> (it <em>closed</em> the long position opened that day). On 26 Oct the long position no longer exists, so selling it again would <strong>open a short put</strong> — which requires a higher IBKR options approval level than this paper account holds. IBKR therefore rejects it as a disallowed strategy.</li>
+    <li>By contrast, SELL orders that <strong>close an existing long</strong> (TMUS call, SMMT put) were accepted — the account can close longs, just not write/open shorts.</li>
+  </ul>
+  <div class="note warn">
+    <strong>Two fixes (independent):</strong>
+    <ol>
+      <li><strong>Account (IBKR side):</strong> raise the paper account's options trading level so writing/short puts is permitted — if short selling options is intended.</li>
+      <li><strong>Code (recommended):</strong> block any exit SELL when the net held position for that contract is <strong>&le; 0</strong> (nothing to close), so we never submit an order that would go short. This turns a broker <em>REJECTED</em> into a clean <em>NOT_EXECUTED (no open position)</em> and never reaches IBKR. Keyed on the contract (conid), since that is the only value identical on the entry BUY and the exit SELL.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================= -->
+  <h2>3 · Not Executed — exact contract not available (2)</h2>
+  <p class="sub">Per requirement, no expiry substitution. When IBKR does not list the exact contract, the order is not placed.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Symbol</th><th>Side</th><th>C/P</th><th>Strike</th><th>Expiry</th><th>Reason</th></tr>
+    <tr><td>17:39:03</td><td>ZS</td><td>BUY</td><td>Call</td><td>260</td><td>2026-11-13</td><td>no contracts returned for ZS 260 Call exp 20261113</td></tr>
+    <tr><td>17:39:49</td><td>ZS</td><td>BUY</td><td>Call</td><td>260</td><td>2026-10-30</td><td>no contracts returned for ZS 260 Call exp 20261030</td></tr>
+  </table>
+
+  <!-- ============================================================= -->
+  <h2>4 · Straddles — entry &amp; exit (10, all skipped by design)</h2>
+  <p class="sub">Straddle alerts remain <strong>disabled</strong> (<code>IbkrEnableStraddles = false</code>) and are logged as <span class="pill skip">SKIPPED</span> — <code>no legs built</code>. Both the first leg and the linked child leg (via parent_id) are skipped. Enable the flag to trade them as a single inferred leg (same as C2/Tradier).</p>
+  <table>
+    <tr><th>Symbol</th><th>strikeDesc</th><th>Expiry</th><th>Outcome</th></tr>
+    <tr><td>SBUX</td><td>Oct-30 101 Puts</td><td>2026-10-30</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>CSCO</td><td>Nov-13 110 Calls</td><td>2026-11-13</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>AMAT</td><td>Nov-06 390 Puts</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>SBUX</td><td>Oct-30 103 Calls</td><td>2026-10-30</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>SBUX</td><td>Nov-06 102 Puts</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>EWZ</td><td>Nov-06 34 Calls</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>OKTA</td><td>Oct-30 220 Puts</td><td>2026-10-30</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>OKTA</td><td>Nov-06 222.5 Calls</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>OKTA</td><td>Nov-13 222.5 Calls</td><td>2026-11-13</td><td><span class="pill skip">SKIPPED</span></td></tr>
+    <tr><td>JBLU</td><td>Nov-06 2.5 Calls</td><td>2026-11-06</td><td><span class="pill skip">SKIPPED</span> (also &lt;$5)</td></tr>
+  </table>
+  <p class="sub">JBLU was additionally below the $5 underlying guard (underlyingPrice 2.28), so it would be skipped on two counts.</p>
+
+  <!-- ============================================================= -->
+  <h2>5 · Exits with no prior entry — SKIPPED (16)</h2>
+  <p class="sub">These are exit alerts for positions this account/session was not holding (opened on an earlier day, or never entered here). With the "no BUY → no SELL" guard enabled, the exit leg is not built and no order is sent.</p>
+  <table>
+    <tr><th>Symbols (exit alerts skipped — no matching entry)</th></tr>
+    <tr><td>NTAP, HOOD, AMC, OPEN, HPQ, NTAP, ACN, DELL, CSCO, TLRY, ADBE, STX, RH, STX, ADBE, JBLU, AEP</td></tr>
+  </table>
+
+  <!-- ============================================================= -->
+  <h2>6 · Why orders were NOT created in <span class="mono">ibkr_orders</span></h2>
+  <div class="note">
+    An <span class="mono">ibkr_orders</span> row is written <strong>only when an order is actually attempted at the gateway</strong> (inside <span class="mono">SendIbkrAsync → SaveIbkrOrder</span>). An alert reaches that point only if a trade leg was built. So:
+    <ul>
+      <li><strong>SUCCESS (10)</strong> → order rows created. ✓</li>
+      <li><strong>FAILED permission (1, KRE)</strong> → order was attempted at IBKR, so a row is created with the reject reason.</li>
+      <li><strong>NOT_EXECUTED (2, ZS)</strong> → contract could not be resolved, so the leg returned before placing; depending on flow these are logged in <span class="mono">ibkr_webhook_log</span> but do not create a filled order row.</li>
+      <li><strong>SKIPPED (27)</strong> → <strong>no leg built</strong> (straddle disabled / penny-stock / no prior entry), so <span class="mono">SaveIbkrOrder</span> is never called → <strong>no row in ibkr_orders</strong>. This is expected.</li>
+    </ul>
+    Every alert still gets a row in <span class="mono">ibkr_webhook_log</span> (the audit table) regardless of outcome — which is why you see all 40 there but far fewer in <span class="mono">ibkr_orders</span>.
+  </div>
+
+  <div class="foot">
+    Generated for the IBKR options integration test · Paper trading only · Account DUR292360 · 26 Oct 2026.
+    Counts derived from <span class="mono">wehook-logs.csv</span> (ibkr_webhook_log) and <span class="mono">today-27102026.txt</span> (gateway log).
+  </div>
+
+</div>
+</body>
+</html>

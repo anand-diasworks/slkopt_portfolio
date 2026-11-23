@@ -1,0 +1,81 @@
+IBKR POC — API & Endpoints Used
+================================
+
+API:      IBKR Client Portal Web API (REST)
+Via:      local Client Portal Gateway (Java), browser login once
+URL: https://localhost:5000/v1/api
+Account details:  DUR996658 (paper / free-trial)
+
+
+Note: POST calls always send a JSON body (even {}), else the gateway returns HTTP 411.
+
+
+CONNECTION / SESSION
+--------------------
+POST /tickle                     keep-alive; returns session + auth status
+POST /iserver/auth/status        confirm brokerage session (authenticated:true)
+GET  /iserver/accounts           list accounts, props, allowed asset types
+
+
+CONTRACT RESOLUTION
+-------------------
+GET  /iserver/secdef/search?symbol={SYM}
+     resolve a symbol -> conid. Returns MULTIPLE listings; pick by exchange + secType.
+     e.g. AAPL -> 265598 (NASDAQ STK)
+          INFY -> 4813460 (NYSE ADR) or 44652017 (NSE)  <- picked NSE for INR
+          SYF 162231797 | HOOD 504546674 | CCJ 1447060 | ENPH 105368327
+
+
+MARKET DATA (SNAPSHOT)
+----------------------
+GET  /iserver/marketdata/snapshot?conids={conid}&fields={fields}
+     fields tried: 31=last, 84=bid, 86=ask, 87=volume, 7295=open, 7296=close
+     - call once to prime (returns metadata only), call again for data.
+     - on this paper account: 31/84/86/87 returned; 7295/7296 did NOT.
+     - 6509:"DB" = delayed/derived data (not real-time).
+
+
+ORDER
+-----
+POST /iserver/account/{acct}/orders     place order(s)
+     body fields: conid, orderType (MKT/LMT), side (BUY/SELL), quantity, tif (DAY/GTC), cOID
+     - INR INFY order -> order_status:"Submitted", order_id returned (accepted, not confirmed filled)
+     - USD AAPL order -> rejected: insufficient USD cash (Scenario 2)
+
+POST /iserver/reply/{replyId}           confirm a warning/question prompt: {"confirmed":true}
+     - not triggered in our runs (no prompt returned)
+
+GET  /iserver/account/orders            order status/list
+     - returned {"orders":[]} right after submit (list lags)
+
+
+PORTFOLIO / LEDGER
+------------------
+GET  /portfolio/{acct}/ledger           cash by currency
+     - USD -3197 ; INR 1,000,000 (account funded in INR, not USD)
+GET  /portfolio/{acct}/positions/0      open positions
+     - showed pre-existing AAPL 10 (paper state), not a new fill
+
+
+FX CONVERSION (INR -> USD)  [BLOCKED]
+-------------------------------------
+GET  /iserver/secdef/search?symbol=USD&secType=CASH
+     -> USD IDEALPRO cash conid = 42292708
+POST /iserver/account/{acct}/orders     with isCcyConv:true, fxQty, conid=42292708
+     -> "No Trading Permission, Regulatory Restriction"
+     - permission blocks it despite allowFXConv:true
+     - bare USD conid mis-paired to USD.BGN; specific currency PAIR needed
+
+
+TRANSACTION -> ENDPOINTS Mapping
+----------------------------
+Connection   : /tickle, /iserver/auth/status, /iserver/accounts
+Resolve      : /iserver/secdef/search
+Snapshot     : /iserver/marketdata/snapshot
+Order        : /iserver/account/{acct}/orders, /iserver/reply/{id}, /iserver/account/orders
+Portfolio    : /portfolio/{acct}/ledger, /portfolio/{acct}/positions/0
+FX (blocked) : /iserver/secdef/search?secType=CASH, /iserver/account/{acct}/orders (isCcyConv)
+
+
+Note: endpoint paths are official IBKR Client Portal Web API; auth may move to OAuth 2.0
+     (re-confirm surface at build). Full narrative: ..\..\IBKR-Raw-Research-Order-Request.md

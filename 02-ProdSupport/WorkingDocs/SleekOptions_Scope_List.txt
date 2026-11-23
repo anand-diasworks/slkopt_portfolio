@@ -1,0 +1,42 @@
+Scope of Work
+SleekOptions Platform
+
+Track 1 — Maintenance & Operations
+Track 1 covers the full lifecycle of operational ownership: transition, stabilization, and ongoing production maintenance.
+Phase 1: Handoff & Knowledge Transition
+* Technology stack walkthrough (GoDaddy, Azure, .NET, SQL Server, DBMart)
+* Business domain knowledge transfer (options trading, alert logic, subscription model, Tradier integration)
+* Codebase handover — Git repository access, code walkthrough, architecture review
+* Environment access provisioning (hosting, cloud, database, payment systems, monitoring tools)
+* Existing documentation review (if available)
+* Shadow period — observe current operations alongside Sleek Options team
+Phase 2: SOPs, SLAs & Access Transition
+* Define or adopt SOPs for monitoring, incident management, deployment, and maintenance
+* Formalize SLAs with response/resolution targets
+* Establish support communication channels and escalation matrix
+* Set up incident tracking and reporting mechanisms
+* Define governance structure and review cadence
+* Complete operational ownership transition
+Phase 3: Production Maintenance (Ongoing)
+* Platform Monitoring & Incident Management: 
+* User Login & Authentication Support: 
+* Database Administration & Support: 
+* Subscription & Customer Account Management: 
+* Alerting System Operations: 
+* Tradier Integration Support: 
+* Payment Processing & Billing Support (Stripe): 
+* Symbol Onboarding & Market Support: 
+* System Maintenance: 
+* Bug Fixes: 
+* Minor Enhancements: 
+* Documentation: 
+Track 2 — Feature-Based Development
+Track 2 covers planned feature development beyond minor enhancements. Work is planned around available capacity outside Track 1 commitments and delivered through sprint cycles.
+Feature areas may include alert enhancements, platform improvements, subscription and billing changes, Tradier integrations, reporting and analytics, onboarding automation, and B2B capabilities.
+
+features we need 
+1) Focus symbols signals to send via api to Tradier
+2) Move all legacy pages to new website and decommission old website
+3) Move infrastructure to low cost environment compared to azure
+4) DB performance
+

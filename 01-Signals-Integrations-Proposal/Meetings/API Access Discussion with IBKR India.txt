@@ -1,0 +1,41 @@
+IBKR India 
++91 22 61289888 Direct dial
++91 22 45917488 Direct dial
+
+
+
+1. Live account does the streaming. Paper trading account will have delayed data (approx. 10 - 20 min of delay)
+2. Web API is available for both Live and Paper Trading account (with Virtual Money)
+3. 
+
+
+Demo Account: DUT132444 - This is in Pending open state
+
+For Individuals - OAuth1.0 (Weekly sessions - Users have to login once per day manually during a maintenance window - session refreshed every 24 hours
+==============================
+1. Create a Live account - Add funds
+2. Funds : Min $1
+3. Enable Paper Trading account over the live account
+4. The Paper Trading account inherits all settings as same as the Live account
+
+Question: Can I use 1 account for multiple clients?
+- There is a Linked account structure. 
+- Add multiple users to your Live account. 
+- It depends on the account structure you select.
+- Only available to Institutional accounts 
+
+
+IBKR currently offers only 2 ways of Authentication. 
+1) Using IBKR Client Portal API Gateway (login once per day)
+2) TWS API
+
+
+
+
+IBKR - PRO - This is another account structure.
+
+
+==========================================================================================================
+
+ACCOUNT STRUCTURE
+1. 

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sleek Options → IBKR — Implementation Plan &amp; Steps</title>
+<style>
+  :root {
+    --ok:#4ade80; --warn:#fbbf24; --accent:#60a5fa;
+    --ink:#e5e9f0; --muted:#9aa4b2; --line:#2a3240; --bg:#0b0f16; --panel:#131a24; --panel2:#0f151d; --head:#1a2230;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; background: var(--bg); line-height: 1.5; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 25px; margin: 0 0 2px; color:#fff; }
+  h2 { font-size: 18px; margin: 28px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); color:#fff; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; background:var(--panel); }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; font-size:13.5px; }
+  th { background:var(--head); color:#eaf0f7; position: sticky; top: 0; }
+  td.num { width: 42px; color:var(--muted); text-align:center; }
+  td.date, td.comment { background:var(--panel2); }
+  .phase { background:#16202c; color:#cfe0f5; font-weight:700; }
+  .legend { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; font-size:12.5px; color:#cfe0f5; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .done { background:rgba(74,222,128,.15); color:var(--ok); }
+  .now { background:rgba(96,165,250,.18); color:var(--accent); }
+  .next { background:rgba(251,191,36,.15); color:var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sleek Options → IBKR Integration — Implementation Plan &amp; Steps</h1>
+  <p class="sub">Prepared for the manager. Columns: <b>Name / Action</b>, <b>Description</b>, <b>Date</b> (to be filled by manager), <b>Comments</b>. Status legend:
+    <span class="pill done">DONE (paper)</span> <span class="pill now">DO NOW</span> <span class="pill next">NEXT</span></p>
+
+  <h2>Phase 1 — Backend build &amp; local verification (webhook + IBKR connection)</h2>
+  <table>
+    <tr><th class="num">#</th><th>Name / Action</th><th>Description</th><th>Date</th><th>Comments</th></tr>
+    <tr><td class="num">1</td><td>Finalize alert → order mapping</td><td>Map Sleek Options webhook alert (entry/exit, optionType, strikeDesc, alertPrice, exits) to IBKR order legs. Qty fixed 3 (Phase 1).</td><td class="date"></td><td class="comment"><span class="pill done">DONE</span> entry + staged exits verified</td></tr>
+    <tr><td class="num">2</td><td>Build webhook endpoint</td><td><code>POST /api/webhook/alert</code> ingests the alert, resolves contract, places order, polls status, persists.</td><td class="date"></td><td class="comment"><span class="pill done">DONE</span></td></tr>
+    <tr><td class="num">3</td><td>IBKR connection via Client Portal Gateway</td><td>Gateway (Docker) exposes Web API at <code>https://host:500X/v1/api</code>; utility calls auth/status, secdef, orders, tickle, pnl.</td><td class="date"></td><td class="comment"><span class="pill done">DONE (paper)</span></td></tr>
+    <tr><td class="num">4</td><td>Session registry + routing</td><td><code>dbo.gateway_sessions</code> stores accountId → gateway URL (+ IBKR userId as client_id). Webhook routes each alert by accountId.</td><td class="date"></td><td class="comment"><span class="pill done">DONE</span></td></tr>
+    <tr><td class="num">5</td><td>Auto-login (headless, encrypted)</td><td>In-house .NET Playwright driver logs the gateway in (username+password+TOTP, AES-256-GCM encrypted). Re-logs-in on expiry/restart.</td><td class="date"></td><td class="comment"><span class="pill done">DONE (paper)</span></td></tr>
+    <tr><td class="num">6</td><td>Manual login path</td><td>User logs in via browser; auth-watcher self-registers the account with the utility.</td><td class="date"></td><td class="comment"><span class="pill done">DONE (paper)</span></td></tr>
+    <tr><td class="num">7</td><td>Session keep-alive + rate pacing</td><td><code>SessionKeepAliveService</code> tickles each gateway every 60s; <code>AccountRatePacer</code> ~40 req/sec/account.</td><td class="date"></td><td class="comment"><span class="pill done">DONE</span></td></tr>
+    <tr><td class="num">8</td><td>Persistence (tables)</td><td>alerts / orders / responses / ibkr_log / gateway_sessions. Capture Symbol, Sell price, Sell Date&amp;Time; P&amp;L optional.</td><td class="date"></td><td class="comment"><span class="pill done">DONE</span></td></tr>
+    <tr><td class="num">9</td><td>Full request/response logging</td><td>Per-alert verbatim IBKR request/response trace to output folder + <code>ibkr_log</code>; captures rejection reasons.</td><td class="date"></td><td class="comment"><span class="pill done">DONE</span></td></tr>
+  </table>
+
+  <h2>Phase 2 — Do now (complete the remaining backend verification)</h2>
+  <table>
+    <tr><th class="num">#</th><th>Name / Action</th><th>Description</th><th>Date</th><th>Comments</th></tr>
+    <tr><td class="num">10</td><td>Live account approval + options permission</td><td>Obtain the funded Live account with Paper Trading + Options trading permission (client/IBKR action).</td><td class="date"></td><td class="comment"><span class="pill now">DO NOW</span> blocker for live tests</td></tr>
+    <tr><td class="num">11</td><td>TOTP seed for live auto-login</td><td>Capture the IBKR Mobile Authentication seed (base32) for the live account so headless auto-login can answer 2FA.</td><td class="date"></td><td class="comment"><span class="pill now">DO NOW</span> if push-only, weekly manual tap</td></tr>
+    <tr><td class="num">12</td><td>Live auto-login test</td><td>Run auto-login on the live account; confirm session registers + stays authenticated.</td><td class="date"></td><td class="comment"><span class="pill next">NEXT</span> after 10 &amp; 11</td></tr>
+    <tr><td class="num">13</td><td>Multi-gateway / multi-tenant test</td><td>Run two gateways (two ports) simultaneously; confirm independent sessions + per-accountId order routing.</td><td class="date"></td><td class="comment"><span class="pill next">NEXT</span></td></tr>
+    <tr><td class="num">14</td><td>Options order on live</td><td>With options permission, place the actual option order (not the underlying stock) and verify fill.</td><td class="date"></td><td class="comment"><span class="pill next">NEXT</span></td></tr>
+    <tr><td class="num">15</td><td>Daily restart scheduler</td><td>Wire the scheduled daily gateway restart (Task Scheduler / cron / restart policy). Auto re-login already handles the rest.</td><td class="date"></td><td class="comment"><span class="pill next">NEXT</span> trigger only; re-login done</td></tr>
+    <tr><td class="num">16</td><td>End-to-end UAT (paper)</td><td>Full alert set (entries, straddle, staged exits, emergency) across accounts; verify DB + logs.</td><td class="date"></td><td class="comment"><span class="pill next">NEXT</span></td></tr>
+  </table>
+
+  <h2>Phase 3 — Azure deployment steps</h2>
+  <table>
+    <tr><th class="num">#</th><th>Name / Action</th><th>Description</th><th>Date</th><th>Comments</th></tr>
+    <tr><td class="num">17</td><td>Provision Azure resource group</td><td>Create RG + naming/tagging convention per client standards (region, env tags).</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">18</td><td>Azure Container Registry (ACR)</td><td>Create ACR; push the gateway image and the utility image. <code>docker build</code> → <code>az acr login</code> → <code>docker push</code>.</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">19</td><td>Database — Azure SQL (DB Mart)</td><td>Integrate the 5 tables into the client's existing Azure SQL "DB Mart" (not a separate DB). Apply schema; coordinate naming with Vardhan.</td><td class="date"></td><td class="comment">client-confirmed integration</td></tr>
+    <tr><td class="num">20</td><td>Secrets — Azure Key Vault</td><td>Store <code>IB_SECRET_KEY</code>, encrypted creds, DB connection string in Key Vault; grant managed identity access. No secrets in images/git.</td><td class="date"></td><td class="comment">security requirement</td></tr>
+    <tr><td class="num">21</td><td>Host the gateway container(s)</td><td>Deploy gateway image to Azure Container Instances / Container Apps (one per account/tenant). Expose internal HTTPS; persistent per-session.</td><td class="date"></td><td class="comment">1 container per session (per IBKR)</td></tr>
+    <tr><td class="num">22</td><td>Host the utility (webhook) service</td><td>Deploy utility to Azure App Service / Container Apps; public HTTPS endpoint for the Sleek Options webhook; reach gateways on the private network.</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">23</td><td>Networking &amp; routing</td><td>VNet/private networking between utility and gateways; the utility stores each gateway's reachable URL in the session registry.</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">24</td><td>Webhook endpoint + security</td><td>Expose <code>/api/webhook/alert</code> over HTTPS; add auth (shared secret/HMAC/IP allow-list) so only Sleek Options can post.</td><td class="date"></td><td class="comment">confirm auth scheme w/ Sleek Options</td></tr>
+    <tr><td class="num">25</td><td>Logging &amp; monitoring (Azure)</td><td>App Insights / Log Analytics for ops telemetry per tenant; keep DB <code>ibkr_log</code> as system-of-record. Alerts on errors/health.</td><td class="date"></td><td class="comment">DB + Azure complementary</td></tr>
+    <tr><td class="num">26</td><td>Daily restart automation (Azure)</td><td>Scheduled restart of gateway containers (Logic App / automation runbook / restart policy) in a maintenance window; auto re-login follows.</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">27</td><td>CI/CD pipeline</td><td>Azure DevOps / GitHub Actions: build → test → push to ACR → deploy. Environment-specific config via Key Vault/app settings.</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">28</td><td>Staging deploy + smoke test</td><td>Deploy to a staging env; run the Postman collections + a paper alert end-to-end against staging.</td><td class="date"></td><td class="comment"></td></tr>
+    <tr><td class="num">29</td><td>Production cutover</td><td>Deploy to prod with the live account; point Sleek Options webhook to the prod endpoint; monitor first live alerts.</td><td class="date"></td><td class="comment">after sign-off</td></tr>
+    <tr><td class="num">30</td><td>Runbook &amp; handover</td><td>Operational runbook (restart windows, re-auth, troubleshooting), access, and support handover.</td><td class="date"></td><td class="comment"></td></tr>
+  </table>
+
+  <p class="legend">Notes: Phase 1 is complete and verified on a <b>paper account</b>. Phase 2 items 10–11 are the current blockers (live account + options permission + TOTP seed). Phase 3 is the Azure deployment path. "Date" column is left blank for the manager to schedule.</p>
+</div>
+</body>
+</html>

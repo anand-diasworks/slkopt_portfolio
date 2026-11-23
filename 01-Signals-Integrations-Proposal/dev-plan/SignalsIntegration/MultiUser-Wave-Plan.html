@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Multi-User Container Approach - Wave Plan | Dias.Works</title>
+<style>  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; }
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+  .header { padding: 18px 0 12px; margin-bottom: 14px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.9em; color: #616161; }
+  .meta-table { border: none; margin: 8px 0 2px; width: auto; }
+  .meta-table td { border: none; padding: 1px 12px 1px 0; font-size: 0.88em; background: none !important; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 130px; }
+  h2 { font-size: 1.1em; color: #1a237e; margin: 24px 0 8px; padding: 6px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  h3 { font-size: 1em; color: #1a237e; margin: 16px 0 4px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .stat { flex: 1; min-width: 150px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 12px; text-align: center; background: #fcfcfd; }
+  .stat .n { font-size: 1.6em; font-weight: 700; color: #1a237e; }
+  .stat .s { font-size: 0.74em; color: #616161; }
+  .stat .l { font-size: 0.74em; color: #616161; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.84em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 7px 7px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 5px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+  tr.tot td { background: #f4f6fc; font-weight: 700; }
+  td.num, th.num { text-align: right; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.82em; font-weight: 700; white-space: nowrap; }
+  .p-block { background: #fde8e8; color: #c62828; }
+  .p-prog { background: #fff3e0; color: #c65200; }
+  .p-pending { background: #e8eef9; color: #1a237e; }
+  p.lead { font-size: 0.9em; margin: 2px 0 8px; }
+  .footer { margin-top: 28px; padding: 12px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+  @media print { .topbar, th, .pill, .stat, tr.tot td { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h2 { page-break-after: avoid; } tr { page-break-inside: avoid; } }</style></head><body><div class="wrap">
+<div class="topbar"><img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works"><span class="doc-title">Signals Integration &mdash; Multi-User Wave Plan</span></div>
+<div class="header"><h1>Multi-User Support: Wave Plan</h1><p>IBKR Gateway, one container per user &middot; development plan in three waves</p>
+<table class="meta-table">
+<tr><td>Project</td><td>Signals Integration (IBKR Integration), multi-user support</td></tr>
+<tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+<tr><td>Prepared by</td><td>Dias.Works</td></tr>
+<tr><td>Planning window</td><td>23-Nov-26 to 29-Jan-27</td></tr>
+<tr><td>Status</td><td>Draft for review</td></tr>
+</table></div>
+<h2>1. Summary</h2><div class="stats">
+<div class="stat"><div class="n">3</div><div class="l">Waves</div><div class="s">33 tasks</div></div>
+<div class="stat"><div class="n">268.5 h</div><div class="l">Total effort</div><div class="s">person hours</div></div>
+<div class="stat"><div class="n">131.5 h</div><div class="l">HIGH priority</div><div class="s">49% of total effort</div></div>
+<div class="stat"><div class="n">23</div><div class="l">Risks logged</div><div class="s">8 with high impact</div></div>
+</div>
+<h2>2. Wave overview</h2>
+<table><tr><th>Wave</th><th class="num">Tasks</th><th>Window (task dates)</th><th class="num">Effort (h)</th><th class="num">Share</th><th>Content (tasks by category)</th><th>Focus</th></tr>
+<tr><td><b>Wave 1</b></td><td class="num">14</td><td>23-Nov-26 to 30-Dec-26</td><td class="num">114.5</td><td class="num">43%</td><td>Setup 5, Research 3, Development 6</td><td>Setup, research and go / no-go; core paper-account path (image, secrets, session table, router, launcher); live-account authentication</td></tr>
+<tr><td><b>Wave 2</b></td><td class="num">8</td><td>15-Dec-26 to 11-Jan-27</td><td class="num">55.5</td><td class="num">21%</td><td>Development 8</td><td>Auto-launch, exit gating, isolation controls, health and downtime handling, missed-alert recovery, live-user handling, test plan and release process</td></tr>
+<tr><td><b>Wave 3</b></td><td class="num">11</td><td>04-Jan-27 to 29-Jan-27</td><td class="num">98.5</td><td class="num">37%</td><td>Development 6, Training 3, Process 2</td><td>Log cleanup, monitoring, onboarding and offboarding, isolation soak, failure and live-account tests, defect fixing, documentation, UAT and close-out</td></tr>
+<tr class="tot"><td>Total</td><td class="num">33</td><td>23-Nov-26 to 29-Jan-27</td><td class="num">268.5</td><td class="num">100%</td><td></td><td></td></tr></table>
+<h2>3. Effort by wave and priority (person hours)</h2>
+<table><tr><th>Wave</th><th class="num">HIGH</th><th class="num">MEDIUM</th><th class="num">LOW</th><th class="num">Total</th></tr>
+<tr><td><b>Wave 1</b></td><td class="num">114.5</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num"><b>114.5</b></td></tr>
+<tr><td><b>Wave 2</b></td><td class="num">13.0</td><td class="num">9.0</td><td class="num">33.5</td><td class="num"><b>55.5</b></td></tr>
+<tr><td><b>Wave 3</b></td><td class="num">4.0</td><td class="num">20.5</td><td class="num">74.0</td><td class="num"><b>98.5</b></td></tr>
+<tr class="tot"><td>Total</td><td class="num">131.5</td><td class="num">29.5</td><td class="num">107.5</td><td class="num">268.5</td></tr></table>
+<h2>4. Wave detail</h2>
+<h3>Wave 1: 14 tasks, 114.5 h</h3>
+<table><tr><th>ID</th><th>Task</th><th>Priority</th><th>Category</th><th>Owner</th><th>Start</th><th>End</th><th>Depends on</th><th class="num">Effort (h)</th></tr>
+<tr><td>1</td><td>[Setup] Confirm multi-user scope as a change request with Sleek Options; record NFR assumptions (users now / 1 month / 6 months; max containers).</td><td><span class="pill p-block">HIGH</span></td><td>Setup</td><td>Prasanna / Vinod</td><td>23-Nov-26</td><td>23-Nov-26</td><td>&ndash;</td><td class="num">4.0</td></tr>
+<tr><td>2</td><td>[Setup] Hosting architecture decision for per-user containers (Container Apps / ACI / Docker VM).</td><td><span class="pill p-block">HIGH</span></td><td>Setup</td><td>Prasanna / Vinod</td><td>23-Nov-26</td><td>25-Nov-26</td><td>&ndash;</td><td class="num">7.5</td></tr>
+<tr><td>3</td><td>[Setup] Environment access: Owner access on Resource Group SODev; RDP to SoDevServer; rights to push images.</td><td><span class="pill p-block">HIGH</span></td><td>Setup</td><td>Anand / Chandu</td><td>23-Nov-26</td><td>25-Nov-26</td><td>&ndash;</td><td class="num">4.0</td></tr>
+<tr><td>4</td><td>[Setup] Test accounts: live account for TOTP test; alias portal login for the human trader; 2 paper accounts.</td><td><span class="pill p-block">HIGH</span></td><td>Setup</td><td>Bhargav</td><td>23-Nov-26</td><td>25-Nov-26</td><td>&ndash;</td><td class="num">3.0</td></tr>
+<tr><td>5</td><td>[Research] Spike: can the live-account TOTP be generated and passed in dynamically for headless login? Time-boxed; the outcome decides task 19.</td><td><span class="pill p-block">HIGH</span></td><td>Research</td><td>Dinesh</td><td>26-Nov-26</td><td>27-Nov-26</td><td>3, 4</td><td class="num">13.5</td></tr>
+<tr><td>6</td><td>[Research] Spike: paper-to-live transition (which username, what happens to paper logs) and the alias-user approach; confirm answers with IBKR support.</td><td><span class="pill p-block">HIGH</span></td><td>Research</td><td>Dinesh</td><td>26-Nov-26</td><td>30-Nov-26</td><td>4</td><td class="num">7.0</td></tr>
+<tr><td>7</td><td>[Research] Spike: run the gateway container at 0.5 CPU / 1 GiB; measure memory, CPU and log growth; define scale-up thresholds.</td><td><span class="pill p-block">HIGH</span></td><td>Research</td><td>Dinesh</td><td>30-Nov-26</td><td>01-Dec-26</td><td>3</td><td class="num">10.0</td></tr>
+<tr><td>8</td><td>[Setup] Review research results (IDs 2, 5, 6, 7); go / no-go and re-baseline this plan with Chandu.</td><td><span class="pill p-block">HIGH</span></td><td>Setup</td><td>Chandu / Dinesh</td><td>02-Dec-26</td><td>02-Dec-26</td><td>1, 2, 3, 4, 5, 6, 7</td><td class="num">4.0</td></tr>
+<tr><td>9</td><td>[Build] Parameterise the gateway image: account id, credential reference, port, mode (paper / live) via environment settings.</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>Dinesh</td><td>03-Dec-26</td><td>04-Dec-26</td><td>8</td><td class="num">8.0</td></tr>
+<tr><td>10</td><td>[Build] Per-container credential and secret injection (secret store, no secrets in images or config files).</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>To be assigned</td><td>07-Dec-26</td><td>08-Dec-26</td><td>9</td><td class="num">8.0</td></tr>
+<tr><td>11</td><td>[Build] Extend gateway_sessions table: container name, endpoint, status, last authentication time, mode; migration script.</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>Dinesh</td><td>08-Dec-26</td><td>09-Dec-26</td><td>9</td><td class="num">5.0</td></tr>
+<tr><td>12</td><td>[Build] Router: resolve the container endpoint by accountId; clear handling for unknown or disabled accounts.</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>Dinesh</td><td>09-Dec-26</td><td>10-Dec-26</td><td>11</td><td class="num">8.0</td></tr>
+<tr><td>13</td><td>[Build] Launcher service: start, stop and health-check a user&#39;s container on demand (Azure or Docker API).</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>Dinesh</td><td>10-Dec-26</td><td>15-Dec-26</td><td>9, 10, 12</td><td class="num">15.5</td></tr>
+<tr><td>19</td><td>[Build] Live-account authentication in the container (TOTP and re-authentication), based on the result of task 5. Re-plan if task 5 fails.</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>Anand / Chandu</td><td>28-Dec-26</td><td>30-Dec-26</td><td>5, 9, 10</td><td class="num">17.0</td></tr>
+<tr class="tot"><td colspan="8">Wave 1 total</td><td class="num">114.5</td></tr></table>
+<h3>Wave 2: 8 tasks, 55.5 h</h3>
+<table><tr><th>ID</th><th>Task</th><th>Priority</th><th>Category</th><th>Owner</th><th>Start</th><th>End</th><th>Depends on</th><th class="num">Effort (h)</th></tr>
+<tr><td>14</td><td>[Build] Auto-launch flow: alert arrives, ensure container is up and authenticated, then route the order.</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>To be assigned</td><td>15-Dec-26</td><td>16-Dec-26</td><td>13</td><td class="num">8.0</td></tr>
+<tr><td>15</td><td>[Build] Exit gating across containers: hold the exit until its entry is Filled; treat the both-sides reject as retryable (needs the exit-before-fill fix released first).</td><td><span class="pill p-block">HIGH</span></td><td>Development</td><td>Dinesh</td><td>17-Dec-26</td><td>17-Dec-26</td><td>14</td><td class="num">5.0</td></tr>
+<tr><td>16</td><td>[Build] Isolation controls: every lookup and order scoped to one account; no shared state between users.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>18-Dec-26</td><td>18-Dec-26</td><td>15</td><td class="num">5.0</td></tr>
+<tr><td>17</td><td>[Build] Health checks, downtime detection and email notification for a failed gateway.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>21-Dec-26</td><td>22-Dec-26</td><td>14</td><td class="num">8.0</td></tr>
+<tr><td>18</td><td>[Build] Missed-alert recovery: queue alerts during downtime and reprocess with duplicate protection and a stale-alert rule.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>22-Dec-26</td><td>28-Dec-26</td><td>14, 17</td><td class="num">15.5</td></tr>
+<tr><td>20</td><td>[Build] Live-user handling: alias login for the human trader and switch procedure from paper to live user.</td><td><span class="pill p-prog">MEDIUM</span></td><td>Development</td><td>Dinesh</td><td>31-Dec-26</td><td>31-Dec-26</td><td>6, 19</td><td class="num">4.0</td></tr>
+<tr><td>22</td><td>[Test] Test plan and test data: 2 containers first, then 3 or 4; paper accounts first; isolation cases.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>04-Jan-27</td><td>05-Jan-27</td><td>16</td><td class="num">5.0</td></tr>
+<tr><td>26</td><td>[Build] Release process: build and push new image versions, rollout and rollback steps, merge to GitHub.</td><td><span class="pill p-prog">MEDIUM</span></td><td>Development</td><td>Dinesh</td><td>11-Jan-27</td><td>11-Jan-27</td><td>13</td><td class="num">5.0</td></tr>
+<tr class="tot"><td colspan="8">Wave 2 total</td><td class="num">55.5</td></tr></table>
+<h3>Wave 3: 11 tasks, 98.5 h</h3>
+<table><tr><th>ID</th><th>Task</th><th>Priority</th><th>Category</th><th>Owner</th><th>Start</th><th>End</th><th>Depends on</th><th class="num">Effort (h)</th></tr>
+<tr><td>21</td><td>[Build] Log archival and cleanup job (scheduled) with a size limit per container.</td><td><span class="pill p-prog">MEDIUM</span></td><td>Development</td><td>Dinesh</td><td>04-Jan-27</td><td>04-Jan-27</td><td>7, 9</td><td class="num">5.0</td></tr>
+<tr><td>23</td><td>[Build] Monitoring and scale-up triggers (CPU, memory, restarts, login failures) with alerts.</td><td><span class="pill p-prog">MEDIUM</span></td><td>Development</td><td>Dinesh</td><td>05-Jan-27</td><td>06-Jan-27</td><td>7, 17</td><td class="num">8.0</td></tr>
+<tr><td>24</td><td>[Build] Customer onboarding: runbook and script to create a container, register the account, record consent, smoke test.</td><td><span class="pill p-pending">LOW</span></td><td>Training</td><td>Prasanna</td><td>07-Jan-27</td><td>08-Jan-27</td><td>14, 21</td><td class="num">10.5</td></tr>
+<tr><td>25</td><td>[Build] Customer offboarding and replacement: stop container, archive logs, remove credentials, release capacity.</td><td><span class="pill p-pending">LOW</span></td><td>Training</td><td>Prasanna</td><td>11-Jan-27</td><td>11-Jan-27</td><td>24</td><td class="num">5.0</td></tr>
+<tr><td>27</td><td>[Test] Integration test with 2 paper containers: isolation soak during market hours.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>12-Jan-27</td><td>13-Jan-27</td><td>16, 22, 24</td><td class="num">14.5</td></tr>
+<tr><td>28</td><td>[Test] Failure tests: kill a container, gateway downtime, measure recovery time, replay of missed alerts.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>14-Jan-27</td><td>15-Jan-27</td><td>18, 23, 27</td><td class="num">11.0</td></tr>
+<tr><td>29</td><td>[Test] Controlled live-account test including the TOTP re-authentication cycle (24 hours); also records how often re-authentication is needed.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>19-Jan-27</td><td>22-Jan-27</td><td>19, 20, 28</td><td class="num">14.5</td></tr>
+<tr><td>30</td><td>[Docs] Architecture, runbook, onboarding and operations guide.</td><td><span class="pill p-pending">LOW</span></td><td>Training</td><td>Prasanna</td><td>20-Jan-27</td><td>27-Jan-27</td><td>25, 26</td><td class="num">6.5</td></tr>
+<tr><td>31</td><td>[Test] Defect fixing and retest.</td><td><span class="pill p-pending">LOW</span></td><td>Development</td><td>Dinesh</td><td>25-Jan-27</td><td>26-Jan-27</td><td>27, 28, 29</td><td class="num">12.0</td></tr>
+<tr><td>32</td><td>[Close] UAT with Sleek Options and sign-off.</td><td><span class="pill p-prog">MEDIUM</span></td><td>Process</td><td>Anand / Chandu</td><td>27-Jan-27</td><td>28-Jan-27</td><td>30, 31</td><td class="num">7.5</td></tr>
+<tr><td>33</td><td>[Close] Shut down extra test containers; handover; close the change record.</td><td><span class="pill p-block">HIGH</span></td><td>Process</td><td>Anand / Chandu</td><td>29-Jan-27</td><td>29-Jan-27</td><td>32</td><td class="num">4.0</td></tr>
+<tr class="tot"><td colspan="8">Wave 3 total</td><td class="num">98.5</td></tr></table>
+<h2>5. Dependencies</h2>
+<h3>5.1 Between waves</h3>
+<p class="lead">Tasks that need work completed in an earlier wave. No task waits on a later wave.</p>
+<table><tr><th>Task</th><th>Wave</th><th>Needs (from an earlier wave)</th></tr>
+<tr><td>14 Auto-launch flow: alert arrives, ensure container is up and...</td><td>Wave 2</td><td>13 Launcher service: start, stop and health-check a user&#39;s con... (Wave 1)</td></tr>
+<tr><td>20 Live-user handling: alias login for the human trader and sw...</td><td>Wave 2</td><td>6 Spike: paper-to-live transition (which username, what happe... (Wave 1)<br>19 Live-account authentication in the container (TOTP and re-a... (Wave 1)</td></tr>
+<tr><td>21 Log archival and cleanup job (scheduled) with a size limit ...</td><td>Wave 3</td><td>7 Spike: run the gateway container at 0.5 CPU / 1 GiB; measur... (Wave 1)<br>9 Parameterise the gateway image: account id, credential refe... (Wave 1)</td></tr>
+<tr><td>23 Monitoring and scale-up triggers (CPU, memory, restarts, lo...</td><td>Wave 3</td><td>7 Spike: run the gateway container at 0.5 CPU / 1 GiB; measur... (Wave 1)<br>17 Health checks, downtime detection and email notification fo... (Wave 2)</td></tr>
+<tr><td>24 Customer onboarding: runbook and script to create a contain...</td><td>Wave 3</td><td>14 Auto-launch flow: alert arrives, ensure container is up and... (Wave 2)</td></tr>
+<tr><td>26 Release process: build and push new image versions, rollout...</td><td>Wave 2</td><td>13 Launcher service: start, stop and health-check a user&#39;s con... (Wave 1)</td></tr>
+<tr><td>27 Integration test with 2 paper containers: isolation soak du...</td><td>Wave 3</td><td>16 Isolation controls: every lookup and order scoped to one ac... (Wave 2)<br>22 Test plan and test data: 2 containers first, then 3 or 4; p... (Wave 2)</td></tr>
+<tr><td>28 Failure tests: kill a container, gateway downtime, measure ...</td><td>Wave 3</td><td>18 Missed-alert recovery: queue alerts during downtime and rep... (Wave 2)</td></tr>
+<tr><td>29 Controlled live-account test including the TOTP re-authenti...</td><td>Wave 3</td><td>19 Live-account authentication in the container (TOTP and re-a... (Wave 1)<br>20 Live-user handling: alias login for the human trader and sw... (Wave 2)</td></tr>
+<tr><td>30 Architecture, runbook, onboarding and operations guide.</td><td>Wave 3</td><td>26 Release process: build and push new image versions, rollout... (Wave 2)</td></tr>
+</table>
+<h3>5.2 External and enabling dependencies</h3>
+<table><tr><th>Dependency</th><th>Needed for tasks</th><th>Needed by</th><th>Provided by</th><th>Status</th></tr>
+<tr><td>Change agreed with Sleek Options for multi-user support, and the user-count assumptions (now, 1 month, 6 months; maximum containers)</td><td>1, 2, 8</td><td>23-Nov-26</td><td>Sleek Options and Dias.Works</td><td>Change request or contract route to be agreed</td></tr>
+<tr><td>Hosting choice for per-user containers (Container Apps selected)</td><td>2, 9, 13</td><td>23-Nov-26</td><td>Dias.Works</td><td>Decided: Container Apps</td></tr>
+<tr><td>Environment access: Owner rights on Resource Group SODev, RDP to SoDevServer, rights to push images</td><td>3, 5, 7, 9</td><td>23-Nov-26</td><td>Sleek Options</td><td>Confirmed</td></tr>
+<tr><td>Test accounts: a live account for the TOTP test, an alias portal login, and two paper accounts</td><td>4, 5, 6, 29</td><td>23-Nov-26</td><td>Sleek Options</td><td>Accounts available</td></tr>
+<tr><td>IBKR behaviour we cannot see: headless TOTP login and re-authentication on a live account</td><td>5, 19, 29</td><td>26-Nov-26</td><td>IBKR (outside the project)</td><td>Open until task 5 is complete</td></tr>
+<tr><td>IBKR support answers: paper-to-live username and the alias-login approach</td><td>6, 20</td><td>26-Nov-26</td><td>IBKR, through Dias.Works</td><td>Open</td></tr>
+<tr><td>Release of the exit-before-fill fix (hold the exit until the entry is Filled)</td><td>15</td><td>17-Dec-26</td><td>Dias.Works</td><td>Open: next release</td></tr>
+<tr><td>Customer consent and credential-custody terms in place before any customer is enabled</td><td>24, 29</td><td>07-Jan-27</td><td>Sleek Options and Dias.Works</td><td>Open</td></tr>
+<tr><td>US market days available for order tests (closed 26-Nov, 25-Dec, 1-Jan, 18-Jan)</td><td>27, 28, 29</td><td>12-Jan-27</td><td>Scheduling constraint</td><td>Planned</td></tr>
+<tr><td>Sleek Options availability for UAT and sign-off</td><td>32</td><td>27-Jan-27</td><td>Sleek Options</td><td>Open</td></tr>
+</table>
+<h2>6. Risks and mitigations</h2>
+<table><tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Tasks</th><th>Mitigation</th><th>Owner</th></tr>
+<tr><td>RK1</td><td>The live-account TOTP code cannot be generated and passed in reliably, so live users would need manual re-authentication.</td><td><span class="pill p-block">High</span></td><td><span class="pill p-block">High</span></td><td>5, 19, 29</td><td>Run the time-boxed spike first. Fallbacks: manual re-authentication with alerting, or paper accounts only until solved. Assess the OAuth route in parallel if the gateway route fails.</td><td>Dinesh</td></tr>
+<tr><td>RK2</td><td>A human login with the same username ends the container session (or the reverse).</td><td><span class="pill p-block">High</span></td><td><span class="pill p-prog">Medium</span></td><td>6, 20</td><td>Alias login for the trader; user guidance in onboarding; alert on unexpected session loss.</td><td>Anand</td></tr>
+<tr><td>RK3</td><td>Customer credentials and 2FA secrets are exposed or mishandled.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-block">High</span></td><td>10, 24</td><td>Secret store, least privilege, access logging and rotation. Written consent and credential-custody terms before any customer is enabled.</td><td>Dinesh and Anand</td></tr>
+<tr><td>RK4</td><td>Orders or alerts of one user reach another user&#39;s account.</td><td><span class="pill p-pending">Low</span></td><td><span class="pill p-block">High</span></td><td>16, 27</td><td>One account per container; every lookup scoped by account; isolation soak test; code review of shared paths.</td><td>Dinesh</td></tr>
+<tr><td>RK5</td><td>Alerts are lost while a gateway is down.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-block">High</span></td><td>17, 18, 28</td><td>Queue and replay with duplicate protection; stale-alert rule agreed with Sleek Options; downtime alert to the team.</td><td>Dinesh</td></tr>
+<tr><td>RK6</td><td>Replaying queued alerts creates duplicate orders.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-block">High</span></td><td>18</td><td>Existing duplicate guard plus client order ids; replay only after an order status check.</td><td>Dinesh</td></tr>
+<tr><td>RK7</td><td>An exit is sent before its entry is filled and IBKR rejects it (seen on 04-Nov and 16-Nov); the effect multiplies across containers.</td><td><span class="pill p-block">High</span></td><td><span class="pill p-prog">Medium</span></td><td>15</td><td>Release the exit-gating fix first; treat the both-sides reject as retryable; sequence orders per account.</td><td>Dinesh</td></tr>
+<tr><td>RK8</td><td>A 0.5 CPU / 1 GiB container is too small for a gateway.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>7, 23</td><td>Measure in the spike; set thresholds and alerts; size up if needed.</td><td>Dinesh</td></tr>
+<tr><td>RK9</td><td>Logs fill the container.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>7, 21</td><td>Scheduled archive and cleanup; size limit; send logs to a central place.</td><td>Dinesh</td></tr>
+<tr><td>RK10</td><td>Running cost grows with the number of users (pay-as-you-go).</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>1, 2</td><td>Agree user-count assumptions; cost-per-user model; stop idle containers; revisit the approach if cost exceeds the plan.</td><td>Anand</td></tr>
+<tr><td>RK11</td><td>Cold start (launch plus login) delays the first order, which matters for Scalp alerts.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>14</td><td>Keep active users&#39; containers warm during market hours; health-gate routing with a short retry.</td><td>Dinesh</td></tr>
+<tr><td>RK12</td><td>IBKR changes its login page or flow and breaks headless login (automated login is not officially supported).</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-block">High</span></td><td>5, 19</td><td>Pin tool versions; alert on login failures; keep a manual fallback; retest after IBKR announcements.</td><td>Dinesh</td></tr>
+<tr><td>RK13</td><td>Access delays (Owner rights, RDP, test accounts).</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>3, 4</td><td>Request on day 1; escalate through Chandu; start with research that needs no access.</td><td>Anand</td></tr>
+<tr><td>RK14</td><td>Order tests are limited by US market hours and holidays (26-Nov, 25-Dec, 1-Jan, 18-Jan).</td><td><span class="pill p-block">High</span></td><td><span class="pill p-pending">Low</span></td><td>27, 28, 29</td><td>Schedule order tests on trading days; test authentication and failure cases outside market hours.</td><td>Anand</td></tr>
+<tr><td>RK15</td><td>Key knowledge sits with one developer.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>All; 30</td><td>Documentation (task 30); walk-through with a second person; code kept in GitHub.</td><td>Anand</td></tr>
+<tr><td>RK16</td><td>Multi-user work starts before the change is agreed with Sleek Options.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>1</td><td>Raise the change request first; limit work to research until agreed; record the reason for the change.</td><td>Anand</td></tr>
+<tr><td>RK17</td><td>The move from a paper account to a live account causes confusion (username, history, logs).</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>6, 20</td><td>Written answer from IBKR; keep paper and live logs separate; add to the runbook.</td><td>Anand</td></tr>
+<tr><td>RK18</td><td>Non-functional requirements stay undefined, so sizing and cost are guesses.</td><td><span class="pill p-block">High</span></td><td><span class="pill p-prog">Medium</span></td><td>1, 8</td><td>State assumptions in the plan; review them with Chandu at the go / no-go (task 8).</td><td>Anand</td></tr>
+<tr><td>RK19</td><td>IBKR limits the number of concurrent logins or requests from one host.</td><td><span class="pill p-pending">Low</span></td><td><span class="pill p-prog">Medium</span></td><td>13, 27</td><td>Per-account queue and throttling; test with 2 to 4 containers before scaling.</td><td>Dinesh</td></tr>
+<tr><td>RK20</td><td>An alias login is not possible for some accounts.</td><td><span class="pill p-pending">Low</span></td><td><span class="pill p-prog">Medium</span></td><td>6, 20</td><td>IBKR support confirmation; fallback: a dedicated automation login for each user.</td><td>Anand</td></tr>
+<tr><td>RK21</td><td>The core build (Wave 2) is not integration-tested until the isolation soak and failure tests in Wave 3, so problems surface late.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-block">High</span></td><td>16, 22, 27</td><td>End Wave 2 with a short two-container smoke test, taken from the start of task 27.</td><td>Dinesh and Anand</td></tr>
+<tr><td>RK22</td><td>The live-account test (task 29) is scheduled late in Wave 3, so a failure of live authentication would be found with little time left.</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-block">High</span></td><td>19, 20, 29</td><td>Run the live-authentication test early in Wave 3; link task 29 to tasks 19 and 20 only; re-plan tasks 19, 20 and 29 at once if the TOTP spike fails.</td><td>Anand</td></tr>
+<tr><td>RK23</td><td>Wave 3 holds most testing and the UAT, with little time to fix what testing finds (defect fixing is one task after all tests).</td><td><span class="pill p-prog">Medium</span></td><td><span class="pill p-prog">Medium</span></td><td>27 to 33</td><td>Fix defects as they are found during Wave 3; keep a buffer before UAT; review the plan again at the Wave 2 close.</td><td>Anand</td></tr>
+</table>
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>Multi-User Wave Plan &middot; Draft for review &middot; Signals Integration (IBKR)</div>
+</div></body></html>

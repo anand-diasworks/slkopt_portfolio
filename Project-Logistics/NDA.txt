@@ -1,0 +1,84 @@
+NON-DISCLOSURE AND LIMITED CODE ACCESS AGREEMENT
+This Non-Disclosure and Limited Code Access Agreement ("Agreement") is entered into on 14th Oct 2026 between:
+Provider: DOTWEB IDEAS LLP
+Address: 1-20-444, Road No 21, Subhodaya Nagar
+West Venkatapuram, Hyderabad, Telangana, 500015
+and
+Client: SLEEKOPTIONS INVESTMENT LLC
+Address: 26915 GLENFIELD HOLLOW LN
+CYPRESS TX 77433-2335
+
+Collectively referred to as the "Parties” or individually as:
+•	DOTWEB IDEAS LLP as “Provider”
+•	SLEEKOPTIONS INVESTMENT LLC as “SleekOptions” or “Client”
+
+1. Purpose
+The purpose of this Agreement is to allow The Provider to access, review, test, and integrate certain utility code, libraries, scripts, components, and related technical documentation ("Confidential Information") provided to the Provider for evaluation and integration into the Client's software environment.
+2. Definition of Confidential Information
+Confidential Information includes, but is not limited to:
+•	Source code and object code
+•	Utility libraries and APIs
+•	Technical documentation
+•	Architecture and design information
+•	Development methodologies
+•	Business processes and proprietary information
+•	Any modifications, enhancements, or derivative works related to the provided utility code
+
+ 3. Confidentiality Obligations
+The Provider agrees to:
+1.	Maintain the confidentiality of all Confidential Information.
+2.	Use the Confidential Information solely for the purpose described in this Agreement.
+3.	Restrict access to employees, contractors, and consultants who have a legitimate business need to access the information.
+4.	Ensure such individuals are bound by confidentiality obligations no less restrictive than those contained herein.
+5.	Not disclose, distribute, copy, publish, or share the Confidential Information with any third party without prior written consent from the Client.
+4. Limited Code Access Rights
+The Client grants the Provider a limited, non-exclusive, non-transferable right for the term of this Agreement, to:
+•	Access and review the utility code for compatibility and integration;
+•	Deploy and use the utility code, and make code and/or database changes, in the Provider's authorized systems for development and testing purposes; and
+•	Deploy the utility code, and make code and/or database changes, in the Client's infrastructure / platform for delivery and integration purposes. Any such access permissions are duly provided by the Client.
+Except as expressly permitted under this Agreement, the Provider shall not 
+•	Reverse engineer, sell, sublicense, or redistribute the utility code; 
+•	Use it for any purpose unrelated to the Projects named in Clause 10; or 
+•	Remove or alter any copyright or proprietary notices.
+
+5. Intellectual Property Ownership
+5.1 All intellectual property rights, title, and ownership in the utility code and related materials provided by the Client, and in any deliverables created by the Provider specifically for the Projects, shall vest exclusively in the Client. Transfer of ownership in the Project deliverables shall take effect upon completion of final payment of project(s) as set out in the applicable Statement of Work, quotation, or pricing agreement.
+
+5.2 Provider Background IP. Notwithstanding Clause 5.1, the Provider retains all right, title, and interest in its pre-existing materials, tools, libraries, frameworks, and general methodologies, and in any components independently developed by the Provider that are not derived from the Client's Confidential Information ("Provider Background IP"). Where Provider Background IP is embedded in a deliverable, the Provider grants the Client a non-exclusive, perpetual, royalty-free licence to use that Provider Background IP solely as part of, and to the extent necessary to use, the deliverable.
+5.3 Nothing in this Agreement restricts the Provider's use of its general knowledge, skills, and experience gained in performing the Projects, provided no Confidential Information is disclosed.
+6. Security Requirements
+The Provider shall implement reasonable administrative, technical, and physical safeguards to protect the Confidential Information from unauthorized access, disclosure, or misuse.
+7. Return or Destruction of Information
+Upon written request from The Client or termination of this Agreement, The Provider shall:
+•	Safely backup and return all Confidential Information; or
+•	Securely destroy all copies and certify such destruction in writing.
+8. Term
+This Agreement shall commence on the 14th of Oct 2026 and remain in effect for three (3) years. Confidentiality obligations shall survive termination for three (3) years after termination.
+9. No License
+Except for the limited rights expressly stated herein, nothing in this Agreement grants any license or other rights to the Confidential Information.
+10. Limitation of Use
+The utility code may only be used for the specific projects:
+Project Names: 
+1.	SleekOptions – Signal Integrations
+2.	Scoring Model Integration
+3.	Production Support & Operations Maintenance
+Any additional use requires prior written approval from the Client.
+11. Governing Law
+This Agreement shall be governed by and construed in accordance with the laws of India and the courts at Hyderabad, Telangana shall have exclusive jurisdiction.
+
+12. Entire Agreement
+This Agreement constitutes the entire agreement between the Parties regarding the subject matter and supersedes all prior discussions and understandings.
+________________________________________
+
+The Provider	The Client
+Name: Vinod Achanta
+Title: CEO & Founder
+Company: DOTWEB IDEAS LLP	Name: Shekar Gupta Vinnakota Chandra
+Title: ___________________________
+Company: SLEEKOPTIONS INVESTMENT LLC
+
+Signature: ________________________
+Date: ____________________________	
+Signature: ________________________
+Date: ____________________________
+

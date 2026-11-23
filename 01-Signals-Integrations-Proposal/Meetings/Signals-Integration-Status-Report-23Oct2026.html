@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Signals Integration — Status Report | Dias.Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; background: #fff; color: #212121; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 52px; }
+
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+  .topbar img { height: 36px; }
+  .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+
+  .header { padding: 20px 0 14px; margin-bottom: 18px; border-bottom: 2px solid #1a237e; }
+  .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+  .header p { font-size: 0.88em; color: #616161; }
+  .meta-table { border: none; margin: 10px 0 4px; }
+  .meta-table td { border: none; padding: 2px 12px 2px 0; font-size: 0.88em; vertical-align: top; }
+  .meta-table td:first-child { font-weight: 700; color: #616161; width: 150px; }
+
+  h2 { font-size: 1.12em; color: #1a237e; margin: 26px 0 8px; padding: 7px 12px; background: #f4f6fc; border-left: 4px solid #1a237e; border-radius: 0 4px 4px 0; }
+  p { margin: 6px 0 10px; font-size: 0.92em; }
+  ul { margin: 4px 0 12px 20px; }
+  li { margin: 4px 0; font-size: 0.9em; }
+
+  .flow { text-align: center; margin: 14px 0; font-size: 0.88em; }
+  .flow .node { display: inline-block; padding: 8px 14px; border-radius: 6px; font-weight: 700; margin: 2px; }
+  .flow .n1 { background: #dbe3f7; color: #1a237e; }
+  .flow .n2 { background: #d6f3e6; color: #12805c; }
+  .flow .n3 { background: #ffe4b3; color: #a35400; }
+  .flow .arrow { color: #1a237e; font-weight: 700; margin: 0 3px; }
+
+  .callout { border-left: 4px solid #22c186; background: #f0fbf6; padding: 10px 14px; margin: 10px 0 16px; border-radius: 0 5px 5px 0; font-size: 0.9em; }
+  .callout.info { border-left-color: #1a237e; background: #f4f6fc; }
+  .callout.warn { border-left-color: #ff6f00; background: #fff8f0; }
+  .callout b { display: block; margin-bottom: 2px; color: #12805c; }
+  .callout.info b { color: #1a237e; }
+  .callout.warn b { color: #c65200; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 0.87em; }
+  th { background: #1a237e; color: #fff; font-weight: 700; padding: 8px 10px; text-align: left; }
+  td { border: 1px solid #e0e0e0; padding: 7px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 0.76em; font-weight: 700; white-space: nowrap; }
+  .p-done    { background: #e7f7ef; color: #12805c; }
+  .p-prog    { background: #fff3e0; color: #c65200; }
+  .p-pending { background: #e8eef9; color: #1a237e; }
+  .p-block   { background: #fde8e8; color: #c62828; }
+  .p-next    { background: #ede7f6; color: #5e35b1; }
+
+  .step-list { counter-reset: step; list-style: none; margin: 8px 0 14px; padding: 0; }
+  .step-list li { counter-increment: step; position: relative; padding: 6px 0 6px 34px; font-size: 0.9em; border-bottom: 1px solid #f0f0f0; }
+  .step-list li::before { content: counter(step); position: absolute; left: 0; top: 5px; width: 22px; height: 22px; background: #1a237e; color: #fff; border-radius: 50%; text-align: center; font-size: 0.78em; font-weight: 700; line-height: 22px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 14px; font-size: 0.8em; align-items: center; }
+
+  .footer { margin-top: 34px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+
+  @media print {
+    .topbar, th, .callout, .pill, .flow .node, .step-list li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+  <span class="doc-title">Signals Integration — Status Report</span>
+</div>
+
+<div class="header">
+  <h1>Signals Integration (Phase 1) — Status Report</h1>
+  <p>IBKR Connectivity · Alert-to-Order Pipeline · Pending Follow-ups &amp; Open Questions</p>
+  <table class="meta-table">
+    <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+    <tr><td>Client</td><td>SleekOptions Investment LLC</td></tr>
+    <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+    <tr><td>Report date</td><td>23 October 2026</td></tr>
+    <tr><td>Covers</td><td>Status through 23 Oct 2026; pending follow-ups and open questions for Sleek Options</td></tr>
+  </table>
+</div>
+
+<!-- 1 OVERVIEW -->
+<h2>1. Executive Summary</h2>
+<p>The integration is functionally operational on the development environment: the gateway Docker deployment is complete, and a <strong>single-leg Primary alert has traded end-to-end</strong> on the IBKR paper account (order placed, filled, persisted and logged). Progress now depends on two items outside the core build — <strong>restoring alert delivery</strong> (a Sleek Options infrastructure issue) and the <strong>formal NDA signature</strong> to make provisional access permanent — plus completing the expiry-matching retest and a set of open production-readiness questions.</p>
+
+<div class="flow">
+  <span class="node n1">Sleek Options Alert</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n2">Integration Layer (IBKR Gateway, Docker)</span>
+  <span class="arrow">&rarr;</span>
+  <span class="node n3">IBKR Order</span>
+</div>
+<p style="text-align:center;color:#616161;font-size:0.85em;">Phase 1 scope: single-leg entry (BUY) and staged exits (SELL — exit 1 / 2 / 3, including emergency exit). Straddles and multi-account/multi-gateway support are deferred to a later phase.</p>
+
+<!-- 2 PROGRESS -->
+<h2>2. Progress Since Last Report</h2>
+<div class="callout">
+  <b>Completed</b>
+  <ul style="margin:4px 0 0 18px;">
+    <li><strong>Gateway Docker deployment complete</strong> on the dev instance (Docker access issue and compose setup resolved earlier).</li>
+    <li><strong>IBKR client-portal gateway running</strong> with auto-login on the paper account.</li>
+    <li><strong>Single-leg Primary alert traded end-to-end</strong> on the paper account — order placed, filled, persisted, and logged.</li>
+    <li><strong>Dev server access</strong> is working (provisionally granted).</li>
+    <li><strong>Webhook service files, DB tables, and account configuration</strong> in place from prior sessions.</li>
+  </ul>
+</div>
+
+<!-- 3 OPEN / IN FOCUS -->
+<h2>3. Current Focus &amp; Blockers</h2>
+<div class="callout warn">
+  <b>Two items currently gate progress</b>
+  <ol style="margin:4px 0 0 18px;">
+    <li><strong>Alert delivery not reaching the integration</strong> — alerts are present in the database but are not being delivered to the integration via webhook triggers. Root cause (discussed with Chandu): <strong>C: drive full on the Dev and DB servers</strong> — a Sleek Options infrastructure item. This currently prevents the expiry-matching retest.</li>
+    <li><strong>Formal NDA signature</strong> — access is working provisionally, but the signature is needed to convert repository, dev-server, and table-write access to permanent.</li>
+  </ol>
+</div>
+
+<!-- 4 PENDING FOLLOW-UP ITEMS -->
+<h2>4. Pending Follow-up Items</h2>
+<div class="legend">
+  <span><span class="pill p-prog">In Progress / WIP</span></span>
+  <span><span class="pill p-pending">Pending</span></span>
+  <span><span class="pill p-block">Blocked</span></span>
+</div>
+
+<table>
+  <tr><th style="width:6%;">#</th><th style="width:69%;">Item</th><th style="width:25%;">Status</th></tr>
+  <tr>
+    <td>1</td><td>Restore alert delivery to the integration (free up C: drive on Dev/DB servers)</td>
+    <td><span class="pill p-block">Blocker — infra</span></td>
+  </tr>
+  <tr>
+    <td>2</td><td>Complete the expiry-matching retest — verify the traded contract matches the alert's exact expiry, and that an order is <em>not</em> placed (and is logged) when no exact-match contract is found</td>
+    <td><span class="pill p-block">Pending alert delivery</span></td>
+  </tr>
+  <tr>
+    <td>3</td><td>Formal NDA signature — converts provisional access to permanent</td>
+    <td><span class="pill p-pending">Awaiting signature</span></td>
+  </tr>
+  <tr>
+    <td>4</td><td>Repository access (permanent)</td>
+    <td><span class="pill p-pending">Gated on NDA</span></td>
+  </tr>
+  <tr>
+    <td>5</td><td>Write permission to the 3 required tables (permanent)</td>
+    <td><span class="pill p-pending">Provisionally granted; gated on NDA</span></td>
+  </tr>
+  <tr>
+    <td>6</td><td>Resolve IP-address instability affecting dev access (DDNS / static IP / automation)</td>
+    <td><span class="pill p-prog">In Progress</span></td>
+  </tr>
+</table>
+
+<!-- 5 OPEN QUESTIONS FOR SLEEK OPTIONS -->
+<h2>5. Open Questions for Sleek Options</h2>
+<p>The following need confirmation from Sleek Options to proceed without rework and to plan the production cutover.</p>
+
+<table>
+  <tr><th style="width:5%;">#</th><th style="width:70%;">Question</th><th style="width:25%;">Raised</th></tr>
+  <tr>
+    <td>Q1</td>
+    <td><strong>Gateway hosting (Dev).</strong> Confirm the IBKR gateway can run as a Docker container inside the <strong>SODevServer2 VM</strong> (via the installed Docker Desktop), with the web API reaching it locally — rather than a separate Azure Container Instance.</td>
+    <td>Dias.Works</td>
+  </tr>
+  <tr>
+    <td>Q2</td>
+    <td><strong>Gateway hosting (Prod).</strong> Should the IBKR gateway run <strong>inside the Production VM</strong>, or as a <strong>separate resource</strong>?</td>
+    <td>Vardhan</td>
+  </tr>
+  <tr>
+    <td>Q3</td>
+    <td><strong>Market-hours testing.</strong> Confirm it is OK to run testing during US market hours (gateway logged in, market open), on the <strong>paper account only</strong>, watching debug logs to confirm each order.</td>
+    <td>Dias.Works</td>
+  </tr>
+  <tr>
+    <td>Q4</td>
+    <td><strong>Gateway start / stop handling.</strong> Manual (daily or weekly) or automated restarts? What restart cadence should we target to avoid stale connections while keeping continuous trading enabled?</td>
+    <td>Dias.Works</td>
+  </tr>
+  <tr>
+    <td>Q5</td>
+    <td><strong>Deployment artifact form.</strong> What should the production deployment files be (e.g. binaries / DLLs)?</td>
+    <td>Dias.Works</td>
+  </tr>
+  <tr>
+    <td>Q6</td>
+    <td><strong>Who deploys to Production?</strong> If Dias.Works performs the deployment, there is a dependency on IP whitelisting, which may cause delays (as seen in Dev). An owner / approach decision is needed.</td>
+    <td>Dias.Works / Sleek Options</td>
+  </tr>
+</table>
+
+<div class="callout info">
+  <b>Contract-fidelity acceptance criteria (noted from Sleek Options)</b>
+  The integration must preserve the full option contract — underlying symbol, call/put, strike, and <strong>exact expiry</strong> — end-to-end through alert → API/webhook → order submission, with no omission or substitution. If the exact contract is not available, the system must <strong>not place an order and must not fall back</strong> to another expiry; it should mark the alert not executed, show a clear reason, and log the contract it tried to match. The web app and API must show and process the same contract. This is being built and verified as part of the expiry-matching retest (item 2 above).
+</div>
+
+<!-- 6 NEXT STEPS -->
+<h2>6. Next Steps</h2>
+<ol class="step-list">
+  <li><strong>Sleek Options:</strong> restore alert delivery (free up the C: drive on Dev/DB servers) so testing can resume.</li>
+  <li><strong>Dias.Works:</strong> complete the expiry-matching retest once alerts flow again (exact-expiry match + no-order/skip-and-log verification).</li>
+  <li><strong>Both:</strong> formalise the NDA signature to convert provisional access to permanent.</li>
+  <li><strong>Sleek Options:</strong> provide answers to the open questions (Section 5) to plan the production cutover.</li>
+</ol>
+
+<div class="footer">
+  www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+  Signals Integration (Phase 1) — Status Report · 23 October 2026 · Client-facing
+</div>
+
+</div>
+</body>
+</html>

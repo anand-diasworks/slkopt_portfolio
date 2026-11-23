@@ -1,0 +1,2850 @@
+WEBVTT
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/9-0
+00:00:03.240 --> 00:00:04.760
+<v Prasanna>Start it for the reason.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/10-0
+00:00:05.560 --> 00:00:07.600
+<v Vardhan>Yeah, just give me a second.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/14-0
+00:00:21.160 --> 00:00:24.331
+<v Vardhan>Yeah,
+so I did a couple of experiments back</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/14-1
+00:00:24.331 --> 00:00:27.430
+<v Vardhan>then,
+so I'm not super sure if this is the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/14-2
+00:00:27.430 --> 00:00:29.160
+<v Vardhan>correct notebook, but...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/15-0
+00:00:30.360 --> 00:00:33.320
+<v Vardhan>It is almost correct one,
+so I can just share it in general.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/16-0
+00:00:34.360 --> 00:00:34.920
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/18-0
+00:00:36.120 --> 00:00:40.360
+<v Vardhan>So maybe I'll start with the way we
+wanted to deploy it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/19-0
+00:00:43.240 --> 00:00:43.640
+<v Vardhan>See.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/22-0
+00:00:43.880 --> 00:00:47.643
+<v Anand Vardhan>Yeah, Dinesh,
+you can drive your questions so that</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/22-1
+00:00:47.643 --> 00:00:53.326
+<v Anand Vardhan>Pratyusha also gets the context of how we
+have to take it over. So, Vardhan,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/22-2
+00:00:53.326 --> 00:00:58.418
+<v Anand Vardhan>you start doing that, and before that,
+I want to ask Dinesh. Dinesh,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/20-0
+00:00:55.760 --> 00:00:55.920
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/21-0
+00:00:58.360 --> 00:00:58.520
+<v Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/22-3
+00:00:58.418 --> 00:01:02.920
+<v Anand Vardhan>we have a question. So,
+do you have any questions regarding?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/23-0
+00:01:04.200 --> 00:01:09.240
+<v Anand Vardhan>regarding how do you want to drive this
+bucket? How do you want to take it over?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/23-1
+00:01:09.240 --> 00:01:10.920
+<v Anand Vardhan>Where to start, especially?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/24-0
+00:01:12.280 --> 00:01:16.280
+<v Anand Vardhan>Or Vardhan is going to do the kating from
+the notebook how he.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/26-0
+00:01:17.720 --> 00:01:20.369
+<v Anand Vardhan>did the notebook.
+If you don't have any questions,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/26-1
+00:01:20.369 --> 00:01:21.720
+<v Anand Vardhan>I'll let Vardhan go ahead.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/27-0
+00:01:24.360 --> 00:01:28.520
+<v Dinesh Vemana>The first time to understand the thing,
+and then I will ask the question.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/28-0
+00:01:30.520 --> 00:01:30.760
+<v Anand Vardhan>Vinod.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/29-0
+00:01:30.600 --> 00:01:31.440
+<v Dinesh Vemana>The idea of...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/30-0
+00:01:32.440 --> 00:01:34.520
+<v Anand Vardhan>Sounds good. Yeah, Vardhan,
+please go ahead.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/31-0
+00:01:35.400 --> 00:01:38.051
+<v Vardhan>Okay,
+so the way we plan for this to this</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/31-1
+00:01:38.051 --> 00:01:42.216
+<v Vardhan>feature was to have a separate api
+deployed, which is a fast api.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/31-2
+00:01:42.216 --> 00:01:46.319
+<v Vardhan>And then what the api does is it
+basically just loads the model,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/31-3
+00:01:46.319 --> 00:01:50.800
+<v Vardhan>so which is a pickle file, load the model,
+and then whenever the user,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/31-4
+00:01:50.800 --> 00:01:54.840
+<v Vardhan>or not the user, sorry,
+whenever the system generates an alert,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/33-0
+00:01:57.240 --> 00:02:02.245
+<v Vardhan>Similar to how we call the webhook,
+we will have some caller which calls the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/33-1
+00:02:02.245 --> 00:02:06.080
+<v Vardhan>predict endpoint,
+which takes in the input we get from the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/33-2
+00:02:06.080 --> 00:02:07.640
+<v Vardhan>endpoint, transforms it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/34-0
+00:02:10.440 --> 00:02:14.920
+<v Vardhan>into the model's expected input.
+So the model input would...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/35-0
+00:02:16.520 --> 00:02:19.480
+<v Vardhan>Look, basically, let me see.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/36-0
+00:02:27.800 --> 00:02:28.640
+<v Vardhan>Yeah, okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/37-0
+00:02:29.680 --> 00:02:33.398
+<v Vardhan>So this could be the raw input we are
+going to get from the caller,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/37-1
+00:02:33.398 --> 00:02:37.662
+<v Vardhan>which includes seller tidy, symbol,
+option symbol, option price, option type.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/37-2
+00:02:37.662 --> 00:02:38.920
+<v Vardhan>OTM percentage is just.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/38-0
+00:02:41.160 --> 00:02:43.800
+<v Vardhan>Wait, oh, 14 percenters.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/39-0
+00:02:46.840 --> 00:02:51.264
+<v Vardhan>I think it was out of money percentage,
+but yeah, sorry, I forgot the terms.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/39-1
+00:02:51.264 --> 00:02:53.160
+<v Vardhan>And the number of days to expiry.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/40-0
+00:02:56.760 --> 00:02:59.714
+<v Vardhan>peak profit percentage,
+latest profit percentage.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/40-1
+00:02:59.714 --> 00:03:01.960
+<v Vardhan>I think these both shouldn't be there.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/41-0
+00:03:03.080 --> 00:03:05.000
+<v Vardhan>Oh wait, it's the prediction put. Sorry.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/42-0
+00:03:09.560 --> 00:03:12.200
+<v Vardhan>And then previous volume,
+previous open interest, if they exist.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/43-0
+00:03:13.800 --> 00:03:17.268
+<v Vardhan>Yeah, basically get the input,
+convert it into our features,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/43-1
+00:03:17.268 --> 00:03:20.224
+<v Vardhan>and then we call the predict function on
+the model,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/43-2
+00:03:20.224 --> 00:03:22.840
+<v Vardhan>which will predict the features, and then.
+..</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/44-0
+00:03:24.200 --> 00:03:28.828
+<v Vardhan>From there, we take the probability.
+And I think this probability is where we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/44-1
+00:03:28.828 --> 00:03:33.160
+<v Vardhan>are going to do the bucketing of if the
+probability is between 0 to 0.2.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/45-0
+00:03:34.280 --> 00:03:38.920
+<v Vardhan>or 0.2 to 0.4 and then so on.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/46-0
+00:03:39.960 --> 00:03:43.240
+<v Vardhan>So I think the probability here is
+basically saying.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/47-0
+00:03:44.840 --> 00:03:50.240
+<v Vardhan>the probability of this making a profit
+over 20% or 30% or whatever threshold we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/47-1
+00:03:50.240 --> 00:03:50.840
+<v Vardhan>selected.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/48-0
+00:03:52.360 --> 00:03:55.640
+<v Vardhan>So that was the basic idea of how we
+wanted to deploy it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/49-0
+00:04:00.520 --> 00:04:01.880
+<v Vardhan>Does that sound good?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/50-0
+00:04:03.160 --> 00:04:04.120
+<v Vardhan>Any questions on that?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/51-0
+00:04:06.840 --> 00:04:07.240
+<v Dinesh Vemana>Ohh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/53-0
+00:04:09.160 --> 00:04:14.554
+<v Dinesh Vemana>Are you expecting the payload from the
+alert if you need this in this formatting,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/53-1
+00:04:14.554 --> 00:04:18.040
+<v Dinesh Vemana>you know, based on that schema stack here,
+you know?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/54-0
+00:04:19.320 --> 00:04:22.148
+<v Vardhan>Yeah,
+I think we are expecting the input in the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/54-1
+00:04:22.148 --> 00:04:25.447
+<v Vardhan>raw input format.
+And then this function over here will</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/54-2
+00:04:25.447 --> 00:04:28.040
+<v Vardhan>convert into the model's required
+features.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/56-0
+00:04:32.120 --> 00:04:36.888
+<v Dinesh Vemana>My dad was in the alerts existing,
+existing thing, the payload,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/56-1
+00:04:36.888 --> 00:04:42.103
+<v Dinesh Vemana>the data is in this format,
+and we need to worrying or converting the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/56-2
+00:04:42.103 --> 00:04:44.040
+<v Dinesh Vemana>data format to this thing.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/57-0
+00:04:45.080 --> 00:04:46.120
+<v Dinesh Vemana>Call this api.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/58-0
+00:04:46.920 --> 00:04:49.504
+<v Vardhan>Yeah,
+I think we'll have to convert it slightly</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/58-1
+00:04:49.504 --> 00:04:52.680
+<v Vardhan>to when calling this api to match the
+structure basically.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/59-0
+00:04:54.600 --> 00:04:57.677
+<v Dinesh Vemana>OK,
+but data is existing in the tables right</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/59-1
+00:04:57.677 --> 00:04:58.840
+<v Dinesh Vemana>in the logic way.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/62-0
+00:04:57.880 --> 00:05:01.410
+<v Vardhan>Yeah, all this data is from the database.
+Yeah, the data exists.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/60-0
+00:05:01.240 --> 00:05:01.520
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/62-1
+00:05:01.410 --> 00:05:05.701
+<v Vardhan>We'll just have to maybe convert it,
+maybe like calculate some percentages or,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/62-2
+00:05:05.701 --> 00:05:09.720
+<v Vardhan>you know, do some math to, like,
+basically if we have the expiry date and</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/62-3
+00:05:09.720 --> 00:05:13.956
+<v Vardhan>the alert date, or like today's date,
+end date minus today's date is the days</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/62-4
+00:05:13.956 --> 00:05:15.640
+<v Vardhan>to expiry and things like that.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/61-0
+00:05:17.280 --> 00:05:18.480
+<v Dinesh Vemana>Yeah, but calculation there.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/63-0
+00:05:17.560 --> 00:05:18.760
+<v Vardhan>And I think this...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/65-0
+00:05:21.000 --> 00:05:25.225
+<v Vardhan>I think these will be direct data points.
+These 2 have to be calculated,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/64-0
+00:05:21.400 --> 00:05:21.680
+<v Dinesh Vemana>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/65-1
+00:05:25.225 --> 00:05:28.120
+<v Vardhan>and everything else has to be direct data
+points.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/66-0
+00:05:29.320 --> 00:05:33.080
+<v Dinesh Vemana>What need to calculate ODM percentage and
+data days to extra, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/67-0
+00:05:33.720 --> 00:05:34.200
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/68-0
+00:05:37.480 --> 00:05:40.972
+<v Vardhan>Yeah, ideally,
+I'm not sure why we are including these</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/68-1
+00:05:40.972 --> 00:05:45.543
+<v Vardhan>two. I don't think these are needed.
+I mean, even if you look at, okay,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/68-2
+00:05:45.543 --> 00:05:49.480
+<v Vardhan>let's do this right now itself.
+Let me look at the util spec.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/69-0
+00:05:50.760 --> 00:05:53.528
+<v Vardhan>I don't think we are using peak profit
+percentage or yeah,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/69-1
+00:05:53.528 --> 00:05:55.968
+<v Vardhan>it is not being used here.
+So those are not needed.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/69-2
+00:05:55.968 --> 00:05:59.206
+<v Vardhan>I don't know why we included them in the
+schema back then, but yeah,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/69-3
+00:05:59.206 --> 00:06:00.520
+<v Vardhan>these two should be deleted.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/70-0
+00:06:02.040 --> 00:06:05.566
+<v Vardhan>Because at the time of the alert,
+we wouldn't know how much peak profit it</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/70-1
+00:06:05.566 --> 00:06:08.200
+<v Vardhan>has or how much the latest profit
+percentage is, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/71-0
+00:06:09.560 --> 00:06:13.000
+<v Vardhan>So that is like the reasoning behind why
+these two do not make sense over here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/72-0
+00:06:14.040 --> 00:06:14.280
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/73-0
+00:06:20.440 --> 00:06:22.982
+<v Vardhan>So yeah,
+then these are the formulas to the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/73-1
+00:06:22.982 --> 00:06:27.258
+<v Vardhan>current features we are expecting.
+How did we arrive at these features is</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/73-2
+00:06:27.258 --> 00:06:29.800
+<v Vardhan>where the experimentation kind of comes
+in.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/74-0
+00:06:32.040 --> 00:06:36.360
+<v Vardhan>Let me share that. Before I go,
+any other questions on this part?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/75-0
+00:06:38.480 --> 00:06:39.720
+<v Dinesh Vemana>Yeah, right now.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/76-0
+00:06:46.600 --> 00:06:47.960
+<v Dinesh Vemana>Yeah, Anand having some.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/77-0
+00:06:53.160 --> 00:06:53.840
+<v Prasanna>Anand.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/78-0
+00:06:56.200 --> 00:06:56.960
+<v Prasanna>Can you talk?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/82-0
+00:07:03.640 --> 00:07:06.680
+<v Anand Vardhan>No, I don't have any questions.
+Only thing,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/82-1
+00:07:06.680 --> 00:07:10.758
+<v Anand Vardhan>only thing I want to bring is not a
+question, but Vardhan,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/82-2
+00:07:10.758 --> 00:07:16.217
+<v Anand Vardhan>it will be helpful if you can call out
+the structure or the flow just once for</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/82-3
+00:07:16.217 --> 00:07:19.534
+<v Anand Vardhan>once,
+the logical flow that the that this would</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/81-0
+00:07:17.720 --> 00:07:18.120
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/82-4
+00:07:19.534 --> 00:07:22.160
+<v Anand Vardhan>go. I know you already mentioned what.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/83-0
+00:07:22.400 --> 00:07:27.336
+<v Anand Vardhan>what function is responsible for what.
+But if you put it in a flow,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/83-1
+00:07:27.336 --> 00:07:32.200
+<v Anand Vardhan>that will be more explainable for the ATA
+and also the transcribe.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/84-0
+00:07:34.680 --> 00:07:36.840
+<v Vardhan>Let me see if I can do something here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/93-0
+00:08:08.040 --> 00:08:11.240
+<v Vardhan>Okay,
+so I think the general flow is like this.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/94-0
+00:08:13.320 --> 00:08:15.080
+<v Vardhan>Alert is generated.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/95-0
+00:08:17.560 --> 00:08:18.040
+<v Vardhan>And...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/96-0
+00:08:25.400 --> 00:08:28.280
+<v Vardhan>At this time, we know the option price.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/97-0
+00:08:29.840 --> 00:08:32.840
+<v Vardhan>which is the price at which we want to
+buy the alert.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/98-0
+00:08:35.080 --> 00:08:35.720
+<v Vardhan>And...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/99-0
+00:08:36.840 --> 00:08:37.280
+<v Vardhan>Key.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/102-0
+00:08:48.840 --> 00:08:52.323
+<v Vardhan>Yeah, so we know the option price,
+we know the type,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/102-1
+00:08:52.323 --> 00:08:54.360
+<v Vardhan>basically just option metadata.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/103-0
+00:08:55.480 --> 00:08:56.120
+<v Vardhan>Symbol.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/104-0
+00:08:59.640 --> 00:09:01.480
+<v Vardhan>All these are available at the time of
+the alert.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/105-0
+00:09:02.520 --> 00:09:06.760
+<v Vardhan>OTM percentage is what we calculate from
+our database.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/106-0
+00:09:09.560 --> 00:09:12.919
+<v Vardhan>Along with this,
+I think previous volume and previous open</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/106-1
+00:09:12.919 --> 00:09:15.880
+<v Vardhan>interest should be direct values from our
+database.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/108-0
+00:09:23.560 --> 00:09:25.400
+<v Vardhan>So once we have these.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/109-0
+00:09:29.080 --> 00:09:32.017
+<v Vardhan>I don't know.
+This is the part we have to figure out.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/109-1
+00:09:32.017 --> 00:09:34.520
+<v Vardhan>Maybe like have some kind of DB trigger
+or...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/110-0
+00:09:36.440 --> 00:09:37.880
+<v Vardhan>DB trigger to call.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/111-0
+00:09:38.840 --> 00:09:41.640
+<v Vardhan>The predict endpoint of this api.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/112-0
+00:09:48.920 --> 00:09:54.642
+<v Vardhan>with the body which looks like this.
+So the predict endpoint will basically</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/112-1
+00:09:54.642 --> 00:09:55.320
+<v Vardhan>transfer.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/113-0
+00:09:56.600 --> 00:09:58.040
+<v Vardhan>This happens in two steps.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/114-0
+00:09:59.200 --> 00:10:01.320
+<v Vardhan>Transform input.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/115-0
+00:10:05.800 --> 00:10:06.760
+<v Vardhan>Run through the model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/116-0
+00:10:09.080 --> 00:10:10.440
+<v Vardhan>And get.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/117-0
+00:10:11.600 --> 00:10:12.920
+<v Vardhan>The probability.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/118-0
+00:10:14.760 --> 00:10:16.280
+<v Vardhan>of the alert.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/120-0
+00:10:17.640 --> 00:10:20.760
+<v Vardhan>Be over the threshold.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/121-0
+00:10:23.480 --> 00:10:27.000
+<v Vardhan>So one thing to confirm is what the
+threshold set we selected was.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/122-0
+00:10:30.840 --> 00:10:34.680
+<v Vardhan>I think it's it was 30%, but...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/123-0
+00:10:37.080 --> 00:10:40.173
+<v Vardhan>That when I say 30%,
+it means the probability of the seller</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/123-1
+00:10:40.173 --> 00:10:41.720
+<v Vardhan>making the 30% or more profit.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/125-0
+00:10:43.400 --> 00:10:46.055
+<v Anand Vardhan>OK,
+and that should be driven by Bhargo or</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/124-0
+00:10:44.760 --> 00:10:45.480
+<v Vardhan>So.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/125-1
+00:10:46.055 --> 00:10:46.920
+<v Anand Vardhan>Shaker, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/126-0
+00:10:49.320 --> 00:10:52.140
+<v Vardhan>Yeah,
+but back then I think what we did was we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/126-1
+00:10:52.140 --> 00:10:55.380
+<v Vardhan>found out which threshold is giving us
+more accuracy.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/126-2
+00:10:55.380 --> 00:10:57.480
+<v Vardhan>That was the other deciding factor.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/127-0
+00:10:58.760 --> 00:11:00.680
+<v Anand Vardhan>So you determine based on the historical
+data.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/128-0
+00:11:01.400 --> 00:11:03.999
+<v Vardhan>Yeah,
+based on the historical data and whatever</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/128-1
+00:11:03.999 --> 00:11:08.116
+<v Vardhan>model we had or types of models we had,
+we experimented and found out which</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/128-2
+00:11:08.116 --> 00:11:10.120
+<v Vardhan>threshold we can say more accurately.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/130-0
+00:11:12.160 --> 00:11:15.580
+<v Anand Vardhan>Understood. Thank you.
+So we can start with a baseline of 30%</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/129-0
+00:11:13.320 --> 00:11:14.680
+<v Vardhan>So, yeah, this...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/130-1
+00:11:15.580 --> 00:11:17.400
+<v Anand Vardhan>and then we can tune it later on.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/131-0
+00:11:18.280 --> 00:11:19.160
+<v Vardhan>Yeah, I guess.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/132-0
+00:11:20.520 --> 00:11:22.611
+<v Vardhan>But yeah,
+this is like subject to correction.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/132-1
+00:11:22.611 --> 00:11:26.156
+<v Vardhan>I don't remember exactly because we did a
+lot of experiments and now it's not</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/132-2
+00:11:26.156 --> 00:11:26.520
+<v Vardhan>tracked.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/133-0
+00:11:27.880 --> 00:11:28.280
+<v Anand Vardhan>Sure.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/134-0
+00:11:29.880 --> 00:11:33.880
+<v Vardhan>So once we get the probabilities,
+they have to be in the range of 0 to 1.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/135-0
+00:11:40.560 --> 00:11:42.440
+<v Vardhan>So this is where we can do the bucketing.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/136-0
+00:11:44.200 --> 00:11:49.520
+<v Vardhan>Bucket into scores of 1 to 5.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/137-0
+00:11:51.480 --> 00:11:52.280
+<v Vardhan>Ideally.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/138-0
+00:11:54.600 --> 00:12:01.480
+<v Vardhan>Zero to 0.2 is 1 bucket, 0.2 to 0.
+4 is another bucket, and so on.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/139-0
+00:12:07.400 --> 00:12:10.760
+<v Vardhan>So this is like the general flow of what
+we expected with this api.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/141-0
+00:12:14.840 --> 00:12:17.381
+<v Vardhan>Does that help?
+Is this what you were looking for with</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/140-0
+00:12:15.560 --> 00:12:15.800
+<v Anand Vardhan>Oh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/141-1
+00:12:17.381 --> 00:12:18.120
+<v Vardhan>respect to flow?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/142-0
+00:12:20.200 --> 00:12:20.600
+<v Anand Vardhan>Yes.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/145-0
+00:12:22.120 --> 00:12:27.627
+<v Anand Vardhan>And a little bit about training data set,
+maybe may may may not be now,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/144-0
+00:12:26.200 --> 00:12:26.680
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/145-1
+00:12:27.627 --> 00:12:30.840
+<v Anand Vardhan>but in your some some part of the college.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/146-0
+00:12:32.120 --> 00:12:35.537
+<v Vardhan>Yeah,
+I was able to switch to that if we are</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/146-1
+00:12:35.537 --> 00:12:36.600
+<v Vardhan>clear on this.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/147-0
+00:12:40.800 --> 00:12:42.480
+<v Anand Vardhan>Sure, and please share.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/151-0
+00:12:58.720 --> 00:13:01.400
+<v Vardhan>Okay, let me share the notebooks then.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/156-0
+00:13:23.400 --> 00:13:25.640
+<v Vardhan>So, yeah, uh, can you see my screen now?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/157-0
+00:13:31.000 --> 00:13:31.200
+<v Prasanna>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/158-0
+00:13:31.000 --> 00:13:31.560
+<v Anand Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/159-0
+00:13:32.680 --> 00:13:33.080
+<v Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/160-0
+00:13:34.440 --> 00:13:37.372
+<v Vardhan>So yeah,
+this is like one of the experiments we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/160-1
+00:13:37.372 --> 00:13:40.915
+<v Vardhan>ran. Basically,
+we had the data set which we constructed.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/160-2
+00:13:40.915 --> 00:13:45.557
+<v Vardhan>This should be in the remote desktop,
+so we can find the query to construct</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/160-3
+00:13:45.557 --> 00:13:46.840
+<v Vardhan>this data from there.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/161-0
+00:13:48.920 --> 00:13:51.865
+<v Vardhan>So that basically gives us something like
+this.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/161-1
+00:13:51.865 --> 00:13:56.098
+<v Vardhan>This is what we have at the time of the
+alert. The alert ID, symbol,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/161-2
+00:13:56.098 --> 00:13:59.841
+<v Vardhan>option symbol, the option price,
+type of option put or call,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/161-3
+00:13:59.841 --> 00:14:03.829
+<v Vardhan>OTM percentage is out of money percentage.
+Days to expiry is 29,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/161-4
+00:14:03.829 --> 00:14:05.240
+<v Vardhan>peak profit percentage.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/162-0
+00:14:06.360 --> 00:14:10.141
+<v Vardhan>Or, sorry, this is for training,
+so this is the historical data set,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/162-1
+00:14:10.141 --> 00:14:11.840
+<v Vardhan>not at the time of alert, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/163-0
+00:14:13.720 --> 00:14:17.985
+<v Vardhan>So that's why we have the peak profit and
+the latest profit percentage because it's</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/163-1
+00:14:17.985 --> 00:14:21.489
+<v Vardhan>already done. It's historical.
+And then previous volume and previous</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/163-2
+00:14:21.489 --> 00:14:22.200
+<v Vardhan>open interest.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/164-0
+00:14:25.520 --> 00:14:28.540
+<v Vardhan>So after that, we do some cleaning,
+basically,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/164-1
+00:14:28.540 --> 00:14:31.240
+<v Vardhan>how many nulls are there in this data set.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/165-0
+00:14:33.160 --> 00:14:37.378
+<v Vardhan>So basically, to keep it simple,
+I think we dropped all the rows with the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/165-1
+00:14:37.378 --> 00:14:40.057
+<v Vardhan>nulls.
+And then that is how we arrived at this</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/165-2
+00:14:40.057 --> 00:14:43.363
+<v Vardhan>clean data set.
+And then some more data cleaning where we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/165-3
+00:14:43.363 --> 00:14:47.240
+<v Vardhan>are removing number of days to expire,
+negative previous volume is.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/166-0
+00:14:48.760 --> 00:14:50.280
+<v Vardhan>Greater than or equal to 0.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/167-0
+00:14:55.320 --> 00:14:55.480
+<v Vardhan>Mm.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/170-0
+00:15:03.400 --> 00:15:05.357
+<v Vardhan>Yeah, okay,
+so we are keeping only where previous</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/170-1
+00:15:05.357 --> 00:15:08.489
+<v Vardhan>volume is greater than or equal to 0,
+previous open interest is greater than or</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/170-2
+00:15:08.489 --> 00:15:08.920
+<v Vardhan>equal to 0.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/171-0
+00:15:09.880 --> 00:15:13.099
+<v Vardhan>And then finally,
+we have our initial set of features,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/171-1
+00:15:13.099 --> 00:15:15.734
+<v Vardhan>which is these option price,
+ODM percentage,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/171-2
+00:15:15.734 --> 00:15:20.359
+<v Vardhan>exactly whatever we got from the data set.
+The target or what we are trying to</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/171-3
+00:15:20.359 --> 00:15:23.520
+<v Vardhan>predict is the peak profit percentage it
+can achieve.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/172-0
+00:15:26.440 --> 00:15:29.462
+<v Vardhan>So yeah,
+this is like a basic test train split</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/172-1
+00:15:29.462 --> 00:15:34.543
+<v Vardhan>where the test data set is going to be
+20% of the total data and then train is</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/172-2
+00:15:34.543 --> 00:15:36.280
+<v Vardhan>80%. I think we had like...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/174-0
+00:15:37.560 --> 00:15:44.920
+<v Vardhan>Forty, let's see, how many rows? Yeah,
+we had like 440K rows, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/173-0
+00:15:42.000 --> 00:15:42.280
+<v PRAKYATH>S.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/177-0
+00:15:56.840 --> 00:16:00.523
+<v Vardhan>So from here,
+we put it through a column transformer.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/177-1
+00:16:00.523 --> 00:16:03.320
+<v Vardhan>I think this is the part which generates.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/178-0
+00:16:04.520 --> 00:16:06.920
+<v Vardhan>or it transforms all the columns.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/179-0
+00:16:09.400 --> 00:16:13.320
+<v Vardhan>And then once that is done,
+this is where we are adding new features.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/180-0
+00:16:16.360 --> 00:16:19.960
+<v Vardhan>So these features have been found out
+through some experimentation we did.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/181-0
+00:16:21.560 --> 00:16:21.720
+<v Vardhan>Um...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/182-0
+00:16:23.480 --> 00:16:29.026
+<v Vardhan>So, calculate those, make the uh features,
+and then this is our base pipeline,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/182-1
+00:16:29.026 --> 00:16:30.360
+<v Vardhan>process transforms.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/183-0
+00:16:32.200 --> 00:16:36.784
+<v Vardhan>And then do some feature sharing,
+which is where we add the custom features.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/183-1
+00:16:36.784 --> 00:16:40.416
+<v Vardhan>And then finally, train the model,
+which is a random forest.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/183-2
+00:16:40.416 --> 00:16:43.809
+<v Vardhan>Or we were also experimenting with an
+XGBoost over here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/183-3
+00:16:43.809 --> 00:16:47.560
+<v Vardhan>So this is like the general flow of the
+pipeline for training.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/184-0
+00:16:50.040 --> 00:16:50.480
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/185-0
+00:16:53.160 --> 00:16:57.484
+<v Vardhan>So the fit part is where the training
+happens. Once that is done,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/185-1
+00:16:57.484 --> 00:17:01.939
+<v Vardhan>this is where we are testing it.
+And here's like our accuracy of it</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/185-2
+00:17:01.939 --> 00:17:07.246
+<v Vardhan>predicting correctly the probability of
+having a profit percentage more than the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/185-3
+00:17:07.246 --> 00:17:08.360
+<v Vardhan>threshold or not.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/186-0
+00:17:10.560 --> 00:17:14.600
+<v Vardhan>I think the threshold should be somewhere
+here. Let me cheque that really quick.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/187-0
+00:17:16.920 --> 00:17:18.280
+<v Vardhan>Peak profit percentage.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/200-0
+00:18:00.120 --> 00:18:00.560
+<v Vardhan>You.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/201-0
+00:18:01.720 --> 00:18:02.200
+<v Anand Vardhan>Be.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/204-0
+00:18:18.680 --> 00:18:22.200
+<v Vardhan>Sorry, I am just checking where we do the.
+..</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/205-0
+00:18:23.960 --> 00:18:26.280
+<v Vardhan>Peak profit percentage transformation.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/206-0
+00:18:27.560 --> 00:18:27.800
+<v Anand Vardhan>Sure.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/215-0
+00:18:54.000 --> 00:18:59.272
+<v Vardhan>Yeah, yeah, sorry about that.
+I'll try to look more to find where we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/215-1
+00:18:59.272 --> 00:19:03.934
+<v Vardhan>did that. But yeah,
+this is like our final evaluation matrix</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/215-2
+00:19:03.934 --> 00:19:10.200
+<v Vardhan>where we are checking the precision and
+recall and F1 score of these predictions.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/216-0
+00:19:12.360 --> 00:19:12.760
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/217-0
+00:19:14.960 --> 00:19:16.360
+<v Anand Vardhan>And whatever.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/218-0
+00:19:15.320 --> 00:19:16.360
+<v Vardhan>And I think just...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/219-0
+00:19:18.920 --> 00:19:19.520
+<v Vardhan>Yeah, go ahead.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/222-0
+00:19:20.360 --> 00:19:25.089
+<v Anand Vardhan>And whatever probability models you are
+using or the math models, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/221-0
+00:19:24.840 --> 00:19:25.320
+<v Vardhan>Mhm.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/222-1
+00:19:25.089 --> 00:19:29.560
+<v Anand Vardhan>All those are your APIs that will perform
+the math model, right? So.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/224-0
+00:19:32.120 --> 00:19:35.154
+<v Vardhan>Yeah, like after it's trained,
+we have the.pkl file,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/224-1
+00:19:35.154 --> 00:19:39.505
+<v Vardhan>which is basically the math model.
+So that basically that is as simple as a</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/224-2
+00:19:39.505 --> 00:19:44.199
+<v Vardhan>function call which runs through a math
+model and gives you the properties as the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/224-3
+00:19:44.199 --> 00:19:44.600
+<v Vardhan>output.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/223-0
+00:19:45.080 --> 00:19:45.400
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/225-0
+00:19:47.560 --> 00:19:48.440
+<v Anand Vardhan>Yep, so.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/226-0
+00:19:49.800 --> 00:19:53.136
+<v Anand Vardhan>So, Dinesh,
+you should note that the predict and all,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/226-1
+00:19:53.136 --> 00:19:56.040
+<v Anand Vardhan>whatever comes through the mathematical
+model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/227-0
+00:19:57.160 --> 00:20:02.960
+<v Anand Vardhan>that is already there and it goes through
+the data and it will give you the...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/228-0
+00:20:04.400 --> 00:20:08.600
+<v Anand Vardhan>percentage or whatever metric that you're
+that you need.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/229-0
+00:20:14.520 --> 00:20:14.760
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/231-0
+00:20:19.600 --> 00:20:22.049
+<v Vardhan>And yeah,
+so all these are like basically just</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/231-1
+00:20:22.049 --> 00:20:24.654
+<v Vardhan>running some more experiments on whatever
+we had,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/231-2
+00:20:24.654 --> 00:20:28.771
+<v Vardhan>just looking at the data and trying to
+see or figure out which transformations</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/231-3
+00:20:28.771 --> 00:20:29.240
+<v Vardhan>are good.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/232-0
+00:20:32.440 --> 00:20:34.760
+<v Vardhan>I can share like all the files with you
+all.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/233-0
+00:20:37.000 --> 00:20:39.668
+<v Anand Vardhan>Sure,
+and are you using that for that</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/233-1
+00:20:39.668 --> 00:20:44.794
+<v Anand Vardhan>distribution or regression or whatever
+you're doing for this one, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/233-2
+00:20:44.794 --> 00:20:46.760
+<v Anand Vardhan>Or even for the probability?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/235-0
+00:20:47.920 --> 00:20:53.320
+<v Anand Vardhan>By using some visualizer tool to analyse
+it, just like the distribution model used.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/234-0
+00:20:49.360 --> 00:20:49.480
+<v Vardhan>And.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/237-0
+00:20:54.360 --> 00:20:55.880
+<v Vardhan>Yeah, it is.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/239-0
+00:20:58.840 --> 00:21:04.400
+<v Vardhan>Sorry, I'm forgetting the name.
+It has to be PLD. Matplotlib, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/240-0
+00:21:06.440 --> 00:21:12.832
+<v Vardhan>Matplotlib is the visualisation we used.
+Pandas as the basic structure and NumPy,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/240-1
+00:21:12.832 --> 00:21:17.275
+<v Vardhan>obviously. And then the model is from SQL,
+Scikit-Learn,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/240-2
+00:21:17.275 --> 00:21:21.016
+<v Vardhan>mostly random forest or like linear
+regression.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/240-3
+00:21:21.016 --> 00:21:24.680
+<v Vardhan>We start with linear regression and then
+we...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/241-0
+00:21:24.720 --> 00:21:27.823
+<v Vardhan>try out various models.
+I think random forest worked for us,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/241-1
+00:21:27.823 --> 00:21:29.960
+<v Vardhan>but XGBoost was another experiment we did.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/242-0
+00:21:37.880 --> 00:21:38.280
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/252-0
+00:22:14.360 --> 00:22:17.004
+<v Vardhan>Yeah,
+so basically just visualise the data and</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/252-1
+00:22:17.004 --> 00:22:20.099
+<v Vardhan>then find out which transformation is the
+best to use.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/252-2
+00:22:20.099 --> 00:22:22.744
+<v Vardhan>And then once all the columns are
+transformed,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/252-3
+00:22:22.744 --> 00:22:26.120
+<v Vardhan>we can play around with various models.
+That's what we did.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/253-0
+00:22:27.800 --> 00:22:28.120
+<v Anand Vardhan>Oh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/254-0
+00:22:36.520 --> 00:22:39.594
+<v Vardhan>Yeah,
+here you can see the prediction over the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/254-1
+00:22:39.594 --> 00:22:44.696
+<v Vardhan>action, but in this case, basically,
+it is like almost mugging up the values.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/254-2
+00:22:44.696 --> 00:22:46.920
+<v Vardhan>So that's why it's almost perfect.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/256-0
+00:22:54.360 --> 00:22:54.760
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/257-0
+00:22:56.520 --> 00:22:58.760
+<v Vardhan>But yeah, yeah, that is basically it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/258-0
+00:23:00.360 --> 00:23:02.520
+<v Anand Vardhan>And one more question.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/259-0
+00:23:04.080 --> 00:23:04.520
+<v Anand Vardhan>Vardhan.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/260-0
+00:23:05.080 --> 00:23:05.560
+<v Vardhan>Mmh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/261-0
+00:23:07.160 --> 00:23:10.813
+<v Anand Vardhan>This endpoints and calling the endpoints
+and all is okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/261-1
+00:23:10.813 --> 00:23:15.286
+<v Anand Vardhan>How did you time the learning module?
+Basically, is it a trigger from,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/261-2
+00:23:15.286 --> 00:23:19.065
+<v Anand Vardhan>is it a human trigger or is it a
+continuous learning model?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/261-3
+00:23:19.065 --> 00:23:23.160
+<v Anand Vardhan>How does it happen? I mean,
+when do you start? When do you stop?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/262-0
+00:23:24.120 --> 00:23:24.760
+<v Anand Vardhan>The learning.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/263-0
+00:23:25.960 --> 00:23:26.760
+<v Anand Vardhan>The and.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/264-0
+00:23:26.360 --> 00:23:30.183
+<v Vardhan>Oh, I think it's, yeah,
+it is usually an iterative process.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/264-1
+00:23:30.183 --> 00:23:35.218
+<v Vardhan>So for now it's a static data set and
+since we have not deployed it, you know,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/264-2
+00:23:35.218 --> 00:23:38.532
+<v Vardhan>it's just trained and then yeah,
+we have the model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/264-3
+00:23:38.532 --> 00:23:41.400
+<v Vardhan>But ideally how these things should work
+is.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/265-0
+00:23:43.040 --> 00:23:48.743
+<v Vardhan>What you can do is you can have a monitor
+over the predicted probability and the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/265-1
+00:23:48.743 --> 00:23:49.800
+<v Vardhan>actual outcome.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/266-0
+00:23:51.000 --> 00:23:56.570
+<v Vardhan>So let's say if the model is deployed and
+it's predicting some alerts with 0.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/266-1
+00:23:56.570 --> 00:24:01.712
+<v Vardhan>8 probability to say that these will go
+over 30% threshold or whatever.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/266-2
+00:24:01.712 --> 00:24:07.212
+<v Vardhan>And the real result is actually a loss.
+Then you can track those numbers and</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/266-3
+00:24:07.212 --> 00:24:10.640
+<v Vardhan>maybe have like a cheque on what
+percentage of.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/267-0
+00:24:11.640 --> 00:24:16.690
+<v Vardhan>you know, miscalculations are happening.
+That is like an indicator to say that,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/267-1
+00:24:16.690 --> 00:24:19.720
+<v Vardhan>okay,
+maybe it's time to train the model again.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/268-0
+00:24:20.680 --> 00:24:21.000
+<v Anand Vardhan>Oh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/269-0
+00:24:21.320 --> 00:24:22.880
+<v Vardhan>Or improve the, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/275-0
+00:24:23.200 --> 00:24:29.469
+<v Anand Vardhan>So, so, so in that case,
+can I visualise that? Can I understand it?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/270-0
+00:24:24.160 --> 00:24:24.280
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/275-1
+00:24:29.469 --> 00:24:33.895
+<v Anand Vardhan>Like, you have the ML model,
+you have new data,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/271-0
+00:24:31.520 --> 00:24:32.000
+<v Vardhan>Mhm.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/275-2
+00:24:33.895 --> 00:24:41.087
+<v Anand Vardhan>so you refresh the static data with the
+more current data and then run the ML</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/272-0
+00:24:34.360 --> 00:24:34.760
+<v Vardhan>Right.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/273-0
+00:24:37.720 --> 00:24:38.040
+<v Vardhan>Yes.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/274-0
+00:24:40.280 --> 00:24:40.600
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/275-3
+00:24:41.087 --> 00:24:41.640
+<v Anand Vardhan>model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/276-0
+00:24:42.600 --> 00:24:43.480
+<v Anand Vardhan>the learning model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/279-0
+00:24:44.680 --> 00:24:50.338
+<v Anand Vardhan>So the learning module will improvise and
+you will use the monitor with the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/277-0
+00:24:45.240 --> 00:24:45.720
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/279-1
+00:24:50.338 --> 00:24:55.400
+<v Anand Vardhan>visualisation and the tools.
+And then tune the, yeah, okay, got it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/278-0
+00:24:53.080 --> 00:24:53.440
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/280-0
+00:24:55.080 --> 00:24:59.175
+<v Vardhan>So, so the thing with ML is,
+it's like you cannot pick a model and</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/280-1
+00:24:59.175 --> 00:25:03.147
+<v Vardhan>just stick to it. As the data changes,
+you'll have to, you know,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/280-2
+00:25:03.147 --> 00:25:04.920
+<v Vardhan>change the model as required.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/281-0
+00:25:07.000 --> 00:25:07.480
+<v Anand Vardhan>Understood.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/282-0
+00:25:09.160 --> 00:25:11.787
+<v Vardhan>So, when it,
+when the performance degrades,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/282-1
+00:25:11.787 --> 00:25:16.324
+<v Vardhan>you'll have to find a new way to new
+model or whichever works best with the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/282-2
+00:25:16.324 --> 00:25:17.160
+<v Vardhan>data you have.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/283-0
+00:25:18.440 --> 00:25:20.280
+<v Vardhan>There are like some.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/284-0
+00:25:21.400 --> 00:25:26.678
+<v Vardhan>I think you guys can cheque out ML Flow
+or Zen Planner, not Zen Planner, sorry,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/284-1
+00:25:26.678 --> 00:25:31.099
+<v Vardhan>Zen Flow. ML Flow or Zen Flow,
+those are like some automated pipe,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/284-2
+00:25:31.099 --> 00:25:34.728
+<v Vardhan>like they give,
+they allow you to make pipelines which</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/284-3
+00:25:34.728 --> 00:25:36.840
+<v Vardhan>retrain the model by themselves.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/285-0
+00:25:43.120 --> 00:25:43.480
+<v Anand Vardhan>Nope.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/286-0
+00:25:44.600 --> 00:25:47.080
+<v Anand Vardhan>So, when when you wanted to integrate,
+right, I mean...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/287-0
+00:25:48.680 --> 00:25:51.000
+<v Anand Vardhan>I know we are taking this up.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/288-0
+00:25:52.040 --> 00:25:52.520
+<v Vardhan>Mhm.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/289-0
+00:25:52.600 --> 00:25:56.655
+<v Anand Vardhan>But when,
+when Sleekoptions wanted to integrate</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/289-1
+00:25:56.655 --> 00:26:00.120
+<v Anand Vardhan>this and put the scoring in place, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/290-0
+00:26:00.840 --> 00:26:01.240
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/291-0
+00:26:01.720 --> 00:26:06.649
+<v Anand Vardhan>Did you? I mean, I heard that you,
+your threshold was 30%,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/291-1
+00:26:06.649 --> 00:26:10.742
+<v Anand Vardhan>so you wanted to start with 30% and then
+retune,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/291-2
+00:26:10.742 --> 00:26:15.922
+<v Anand Vardhan>retrain and retune the model based on
+more current data sets.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/291-3
+00:26:15.922 --> 00:26:20.600
+<v Anand Vardhan>Is that a correct statement to start with
+30% and then?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/292-0
+00:26:21.000 --> 00:26:24.080
+<v Anand Vardhan>Go with whatever comes comes based on
+data.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/293-0
+00:26:25.320 --> 00:26:28.694
+<v Vardhan>Yeah,
+I think 30% was a threshold we were able</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/293-1
+00:26:28.694 --> 00:26:30.920
+<v Vardhan>to predict correctly back then.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/294-0
+00:26:32.080 --> 00:26:36.297
+<v Vardhan>with the data or what models we tried.
+Maybe if there's a better model,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/294-1
+00:26:36.297 --> 00:26:40.280
+<v Vardhan>we can try to change the threshold to be
+much higher or much lower.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/295-0
+00:26:41.400 --> 00:26:41.840
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/298-0
+00:26:42.920 --> 00:26:47.031
+<v Anand Vardhan>So, Dinesh and Pratyusha,
+for when we begin with,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/298-1
+00:26:47.031 --> 00:26:53.199
+<v Anand Vardhan>we will go with the same threshold,
+but Sleekoptions has already predicted</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/296-0
+00:26:49.960 --> 00:26:50.440
+<v PRAKYATH>Yes.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/298-2
+00:26:53.199 --> 00:26:56.981
+<v Anand Vardhan>30%,
+and retrain and retune based on the more</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/297-0
+00:26:54.440 --> 00:26:54.840
+<v PRAKYATH>Yes.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/298-3
+00:26:56.981 --> 00:27:01.668
+<v Anand Vardhan>current data sets,
+where we depend on a static data set,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/298-4
+00:27:01.668 --> 00:27:05.040
+<v Anand Vardhan>and that data set will be repopulated to.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/300-0
+00:27:05.640 --> 00:27:11.240
+<v Anand Vardhan>with more current data set each time we
+want to tune it and train it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/299-0
+00:27:10.120 --> 00:27:10.520
+<v PRAKYATH>Yes.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/301-0
+00:27:12.200 --> 00:27:12.480
+<v PRAKYATH>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/306-0
+00:27:27.760 --> 00:27:33.151
+<v Anand Vardhan>So we went through the Python code that
+you, the Python notebook,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/304-0
+00:27:31.600 --> 00:27:31.800
+<v PRAKYATH>Thanks.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/306-1
+00:27:33.151 --> 00:27:37.480
+<v Anand Vardhan>Jupyter notebook,
+and then we went through the flow.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/305-0
+00:27:35.080 --> 00:27:35.560
+<v Vardhan>Mhm.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/307-0
+00:27:39.080 --> 00:27:40.680
+<v Anand Vardhan>Please share that flow with them.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/308-0
+00:27:41.640 --> 00:27:42.120
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/309-0
+00:27:42.680 --> 00:27:45.640
+<v Anand Vardhan>And then, whatever you noted in the right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/311-0
+00:27:47.400 --> 00:27:51.640
+<v Anand Vardhan>Just please share that in this chat group
+only. That should help.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/310-0
+00:27:47.880 --> 00:27:48.600
+<v Vardhan>Ohh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/312-0
+00:27:50.920 --> 00:27:53.320
+<v Vardhan>Okay,
+so can I just drop the file in the chat?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/313-0
+00:27:53.640 --> 00:27:54.200
+<v Anand Vardhan>Yeah, yeah, sure.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/314-0
+00:27:55.320 --> 00:27:55.760
+<v Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/315-0
+00:27:59.160 --> 00:28:01.000
+<v Anand Vardhan>Yeah, Dinesh, your questions now.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/322-0
+00:28:23.640 --> 00:28:26.132
+<v Vardhan>I guess I can try to reply to the e-mail
+maybe.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/322-1
+00:28:26.132 --> 00:28:28.520
+<v Vardhan>I don't think I can drop it in the team
+chat.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/325-0
+00:28:47.960 --> 00:28:50.120
+<v Anand Vardhan>And Dinesh,
+how do you want to get the data set?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/326-0
+00:28:55.400 --> 00:28:56.600
+<v Anand Vardhan>Data.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/327-0
+00:28:58.880 --> 00:29:00.240
+<v Anand Vardhan>Starting initial data centre.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/329-0
+00:29:11.160 --> 00:29:11.800
+<v Prasanna>Dinesh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/330-0
+00:29:16.040 --> 00:29:16.360
+<v Prasanna>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/331-0
+00:29:16.520 --> 00:29:19.874
+<v Anand Vardhan>Anyway, static,
+it is mentioned as static data set</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/331-1
+00:29:19.874 --> 00:29:22.966
+<v Anand Vardhan>KURNOOL,
+so can we take it as a file and start</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/331-2
+00:29:22.966 --> 00:29:25.400
+<v Anand Vardhan>from there? When we start, not today.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/334-0
+00:29:28.280 --> 00:29:32.576
+<v Dinesh Vemana>So,
+I need to cheque a first I need to cheque</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/332-0
+00:29:28.440 --> 00:29:28.920
+<v Prasanna>Vardhan.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/333-0
+00:29:28.760 --> 00:29:28.920
+<v Vardhan>I.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/334-1
+00:29:32.576 --> 00:29:37.526
+<v Dinesh Vemana>the exact thing because what my was the
+AM is ready,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/334-2
+00:29:37.526 --> 00:29:44.998
+<v Dinesh Vemana>I just need to connect with the existing
+something like a friend I just connect</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/334-3
+00:29:44.998 --> 00:29:47.240
+<v Dinesh Vemana>with the api or the the.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/335-0
+00:29:47.800 --> 00:29:52.680
+<v Dinesh Vemana>ML api to get to get the rankings or
+something scoring.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/336-0
+00:29:53.960 --> 00:29:54.200
+<v Dinesh Vemana>Back.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/338-0
+00:29:55.280 --> 00:30:00.117
+<v Dinesh Vemana>My assumption was right or wrong,
+but I need to cheque with you after some</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/338-1
+00:30:00.117 --> 00:30:00.440
+<v Dinesh Vemana>time.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/339-0
+00:30:05.880 --> 00:30:06.520
+<v Anand Vardhan>Forgiveness.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/340-0
+00:30:07.800 --> 00:30:12.449
+<v Anand Vardhan>So we want to take the code,
+take the data, take the data set,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/340-1
+00:30:12.449 --> 00:30:16.877
+<v Anand Vardhan>understand the flow,
+go through the code and do that. Yeah,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/340-2
+00:30:16.877 --> 00:30:22.338
+<v Anand Vardhan>probably the code might be available
+starting next week, Monday probably.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/340-3
+00:30:22.338 --> 00:30:25.880
+<v Anand Vardhan>We need to go through some NDA process
+and all.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/341-0
+00:30:26.760 --> 00:30:28.800
+<v Anand Vardhan>So Prasanna will take care of the NDA.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/342-0
+00:30:29.880 --> 00:30:33.699
+<v Anand Vardhan>And myself, Shekhar,
+and Vinod will take care of the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/342-1
+00:30:33.699 --> 00:30:38.239
+<v Anand Vardhan>completing that process,
+and then only we'll get access to the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/342-2
+00:30:38.239 --> 00:30:39.320
+<v Anand Vardhan>code. OK, so...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/343-0
+00:30:40.680 --> 00:30:42.040
+<v Anand Vardhan>We will target Monday for that.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/344-0
+00:30:43.720 --> 00:30:48.095
+<v Anand Vardhan>Meanwhile,
+we can collect whatever details that we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/344-1
+00:30:48.095 --> 00:30:49.640
+<v Anand Vardhan>have from Vardhan.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/346-0
+00:30:50.640 --> 00:30:55.390
+<v Anand Vardhan>Probably Vardhan will ask,
+we will come back with the data set</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/346-1
+00:30:55.390 --> 00:30:58.934
+<v Anand Vardhan>requirements more on Monday, I think.
+By then,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/346-2
+00:30:58.934 --> 00:31:01.800
+<v Anand Vardhan>we will be completing the formalities.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/347-0
+00:31:09.720 --> 00:31:10.360
+<v Vardhan>Oh, okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/349-0
+00:31:17.640 --> 00:31:22.764
+<v Anand Vardhan>So is there anything else that you want
+to know, Dinesh, for today?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/349-1
+00:31:22.764 --> 00:31:26.532
+<v Anand Vardhan>Anything on the database part? How is it?
+I mean,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/349-2
+00:31:26.532 --> 00:31:30.075
+<v Anand Vardhan>do you want to understand the database
+schema?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/349-3
+00:31:30.075 --> 00:31:33.240
+<v Anand Vardhan>Where are the details coming from and all?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/350-0
+00:31:35.120 --> 00:31:36.600
+<v Anand Vardhan>Where is the data curve coming from?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/352-0
+00:31:46.720 --> 00:31:54.160
+<v Dinesh Vemana>Database part does not think of it is a
+single database only. I am assumption.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/353-0
+00:31:55.320 --> 00:31:59.435
+<v Dinesh Vemana>So, if it is possible,
+can you walk through with the database</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/353-1
+00:31:59.435 --> 00:32:04.678
+<v Dinesh Vemana>part on the what are the response format
+or send to the end user? For example,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/353-2
+00:32:04.678 --> 00:32:07.200
+<v Dinesh Vemana>the AML will be given to the end user.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/354-0
+00:32:08.160 --> 00:32:11.499
+<v Dinesh Vemana>So what are the response format we are
+sending back to the end user?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/354-1
+00:32:11.499 --> 00:32:13.000
+<v Dinesh Vemana>Are you having any information?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/356-0
+00:32:14.040 --> 00:32:15.640
+<v Dinesh Vemana>And, for this one, I forget.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/357-0
+00:32:17.720 --> 00:32:18.440
+<v Vardhan>Oh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/358-0
+00:32:19.640 --> 00:32:22.200
+<v Vardhan>Response to the end user, I.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/360-0
+00:32:25.880 --> 00:32:27.840
+<v Vardhan>I don't think I get your question.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/361-0
+00:32:29.880 --> 00:32:33.800
+<v Dinesh Vemana>For example,
+if I pass some data to your ML model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/362-0
+00:32:35.000 --> 00:32:35.160
+<v Vardhan>Mm.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/365-0
+00:32:35.080 --> 00:32:40.618
+<v Dinesh Vemana>some alert information.
+So you will send some response to the me,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/363-0
+00:32:37.160 --> 00:32:37.560
+<v Vardhan>Right.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/365-1
+00:32:40.618 --> 00:32:44.645
+<v Dinesh Vemana>right?
+So what are the response you are sending</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/364-0
+00:32:41.080 --> 00:32:41.640
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/365-2
+00:32:44.645 --> 00:32:51.694
+<v Dinesh Vemana>back to me? And are you storing something,
+the request and response anywhere in the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/365-3
+00:32:51.694 --> 00:32:55.638
+<v Dinesh Vemana>tables,
+anywhere in your ML database tables or</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/365-4
+00:32:55.638 --> 00:32:57.400
+<v Dinesh Vemana>anything, any places?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/366-0
+00:32:57.800 --> 00:33:02.360
+<v Dinesh Vemana>Or just to process that and giving the
+response to that to me.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/367-0
+00:33:03.080 --> 00:33:05.603
+<v Vardhan>Yeah,
+I think today the idea is to just process</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/367-1
+00:33:05.603 --> 00:33:06.760
+<v Vardhan>and give the response.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/370-0
+00:33:10.080 --> 00:33:15.616
+<v Dinesh Vemana>But just to process the alert and
+calculate the part and just send send</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/369-0
+00:33:15.160 --> 00:33:15.640
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/370-1
+00:33:15.616 --> 00:33:17.000
+<v Dinesh Vemana>back the response.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/371-0
+00:33:17.640 --> 00:33:18.200
+<v Vardhan>Correct.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/373-0
+00:33:19.400 --> 00:33:22.609
+<v Dinesh Vemana>Yeah,
+in the can we have in the response format</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/373-1
+00:33:22.609 --> 00:33:27.290
+<v Dinesh Vemana>and so question if it is possible,
+how the what are the parameters of</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/373-2
+00:33:27.290 --> 00:33:28.360
+<v Dinesh Vemana>sending back to?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/372-0
+00:33:28.600 --> 00:33:28.920
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/374-0
+00:33:30.280 --> 00:33:33.761
+<v Vardhan>I think this is the prediction,
+this is what the prediction output is</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/374-1
+00:33:33.761 --> 00:33:35.800
+<v Vardhan>going to look like, a simple float score.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/375-0
+00:33:37.880 --> 00:33:38.240
+<v Dinesh Vemana>OK.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/376-0
+00:33:39.960 --> 00:33:41.400
+<v Vardhan>We should find more here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/377-0
+00:33:42.760 --> 00:33:43.800
+<v Vardhan>So, we are...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/378-0
+00:33:44.960 --> 00:33:50.098
+<v Vardhan>Whenever the predict endpoint is called,
+we are going to just set in the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/378-1
+00:33:50.098 --> 00:33:52.280
+<v Vardhan>prediction, which is over here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/379-0
+00:33:55.880 --> 00:33:57.800
+<v Vardhan>So, whatever model dot predict.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/380-0
+00:33:59.160 --> 00:34:02.840
+<v Vardhan>Returns, and then we have probability.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/384-0
+00:34:18.280 --> 00:34:21.083
+<v Vardhan>So yeah,
+I think the JSON structure is going to</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/384-1
+00:34:21.083 --> 00:34:24.528
+<v Vardhan>just be prediction,
+like the general JSON codes prediction</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/384-2
+00:34:24.528 --> 00:34:26.280
+<v Vardhan>and the probability as a list.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/385-0
+00:34:27.720 --> 00:34:29.440
+<v Dinesh Vemana>Okay, list of the popup.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/386-0
+00:34:30.760 --> 00:34:31.000
+<v Vardhan>K.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/389-0
+00:34:43.240 --> 00:34:46.360
+<v Vardhan>I think this should still be just a
+single probability, though.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/390-0
+00:34:51.480 --> 00:34:54.732
+<v Vardhan>Like probably is a single value between
+zero and one.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/390-1
+00:34:54.732 --> 00:34:56.600
+<v Vardhan>I don't know why it was a list.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/391-0
+00:34:59.160 --> 00:35:01.810
+<v Vardhan>Like this part was worked on by a
+different developer,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/391-1
+00:35:01.810 --> 00:35:03.400
+<v Vardhan>so that's why I'm not super sure.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/392-0
+00:35:04.600 --> 00:35:07.000
+<v Vardhan>why it was a list,
+but it should be a single value.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/395-0
+00:35:07.800 --> 00:35:10.894
+<v Dinesh Vemana>OK,
+something like the I can expected from</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/395-1
+00:35:10.894 --> 00:35:15.140
+<v Dinesh Vemana>the MI model or anything,
+just the response format will be</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/395-2
+00:35:15.140 --> 00:35:18.450
+<v Dinesh Vemana>prediction zero or one or maybe two or
+three,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/395-3
+00:35:18.450 --> 00:35:22.120
+<v Dinesh Vemana>something like an input input number
+value, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/393-0
+00:35:21.560 --> 00:35:21.960
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/394-0
+00:35:23.800 --> 00:35:24.280
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/396-0
+00:35:25.080 --> 00:35:27.480
+<v Vardhan>It's just a simple, yeah, number one.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/397-0
+00:35:32.280 --> 00:35:34.760
+<v Vardhan>Should be this sort of float.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/401-0
+00:35:39.720 --> 00:35:43.449
+<v Dinesh Vemana>Yeah, currently,
+we are not maintaining anything in the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/401-1
+00:35:43.449 --> 00:35:46.846
+<v Dinesh Vemana>database,
+but just processing the request and just</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/398-0
+00:35:44.920 --> 00:35:45.240
+<v Vardhan>But.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/399-0
+00:35:46.760 --> 00:35:47.160
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/401-2
+00:35:46.846 --> 00:35:51.840
+<v Dinesh Vemana>return back to the return back the
+account to the prediction number to the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/401-3
+00:35:51.840 --> 00:35:52.440
+<v Dinesh Vemana>end user.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/400-0
+00:35:53.240 --> 00:35:54.200
+<v Vardhan>Yeah, that's it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/402-0
+00:35:54.040 --> 00:35:54.160
+<v Dinesh Vemana>The.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/403-0
+00:35:59.800 --> 00:36:04.628
+<v Vardhan>I mean, ideally, what we would want,
+what we wanted to do is call this api,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/403-1
+00:36:04.628 --> 00:36:08.249
+<v Vardhan>we get the number,
+and then that number has to be stored</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/403-2
+00:36:08.249 --> 00:36:10.600
+<v Vardhan>maybe on the same table as our alert.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/405-0
+00:36:12.280 --> 00:36:15.520
+<v Dinesh Vemana>OK,
+you need to update the alert alert table.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/404-0
+00:36:12.920 --> 00:36:13.720
+<v Vardhan>So, we we can.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/406-0
+00:36:16.600 --> 00:36:19.202
+<v Vardhan>Yeah,
+I think that first we'll have to do a</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/406-1
+00:36:19.202 --> 00:36:23.993
+<v Vardhan>schema change and add a column to store
+the score. And then once that is stored,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/406-2
+00:36:23.993 --> 00:36:27.720
+<v Vardhan>we can make changes to render it on the
+UI as well, if needed.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/407-0
+00:36:34.040 --> 00:36:38.864
+<v Dinesh Vemana>If it is possible,
+what type of the probability or how to</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/407-1
+00:36:38.864 --> 00:36:44.852
+<v Dinesh Vemana>decide the probability count?
+If it is possible, can you explain to us?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/407-2
+00:36:44.852 --> 00:36:49.509
+<v Dinesh Vemana>For example,
+if you decide the one or two count, right,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/407-3
+00:36:49.509 --> 00:36:50.840
+<v Dinesh Vemana>float value, 1.0</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/408-0
+00:36:51.800 --> 00:36:53.840
+<v Dinesh Vemana>So, how you decided that total value?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/409-0
+00:36:54.920 --> 00:37:01.275
+<v Dinesh Vemana>Is your anything can you explain to us if
+you if you define that based on your</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/409-1
+00:37:01.275 --> 00:37:05.860
+<v Dinesh Vemana>previous alert information or how you
+decide that value?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/409-2
+00:37:05.860 --> 00:37:09.400
+<v Dinesh Vemana>Are you calling any external APIs for
+that?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/410-0
+00:37:14.120 --> 00:37:15.040
+<v Dinesh Vemana>The prediction value.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/411-0
+00:37:17.480 --> 00:37:19.000
+<v Vardhan>So.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/412-0
+00:37:20.600 --> 00:37:24.625
+<v Vardhan>So basically from the notebooks,
+we get a final model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/412-1
+00:37:24.625 --> 00:37:30.040
+<v Vardhan>That model is exported as a model.
+pkl file, which you can see over here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/413-0
+00:37:31.720 --> 00:37:35.489
+<v Vardhan>I mean,
+obviously you are not supposed to be able</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/413-1
+00:37:35.489 --> 00:37:40.088
+<v Vardhan>to see, open the file and see it.
+So it's a dot pickle file.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/413-2
+00:37:40.088 --> 00:37:45.894
+<v Vardhan>So what Python does is it loads the
+pickle file and then it calls predict on</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/413-3
+00:37:45.894 --> 00:37:46.120
+<v Vardhan>it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/414-0
+00:37:48.680 --> 00:37:49.160
+<v Dinesh Vemana>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/415-0
+00:37:49.240 --> 00:37:52.700
+<v Vardhan>So that is how the alert,
+which is in features,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/415-1
+00:37:52.700 --> 00:37:56.233
+<v Vardhan>is going through the model,
+through dot predict.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/415-2
+00:37:56.233 --> 00:38:00.920
+<v Vardhan>And then predict underscore proba will
+give you the probability.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/416-0
+00:38:05.680 --> 00:38:06.200
+<v Dinesh Vemana>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/417-0
+00:38:08.440 --> 00:38:10.280
+<v Vardhan>And we are just returning the probability
+here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/419-0
+00:38:12.280 --> 00:38:15.330
+<v Dinesh Vemana>Okay,
+the core logic or complete thing will be</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/419-1
+00:38:15.330 --> 00:38:18.640
+<v Dinesh Vemana>in the model.pk1, something like that,
+not booked.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/418-0
+00:38:17.560 --> 00:38:18.760
+<v Vardhan>Yeah, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/420-0
+00:38:19.880 --> 00:38:23.097
+<v Vardhan>Yeah, model.
+pkl has the weights or whatever you want</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/420-1
+00:38:23.097 --> 00:38:26.314
+<v Vardhan>to call it.
+It is a random forest and how we made the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/420-2
+00:38:26.314 --> 00:38:28.280
+<v Vardhan>random forest is in the notebook.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/422-0
+00:38:29.440 --> 00:38:36.602
+<v Dinesh Vemana>Yeah, the notebook will handle completely.
+So if it is well trained or sometimes we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/422-1
+00:38:36.602 --> 00:38:41.206
+<v Dinesh Vemana>also find that one,
+maybe some data points we are not</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/422-2
+00:38:41.206 --> 00:38:45.640
+<v Dinesh Vemana>satisfied,
+we will need to find the AI model again.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/421-0
+00:38:43.600 --> 00:38:43.720
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/424-0
+00:38:46.640 --> 00:38:48.796
+<v Vardhan>Yeah,
+so we'll have to train the model again</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/423-0
+00:38:47.120 --> 00:38:47.400
+<v Dinesh Vemana>Hello.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/424-1
+00:38:48.796 --> 00:38:51.240
+<v Vardhan>and then just update or change the file
+over here.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/425-0
+00:38:53.600 --> 00:38:53.800
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/426-0
+00:38:54.120 --> 00:38:57.692
+<v Vardhan>So, ideally, if whenever this is deployed,
+the model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/426-1
+00:38:57.692 --> 00:39:01.000
+<v Vardhan>pkl file will just be swapped with the
+new model.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/427-0
+00:39:02.680 --> 00:39:03.000
+<v Dinesh Vemana>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/428-0
+00:39:06.040 --> 00:39:06.840
+<v Dinesh Vemana>So it is.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/429-0
+00:39:06.120 --> 00:39:08.040
+<v Vardhan>The whole training will happen in a
+notebook.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/434-0
+00:39:08.840 --> 00:39:11.791
+<v Dinesh Vemana>OK,
+the training will happen in the external</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/434-1
+00:39:11.791 --> 00:39:15.071
+<v Dinesh Vemana>notebook,
+something like external external thing.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/430-0
+00:39:12.400 --> 00:39:12.680
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/434-2
+00:39:15.071 --> 00:39:19.466
+<v Dinesh Vemana>That reference we can use in our code
+base to get the probability.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/431-0
+00:39:15.960 --> 00:39:16.280
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/434-3
+00:39:19.466 --> 00:39:22.680
+<v Dinesh Vemana>It will be training in training in the
+notebook.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/432-0
+00:39:20.840 --> 00:39:21.400
+<v Vardhan>Correct.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/433-0
+00:39:23.640 --> 00:39:24.200
+<v Vardhan>Correct.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/436-0
+00:39:26.120 --> 00:39:29.627
+<v Dinesh Vemana>The deployment process are using the
+Docker to deploy,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/436-1
+00:39:29.627 --> 00:39:32.560
+<v Dinesh Vemana>or to just simply build that and deploy
+that.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/435-0
+00:39:30.360 --> 00:39:30.960
+<v Vardhan>No.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/437-0
+00:39:34.680 --> 00:39:38.394
+<v Vardhan>Yeah, we didn't deploy this yet.
+So that is like the other part,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/437-1
+00:39:38.394 --> 00:39:42.051
+<v Vardhan>how we want to deploy it.
+I think back then we wanted to deploy</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/437-2
+00:39:42.051 --> 00:39:43.480
+<v Vardhan>this as a Azure function.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/438-0
+00:39:44.760 --> 00:39:45.160
+<v Dinesh Vemana>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/439-0
+00:39:44.760 --> 00:39:49.579
+<v Vardhan>But yeah, now it's like up to you guys,
+however you want to deploy this.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/439-1
+00:39:49.579 --> 00:39:51.560
+<v Vardhan>I'll let you research on that.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/440-0
+00:39:52.760 --> 00:39:57.240
+<v Dinesh Vemana>We just previously,
+we just assumption of a deployment engine.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/442-0
+00:39:58.720 --> 00:40:01.358
+<v Dinesh Vemana>Right now,
+we cannot decide up to now in which way</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/441-0
+00:39:58.920 --> 00:39:59.400
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/442-1
+00:40:01.358 --> 00:40:01.720
+<v Dinesh Vemana>we can.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/443-0
+00:40:02.840 --> 00:40:03.320
+<v Vardhan>Correct.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/445-0
+00:40:04.440 --> 00:40:07.960
+<v Vardhan>The assumption with which we made this
+API is to put it in an Azure function.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/444-0
+00:40:04.880 --> 00:40:05.160
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/446-0
+00:40:13.000 --> 00:40:18.317
+<v Dinesh Vemana>So, okay, if it is possible,
+we can we can do some research on the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/446-1
+00:40:18.317 --> 00:40:23.158
+<v Dinesh Vemana>your something like an your external part
+like the notebook.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/446-2
+00:40:23.158 --> 00:40:29.269
+<v Dinesh Vemana>If we have if we get any access to that,
+we can see that how the training is</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/446-3
+00:40:29.269 --> 00:40:32.920
+<v Dinesh Vemana>happening like that stuff like that.
+If it is</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/447-0
+00:40:32.960 --> 00:40:33.320
+<v Dinesh Vemana>Positive.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/448-0
+00:40:37.520 --> 00:40:42.360
+<v Vardhan>And sorry, if you're comfortable,
+let's switch to Telugu. Is that fine?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/449-0
+00:40:42.520 --> 00:40:46.226
+<v Dinesh Vemana>I'm saying that one,
+can you give a can I can can us get</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/449-1
+00:40:46.226 --> 00:40:51.493
+<v Dinesh Vemana>access to the notebook so we can see how
+the how the training is had training in</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/449-2
+00:40:51.493 --> 00:40:56.889
+<v Dinesh Vemana>the responses is coming from the notebook
+so we can see how and a better idea from</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/449-3
+00:40:56.889 --> 00:40:58.320
+<v Dinesh Vemana>the if it is possible.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/450-0
+00:40:59.320 --> 00:41:02.206
+<v Vardhan>Oh yeah,
+I think the notebooks we are supposed to</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/450-1
+00:41:02.206 --> 00:41:03.880
+<v Vardhan>share it after Monday, right?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/451-0
+00:41:04.960 --> 00:41:05.160
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/454-0
+00:41:07.400 --> 00:41:09.844
+<v Vardhan>Yeah,
+I can basically just share all the</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/454-1
+00:41:09.844 --> 00:41:12.884
+<v Vardhan>notebooks,
+but when I'll be sharing it is up to up</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/454-2
+00:41:12.884 --> 00:41:16.520
+<v Vardhan>to like Shekhar and Bargo and when they
+want me to share it.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/453-0
+00:41:17.720 --> 00:41:18.120
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/455-0
+00:41:17.880 --> 00:41:25.841
+<v Anand Vardhan>Yes, agreed. So we are on that part.
+We will have the NDA in place as soon as</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/455-1
+00:41:25.841 --> 00:41:26.760
+<v Anand Vardhan>possible.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/457-0
+00:41:28.520 --> 00:41:34.804
+<v Anand Vardhan>But I think, like, I will, I will,
+I will keep you posted on that,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/456-0
+00:41:34.520 --> 00:41:34.840
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/457-1
+00:41:34.804 --> 00:41:36.680
+<v Anand Vardhan>so whatever we need.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/458-0
+00:41:39.400 --> 00:41:39.640
+<v Anand Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/459-0
+00:41:40.600 --> 00:41:42.892
+<v Anand Vardhan>Yeah, I mean,
+but here that that can be arranged,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/459-1
+00:41:42.892 --> 00:41:45.046
+<v Anand Vardhan>Dinesh, basically,
+that that is not a problem,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/459-2
+00:41:45.046 --> 00:41:46.880
+<v Anand Vardhan>only that formality has to be completed.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/461-0
+00:41:57.640 --> 00:41:57.960
+<v Dinesh Vemana>No.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/466-0
+00:42:17.320 --> 00:42:22.182
+<v Anand Vardhan>Yeah, I think we are at 10 o'clock.
+Do we have any more questions?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/466-1
+00:42:22.182 --> 00:42:24.360
+<v Anand Vardhan>Anything to before we wrap up?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/467-0
+00:42:26.120 --> 00:42:27.280
+<v Anand Vardhan>Or are we good? Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/468-0
+00:42:28.560 --> 00:42:29.800
+<v Anand Vardhan>And continue tomorrow.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/469-0
+00:42:31.880 --> 00:42:32.200
+<v Dinesh Vemana>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/470-0
+00:42:33.480 --> 00:42:33.800
+<v Anand Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/472-0
+00:42:37.320 --> 00:42:40.495
+<v Anand Vardhan>And Vardhan,
+you are okay with Saturday or do you have</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/472-1
+00:42:40.495 --> 00:42:43.671
+<v Anand Vardhan>anything else?
+Do you want another day or how do we do</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/471-0
+00:42:42.040 --> 00:42:42.680
+<v Vardhan>Ohh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/472-2
+00:42:43.671 --> 00:42:43.960
+<v Anand Vardhan>this?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/473-0
+00:42:45.960 --> 00:42:47.320
+<v Vardhan>Yeah, I understand.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/474-0
+00:42:48.600 --> 00:42:51.240
+<v Vardhan>Maybe not tomorrow, but yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/475-0
+00:42:54.520 --> 00:42:54.920
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/477-0
+00:42:57.080 --> 00:43:02.112
+<v Anand Vardhan>I am sorry, I didn't get that.
+Do we want to continue tomorrow or do we</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/476-0
+00:43:00.760 --> 00:43:01.120
+<v Vardhan>Yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/477-1
+00:43:02.112 --> 00:43:03.720
+<v Anand Vardhan>want to do another day?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/478-0
+00:43:04.120 --> 00:43:07.160
+<v Vardhan>Yeah, let's pick a different date.
+I don't think I'm available tomorrow.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/479-0
+00:43:07.720 --> 00:43:08.160
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/480-0
+00:43:10.200 --> 00:43:11.080
+<v Anand Vardhan>Okay, so...</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/481-0
+00:43:10.520 --> 00:43:13.468
+<v Vardhan>I'm, yeah,
+I'm fine if it is like the day after,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/481-1
+00:43:13.468 --> 00:43:17.800
+<v Vardhan>but I'm not sure because it's Sunday for
+you, so I don't want to, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/482-0
+00:43:19.080 --> 00:43:22.329
+<v Anand Vardhan>Sunday evening time,
+your time will be Monday morning our time</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/482-1
+00:43:22.329 --> 00:43:23.000
+<v Anand Vardhan>actually, so.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/483-0
+00:43:24.600 --> 00:43:25.480
+<v Vardhan>Yeah, that will work.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/484-0
+00:43:26.200 --> 00:43:26.560
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/486-0
+00:43:28.280 --> 00:43:31.960
+<v Anand Vardhan>So, the next session will be on Monday,
+Prasanna, Monday, 9 A.m.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/485-0
+00:43:31.640 --> 00:43:32.040
+<v Prasanna>Yeah, yeah.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/487-0
+00:43:33.120 --> 00:43:33.480
+<v Anand Vardhan>Same time.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/490-0
+00:43:35.160 --> 00:43:39.206
+<v Anand Vardhan>So set up a series from Monday onwards.
+Set it up for the week.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/490-1
+00:43:39.206 --> 00:43:42.240
+<v Anand Vardhan>We may use every day,
+we may not use every day.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/490-2
+00:43:42.240 --> 00:43:45.970
+<v Anand Vardhan>Whichever day we don't need,
+we can cancel that. Actually,</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/488-0
+00:43:43.400 --> 00:43:43.720
+<v Prasanna>Nope.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/490-3
+00:43:45.970 --> 00:43:48.120
+<v Anand Vardhan>that shouldn't be a problem. Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/489-0
+00:43:48.440 --> 00:43:48.480
+<v Prasanna>Oh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/491-0
+00:43:49.480 --> 00:43:49.800
+<v Anand Vardhan>Oh.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/492-0
+00:43:51.480 --> 00:43:54.786
+<v Vardhan>Yeah,
+I just shared the flow in WhatsApp for</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/492-1
+00:43:54.786 --> 00:43:55.080
+<v Vardhan>now.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/493-0
+00:43:56.440 --> 00:43:56.800
+<v Anand Vardhan>Okay.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/494-0
+00:44:01.000 --> 00:44:05.080
+<v Anand Vardhan>Okay, then we'll meet on Monday,
+India time, Sunday.</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/495-0
+00:44:06.840 --> 00:44:08.600
+<v Anand Vardhan>Your time, Vardhan, okay?</v>
+
+77bfc3a7-aeb5-48b0-8361-5912db86cc15/496-0
+00:44:08.600 --> 00:44:09.840
+<v Vardhan>Yeah, that that sounds good.</v>

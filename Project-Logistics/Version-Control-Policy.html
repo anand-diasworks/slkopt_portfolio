@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleek Options — Version Control Policy</title>
+<style>
+  :root {
+    --ink: #1f2430;
+    --muted: #5c6470;
+    --line: #d9dde3;
+    --band: #f4f6f8;
+    --warn-band: #fff7e6;
+    --warn-line: #e0b84c;
+    --ok-band: #eef7ee;
+    --ok-line: #7bb47b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 28px 80px;
+    background: #ffffff;
+  }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p, li { font-size: 0.98rem; }
+  .sub { color: var(--muted); margin: 0 0 8px; }
+  .meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 24px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--band); font-weight: 600; }
+  code { background: var(--band); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+  .note { border: 1px solid var(--line); background: var(--band); border-radius: 6px; padding: 12px 14px; margin: 14px 0; }
+  .warn { border: 1px solid var(--warn-line); background: var(--warn-band); border-radius: 6px; padding: 12px 14px; margin: 14px 0; }
+  .ok { border: 1px solid var(--ok-line); background: var(--ok-band); border-radius: 6px; padding: 12px 14px; margin: 14px 0; }
+  .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--band); }
+  .tag-conf { background: var(--warn-band); border-color: var(--warn-line); }
+  .tag-deliv { background: var(--ok-band); border-color: var(--ok-line); }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 26px; position: relative; margin: 6px 0; }
+  .checklist li::before { content: "\2610"; position: absolute; left: 0; font-size: 1.1rem; }
+  footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+
+<h1>Version Control Policy</h1>
+<p class="sub">Sleek Options account &mdash; how we store, organize, and control access to project work.</p>
+<p class="meta">Audience: IT / administrative staff &bull; Scope: Account-wide &bull; Status: Working document</p>
+
+<div class="note">
+<strong>Who this is for.</strong> This guide is written for the person who sets up and manages our code/document repositories and grants people access. You do <em>not</em> need to be a developer to follow it. It tells you which repositories to create, how to name them, and who should be allowed to see what &mdash; with special care around confidential material.
+</div>
+
+<h2>1. A few plain-language terms</h2>
+<table>
+<tr><th>Term</th><th>What it means, in plain words</th></tr>
+<tr><td><strong>Repository (&ldquo;repo&rdquo;)</strong></td><td>A named, access-controlled storage container for a project&rsquo;s files and their change history. Think of it as a locked folder in the cloud where every version is kept.</td></tr>
+<tr><td><strong>Access (permissions)</strong></td><td>Who is allowed into a repo, and what they can do &mdash; <em>read</em> (view/download), <em>write</em> (add or change files), or <em>admin</em> (manage the repo and its people).</td></tr>
+<tr><td><strong>Confidential material</strong></td><td>Internal-only information such as cost models, profit margins, and pricing strategy. This must never be visible to clients or to staff outside the relevant project team.</td></tr>
+<tr><td><strong>Deliverable</strong></td><td>A finished document or output intended to be shared with the client (for example, a signed scope, a schedule, a proposal PDF).</td></tr>
+</table>
+
+<h2>2. How our work is organized</h2>
+<p>Sleek Options is our <strong>account</strong>. Under it we run separate <strong>projects</strong> (called &ldquo;streams&rdquo;). Each project is independent: its own scope, its own documents, and its own commercial figures. We keep them apart on purpose.</p>
+<p>Today there are two projects, with more expected over time:</p>
+<ul>
+<li><strong>Signals Integrations</strong> &mdash; a standalone integration project.</li>
+<li><strong>Production Support &amp; Maintenance</strong> (&ldquo;ProdSupport&rdquo;) &mdash; a broader platform support engagement.</li>
+</ul>
+
+<h2>3. The repository structure to create</h2>
+<p>Create <strong>one repository per project</strong>, plus two shared repositories used by everyone. When a new project starts, add a new repository for it &mdash; do not fold it into an existing one.</p>
+
+<table>
+<tr><th>Repository name</th><th>Purpose</th><th>Create when</th></tr>
+<tr><td><code>sleekoptions-account</code></td><td>Account-wide reference material shared by all projects (including this policy).</td><td>Exists once, for the account.</td></tr>
+<tr><td><code>sleekoptions-assets</code></td><td>Shared branding (logos, brand info) used across projects.</td><td>Exists once, for the account.</td></tr>
+<tr><td><code>sleekoptions-signals</code></td><td>The Signals Integrations project.</td><td>Per project.</td></tr>
+<tr><td><code>sleekoptions-prodsupport</code></td><td>The Production Support &amp; Maintenance project.</td><td>Per project.</td></tr>
+<tr><td><code>sleekoptions-&lt;newproject&gt;</code></td><td>Any future project. Follow the same naming pattern.</td><td>Whenever a new project begins.</td></tr>
+</table>
+
+<div class="note">
+<strong>Naming rule.</strong> Always use lowercase with the <code>sleekoptions-</code> prefix, followed by a short project name. This keeps the list tidy and makes each repo&rsquo;s purpose obvious at a glance.
+</div>
+
+<h2>4. Keeping confidential material separate from deliverables</h2>
+<p>This is the most important part of the policy. Within every project there are two kinds of material that must be kept apart:</p>
+
+<p><span class="tag tag-conf">CONFIDENTIAL</span> Internal-only &mdash; cost models, margin analysis, pricing strategy, internal reviews.</p>
+<p><span class="tag tag-deliv">DELIVERABLE</span> Client-facing &mdash; finished scopes, schedules, proposals, and other documents meant to be shared.</p>
+
+<div class="warn">
+<strong>Important limitation to understand.</strong> Simply putting confidential files in a separate <em>folder</em> inside a project repo does <strong>not</strong> hide them. Anyone allowed into that repo can see every folder in it. Folders organize files; they do not restrict access.
+</div>
+
+<p>Because of that, confidential material is protected by putting it in its <strong>own repository</strong> with a shorter access list:</p>
+
+<table>
+<tr><th>Content</th><th>Where it lives</th><th>Who gets in</th></tr>
+<tr><td><span class="tag tag-deliv">DELIVERABLE</span> Regular project work and client-facing documents</td><td>The main project repo, e.g. <code>sleekoptions-signals</code></td><td>The project team.</td></tr>
+<tr><td><span class="tag tag-conf">CONFIDENTIAL</span> Cost models, margins, pricing strategy</td><td>A separate internal repo, e.g. <code>sleekoptions-signals-internal</code></td><td>Only Dias Works principals / management.</td></tr>
+</table>
+
+<div class="ok">
+<strong>Rule of thumb for admins.</strong> If a document contains costs, margins, or pricing strategy, it belongs in the <code>-internal</code> repo with the short access list. If it is a finished thing we would hand to the client, it belongs in the main project repo. When unsure, treat it as confidential and ask.
+</div>
+
+<h2>5. Who can access what</h2>
+<p>Grant access <strong>per repository</strong>. This is what keeps projects &mdash; and confidential material &mdash; properly separated. Give each person the least access they need to do their job.</p>
+
+<table>
+<tr><th>Repository</th><th>Account team</th><th>Project team (staffed on that project)</th><th>Dias Works principals</th><th>Client</th></tr>
+<tr><td><code>sleekoptions-account</code></td><td>Read</td><td>Read</td><td>Admin</td><td>None</td></tr>
+<tr><td><code>sleekoptions-assets</code></td><td>Read</td><td>Read</td><td>Admin</td><td>None</td></tr>
+<tr><td><code>sleekoptions-&lt;project&gt;</code></td><td>None</td><td>Read / Write</td><td>Admin</td><td>None</td></tr>
+<tr><td><code>sleekoptions-&lt;project&gt;-internal</code> <span class="tag tag-conf">CONFIDENTIAL</span></td><td>None</td><td>None</td><td>Read / Write / Admin</td><td>None</td></tr>
+</table>
+
+<div class="note">
+<strong>Two principles behind this table:</strong>
+<ul>
+<li><strong>Project separation.</strong> Someone staffed on Signals Integrations should not have access to the ProdSupport repo, and vice versa. Grant project repos only to the people working on that project.</li>
+<li><strong>Clients never get repo access.</strong> Finished documents are delivered to clients directly (for example, as a PDF sent by email), not by giving them access to a repository.</li>
+</ul>
+</div>
+
+<h2>6. Setup checklist for administrators</h2>
+<p>When starting a new project, work through this list:</p>
+<ul class="checklist">
+<li>Create the main project repo using the naming pattern: <code>sleekoptions-&lt;project&gt;</code>.</li>
+<li>Create the confidential repo only if the project has cost/margin material: <code>sleekoptions-&lt;project&gt;-internal</code>.</li>
+<li>Add the project team to the main repo with Read/Write access.</li>
+<li>Add only Dias Works principals to the <code>-internal</code> repo.</li>
+<li>Confirm no one outside the project has access to either repo.</li>
+<li>Confirm the client has no repo access.</li>
+<li>Protect the finished/&ldquo;signed&rdquo; area so changes are reviewed before they are accepted.</li>
+<li>Record the new repo and its access list wherever the account keeps its inventory.</li>
+</ul>
+
+<h2>7. Ongoing housekeeping</h2>
+<ul>
+<li><strong>Review access regularly.</strong> When someone leaves a project, remove their access promptly &mdash; especially from confidential repos.</li>
+<li><strong>Never mix commercial figures across projects.</strong> Each project&rsquo;s pricing stays in that project&rsquo;s own repos.</li>
+<li><strong>No passwords or secrets in repos.</strong> Credentials and access keys must never be stored as files in any repository.</li>
+<li><strong>Keep confidential and deliverable material physically separate</strong> (different repos), not just in different folders.</li>
+</ul>
+
+<footer>
+Sleek Options account &mdash; Version Control Policy. Internal working document. Not for external distribution.
+</footer>
+
+</body>
+</html>

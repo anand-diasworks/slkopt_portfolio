@@ -1,0 +1,9 @@
+Flow:
+
+Alert is generated (OptPrice, type,optsymbol...OTM percentage, previosVol,PrevOI)
+
+DB trigger to call the /predict endpoint
+
+1. Transform input
+2. Run through the model and get th eprobability of the alert being over the threshold (threshold? 30%)
+3. Probability is in range 0-1: bucket into score of 1 to 5 (ideally 0-0.2, 0.2-0.4, so on)

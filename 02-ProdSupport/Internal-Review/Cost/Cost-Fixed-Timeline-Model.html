@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Cost Estimate — Fixed Timeline Model | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 960px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta { display: flex; gap: 24px; font-size: 0.82em; color: #616161; margin-top: 8px; flex-wrap: wrap; }
+        .meta div span:first-child { font-weight: 600; color: #212121; }
+        h2 { font-size: 1.25em; color: #1a237e; margin: 28px 0 10px 0; padding-bottom: 5px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #1a237e; margin: 20px 0 8px 0; }
+        p { margin: 6px 0 10px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 12px 16px; margin: 14px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .callout-warn { border-left-color: #c53030; background: #ffebee; }
+        .callout-note { border-left-color: #ff6f00; background: #fff3e0; }
+        .risk-high { color: #c53030; font-weight: 600; }
+        .risk-med { color: #e65100; font-weight: 600; }
+        .risk-low { color: #1b5e20; font-weight: 600; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Cost Estimate — Fixed Timeline Model</span>
+</div>
+
+<div class="header">
+    <h1>Cost Estimate — Fixed Timeline Model</h1>
+    <p>Full-capacity delivery for SleekOptions Platform — both tracks, defined schedule</p>
+    <div class="meta">
+        <div><span>Client:</span> Sleek Options</div>
+        <div><span>Provider:</span> Dias.Works</div>
+        <div><span>Date:</span> August 2026</div>
+        <div><span>Model:</span> Fixed Timeline — Full Capacity</div>
+    </div>
+</div>
+
+<h2>1. Engagement Model</h2>
+<p>This is a <strong>fixed-timeline, full-capacity model</strong> covering both Track 1 (Maintenance) and Track 2 (Features). A single shared resource delivers across both tracks with a defined schedule and clear milestones.</p>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Resource</td><td>1 shared resource (.NET, C#)</td></tr>
+    <tr><td>Sprint cadence</td><td>2 weeks</td></tr>
+    <tr><td>Scope coverage</td><td>Track 1 (Maintenance) + Track 2 (Features) — both included</td></tr>
+    <tr><td>Budget constraint</td><td>None — full capacity utilized</td></tr>
+    <tr><td>Maximum billable hours</td><td>132 hrs/month</td></tr>
+    <tr><td>Billing</td><td>Monthly, based on actuals (capped at max)</td></tr>
+</table>
+
+<h2>2. Schedule</h2>
+
+<h3>Schedule Constraints</h3>
+<table>
+    <tr><th>Constraint</th><th>Detail</th></tr>
+    <tr><td>Transition duration</td><td>2–3 weeks (Weeks 1–3)</td></tr>
+    <tr><td>Production start</td><td>Week 4 onward — DB Performance (F4) is first item post-transition</td></tr>
+    <tr><td>Track 1 + Track 2 parallel</td><td>Both tracks run concurrently from Week 4</td></tr>
+    <tr><td>Key assumption</td><td>Transition completes with full confidence by end of Week 3</td></tr>
+</table>
+
+<h3>Week-by-Week View (Month 1)</h3>
+<table>
+    <tr><th>Week</th><th>Track 1</th><th>Track 2</th><th>Hours</th></tr>
+    <tr><td>Week 1</td><td>KT sessions, environment access, backlog creation</td><td>—</td><td class="num">33</td></tr>
+    <tr><td>Week 2</td><td>KT sessions (contd.), shadow period, SOPs begin</td><td>—</td><td class="num">33</td></tr>
+    <tr><td>Week 3</td><td>SOPs, SLAs, governance, ownership sign-off</td><td>—</td><td class="num">33</td></tr>
+    <tr><td>Week 4</td><td>Production maintenance begins</td><td>F4 — DB Performance starts</td><td class="num">33</td></tr>
+    <tr class="total-row"><td><strong>Month 1 Total</strong></td><td colspan="2"></td><td class="num"><strong>132</strong></td></tr>
+</table>
+
+<h3>Monthly View (Month 2 onward)</h3>
+<table>
+    <tr><th>Month</th><th>Track 1 (Maintenance)</th><th>Track 2 (Features)</th><th>Hours</th></tr>
+    <tr><td>Month 2</td><td>Ongoing maintenance (all scope items)</td><td>F4 completion + F1 (Tradier API) starts</td><td class="num">132</td></tr>
+    <tr><td>Month 3</td><td>Ongoing maintenance</td><td>F1 (Tradier API) completion</td><td class="num">132</td></tr>
+    <tr><td>Month 4</td><td>Ongoing maintenance</td><td>F2 (Website Migration) starts</td><td class="num">132</td></tr>
+    <tr><td>Month 5</td><td>Ongoing maintenance</td><td>F2 (Website Migration) continues</td><td class="num">132</td></tr>
+    <tr><td>Month 6</td><td>Ongoing maintenance</td><td>F2 completion + F3 (Infra Migration) starts</td><td class="num">132</td></tr>
+    <tr><td>Month 7+</td><td>Ongoing maintenance</td><td>F3 (Infra Migration) continues</td><td class="num">132</td></tr>
+</table>
+
+<h3>Feature Delivery Milestones</h3>
+<table>
+    <tr><th>Feature</th><th>Start</th><th>Target Completion</th><th>Priority</th></tr>
+    <tr><td>F4 — DB Performance Optimization</td><td>Week 4</td><td>Month 2 (end)</td><td>First post-transition</td></tr>
+    <tr><td>F1 — Focus Symbol Signals via Tradier API</td><td>Month 2</td><td>Month 3</td><td>Core business value</td></tr>
+    <tr><td>F2 — Legacy Website Migration & Decommission</td><td>Month 4</td><td>Month 6</td><td>Platform consolidation</td></tr>
+    <tr><td>F3 — Infrastructure Migration</td><td>Month 6</td><td>Month 8–9</td><td class="risk-high">HIGH PRIORITY</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Schedule confidence:</strong> This timeline assumes transition completes with full confidence by Week 3. DB Performance work begins immediately in Week 4, with full maintenance and feature delivery running in parallel from that point onward.
+</div>
+
+<h2>3. Cost</h2>
+
+<h3>Rate</h3>
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Billing rate</td><td><strong>₹650/hr</strong></td></tr>
+    <tr><td>USD equivalent</td><td>~$6.75/hr (@ ₹96/USD)</td></tr>
+    <tr><td>Resource</td><td>1 shared (.NET, C#)</td></tr>
+    <tr><td>Maximum billable hours/month</td><td>132 hrs</td></tr>
+</table>
+
+<h3>Monthly Billing</h3>
+<table>
+    <tr><th>Month</th><th>Hours</th><th>Track 1 (INR)</th><th>Track 2 (INR)</th><th>Total (INR)</th><th>Total (USD)</th></tr>
+    <tr><td>Month 1 (Transition)</td><td class="num">132</td><td class="currency">₹64,350</td><td class="currency">₹21,450</td><td class="currency">₹85,800</td><td class="currency">$895</td></tr>
+    <tr><td>Month 2</td><td class="num">132</td><td class="currency">₹35,750</td><td class="currency">₹50,050</td><td class="currency">₹85,800</td><td class="currency">$895</td></tr>
+    <tr><td>Month 3</td><td class="num">132</td><td class="currency">₹35,750</td><td class="currency">₹50,050</td><td class="currency">₹85,800</td><td class="currency">$895</td></tr>
+    <tr><td>Month 4</td><td class="num">132</td><td class="currency">₹35,750</td><td class="currency">₹50,050</td><td class="currency">₹85,800</td><td class="currency">$895</td></tr>
+    <tr><td>Month 5</td><td class="num">132</td><td class="currency">₹35,750</td><td class="currency">₹50,050</td><td class="currency">₹85,800</td><td class="currency">$895</td></tr>
+    <tr><td>Month 6</td><td class="num">132</td><td class="currency">₹35,750</td><td class="currency">₹50,050</td><td class="currency">₹85,800</td><td class="currency">$895</td></tr>
+    <tr class="total-row"><td><strong>6-Month Total</strong></td><td class="num"><strong>792</strong></td><td class="currency"><strong>₹2,43,100</strong></td><td class="currency"><strong>₹2,71,700</strong></td><td class="currency"><strong>₹5,14,800</strong></td><td class="currency"><strong>$5,365</strong></td></tr>
+</table>
+
+<h3>Annual Projection</h3>
+<table>
+    <tr><th>Period</th><th>Hours</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Year 1 (12 months @ full capacity)</td><td class="num">1,584</td><td class="currency">₹10,29,600</td><td class="currency">$10,725</td></tr>
+    <tr><td>Post all features (maintenance only, ~55 hrs/mo)</td><td class="num">55/mo</td><td class="currency">₹35,750/mo</td><td class="currency">$370/mo</td></tr>
+</table>
+
+<div class="callout-note callout">
+    <strong>Post-feature delivery:</strong> Once all Track 2 features are complete (~Month 8–9), monthly billing drops to Track 1 maintenance only (₹35,750/month) unless new features are added to the backlog.
+</div>
+
+<h2>4. Transition Contingency — Risk & Mitigation</h2>
+
+<div class="callout-warn callout">
+    <strong>Key assumption:</strong> Transition completes with full confidence by Week 3. The table below addresses scenarios where this assumption is at risk.
+</div>
+
+<table>
+    <tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+    <tr>
+        <td>KT sessions delayed (Sleek Options availability)</td>
+        <td class="risk-med">Medium</td>
+        <td>Week 4 production start pushed; feature timeline extends</td>
+        <td>Agree KT calendar upfront; identify backup personnel; daily standups during transition</td>
+    </tr>
+    <tr>
+        <td>Environment access not provisioned on time</td>
+        <td class="risk-med">Medium</td>
+        <td>Shadow period incomplete; operational readiness delayed</td>
+        <td>Access checklist shared in Week 1; escalation to management if blocked beyond 48 hrs</td>
+    </tr>
+    <tr>
+        <td>Domain complexity higher than expected</td>
+        <td class="risk-low">Low</td>
+        <td>KT extends by 1 week; confidence gap at Week 3</td>
+        <td>Structured KT plan with daily checkpoints; gap analysis at end of Week 2</td>
+    </tr>
+    <tr>
+        <td>Codebase undocumented / high technical debt</td>
+        <td class="risk-med">Medium</td>
+        <td>Shadow period insufficient; bug fixes take longer initially</td>
+        <td>Extended shadow overlap; prioritize code walkthrough; document as we go</td>
+    </tr>
+    <tr>
+        <td>Transition confidence not achieved by Week 3</td>
+        <td class="risk-low">Low</td>
+        <td>Production start delayed to Week 5–6; feature milestones shift by 1–2 weeks</td>
+        <td>Go/No-Go checkpoint at end of Week 3; extend transition by 1 week if needed (no additional cost — absorbed within Month 1 hours)</td>
+    </tr>
+</table>
+
+<h3>Failover Plan</h3>
+<table>
+    <tr><th>Scenario</th><th>Action</th><th>Cost Impact</th></tr>
+    <tr>
+        <td>Transition takes 4 weeks instead of 3</td>
+        <td>Absorb within Month 1 (132 hrs available); feature start moves to Week 5</td>
+        <td>No additional cost — feature milestones shift by 1 week</td>
+    </tr>
+    <tr>
+        <td>Transition takes 5+ weeks</td>
+        <td>Escalate; reassess scope; consider parallel KT + light maintenance</td>
+        <td>Month 2 may be partial transition + partial production; feature milestones shift by 2–3 weeks</td>
+    </tr>
+    <tr>
+        <td>Critical blocker (no access / no KT personnel)</td>
+        <td>Pause engagement; resume when blockers cleared; no billing during pause</td>
+        <td>Timeline extends by pause duration; no cost during pause</td>
+    </tr>
+</table>
+
+<h2>5. Terms</h2>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Maximum billable hours/month</td><td>132 hours (resource capacity ceiling)</td></tr>
+    <tr><td>Invoice frequency</td><td>Monthly (based on actuals, capped at max)</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from invoice date</td></tr>
+    <tr><td>Currency</td><td>INR (primary); USD equivalent noted</td></tr>
+    <tr><td>Rate review</td><td>After 12 months or upon renewal</td></tr>
+    <tr><td>Sprint planning</td><td>Bi-weekly; Track 1 priority over Track 2</td></tr>
+    <tr><td>Reporting</td><td>Sprint review + monthly operational summary</td></tr>
+    <tr><td>Taxes</td><td>All costs exclusive of GST / applicable taxes</td></tr>
+    <tr><td>Go/No-Go checkpoint</td><td>End of Week 3 — transition confidence assessment</td></tr>
+</table>
+
+<h2>6. What's Included</h2>
+<table>
+    <tr><th>Coverage</th><th>Included</th></tr>
+    <tr><td>Transition (KT, SOPs, backlog, shadow, governance)</td><td>✔</td></tr>
+    <tr><td>Platform monitoring & incident response</td><td>✔</td></tr>
+    <tr><td>Production bug fixes & minor enhancements</td><td>✔</td></tr>
+    <tr><td>User/auth/subscription support</td><td>✔</td></tr>
+    <tr><td>Tradier & Stripe integration support</td><td>✔</td></tr>
+    <tr><td>Alerting & webhook operations</td><td>✔</td></tr>
+    <tr><td>Symbol onboarding</td><td>✔</td></tr>
+    <tr><td>System maintenance & security patches</td><td>✔</td></tr>
+    <tr><td>F4 — DB Performance Optimization</td><td>✔</td></tr>
+    <tr><td>F1 — Focus Symbol Signals via Tradier API</td><td>✔</td></tr>
+    <tr><td>F2 — Legacy Website Migration & Decommission</td><td>✔</td></tr>
+    <tr><td>F3 — Infrastructure Migration [HIGH PRIORITY]</td><td>✔</td></tr>
+    <tr><td>Sprint planning & review reports</td><td>✔</td></tr>
+    <tr><td>Monthly operational health report</td><td>✔</td></tr>
+    <tr><td>Documentation maintenance & updates</td><td>✔</td></tr>
+</table>
+
+<h2>7. Assumptions</h2>
+<table>
+    <tr><th>#</th><th>Assumption</th></tr>
+    <tr><td>1</td><td>Transition completes with full confidence by end of Week 3.</td></tr>
+    <tr><td>2</td><td>Sleek Options provides timely access to personnel, systems, and documentation.</td></tr>
+    <tr><td>3</td><td>DB Performance (F4) is the first Track 2 item post-transition (Week 4).</td></tr>
+    <tr><td>4</td><td>Track 1 maintenance volume is low (~40% of capacity); remainder flows to Track 2.</td></tr>
+    <tr><td>5</td><td>Feature estimates are indicative; final sizing confirmed post-KT.</td></tr>
+    <tr><td>6</td><td>1 shared resource serves both tracks; no additional specialist required for F1–F4.</td></tr>
+    <tr><td>7</td><td>All costs exclusive of GST / applicable taxes.</td></tr>
+</table>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.
+</div>
+
+</body>
+</html>

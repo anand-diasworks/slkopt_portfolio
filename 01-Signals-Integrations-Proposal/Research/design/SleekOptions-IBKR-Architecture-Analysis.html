@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>IBKR Integration Architecture — Analysis | Dias.Works</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 960px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+    .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+    .topbar img { height: 36px; }
+    .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+    .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+    .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+    .header p { font-size: 0.88em; color: #616161; }
+    h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+    h3 { font-size: 1.05em; color: #424242; margin: 16px 0 6px 0; }
+    p, li { font-size: 0.92em; }
+    p { margin: 4px 0 8px 0; }
+    ul, ol { margin: 6px 0 12px 22px; }
+    li { margin: 4px 0; }
+    code { background: #f5f5f5; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.85em; color: #1a237e; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.88em; }
+    th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #1a237e; font-weight: 700; color: #fff; }
+    tr:nth-child(even) { background: #fafafa; }
+    .meta-table { border: none; margin: 8px 0 16px 0; }
+    .meta-table td { border: none; padding: 3px 12px 3px 0; }
+    .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+    .callout { border-left: 4px solid #ff6f00; background: #fff8f0; padding: 10px 14px; margin: 12px 0; border-radius: 0 6px 6px 0; }
+    .callout.ok { border-left-color: #22c186; background: #f0fbf6; }
+    .callout.info { border-left-color: #1a237e; background: #f4f6fc; }
+    .callout .label { font-weight: 700; display: block; margin-bottom: 2px; }
+    .callout.ok .label { color: #12805c; }
+    .callout .label.warn { color: #c65200; }
+    .callout.info .label { color: #1a237e; }
+    .verdict { font-weight: 700; }
+    .v-yes { color: #12805c; }
+    .v-no { color: #c62828; }
+    .v-partial { color: #c65200; }
+
+    /* ---- Diagram ---- */
+    .diagram { border: 1px solid #e0e0e0; border-radius: 8px; padding: 18px 14px; margin: 14px 0 20px 0; background: #fcfcfd; }
+    .lanes { display: flex; gap: 10px; align-items: stretch; }
+    .lane { flex: 1; display: flex; flex-direction: column; }
+    .lane-title { text-align: center; font-weight: 700; font-size: 0.8em; padding: 6px 4px; border-radius: 6px 6px 0 0; color: #fff; }
+    .lane-body { border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 6px 6px; padding: 10px 8px; flex: 1; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+    .node { border-radius: 6px; padding: 7px 8px; font-size: 0.8em; text-align: center; border: 1px solid rgba(0,0,0,0.08); }
+    .n-db { background: #dbe3f7; color: #1a237e; }
+    .n-int { background: #d6f3e6; color: #12805c; }
+    .n-dock { background: #c9edda; color: #0f6e4f; border: 1px dashed #12805c; }
+    .n-api { background: #ffe4b3; color: #a35400; }
+    .n-note { background: #f5f5f5; color: #616161; font-style: italic; font-size: 0.74em; }
+    .lane-db .lane-title { background: #3b52a5; }
+    .lane-int .lane-title { background: #22c186; }
+    .lane-dock .lane-title { background: #12805c; }
+    .lane-api .lane-title { background: #ff6f00; }
+    .flow { text-align: center; font-size: 0.72em; color: #616161; margin: 2px 0; }
+    .arrow-row { display: flex; align-items: center; justify-content: center; gap: 6px; color: #1a237e; font-weight: 700; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 0.78em; color: #424242; }
+    .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+    .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+    @media print { body { padding: 0 14px 14px 14px; } .topbar, .lane-title, th, .node, .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h2 { page-break-after: avoid; } table, .diagram { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">IBKR Integration — Architecture Analysis</span>
+</div>
+
+<div class="header">
+    <h1>Signals Integration — IBKR Connectivity Architecture</h1>
+    <p>Architecture reconstruction, IBKR research, and unbiased assessment of the proposed design</p>
+    <table class="meta-table">
+        <tr><td>Project</td><td>Signals Integration (Phase 1) — Data Sync Layer &amp; IBKR Integration</td></tr>
+        <tr><td>Source input</td><td>SleekOptions-IBKR-Architecture.xlsx (Sheet1)</td></tr>
+        <tr><td>Prepared by</td><td>Dias.Works</td></tr>
+        <tr><td>Scope</td><td>Connectivity approach, multi-tenancy, scalability</td></tr>
+    </table>
+</div>
+
+<h2>1. Purpose</h2>
+<p>This document reconstructs the proposed integration architecture from the attached spreadsheet, validates its core assumptions against Interactive Brokers (IBKR) official documentation, and gives a balanced view of what is sound, what needs correction, and what to watch on scalability. Findings on IBKR behaviour are drawn from IBKR's own Web API documentation (referenced in Section 6).</p>
+
+<h2>2. Proposed Architecture (as captured)</h2>
+<p>The spreadsheet describes a left-to-right flow across four layers, colour-coded, with flow arrows (<code>----&gt;</code> forward, <code>&lt;-----</code> return). Reconstructed below as a branded diagram.</p>
+
+<div class="diagram">
+    <div class="lanes">
+        <div class="lane lane-db">
+            <div class="lane-title">Sleek Options (Source)</div>
+            <div class="lane-body">
+                <div class="node n-db">Sleek Option DB</div>
+                <div class="node n-db">Alerts generation</div>
+                <div class="node n-db">Event triggered</div>
+                <div class="node n-db">Webhook Call</div>
+                <div class="flow">&#8595; entry / exit alert</div>
+            </div>
+        </div>
+        <div class="lane lane-int">
+            <div class="lane-title">New Integration Layer</div>
+            <div class="lane-body">
+                <div class="node n-int">TradeTriggers</div>
+                <div class="node n-int">Order: Entry</div>
+                <div class="node n-int">Order: Exit</div>
+                <div class="node n-int">Prepare Payload</div>
+                <div class="node n-int">Trigger</div>
+                <div class="node n-int">Parse / Persist IBKR response</div>
+            </div>
+        </div>
+        <div class="lane lane-dock">
+            <div class="lane-title">Sleek Options – IBKR Docker (Multi-tenant)</div>
+            <div class="lane-body">
+                <div class="node n-dock">IBKR Gateway (containerized)</div>
+                <div class="node n-note">Repeat container per client account</div>
+                <div class="node n-dock">Auth with 2-factor auth code</div>
+                <div class="node n-dock">Receive 2FA code</div>
+                <div class="node n-dock">Connected to IBKR</div>
+                <div class="node n-dock">Trigger Order API</div>
+                <div class="node n-dock">Order (entry/exit) response received</div>
+            </div>
+        </div>
+        <div class="lane lane-api">
+            <div class="lane-title">IBKR APIs (External)</div>
+            <div class="lane-body">
+                <div class="node n-api">IBKR APIs</div>
+                <div class="node n-api">Call IBKR endpoint</div>
+                <div class="node n-note">Get 2FA code — investigate whether IBKR Authenticator exposes an API to request the 2FA code</div>
+                <div class="node n-api">Auto execution</div>
+                <div class="node n-api">Response from IBKR</div>
+            </div>
+        </div>
+    </div>
+    <div class="arrow-row" style="margin-top:12px;">Sleek DB &nbsp;----&gt;&nbsp; Integration Layer &nbsp;----&gt;&nbsp; IBKR Docker (Gateway) &nbsp;----&gt;&nbsp; IBKR APIs &nbsp; | &nbsp; &lt;----- responses flow back</div>
+    <div class="legend">
+        <span><span class="sw" style="background:#dbe3f7;"></span>Source / data</span>
+        <span><span class="sw" style="background:#22c186;"></span>Integration layer</span>
+        <span><span class="sw" style="background:#12805c;"></span>Containerized Gateway</span>
+        <span><span class="sw" style="background:#ff6f00;"></span>External IBKR</span>
+    </div>
+</div>
+
+<h3>2.1 Flow in words</h3>
+<ol>
+    <li>An alert is generated in the <strong>Sleek Options DB</strong> and pushed via a <strong>webhook</strong> to the new Integration Layer.</li>
+    <li>The Integration Layer classifies it as an <strong>entry</strong> or <strong>exit</strong> order, prepares the payload, and triggers the containerized IBKR Gateway.</li>
+    <li>The <strong>IBKR Docker</strong> component authenticates (username + password + 2FA), holds an authenticated Gateway session, and calls the IBKR order endpoint.</li>
+    <li>IBKR executes and returns a response, which flows back to the Integration Layer to be <strong>parsed and persisted</strong>.</li>
+    <li>Multi-tenancy is proposed by running <strong>one container per client account</strong>.</li>
+</ol>
+
+<h2>3. Validation of Stated Assumptions</h2>
+<p>Three claims accompanied the architecture. Each is assessed against IBKR documentation below.</p>
+
+<table>
+    <tr><th style="width:34%;">Claim</th><th style="width:12%;">Verdict</th><th>Assessment</th></tr>
+    <tr>
+        <td>IBKR Gateway running at the integration layer is the <strong>only possible way</strong> to use the Web API.</td>
+        <td><span class="verdict v-partial">Partly true</span></td>
+        <td>True for the <strong>Client Portal Web API</strong>, which requires the Client Portal Gateway as an intermediary. It is <strong>not</strong> the only option overall: IBKR's <strong>OAuth 1.0a</strong> flow allows requests directly to <code>api.ibkr.com</code> with <strong>no intermediary Gateway software</strong>, and IBKR is consolidating toward an <strong>OAuth 2.0</strong> Web API. So "Gateway is the only way" holds only if we stay on the Client Portal Gateway route.</td>
+    </tr>
+    <tr>
+        <td>It <strong>doesn't need API keys</strong>.</td>
+        <td><span class="verdict v-yes">Accurate</span></td>
+        <td>Correct for the Client Portal Gateway route — authentication is by interactive user login (username, password, 2FA) rather than issued API keys. Note the trade-off: the OAuth routes <em>do</em> use keys/tokens but remove the daily-login problem.</td>
+    </tr>
+    <tr>
+        <td><strong>Restart the Gateway every 24 hours.</strong></td>
+        <td><span class="verdict v-yes">Accurate</span></td>
+        <td>Consistent with IBKR: a Web API session stays authenticated for <strong>up to 24 hours</strong>, resetting at midnight (NY / Zug / Hong Kong depending on nearest connection). Separately, the brokerage session times out after <strong>~5 minutes idle</strong> unless the <code>/tickle</code> endpoint is called (recommended ~every minute). TWS/Gateway also enforces a daily auto-restart and a weekly manual re-authentication.</td>
+    </tr>
+</table>
+
+<div class="callout">
+    <span class="label warn">Critical correction — multi-tenancy model</span>
+    IBKR enforces <strong>one active brokerage session per username</strong> across <em>all</em> platforms (TWS, Client Portal, Mobile, Web API). "One container <strong>per order</strong> per end user" is not workable: multiple containers logging in with the <em>same</em> username will evict each other (competing sessions), and a client cannot run the automation and watch their own account at the same time. The correct unit of scaling is <strong>one authenticated session per distinct account/username</strong> — not per order. Orders for a given account must be <em>serialized</em> through that account's single session.
+</div>
+
+<h2>4. Unbiased Analysis — Pros &amp; Cons</h2>
+
+<h3>4.1 Strengths of the proposed design</h3>
+<ul>
+    <li><strong>Clean separation of concerns.</strong> Source DB → Integration Layer → Gateway → IBKR is a sound, testable layering with a clear webhook contract.</li>
+    <li><strong>Containerizing the Gateway is the right instinct.</strong> The community solves headless Gateway operation exactly this way (e.g. IBeam and similar controllers drive login + TOTP in a container with a virtual display). It isolates the messy interactive login from the business logic.</li>
+    <li><strong>No upfront IBKR fee on this route.</strong> The Client Portal Gateway path avoids the paid third-party OAuth onboarding cost discussed with IBKR.</li>
+    <li><strong>Response persistence is included.</strong> Parsing and persisting IBKR responses back into the DB closes the loop for reconciliation and auditing.</li>
+</ul>
+
+<h3>4.2 Weaknesses &amp; risks</h3>
+<ul>
+    <li><strong>Single-session constraint (highest impact).</strong> As above — the "container per order" idea conflicts with IBKR's one-session-per-username rule. Needs redesign to one long-lived session per account.</li>
+    <li><strong>Automated login is unsupported by IBKR.</strong> IBKR explicitly does not support automated Client Portal Gateway authentication. Working solutions exist but rely on driving the login UI and injecting a TOTP secret — brittle across IBKR UI changes and a maintenance burden.</li>
+    <li><strong>2FA secret custody.</strong> The design's open question — "does the IBKR Authenticator expose an API to fetch the 2FA code?" — resolves to: <strong>no public API.</strong> Headless login instead requires the client's <strong>TOTP seed / private key</strong> to generate codes server-side. That is a significant trust, security, and compliance consideration when trading on behalf of end clients.</li>
+    <li><strong>Idle timeout.</strong> Each session needs a <code>/tickle</code> keep-alive (~every minute) plus daily re-auth handling and weekly manual re-auth, or orders will silently fail on a dropped session.</li>
+    <li><strong>Rate limits.</strong> IBKR enforces ~<strong>50 requests/second per username</strong> and ~50 orders/sec. Fine per account, but a shared integration layer fanning out to many accounts must respect per-username pacing.</li>
+    <li><strong>Compliance of trading for third-party clients.</strong> Programmatically trading in an end client's account raises the compliance questions IBKR's third-party OAuth program is designed to address — the unpaid Gateway route sidesteps the fee but not the underlying question.</li>
+</ul>
+
+<h2>5. Scalability Assessment &amp; Recommendations</h2>
+
+<div class="callout info">
+    <span class="label">Right scaling unit</span>
+    Scale by <strong>authenticated account session</strong>, not by order. One containerized Gateway (or one OAuth token set) per distinct IBKR username; orders for that account are queued and executed sequentially through its session.
+</div>
+
+<h3>5.1 If staying on the containerized Gateway route</h3>
+<ul>
+    <li><strong>One container per account, not per order.</strong> Long-lived container holds the session; a per-account queue serializes entry/exit orders.</li>
+    <li><strong>Session manager service.</strong> Central component that tracks each account's session state, runs <code>/tickle</code> keep-alives, handles the midnight re-auth, and surfaces "needs manual re-auth" (weekly) events. This matches the database-persisted session-management direction already discussed by the team.</li>
+    <li><strong>Density limits.</strong> Each Gateway container carries a Java runtime + headless browser footprint (typically a few hundred MB RAM each). Budget host capacity accordingly; dozens of accounts per host are realistic, hundreds imply orchestration (Kubernetes) and cost planning.</li>
+    <li><strong>Resilience.</strong> Health checks, auto-restart on session death, and idempotent order submission (client order IDs) to avoid duplicate orders after a reconnect.</li>
+    <li><strong>Secret management.</strong> Store TOTP seeds and credentials in a secrets vault (not in images or env files); encrypt at rest; scope access tightly.</li>
+</ul>
+
+<h3>5.2 Alternative worth evaluating — OAuth 1.0a</h3>
+<ul>
+    <li>Removes the intermediary Gateway and the daily interactive-login problem: requests go directly to <code>api.ibkr.com</code> using tokens, which scales more cleanly for many accounts.</li>
+    <li>Trade-offs: requires IBKR approval/onboarding (compliance review, Web API agreement) and key management; the self-service OAuth 1.0a path differs from the paid third-party OAuth program discussed earlier and should be scoped directly with IBKR.</li>
+    <li>Recommendation: run a <strong>small spike</strong> to confirm whether self-service OAuth 1.0a is available for this account profile before committing to Gateway-container density work.</li>
+</ul>
+
+<h3>5.3 Practicality verdict</h3>
+<p>The design is <strong>practical for a controlled paper-trading / pilot phase and for a modest number of live accounts</strong>, provided the multi-tenancy unit is corrected to per-account sessions and a session manager handles keep-alive and re-auth. For large-scale multi-tenant growth, the containerized-Gateway approach becomes operationally heavy; OAuth-based authentication should be assessed in parallel as the longer-term path.</p>
+
+<h2>6. 2FA Automation — Open-Source Options &amp; Approaches</h2>
+<p>The design's open question was whether the IBKR Authenticator exposes an API to fetch the 2FA code. It does not. However, an established open-source ecosystem solves headless 2FA for IB Gateway / Client Portal Gateway in other ways. The key enabler is that IBKR's Secure Login System can be set up with a <strong>standard TOTP secret</strong> (base32 seed) rather than the "IB Key" mobile app — that seed can then generate the 6-digit code server-side, removing the need for a human to approve each login. The main patterns are summarised below.</p>
+
+<div class="callout info">
+    <span class="label">Core insight</span>
+    IBKR's mobile "IB Key" generates TOTP codes internally and does not hand you the seed. But during Secure Login System setup you can instead choose <strong>Mobile Authentication (authenticator app)</strong>, where IBKR shows a QR code and a <strong>base32 secret</strong>. Capturing that secret lets any TOTP library (e.g. <code>pyotp</code>) generate valid codes programmatically — this is what makes unattended login possible.
+</div>
+
+<h3>6.1 Approaches (by how the code is obtained)</h3>
+<table>
+    <tr><th style="width:22%;">Approach</th><th style="width:30%;">How it works</th><th>Trade-offs</th></tr>
+    <tr>
+        <td><strong>TOTP seed + generator</strong> (most common)</td>
+        <td>Store the base32 TOTP secret; generate the 6-digit code on demand with a TOTP library. Fully unattended.</td>
+        <td>Cleanest for automation. Requires custody of the raw TOTP seed (sensitive). A short expiry-buffer is needed so a code doesn't expire mid-submission.</td>
+    </tr>
+    <tr>
+        <td><strong>SMS / message relay</strong></td>
+        <td>2FA code arrives by SMS and is read programmatically (e.g. via a Google Messages web session, or a Twilio number registered with IBKR).</td>
+        <td>Avoids holding a TOTP seed, but adds a dependency on an SMS channel and its own auth; more moving parts and points of failure.</td>
+    </tr>
+    <tr>
+        <td><strong>External request handler</strong></td>
+        <td>The automation asks an external service (your own endpoint) for the current code over HTTP, decoupling code acquisition from the login tool.</td>
+        <td>Most flexible; shifts responsibility for producing the code to a component you build/operate.</td>
+    </tr>
+    <tr>
+        <td><strong>Manual / push approval</strong></td>
+        <td>A person approves the IBKR Mobile push notification at login time.</td>
+        <td>No secrets to store, but not unattended — unsuitable for automated trading at scale.</td>
+    </tr>
+</table>
+
+<h3>6.2 Notable open-source projects</h3>
+<table>
+    <tr><th style="width:26%;">Project</th><th style="width:20%;">Target</th><th>What it provides</th></tr>
+    <tr><td><strong>IBeam</strong> (Voyz/ibeam)</td><td>Client Portal Web API Gateway</td><td>Maintains a continuous headless Gateway session; pluggable 2FA handlers — <code>PYOTP</code> (TOTP seed), Google Messages (SMS), external HTTP request, or a custom handler. The most widely used option for the Web API route.</td></tr>
+    <tr><td><strong>IBC</strong> (IbcAlpha/IBC)</td><td>TWS &amp; IB Gateway</td><td>De-facto standard for "hands-free" TWS/Gateway operation — watches for login dialogs and acts automatically, enabling unattended deployments.</td></tr>
+    <tr><td><strong>ibga</strong> (heshiming/ibga)</td><td>IB Gateway (Docker)</td><td>Headless IB Gateway container image with scripts automating the login interaction, including two-factor authentication.</td></tr>
+    <tr><td><strong>ibg-controller</strong> (code-hustler-ft3d)</td><td>IB Gateway (Docker)</td><td>Python controller + in-JVM agent as an IBC alternative; drives the login dialog including TOTP 2FA, applies API config, and monitors for re-auth events.</td></tr>
+    <tr><td><strong>IBAutomater</strong> (QuantConnect)</td><td>IB Gateway</td><td>Automates Gateway start/stop/restart and automated logins; used within the LEAN engine.</td></tr>
+    <tr><td><strong>ib-gateway-service</strong> (michaeljherrmann)</td><td>Client Portal Gateway</td><td>Node service that programmatically launches and logs into the Gateway; supports SMS 2FA via a Twilio number registered with IBKR.</td></tr>
+</table>
+<p>General-purpose open-source TOTP authenticator apps (e.g. Aegis, Stratum on Android) can also hold the same seed as a human-usable backup alongside the server-side generator.</p>
+
+<h3>6.3 Recommendation for this integration</h3>
+<ul>
+    <li><strong>Web API (Client Portal Gateway) route:</strong> use <strong>IBeam</strong> with the <code>PYOTP</code> handler as the reference approach for unattended 2FA. Set each account up under IBKR's <em>Mobile Authentication</em> (authenticator app) so a TOTP seed is available.</li>
+    <li><strong>TWS/IB Gateway route:</strong> use <strong>IBC</strong> (or a Docker image bundling IBC) for hands-free login.</li>
+    <li><strong>Secret custody is the gating concern.</strong> The TOTP seed is as sensitive as the password. Store it in a secrets vault, encrypt at rest, restrict access, and treat each end-client's seed under an explicit consent/authorisation agreement. This is a client-by-client trust decision, not just a technical one.</li>
+    <li><strong>Reliability details:</strong> include a code-expiry buffer (regenerate if the current code is about to roll over), and combine with the session keep-alive and daily/weekly re-auth handling from Section 5.</li>
+</ul>
+
+<div class="callout">
+    <span class="label warn">Caveat</span>
+    These are community/open-source tools, not IBKR-supported products, and they automate a flow IBKR does not officially support for the Client Portal Gateway. They are proven in practice but carry maintenance risk when IBKR changes its login flow, and they require holding end-client 2FA secrets. Validate licensing before embedding any project, and confirm the approach with IBKR and with each client's consent.
+</div>
+
+<h2>7. References (IBKR &amp; ecosystem)</h2>
+<p>Sources reviewed for this assessment. Content was rephrased for compliance with licensing restrictions.</p>
+<ul>
+    <li><a href="https://www.interactivebrokers.com/docs/web-api/authentication/faq">IBKR — Web API Authentication FAQ</a> (5-min idle timeout, <code>/tickle</code>, 24-hour session reset)</li>
+    <li><a href="https://www.interactivebrokers.com/docs/web-api/authentication/cpgw/client-portal-gateway-faq">IBKR — Client Portal Gateway FAQ</a> (automated authentication not supported)</li>
+    <li><a href="https://www.interactivebrokers.com/docs/web-api/authentication/sessions">IBKR — Session Authentication</a> and <a href="https://www.interactivebrokers.com/docs/web-api/authentication/multiple-sessions">Managing Multiple Sessions</a> (one brokerage session per username)</li>
+    <li><a href="https://www.interactivebrokers.com/docs/web-api/trading/usage-and-availability/pacing-limitations">IBKR — Pacing Limitations</a> (~50 requests/sec per username)</li>
+    <li><a href="https://www.interactivebrokers.com/docs/web-api/authentication/oauth-1a">IBKR — OAuth 1.0a</a> (direct access to <code>api.ibkr.com</code>, no intermediary Gateway) and <a href="https://www.interactivebrokers.com/docs/web-api/trading/getting-started/trading-access-for-third-parties">Trading Access for Third Parties</a></li>
+    <li><a href="https://www.interactivebrokers.com/campus/ibkr-api-page/web-api-trading/">IBKR — unified Web API moving to OAuth 2.0</a></li>
+    <li><a href="https://github.com/Voyz/ibeam">IBeam</a> and its <a href="https://github.com/Voyz/ibeam/wiki/Two-Factor-Authentication">Two-Factor Authentication wiki</a> (PYOTP / SMS / external 2FA handlers)</li>
+    <li><a href="https://github.com/IbcAlpha/IBC">IBC</a> (hands-free TWS &amp; IB Gateway operation), <a href="https://github.com/heshiming/ibga">ibga</a>, <a href="https://github.com/code-hustler-ft3d/ibg-controller">ibg-controller</a>, <a href="https://github.com/QuantConnect/IBAutomater">IBAutomater</a>, <a href="https://github.com/michaeljherrmann/ib-gateway-service">ib-gateway-service</a> (headless Gateway login + 2FA automation — community tooling)</li>
+</ul>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.<br>
+    Architecture analysis — Signals Integration (Phase 1).
+</div>
+
+</body>
+</html>

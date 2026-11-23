@@ -1,0 +1,38 @@
+id,alert_id,alert_type,symbol,account_id,defaulted_latest,routed_to,sell_price,sell_time,status,message,raw_payload,created_at
+1,e4504901-6a48-474c-aaf4-651dfa1bc22e,exitAlert,GME,NULL,1,latest,NULL,NULL,FAILED,no gateway session registered,"{""payload"":{""information"":{""alert_id"":""e4504901-6a48-474c-aaf4-651dfa1bc22e"",""alertType"":""exitAlert"",""symbol"":""GME"",""expiryDate"":""2026-10-16"",""optionType"":""Calls"",""strikePrice"":""27.000"",""exit3"":{""price"":""0.19"",""date"":""2026-10-16 11:08:28"",""reason"":""Emergency Exit (-60% from entry)""},""exit1Triggered"":true,""exit2Triggered"":true}}}",2026-10-16 15:08:31.9155295
+2,145dd203-eb9b-4b33-a028-5ea9020cb169,exitAlert,NTAP,NULL,1,latest,NULL,NULL,FAILED,no gateway session registered,"{""payload"":{""information"":{""alert_id"":""145dd203-eb9b-4b33-a028-5ea9020cb169"",""alertType"":""exitAlert"",""symbol"":""NTAP"",""expiryDate"":""2026-11-20"",""optionType"":""Puts"",""strikePrice"":""230.000"",""exit1"":{""price"":""27.50"",""date"":""2026-10-16 11:09:00"",""reason"":""\u003E=50% from alert price""}}}}",2026-10-16 15:09:03.0564087
+3,1861f273-54b2-4443-85b3-6f7e4e0e86f3,exitAlert,TPL,DUT132444,1,https://localhost:5000/v1/api,NULL,NULL,SUCCESS,ok,"{""payload"":{""information"":{""alert_id"":""1861f273-54b2-4443-85b3-6f7e4e0e86f3"",""alertType"":""exitAlert"",""symbol"":""TPL"",""expiryDate"":""2026-10-16"",""optionType"":""Calls"",""strikePrice"":""370.000"",""exit3"":{""price"":""0.10"",""date"":""2026-10-16 12:18:30"",""reason"":""Emergency Exit (-60% from entry)""},""exit1Triggered"":false,""exit2Triggered"":false}}}",2026-10-16 16:18:37.38748514,
+
+--------------
+Context of live alerts + IBKR integration hit using Paper account
+
+Database entry of the payload 
+c087b3ac-246b-4900-b2fc-edfc02f25c13,entryAlert,SNPS,DUR292360,1,https://localhost:5000/v1/api,NULL,NULL,SUCCESS,ok,"{""payload"":{""information"":{""alert_id"":""c087b3ac-246b-4900-b2fc-edfc02f25c13"",""alertType"":""entryAlert"",""symbol"":""SNPS"",""optionType"":""Puts"",""riskLevel"":""Primary"",""strikeDesc"":""Oct-30 450 Puts P"",""alertPrice"":10.2000,""expiryDate"":""2026-10-30"",""alertDate"":""2026-10-21 13:33:53"",""parent_id"":"""",""algoType"":""scalp"",""underlyingPrice"":454.4688}}}",2026-10-21 17:34:03.2417047
+
+
+chat between Anand and Bhargav:
+Anand's observation from the alert and trade log:
+
+One difference I observed between the 
+Alert details in the above report attached  VS IBKR Orders & Trades is
+Alert shows 2026-10-30 as exp date which is Oct 30th
+whereas 
+IBKR shows Oct23'26 
+Both being Fridays is correct. We will look into the details and bring up if anything needs clarification
+
+Bhargav's response:
+Both are different contracts .. please do a root cause why the contracts are different 
+
+the API alerts should match SO website .. I am not sure why they don’t match all the time .. there is a filtering logic error between the both .. please investigate if it is same for web app and API alerts should match
+
+
+
+
+==========
+
+Current release for Alerts integration with IBKR is delayed due to the following reasons:
+1. People availability for deployment and coordination
+2. Issues encountered (IP Instability of Dinesh's machine when whitelisting in Azure for VM access, Straddles alerts are more in number than Primary)
+3. In order to compensate for the time pushed, we could include Straddles Orders
+
+Given the payload creation and ordering is in place, I want a tech approach, effort estimate to include Straddles on top of this.

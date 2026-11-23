@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Effort Estimate & Timeline — Signals Pipeline | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 160px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .gantt-bar { height: 18px; border-radius: 3px; display: inline-block; }
+        .bar-disc { background: #1a237e; }
+        .bar-dev { background: #22c186; }
+        .bar-test { background: #ff6f00; }
+        .bar-deploy { background: #616161; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Effort Estimate & Timeline</span>
+</div>
+
+<div class="header">
+    <h1>Effort Estimate & Timeline</h1>
+    <p>Signals Pipeline Integration — Stock Alerts Platform to IBKR</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Resource</td><td>1 .NET Developer</td></tr>
+    </table>
+</div>
+
+<h2>1. Effort Breakdown</h2>
+
+<table>
+    <tr><th>#</th><th>Phase / Component</th><th>Activities</th><th>Effort (Hours)</th></tr>
+    <tr><td>1</td><td>Discovery & Design</td><td>IBKR API research, upstream webhook spec review, data model design, architecture finalization</td><td class="num">24</td></tr>
+    <tr><td>2</td><td>Webhook Receiver (Signal Ingestion)</td><td>ASP.NET endpoint, authentication, payload validation, duplicate check, raw storage</td><td class="num">32</td></tr>
+    <tr><td>3</td><td>Signal Processor</td><td>Normalization, data model mapping, audit logging</td><td class="num">20</td></tr>
+    <tr><td>4</td><td>User Validation Module</td><td>Eligibility check, IBKR mapping validation, pre-condition enforcement</td><td class="num">12</td></tr>
+    <tr><td>5</td><td>Recommendation Engine Integration</td><td>Connect to existing logic, generate recommendation records, store results</td><td class="num">24</td></tr>
+    <tr><td>6</td><td>Data Sync Builder</td><td>Payload construction, canonical mapping, combined signal+recommendation output</td><td class="num">16</td></tr>
+    <tr><td>7</td><td>IBKR API Client</td><td>API integration, auth handling, push logic, retry mechanism, error handling, response capture</td><td class="num">40</td></tr>
+    <tr><td>8</td><td>Database Schema</td><td>New tables, indexes, stored procedures, migration scripts</td><td class="num">16</td></tr>
+    <tr><td>9</td><td>Logging & Audit</td><td>Processing logs, sync audit, error tracking, admin visibility</td><td class="num">12</td></tr>
+    <tr><td>10</td><td>Testing</td><td>Unit tests, integration tests, end-to-end testing, IBKR sandbox testing</td><td class="num">32</td></tr>
+    <tr><td>11</td><td>Deployment & Configuration</td><td>GoDaddy deployment, environment config, webhook registration, API key setup</td><td class="num">12</td></tr>
+    <tr><td>12</td><td>Production Hypercare</td><td>Post-deployment monitoring, issue resolution, stabilization (1 week)</td><td class="num">20</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td></td><td class="num"><strong>260</strong></td></tr>
+</table>
+
+<h2>2. Timeline</h2>
+
+<h3>Project Duration: 8–9 weeks</h3>
+
+<table>
+    <tr><th>Week</th><th>Phase</th><th>Deliverables</th></tr>
+    <tr><td class="num">1</td><td>Discovery & Design</td><td>Architecture document, data model, IBKR API approach confirmed</td></tr>
+    <tr><td class="num">2–3</td><td>Core Development (Ingestion + Processing)</td><td>Webhook receiver, signal processor, user validator, DB schema</td></tr>
+    <tr><td class="num">4–5</td><td>Core Development (Recommendations + Sync)</td><td>Recommendation engine integration, data sync builder</td></tr>
+    <tr><td class="num">5–6</td><td>IBKR Integration</td><td>API client, push logic, retry mechanism, error handling</td></tr>
+    <tr><td class="num">7</td><td>Testing & QA</td><td>End-to-end testing, IBKR sandbox validation, bug fixes</td></tr>
+    <tr><td class="num">8</td><td>Deployment</td><td>Production deployment, webhook registration, configuration</td></tr>
+    <tr><td class="num">8–9</td><td>Hypercare</td><td>Post-deployment monitoring, stabilization, handover</td></tr>
+</table>
+
+<h3>Visual Timeline</h3>
+<table>
+    <tr><th>Phase</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th><th>W9</th></tr>
+    <tr><td>Discovery & Design</td><td style="background:#1a237e; color:#fff; text-align:center;">●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Ingestion + Processing</td><td></td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Recommendations + Sync</td><td></td><td></td><td></td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>IBKR Integration</td><td></td><td></td><td></td><td></td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td style="background:#22c186; color:#fff; text-align:center;">●</td><td></td><td></td><td></td></tr>
+    <tr><td>Testing & QA</td><td></td><td></td><td></td><td></td><td></td><td></td><td style="background:#ff6f00; color:#fff; text-align:center;">●</td><td></td><td></td></tr>
+    <tr><td>Deployment</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="background:#616161; color:#fff; text-align:center;">●</td><td></td></tr>
+    <tr><td>Hypercare</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="background:#c5cae9; text-align:center;">●</td><td style="background:#c5cae9; text-align:center;">●</td></tr>
+</table>
+
+<h2>3. Milestones</h2>
+
+<table>
+    <tr><th>#</th><th>Milestone</th><th>Target</th></tr>
+    <tr><td>1</td><td>Architecture & design approved</td><td>End of Week 1</td></tr>
+    <tr><td>2</td><td>Signal ingestion working (webhook receiving & storing)</td><td>End of Week 3</td></tr>
+    <tr><td>3</td><td>End-to-end pipeline working (signal → recommendation → IBKR push)</td><td>End of Week 6</td></tr>
+    <tr><td>4</td><td>Testing complete, production-ready</td><td>End of Week 7</td></tr>
+    <tr><td>5</td><td>Production deployment</td><td>Week 8</td></tr>
+    <tr><td>6</td><td>Hypercare complete, handover</td><td>End of Week 9</td></tr>
+</table>
+
+<h2>4. Assumptions</h2>
+
+<ul>
+    <li>1 dedicated .NET developer for the project duration</li>
+    <li>IBKR API documentation is available and sandbox access provided</li>
+    <li>Upstream webhook spec is provided during Week 1 discovery</li>
+    <li>Existing platform recommendation logic is accessible and documented</li>
+    <li>Client provides timely feedback on design decisions (within 2 business days)</li>
+    <li>GoDaddy hosting supports required deployments without additional provisioning</li>
+</ul>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.
+</div>
+
+</body>
+</html>

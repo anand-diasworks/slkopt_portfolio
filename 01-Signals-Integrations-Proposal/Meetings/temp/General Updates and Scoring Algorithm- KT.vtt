@@ -1,0 +1,1948 @@
+WEBVTT
+
+8490020e-69c6-4529-92ef-1af132018186/8-0
+00:00:03.786 --> 00:00:08.523
+<v Vardhan>on local as well. Tomorrow morning,
+like whenever the stock market opens and</v>
+
+8490020e-69c6-4529-92ef-1af132018186/8-1
+00:00:08.523 --> 00:00:12.275
+<v Vardhan>we get new alerts,
+then we can see those alerts in the local</v>
+
+8490020e-69c6-4529-92ef-1af132018186/8-2
+00:00:12.275 --> 00:00:12.706
+<v Vardhan>itself.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/9-0
+00:00:14.746 --> 00:00:15.346
+<v Anand Vardhan>Understood.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/10-0
+00:00:15.426 --> 00:00:17.585
+<v Vardhan>So, basically, basically,
+a local instance signer,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/10-1
+00:00:17.585 --> 00:00:20.336
+<v Vardhan>Azure instance signer,
+and do same database to connect on there,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/10-2
+00:00:20.336 --> 00:00:22.706
+<v Vardhan>and I think both are reading from the
+same topic, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/12-0
+00:00:23.666 --> 00:00:27.389
+<v Anand Vardhan>Okay, okay, got it.
+So then we'll park this one.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/12-1
+00:00:27.389 --> 00:00:33.011
+<v Anand Vardhan>How to deploy and maybe we'll park this
+one. So Dinesh, for your context,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/11-0
+00:00:28.066 --> 00:00:28.386
+<v Vardhan>Yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/12-2
+00:00:33.011 --> 00:00:35.746
+<v Anand Vardhan>we just started the discussion with.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/14-0
+00:00:37.026 --> 00:00:42.910
+<v Anand Vardhan>How do we integration is fine,
+so we need to write some code in the web</v>
+
+8490020e-69c6-4529-92ef-1af132018186/14-1
+00:00:42.910 --> 00:00:44.626
+<v Anand Vardhan>services dot CS file.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/15-0
+00:00:45.506 --> 00:00:45.906
+<v Vardhan>Mm.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/16-0
+00:00:45.786 --> 00:00:49.914
+<v Anand Vardhan>Spot the spot the right condition and
+right place,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/16-1
+00:00:49.914 --> 00:00:55.498
+<v Anand Vardhan>and call the integration layer,
+IBKR integration layer that you have</v>
+
+8490020e-69c6-4529-92ef-1af132018186/16-2
+00:00:55.498 --> 00:00:56.146
+<v Anand Vardhan>written.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/18-0
+00:00:57.346 --> 00:01:03.270
+<v Anand Vardhan>Dinesh, Dinesh code.
+So now what you need to do is either</v>
+
+8490020e-69c6-4529-92ef-1af132018186/18-1
+00:01:03.270 --> 00:01:11.134
+<v Anand Vardhan>figure out a way to call from to call
+this ID care integration from your web</v>
+
+8490020e-69c6-4529-92ef-1af132018186/18-2
+00:01:11.134 --> 00:01:17.466
+<v Anand Vardhan>services code plus deploy the then then
+comes the deployment.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/19-0
+00:01:17.586 --> 00:01:21.753
+<v Anand Vardhan>Once you have written the code,
+you have to deploy it.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/19-1
+00:01:21.753 --> 00:01:27.586
+<v Anand Vardhan>So the deployment as per Vardhan or
+Chandu will happen in your local Dinesh.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/20-0
+00:01:28.706 --> 00:01:34.692
+<v Anand Vardhan>So what do we need and what do we save
+when it becomes a deployment, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/20-1
+00:01:34.692 --> 00:01:38.552
+<v Anand Vardhan>So you will need whatever Sleekoptions is
+doing.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/20-2
+00:01:38.552 --> 00:01:44.066
+<v Anand Vardhan>So that means you need a database
+instance, I mean, or a DB snapshot.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/21-0
+00:01:44.866 --> 00:01:45.426
+<v Anand Vardhan>Plus.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/22-0
+00:01:47.666 --> 00:01:49.106
+<v Anand Vardhan>Plus, basically.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/23-0
+00:01:50.706 --> 00:01:51.186
+<v Anand Vardhan>Your.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/24-0
+00:01:52.146 --> 00:01:55.106
+<v Anand Vardhan>Entire web web web services code,
+actually, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/25-0
+00:01:56.306 --> 00:01:59.506
+<v Anand Vardhan>Correct me if I am wrong, Vardhan,
+on the dependencies.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/26-0
+00:02:00.946 --> 00:02:04.130
+<v Anand Vardhan>So whatever you need to do,
+you have to do,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/26-1
+00:02:04.130 --> 00:02:09.557
+<v Anand Vardhan>you have to build a local with the
+Sleekoptions code plus your integration</v>
+
+8490020e-69c6-4529-92ef-1af132018186/26-2
+00:02:09.557 --> 00:02:13.030
+<v Anand Vardhan>code.
+So that is in the Docker running with IBK</v>
+
+8490020e-69c6-4529-92ef-1af132018186/26-3
+00:02:13.030 --> 00:02:13.826
+<v Anand Vardhan>or gateway.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/27-0
+00:02:14.946 --> 00:02:22.494
+<v Anand Vardhan>So these are the, this is the choice.
+This is the only option we have now.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/27-1
+00:02:22.494 --> 00:02:30.445
+<v Anand Vardhan>As per Chandu, I just spoke. However,
+Chandu will be available at 10 his time,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/27-2
+00:02:30.445 --> 00:02:33.666
+<v Anand Vardhan>which is 1030 India time and 12.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/29-0
+00:02:34.226 --> 00:02:40.321
+<v Anand Vardhan>AM Vardhan Stein, so, with that options,
+basically I will I will open up the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/29-1
+00:02:40.321 --> 00:02:44.913
+<v Anand Vardhan>discussion. So,
+the first priority of the discussion will</v>
+
+8490020e-69c6-4529-92ef-1af132018186/29-2
+00:02:44.913 --> 00:02:51.087
+<v Anand Vardhan>be for slick alerts integration with
+whatever Dinesh Dinesh code is available</v>
+
+8490020e-69c6-4529-92ef-1af132018186/29-3
+00:02:51.087 --> 00:02:53.066
+<v Anand Vardhan>and how to test it, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/30-0
+00:02:53.186 --> 00:02:58.431
+<v Anand Vardhan>If we have to take a database,
+we have to take the database snapshot.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/28-0
+00:02:53.906 --> 00:02:54.386
+<v Vardhan>Right.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/30-1
+00:02:58.431 --> 00:03:02.852
+<v Anand Vardhan>How do we do that?
+And where do we write the code and all?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/30-2
+00:03:02.852 --> 00:03:08.546
+<v Anand Vardhan>Dinesh will drive that. So with that,
+I'll hand off. You guys can carry on.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/31-0
+00:03:16.306 --> 00:03:20.410
+<v Vardhan>Yeah,
+so there's like a couple of things I want</v>
+
+8490020e-69c6-4529-92ef-1af132018186/31-1
+00:03:20.410 --> 00:03:25.026
+<v Vardhan>to discuss,
+and I went through Dinesh implementation.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/32-0
+00:03:26.386 --> 00:03:27.666
+<v Vardhan>So, um...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/33-0
+00:03:29.586 --> 00:03:30.946
+<v Vardhan>Let us start by...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/36-0
+00:03:35.506 --> 00:03:38.195
+<v Vardhan>Yeah,
+one of the first things I would like to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/36-1
+00:03:38.195 --> 00:03:41.937
+<v Vardhan>clarify is your understanding of how
+straddles work. So Dinesh,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/36-2
+00:03:41.937 --> 00:03:46.146
+<v Vardhan>maybe we can look at your code and see
+how straddles are handled in it.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/37-0
+00:03:48.466 --> 00:03:52.379
+<v Anand Vardhan>We are not,
+we are not counting on straddles right</v>
+
+8490020e-69c6-4529-92ef-1af132018186/37-1
+00:03:52.379 --> 00:03:55.370
+<v Anand Vardhan>now,
+because the initial scope Bhargav</v>
+
+8490020e-69c6-4529-92ef-1af132018186/37-2
+00:03:55.370 --> 00:04:01.738
+<v Anand Vardhan>mentioned was try to put the buy and sell,
+do a simple entry and primary entry and</v>
+
+8490020e-69c6-4529-92ef-1af132018186/37-3
+00:04:01.738 --> 00:04:07.952
+<v Anand Vardhan>primary exit with staged exit at one, two,
+three. OK, then once that is working,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/37-4
+00:04:07.952 --> 00:04:09.026
+<v Anand Vardhan>we can we can.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/38-0
+00:04:09.586 --> 00:04:14.494
+<v Anand Vardhan>move to straddle set a second phase.
+That is what we discussed actually. So,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/38-1
+00:04:14.494 --> 00:04:17.553
+<v Anand Vardhan>I mean,
+the code might be working or may not be</v>
+
+8490020e-69c6-4529-92ef-1af132018186/38-2
+00:04:17.553 --> 00:04:21.696
+<v Anand Vardhan>working. I'm not very sure. So, Dinesh,
+you can help understand.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/38-3
+00:04:21.696 --> 00:04:24.946
+<v Anand Vardhan>You can help Vardhan understand that.
+How do we...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/39-0
+00:04:24.946 --> 00:04:27.586
+<v Vardhan>Yeah, so even on that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/40-0
+00:04:26.186 --> 00:04:27.586
+<v Anand Vardhan>What is the integration pattern?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/41-0
+00:04:28.546 --> 00:04:31.762
+<v Vardhan>Yeah, even on that,
+my question is how are you filtering and</v>
+
+8490020e-69c6-4529-92ef-1af132018186/41-1
+00:04:31.762 --> 00:04:35.506
+<v Vardhan>identifying which are straddle alerts and
+which are the normal alerts?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/43-0
+00:04:40.586 --> 00:04:45.986
+<v Dinesh Vemana>In your payload the region ceramic type
+of option thing</v>
+
+8490020e-69c6-4529-92ef-1af132018186/44-0
+00:04:48.146 --> 00:04:48.306
+<v Vardhan>Mm.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/45-0
+00:04:48.146 --> 00:04:51.906
+<v Dinesh Vemana>In your, in your, so based on that,
+we are we are deciding.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/46-0
+00:04:54.626 --> 00:04:56.106
+<v Dinesh Vemana>There is an option type for.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/47-0
+00:04:56.146 --> 00:04:56.626
+<v Vardhan>So...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/48-0
+00:04:59.106 --> 00:05:01.812
+<v Vardhan>So,
+are you planning to completely ignore the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/48-1
+00:05:01.812 --> 00:05:03.106
+<v Vardhan>alert if it's started?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/49-0
+00:05:05.266 --> 00:05:09.055
+<v Dinesh Vemana>Currently,
+that restriction will not be added right</v>
+
+8490020e-69c6-4529-92ef-1af132018186/49-1
+00:05:09.055 --> 00:05:09.346
+<v Dinesh Vemana>now.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/50-0
+00:05:10.426 --> 00:05:11.426
+<v Dinesh Vemana>So, maybe...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/52-0
+00:05:12.466 --> 00:05:16.115
+<v Dinesh Vemana>We can filter it out with the option type
+is parallel,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/52-1
+00:05:16.115 --> 00:05:18.106
+<v Dinesh Vemana>we will completely avoid that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/53-0
+00:05:19.906 --> 00:05:22.915
+<v Vardhan>Yeah,
+so I think that that is like one of the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/53-1
+00:05:22.915 --> 00:05:28.016
+<v Vardhan>things maybe you'll have to note down.
+If you don't want to handle straddles,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/53-2
+00:05:28.016 --> 00:05:32.463
+<v Vardhan>then in some way or manner you'll have to
+filter out for straddles.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/53-3
+00:05:32.463 --> 00:05:36.584
+<v Vardhan>And then the second question I had for
+your implementation is,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/53-4
+00:05:36.584 --> 00:05:38.546
+<v Vardhan>is the URL always going to be?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/54-0
+00:05:38.906 --> 00:05:42.992
+<v Vardhan>latest, like the string latest,
+because that's what I saw in the code</v>
+
+8490020e-69c6-4529-92ef-1af132018186/54-1
+00:05:42.992 --> 00:05:46.319
+<v Vardhan>files you shared.
+So I was just wondering what the logic</v>
+
+8490020e-69c6-4529-92ef-1af132018186/54-2
+00:05:46.319 --> 00:05:49.588
+<v Vardhan>behind that is.
+I'm not super aware of IBKR gateway and</v>
+
+8490020e-69c6-4529-92ef-1af132018186/54-3
+00:05:49.588 --> 00:05:52.974
+<v Vardhan>that refresh part,
+so maybe if you can give me a brief on</v>
+
+8490020e-69c6-4529-92ef-1af132018186/54-4
+00:05:52.974 --> 00:05:53.266
+<v Vardhan>that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/56-0
+00:05:53.106 --> 00:05:58.520
+<v Dinesh Vemana>No, no, the gateway part is changeable,
+like not the latest thing.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/56-1
+00:05:58.520 --> 00:06:03.287
+<v Dinesh Vemana>The URL will be like, for example,
+that URL is changeable,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/56-2
+00:06:03.287 --> 00:06:09.186
+<v Dinesh Vemana>something like that. In that,
+you're saying that app settings.json file.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/55-0
+00:06:10.226 --> 00:06:10.706
+<v Vardhan>Right.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/57-0
+00:06:10.226 --> 00:06:14.286
+<v Dinesh Vemana>The URL later,
+so that URL we cannot take something like,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/57-1
+00:06:14.286 --> 00:06:18.066
+<v Dinesh Vemana>and there is a gateway session creation
+API is there.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/58-0
+00:06:19.906 --> 00:06:23.482
+<v Dinesh Vemana>In your my code,
+you see that the gateway session creation</v>
+
+8490020e-69c6-4529-92ef-1af132018186/58-1
+00:06:23.482 --> 00:06:23.906
+<v Dinesh Vemana>api is.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/59-0
+00:06:26.546 --> 00:06:30.789
+<v Vardhan>Yeah, do you think you can share, share,
+share your screen and we can go through</v>
+
+8490020e-69c6-4529-92ef-1af132018186/59-1
+00:06:30.789 --> 00:06:30.946
+<v Vardhan>it?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/70-0
+00:07:10.146 --> 00:07:13.666
+<v Dinesh Vemana>You not see register get register gateway,
+right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/71-0
+00:07:17.346 --> 00:07:22.586
+<v Dinesh Vemana>So, this handle, I can when you are,
+I see, I can showcase all the.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/72-0
+00:07:23.986 --> 00:07:25.946
+<v Dinesh Vemana>This one is an auto login script.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/73-0
+00:07:27.506 --> 00:07:32.813
+<v Dinesh Vemana>In our gateway, one watcher is there,
+this send us the login to our</v>
+
+8490020e-69c6-4529-92ef-1af132018186/73-1
+00:07:32.813 --> 00:07:37.106
+<v Dinesh Vemana>registration, something like that,
+if somebody log in.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/74-0
+00:07:38.546 --> 00:07:41.752
+<v Dinesh Vemana>If something like you log in or another
+body,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/74-1
+00:07:41.752 --> 00:07:45.027
+<v Dinesh Vemana>anybody who would log in with the gateway
+URL,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/74-2
+00:07:45.027 --> 00:07:49.906
+<v Dinesh Vemana>this will send us the information to our
+api to register this person.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/75-0
+00:07:51.746 --> 00:07:52.306
+<v Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/76-0
+00:07:52.106 --> 00:07:55.476
+<v Dinesh Vemana>Something like that,
+and the hosted URL will be released,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/76-1
+00:07:55.476 --> 00:08:00.183
+<v Dinesh Vemana>and whoever the user will be released,
+sessions and complete information will be</v>
+
+8490020e-69c6-4529-92ef-1af132018186/76-2
+00:08:00.183 --> 00:08:00.706
+<v Dinesh Vemana>released.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/77-0
+00:08:01.746 --> 00:08:08.403
+<v Dinesh Vemana>Then, every time the you hitting that one,
+so this URL will be changed according to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/77-1
+00:08:08.403 --> 00:08:10.146
+<v Dinesh Vemana>your gateway sessions.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/78-0
+00:08:11.106 --> 00:08:15.394
+<v Vardhan>OK, yeah,
+that that's exactly what I wanted to ask.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/80-0
+00:08:15.346 --> 00:08:19.677
+<v Dinesh Vemana>So, this means that,
+because we are not using like an IB card</v>
+
+8490020e-69c6-4529-92ef-1af132018186/78-1
+00:08:15.394 --> 00:08:16.466
+<v Vardhan>OK, so, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/80-1
+00:08:19.677 --> 00:08:23.519
+<v Dinesh Vemana>gateway platform,
+because you will host it on your own</v>
+
+8490020e-69c6-4529-92ef-1af132018186/80-2
+00:08:23.519 --> 00:08:26.732
+<v Dinesh Vemana>thing,
+and you are this will be handling by a</v>
+
+8490020e-69c6-4529-92ef-1af132018186/80-3
+00:08:26.732 --> 00:08:30.643
+<v Dinesh Vemana>session-based,
+so not the platform-based something like</v>
+
+8490020e-69c6-4529-92ef-1af132018186/79-0
+00:08:29.506 --> 00:08:29.666
+<v Vardhan>Mm.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/80-4
+00:08:30.643 --> 00:08:34.066
+<v Dinesh Vemana>that.
+IB card does not provide you APS anything.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/81-0
+00:08:34.306 --> 00:08:36.306
+<v Dinesh Vemana>For this completely lag and session-based.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/83-0
+00:08:37.826 --> 00:08:42.063
+<v Dinesh Vemana>So this will be like an when user,
+this like an auto login thing is</v>
+
+8490020e-69c6-4529-92ef-1af132018186/82-0
+00:08:37.986 --> 00:08:38.706
+<v Vardhan>So.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/83-1
+00:08:42.063 --> 00:08:44.306
+<v Dinesh Vemana>completely handling by the sessions.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/84-0
+00:08:48.226 --> 00:08:52.371
+<v Vardhan>Yeah, I have one one follow up.
+So as you mentioned,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/84-1
+00:08:52.371 --> 00:08:58.706
+<v Vardhan>clearly this URL will change every time
+the session changes. So in your handler.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/85-0
+00:08:56.466 --> 00:09:00.306
+<v Dinesh Vemana>Yeah, not the session change,
+not session change.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/86-0
+00:09:01.346 --> 00:09:01.826
+<v Vardhan>Mmh.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/87-0
+00:09:01.586 --> 00:09:06.061
+<v Dinesh Vemana>Like the gateway said, gateway,
+like an if you hosted the gateway,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/87-1
+00:09:06.061 --> 00:09:08.466
+<v Dinesh Vemana>some port number or some URL, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/88-0
+00:09:09.506 --> 00:09:10.066
+<v Dinesh Vemana>I became.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/89-0
+00:09:11.106 --> 00:09:11.666
+<v Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/90-0
+00:09:12.546 --> 00:09:15.226
+<v Dinesh Vemana>So that will come automatically.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/91-0
+00:09:19.986 --> 00:09:25.257
+<v Dinesh Vemana>In this, like an environment,
+we can change based on all user request</v>
+
+8490020e-69c6-4529-92ef-1af132018186/91-1
+00:09:25.257 --> 00:09:27.666
+<v Dinesh Vemana>or user things in our code base.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/92-0
+00:09:29.026 --> 00:09:33.650
+<v Vardhan>So is this our URL or is this a URL we
+are going to call to send the alert to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/92-1
+00:09:33.650 --> 00:09:33.946
+<v Vardhan>IBKR?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/93-0
+00:09:34.706 --> 00:09:37.586
+<v Dinesh Vemana>This is a call to send that to Veni.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/94-0
+00:09:38.866 --> 00:09:39.426
+<v Dinesh Vemana>Not available.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/95-0
+00:09:39.426 --> 00:09:42.582
+<v Vardhan>And that is,
+and that's not going to be a constant,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/95-1
+00:09:42.582 --> 00:09:42.946
+<v Vardhan>right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/96-0
+00:09:43.106 --> 00:09:44.146
+<v Dinesh Vemana>Constant, yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/99-0
+00:09:45.746 --> 00:09:49.036
+<v Vardhan>So it will be changing,
+it will be dynamic. Yeah,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/97-0
+00:09:48.626 --> 00:09:49.266
+<v Dinesh Vemana>It will be done.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/99-1
+00:09:49.036 --> 00:09:54.234
+<v Vardhan>I think I would I would like to I would
+like to ignore when it is changing and</v>
+
+8490020e-69c6-4529-92ef-1af132018186/99-2
+00:09:54.234 --> 00:09:57.787
+<v Vardhan>why it is changing,
+but ideally it's going to change.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/99-3
+00:09:57.787 --> 00:10:01.406
+<v Vardhan>It's not going to be the same. OK,
+so in your handler,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/98-0
+00:09:58.546 --> 00:09:58.826
+<v Dinesh Vemana>Yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/99-4
+00:10:01.406 --> 00:10:03.906
+<v Vardhan>where are you making the call to IBKR?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/103-0
+00:10:29.906 --> 00:10:30.626
+<v Dinesh Vemana>We'll see that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/104-0
+00:10:34.306 --> 00:10:35.866
+<v Dinesh Vemana>The line, number one, 6.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/105-0
+00:10:37.266 --> 00:10:38.946
+<v Vardhan>Okay, and uh...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/106-0
+00:10:37.746 --> 00:10:40.586
+<v Dinesh Vemana>IB can get back URL if we are handling
+this.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/107-0
+00:10:43.346 --> 00:10:46.383
+<v Vardhan>OK,
+and this base URL is passed in from the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/107-1
+00:10:46.383 --> 00:10:46.866
+<v Vardhan>caller.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/108-0
+00:10:49.266 --> 00:10:52.125
+<v Dinesh Vemana>Yeah,
+from the it will be a first like and it</v>
+
+8490020e-69c6-4529-92ef-1af132018186/108-1
+00:10:52.125 --> 00:10:56.538
+<v Dinesh Vemana>will be checked you are passing any
+account ID in your payload or not.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/108-2
+00:10:56.538 --> 00:11:01.386
+<v Dinesh Vemana>If it does not pass any account ID,
+it will be take the gateway session based</v>
+
+8490020e-69c6-4529-92ef-1af132018186/108-3
+00:11:01.386 --> 00:11:04.866
+<v Dinesh Vemana>on your active active thing and those URL
+it is passed.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/110-0
+00:11:11.266 --> 00:11:11.626
+<v Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/114-0
+00:11:25.506 --> 00:11:28.295
+<v Vardhan>Fine.
+Another question I had was when you are</v>
+
+8490020e-69c6-4529-92ef-1af132018186/114-1
+00:11:28.295 --> 00:11:32.174
+<v Vardhan>triggering the exits,
+you are checking for the entry mapping if</v>
+
+8490020e-69c6-4529-92ef-1af132018186/114-2
+00:11:32.174 --> 00:11:35.266
+<v Vardhan>it exists in the database or not.
+Is that correct?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/115-0
+00:11:37.386 --> 00:11:40.074
+<v Dinesh Vemana>No,
+we are does not checking up to know any</v>
+
+8490020e-69c6-4529-92ef-1af132018186/115-1
+00:11:40.074 --> 00:11:43.433
+<v Dinesh Vemana>database thing.
+We are checking based on your payload,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/115-2
+00:11:43.433 --> 00:11:45.266
+<v Dinesh Vemana>what are the legs your parcel.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/116-0
+00:11:46.466 --> 00:11:50.306
+<v Dinesh Vemana>Based on that, we are checking that on it,
+it will be like.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/118-0
+00:11:52.946 --> 00:11:56.228
+<v Dinesh Vemana>In your payload,
+you are saying that exit one, exit two,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/118-1
+00:11:56.228 --> 00:11:58.992
+<v Dinesh Vemana>exit three is passing.
+Based on that condition,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/118-2
+00:11:58.992 --> 00:12:01.986
+<v Dinesh Vemana>we are making the exit.
+We are not calling any data</v>
+
+8490020e-69c6-4529-92ef-1af132018186/121-0
+00:12:08.146 --> 00:12:12.749
+<v Anand Vardhan>And that is because we did not integrate
+the sleek yet, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/121-1
+00:12:12.749 --> 00:12:16.694
+<v Anand Vardhan>So basically the sleek alerts are not
+integrated yet.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/121-2
+00:12:16.694 --> 00:12:21.735
+<v Anand Vardhan>So he has no way to rely on when the
+entries in the database or not.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/121-3
+00:12:21.735 --> 00:12:25.681
+<v Anand Vardhan>So the payload is the only way he can
+determine that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/121-4
+00:12:25.681 --> 00:12:29.626
+<v Anand Vardhan>So whatever he writes now is an
+assumption basically.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/122-0
+00:12:30.626 --> 00:12:35.340
+<v Anand Vardhan>Now, the exit one,
+whether it is an exit one or exit two,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/122-1
+00:12:35.340 --> 00:12:39.159
+<v Anand Vardhan>or both,
+will be will be a will be a point of,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/122-2
+00:12:39.159 --> 00:12:40.866
+<v Anand Vardhan>you know, assumption.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/123-0
+00:12:42.546 --> 00:12:44.706
+<v Anand Vardhan>It doesn't have the tangible data.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/125-0
+00:12:47.906 --> 00:12:50.601
+<v Anand Vardhan>So,
+that's why we need to integrate that to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/125-1
+00:12:50.601 --> 00:12:51.826
+<v Anand Vardhan>sleek alerts, and...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/126-0
+00:12:55.586 --> 00:12:57.666
+<v Vardhan>So let me take a step back over here.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/127-0
+00:13:00.226 --> 00:13:02.466
+<v Vardhan>Because I'm slightly confused, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/129-0
+00:13:04.306 --> 00:13:09.735
+<v Vardhan>Few days ago what was shared with me is
+the utility packet which we are supposed</v>
+
+8490020e-69c6-4529-92ef-1af132018186/129-1
+00:13:09.735 --> 00:13:11.746
+<v Vardhan>to integrate. Is that correct?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/130-0
+00:13:14.626 --> 00:13:15.266
+<v Vardhan>And.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/131-0
+00:13:17.586 --> 00:13:22.306
+<v Anand Vardhan>Yeah, so basically the idea was,
+the initial idea was,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/131-1
+00:13:22.306 --> 00:13:27.026
+<v Anand Vardhan>just let me add a shaker here.
+He said he's available.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/132-0
+00:13:27.826 --> 00:13:29.346
+<v Vardhan>Okay. Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/133-0
+00:13:28.626 --> 00:13:30.386
+<v Anand Vardhan>I think that might help also, yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/134-0
+00:13:41.266 --> 00:13:44.106
+<v Anand Vardhan>Prasanna Chandu has got that meeting
+right.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/135-0
+00:13:47.346 --> 00:13:47.986
+<v Prasanna>Yes, yes.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/138-0
+00:13:56.466 --> 00:14:00.883
+<v Prasanna>Now, in this is there,
+you can see the shaker and Vardhan also.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/138-1
+00:14:00.883 --> 00:14:03.506
+<v Prasanna>Oh, sorry, sorry, the shaker, my lady.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/139-0
+00:14:04.866 --> 00:14:05.346
+<v Anand Vardhan>Yeah, yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/140-0
+00:14:18.226 --> 00:14:21.826
+<v Anand Vardhan>Yeah, I sent him, I sent, I told him.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/141-0
+00:14:22.786 --> 00:14:29.008
+<v Anand Vardhan>You might join. OK, so, so the point is,
+initially we thought like we would run a</v>
+
+8490020e-69c6-4529-92ef-1af132018186/141-1
+00:14:29.008 --> 00:14:33.106
+<v Anand Vardhan>dev instance and mimic the same with the
+whole thing.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/142-0
+00:14:33.986 --> 00:14:36.226
+<v Anand Vardhan>And then we have got the...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/143-0
+00:14:37.586 --> 00:14:44.066
+<v Anand Vardhan>Code modification as well, right? So,
+for that reason, we wanted access to code,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/143-1
+00:14:44.066 --> 00:14:50.066
+<v Anand Vardhan>and obviously the NDA is also, I mean,
+there are a few formalities, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/143-2
+00:14:50.066 --> 00:14:56.306
+<v Anand Vardhan>NDA and etcetera, that that has to happen.
+So, when I discussed with Shekhar.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/144-0
+00:14:56.866 --> 00:14:58.226
+<v Anand Vardhan>He suggested me to.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/145-0
+00:14:59.346 --> 00:14:59.906
+<v Anand Vardhan>Go ahead.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/146-0
+00:15:01.986 --> 00:15:06.571
+<v Anand Vardhan>plan for some integration,
+the possibilities of integration.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/146-1
+00:15:06.571 --> 00:15:11.457
+<v Anand Vardhan>So then Dinesh was there on the call on
+Saturday, right? Dinesh,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/146-2
+00:15:11.457 --> 00:15:13.186
+<v Anand Vardhan>so we agreed upon like.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/147-0
+00:15:14.306 --> 00:15:20.261
+<v Anand Vardhan>there is some deployment or integration
+help that is required,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/147-1
+00:15:20.261 --> 00:15:27.162
+<v Anand Vardhan>then Vardhan can help on that.
+So that is where he sent some integration</v>
+
+8490020e-69c6-4529-92ef-1af132018186/147-2
+00:15:27.162 --> 00:15:31.510
+<v Anand Vardhan>steps,
+because it is not just an integration,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/147-3
+00:15:31.510 --> 00:15:33.306
+<v Anand Vardhan>it is, I mean, you.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/148-0
+00:15:33.906 --> 00:15:38.377
+<v Anand Vardhan>You will spot the code and put the logic
+in,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/148-1
+00:15:38.377 --> 00:15:46.127
+<v Anand Vardhan>then also you would then also you would
+have to install the gateway that IBKR</v>
+
+8490020e-69c6-4529-92ef-1af132018186/148-2
+00:15:46.127 --> 00:15:50.498
+<v Anand Vardhan>provides,
+which will be responsible for the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/148-3
+00:15:50.498 --> 00:15:52.386
+<v Anand Vardhan>connectivity and...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/149-0
+00:15:53.426 --> 00:15:57.650
+<v Anand Vardhan>endpoints, basically,
+access to the endpoints.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/149-1
+00:15:57.650 --> 00:16:03.942
+<v Anand Vardhan>That is the only way we get through,
+we get through with the IBK app,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/149-2
+00:16:03.942 --> 00:16:08.706
+<v Anand Vardhan>basically. So that little piece of Java,
+Java-based.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/150-0
+00:16:10.706 --> 00:16:15.750
+<v Anand Vardhan>IB care gateway needs to be installed in
+the in the environment basic,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/150-1
+00:16:15.750 --> 00:16:20.866
+<v Anand Vardhan>so that was the idea where Dinesh sent
+you the instructions and things.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/151-0
+00:16:22.866 --> 00:16:26.147
+<v Anand Vardhan>Now, if we,
+if we have to take the other route,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/151-1
+00:16:26.147 --> 00:16:30.386
+<v Anand Vardhan>do it in local, right?
+How do we map things? Is the question.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/152-0
+00:16:34.386 --> 00:16:38.176
+<v Anand Vardhan>If you had one dev instance, we would do,
+we would do,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/152-1
+00:16:38.176 --> 00:16:42.792
+<v Anand Vardhan>we would spin up our instance,
+do all the necessary changes there,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/152-2
+00:16:42.792 --> 00:16:46.306
+<v Anand Vardhan>and completely integrate,
+integrate things, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/154-0
+00:16:51.986 --> 00:16:58.026
+<v Dinesh Vemana>Or, if I run it, if I run it in the logo,
+how the webhook gets results?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/153-0
+00:16:52.386 --> 00:16:53.026
+<v Anand Vardhan>Otherwise.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/155-0
+00:17:00.146 --> 00:17:04.626
+<v Dinesh Vemana>Something I can do the automatically,
+the web footage, or if there any.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/157-0
+00:17:05.626 --> 00:17:08.026
+<v Dinesh Vemana>Need to figure by myself or anything.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/156-0
+00:17:05.826 --> 00:17:06.346
+<v Anand Vardhan>Exactly.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/158-0
+00:17:07.786 --> 00:17:11.026
+<v Anand Vardhan>Right, right,
+those are the things that we need,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/158-1
+00:17:11.026 --> 00:17:14.862
+<v Anand Vardhan>we need to solve. Uh,
+Shekhar is joining the Vardhan. Uh,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/158-2
+00:17:14.862 --> 00:17:15.986
+<v Anand Vardhan>give it a minute.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/166-0
+00:17:45.906 --> 00:17:49.305
+<v Anand Vardhan>So, Vardhan,
+does that provide some context? I mean,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/166-1
+00:17:49.305 --> 00:17:53.346
+<v Anand Vardhan>did you understand, like,
+why we needed to do take this route?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/167-0
+00:17:58.386 --> 00:18:00.306
+<v Vardhan>Yeah, uh, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/168-0
+00:18:01.666 --> 00:18:05.666
+<v Vardhan>So me integrating that is just one of the
+options. Is that what you're seeing?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/170-0
+00:18:07.346 --> 00:18:11.263
+<v Anand Vardhan>Yeah, I mean,
+we we need to figure out one way to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/170-1
+00:18:11.263 --> 00:18:16.982
+<v Anand Vardhan>integrate that and mimic some somehow
+somehow mimic the sleek alerts are</v>
+
+8490020e-69c6-4529-92ef-1af132018186/170-2
+00:18:16.982 --> 00:18:21.917
+<v Anand Vardhan>triggering the, I mean,
+basically the book triggering the IBKR</v>
+
+8490020e-69c6-4529-92ef-1af132018186/170-3
+00:18:21.917 --> 00:18:26.226
+<v Anand Vardhan>code that Dinesh has written in the local.
+Okay, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/169-0
+00:18:25.026 --> 00:18:25.426
+<v Vardhan>Got it.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/171-0
+00:18:26.386 --> 00:18:32.706
+<v Anand Vardhan>So probably if database insert is the
+logic, then we prepare some.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/172-0
+00:18:33.586 --> 00:18:38.012
+<v Anand Vardhan>We we we pick up some alerts,
+write some inserts which would which</v>
+
+8490020e-69c6-4529-92ef-1af132018186/172-1
+00:18:38.012 --> 00:18:41.910
+<v Anand Vardhan>would do triggers, right?
+So that that is one way I think,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/172-2
+00:18:41.910 --> 00:18:43.826
+<v Anand Vardhan>but I don't know if it works.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/174-0
+00:18:46.146 --> 00:18:51.026
+<v Anand Vardhan>We have to think about options,
+how we can we can handle this, basically.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/173-0
+00:18:49.266 --> 00:18:49.426
+<v Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/175-0
+00:18:54.546 --> 00:19:00.024
+<v Anand Vardhan>I think, I mean, for or whatever,
+the alert, the alert is in the database,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/175-1
+00:19:00.024 --> 00:19:04.626
+<v Anand Vardhan>and then that is the event for webhook to
+be triggered, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/176-0
+00:19:07.066 --> 00:19:07.426
+<v Vardhan>Correct.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/177-0
+00:19:09.026 --> 00:19:12.761
+<v Anand Vardhan>So in that case,
+what we need to do is we have to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/177-1
+00:19:12.761 --> 00:19:17.318
+<v Anand Vardhan>periodically take,
+I mean periodically in the sense whenever</v>
+
+8490020e-69c6-4529-92ef-1af132018186/177-2
+00:19:17.318 --> 00:19:23.444
+<v Anand Vardhan>Dinesh is ready to hit some something on
+with the paper while the sleek alerts is</v>
+
+8490020e-69c6-4529-92ef-1af132018186/177-3
+00:19:23.444 --> 00:19:24.266
+<v Anand Vardhan>integrated.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/178-0
+00:19:25.186 --> 00:19:30.531
+<v Anand Vardhan>Then we need to take something from the
+production database, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/178-1
+00:19:30.531 --> 00:19:34.146
+<v Anand Vardhan>Whichever it has left,
+probably expired once.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/179-0
+00:19:35.666 --> 00:19:41.186
+<v Anand Vardhan>Then put it in your in the in Dinesh
+database in Dinesh local database.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/180-0
+00:19:42.626 --> 00:19:43.506
+<v Anand Vardhan>Like an insert.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/181-0
+00:19:44.586 --> 00:19:48.946
+<v Anand Vardhan>Then it would it would would it
+automatically trigger the the book?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/182-0
+00:19:49.906 --> 00:19:53.080
+<v Anand Vardhan>Is the question, I mean,
+that that that kind of a possibility we</v>
+
+8490020e-69c6-4529-92ef-1af132018186/182-1
+00:19:53.080 --> 00:19:53.666
+<v Anand Vardhan>need to see.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/183-0
+00:19:55.186 --> 00:19:56.786
+<v Anand Vardhan>And what do we need to do that?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/184-0
+00:19:57.906 --> 00:20:02.066
+<v Anand Vardhan>And put an estimated time direction,
+if that is possible.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/185-0
+00:20:07.426 --> 00:20:09.106
+<v Anand Vardhan>Because your database may not.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/186-0
+00:20:09.186 --> 00:20:09.266
+<v Anand Vardhan>Uh...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/187-0
+00:20:11.506 --> 00:20:16.287
+<v Anand Vardhan>May not be interested in how it is
+inserted, but every insert is a trigger,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/187-1
+00:20:16.287 --> 00:20:18.866
+<v Anand Vardhan>so it's alert stable or something, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/188-0
+00:20:20.386 --> 00:20:23.407
+<v Vardhan>Yeah,
+so I think the trigger is also in the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/188-1
+00:20:23.407 --> 00:20:24.506
+<v Vardhan>database itself.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/189-0
+00:20:26.626 --> 00:20:26.986
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/190-0
+00:20:26.866 --> 00:20:30.706
+<v Vardhan>So if we can recreate that trigger logic,
+like, you know,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/192-0
+00:20:31.226 --> 00:20:33.586
+<v Anand Vardhan>To call the IBKR integration election, so.
+..</v>
+
+8490020e-69c6-4529-92ef-1af132018186/194-0
+00:20:34.546 --> 00:20:37.470
+<v Vardhan>Yeah, yeah,
+basically recreate that trigger logic.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/194-1
+00:20:37.470 --> 00:20:41.942
+<v Vardhan>So whenever an alert is inserted into the
+table, put this in a message queue,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/194-2
+00:20:41.942 --> 00:20:44.866
+<v Vardhan>and then the message queue will call some
+service.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/193-0
+00:20:45.906 --> 00:20:46.386
+<v Anand Vardhan>Look.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/195-0
+00:20:47.346 --> 00:20:50.066
+<v Vardhan>That service could be the IP care handler,
+or yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/197-0
+00:20:57.026 --> 00:21:01.586
+<v Dinesh Vemana>Are you having any dev server for doing
+any?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/198-0
+00:21:08.466 --> 00:21:09.626
+<v Anand Vardhan>No, I just checked.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/199-0
+00:21:08.546 --> 00:21:09.986
+<v Vardhan>There is a dev server, but...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/200-0
+00:21:10.586 --> 00:21:12.986
+<v Anand Vardhan>Yeah, sorry, go ahead, Vardhan, sorry.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/201-0
+00:21:13.426 --> 00:21:16.117
+<v Vardhan>Yeah, there is a dev server,
+but the database is still connected to</v>
+
+8490020e-69c6-4529-92ef-1af132018186/201-1
+00:21:16.117 --> 00:21:17.106
+<v Vardhan>the prod database itself.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/203-0
+00:21:18.386 --> 00:21:20.835
+<v Dinesh Vemana>The database,
+you are handling only one production.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/203-1
+00:21:20.835 --> 00:21:23.426
+<v Dinesh Vemana>If you change anything,
+will be affect the production.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/202-0
+00:21:21.866 --> 00:21:22.066
+<v Vardhan>It.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/204-0
+00:21:25.186 --> 00:21:27.471
+<v Vardhan>Yeah, I mean,
+I think that the writes would affect the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/204-1
+00:21:27.471 --> 00:21:30.546
+<v Vardhan>product of this, but if it's just a read,
+then it shouldn't be a problem.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/205-0
+00:21:31.826 --> 00:21:36.660
+<v Anand Vardhan>Yeah, read is fine.
+So basically what would happen, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/205-1
+00:21:36.660 --> 00:21:42.231
+<v Anand Vardhan>So when we do it in dev server,
+what would happen? Your alert gets,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/205-2
+00:21:42.231 --> 00:21:47.639
+<v Anand Vardhan>you would insert, I mean,
+you would see an alert insert into your</v>
+
+8490020e-69c6-4529-92ef-1af132018186/205-3
+00:21:47.639 --> 00:21:51.572
+<v Anand Vardhan>prod database.
+That would be passed to the IBKR</v>
+
+8490020e-69c6-4529-92ef-1af132018186/205-4
+00:21:51.572 --> 00:21:53.866
+<v Anand Vardhan>integration layer to invoke.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/206-0
+00:21:53.986 --> 00:21:54.946
+<v Anand Vardhan>Dinesh score.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/208-0
+00:21:56.146 --> 00:22:01.506
+<v Anand Vardhan>And Dinesh code will use only paper
+trading account for the time being.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/209-0
+00:22:02.506 --> 00:22:06.626
+<v Anand Vardhan>So it would mimic buying that,
+but it's not actual buying.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/210-0
+00:22:12.266 --> 00:22:13.666
+<v Dinesh Vemana>So, who met?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/211-0
+00:22:12.706 --> 00:22:14.146
+<v Anand Vardhan>We need, we need to check with this.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/212-0
+00:22:14.866 --> 00:22:17.666
+<v Dinesh Vemana>Maybe, for example...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/213-0
+00:22:18.546 --> 00:22:20.866
+<v Dinesh Vemana>The fuel, OK.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/215-0
+00:22:23.506 --> 00:22:28.863
+<v Dinesh Vemana>And the problem was, I think, okay,
+I I just run the database in the local</v>
+
+8490020e-69c6-4529-92ef-1af132018186/215-1
+00:22:28.863 --> 00:22:31.506
+<v Dinesh Vemana>machine also, so for testing purpose.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/216-0
+00:22:32.546 --> 00:22:35.701
+<v Dinesh Vemana>You can provide some some past alerts
+also,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/216-1
+00:22:35.701 --> 00:22:40.506
+<v Dinesh Vemana>so for insertion purpose for checking the
+webhook handling or not.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/217-0
+00:22:42.746 --> 00:22:50.557
+<v Dinesh Vemana>You need to share the database tables,
+what I need to created in my local tables,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/217-1
+00:22:50.557 --> 00:22:51.986
+<v Dinesh Vemana>local database.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/218-0
+00:22:52.906 --> 00:22:56.066
+<v Dinesh Vemana>If it's possible to share those.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/219-0
+00:22:57.226 --> 00:23:04.521
+<v Dinesh Vemana>Here means you don't run anything or any
+connection with your existing database at</v>
+
+8490020e-69c6-4529-92ef-1af132018186/219-1
+00:23:04.521 --> 00:23:08.212
+<v Dinesh Vemana>all.
+It will be just running a copy in my</v>
+
+8490020e-69c6-4529-92ef-1af132018186/219-2
+00:23:08.212 --> 00:23:14.101
+<v Dinesh Vemana>local system without data.
+Only the alert information will give me</v>
+
+8490020e-69c6-4529-92ef-1af132018186/219-3
+00:23:14.101 --> 00:23:16.386
+<v Dinesh Vemana>some 10 to 20 past alerts.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/220-0
+00:23:16.626 --> 00:23:18.997
+<v Dinesh Vemana>So,
+I will insert into into the database one</v>
+
+8490020e-69c6-4529-92ef-1af132018186/220-1
+00:23:18.997 --> 00:23:20.946
+<v Dinesh Vemana>by one and check if it is working on.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/222-0
+00:23:24.066 --> 00:23:27.986
+<v Dinesh Vemana>It is okay for testing purpose,
+but it will be wrong.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/221-0
+00:23:27.666 --> 00:23:27.826
+<v Vardhan>Uh...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/223-0
+00:23:29.906 --> 00:23:32.866
+<v Vardhan>I think I'll leave that question for
+Shekhar to answer.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/226-0
+00:23:36.426 --> 00:23:39.927
+<v Anand Vardhan>Yeah, I think so.
+We can give a couple of minutes actually.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/224-0
+00:23:37.666 --> 00:23:38.026
+<v Vardhan>Good.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/226-1
+00:23:39.927 --> 00:23:41.386
+<v Anand Vardhan>Shikar said he will join.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/225-0
+00:23:40.706 --> 00:23:40.946
+<v Vardhan>Yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/227-0
+00:23:45.826 --> 00:23:49.146
+<v Dinesh Vemana>That is one thing, one way we are,
+we will handle that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/228-0
+00:23:50.866 --> 00:23:55.484
+<v Dinesh Vemana>Okay, that will work,
+so only we can check the for testing</v>
+
+8490020e-69c6-4529-92ef-1af132018186/228-1
+00:23:55.484 --> 00:24:00.337
+<v Dinesh Vemana>purpose we can check,
+or if you give me the Postman also some</v>
+
+8490020e-69c6-4529-92ef-1af132018186/228-2
+00:24:00.337 --> 00:24:04.486
+<v Dinesh Vemana>past data to manually insert the Postman
+collection,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/228-3
+00:24:04.486 --> 00:24:09.026
+<v Dinesh Vemana>maybe I run that document checking
+without database only.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/229-0
+00:24:09.426 --> 00:24:15.161
+<v Dinesh Vemana>check only for these tables I can create
+the database and I will check without</v>
+
+8490020e-69c6-4529-92ef-1af132018186/229-1
+00:24:15.161 --> 00:24:19.155
+<v Dinesh Vemana>webhook controller.
+I'm just checking a normal testing</v>
+
+8490020e-69c6-4529-92ef-1af132018186/229-2
+00:24:19.155 --> 00:24:21.986
+<v Dinesh Vemana>purpose if my script is working or not.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/230-0
+00:24:22.986 --> 00:24:23.746
+<v Dinesh Vemana>To manually.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/231-0
+00:24:25.986 --> 00:24:31.023
+<v Dinesh Vemana>This was done through postman collection,
+I just pushing to the to the my</v>
+
+8490020e-69c6-4529-92ef-1af132018186/231-1
+00:24:31.023 --> 00:24:33.746
+<v Dinesh Vemana>controller and I push that data to that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/232-0
+00:24:35.026 --> 00:24:39.066
+<v Dinesh Vemana>testing, it will be working more.
+The second I will show.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/233-0
+00:24:40.066 --> 00:24:44.854
+<v Dinesh Vemana>If you give me 120 the cost of dollars
+past, any place.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/233-1
+00:24:44.854 --> 00:24:51.266
+<v Dinesh Vemana>The complete workflow of dollars.
+Something like the buy and sell happens.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/234-0
+00:24:52.386 --> 00:24:52.866
+<v Dinesh Vemana>The Company.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/235-0
+00:24:54.466 --> 00:24:55.586
+<v Dinesh Vemana>Except the status.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/240-0
+00:25:21.906 --> 00:25:25.266
+<v Anand Vardhan>I messaged Shekhar again,
+should be joining.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/241-0
+00:25:36.386 --> 00:25:42.170
+<v Anand Vardhan>But between you and Dinesh,
+did you guys figure out like what to call</v>
+
+8490020e-69c6-4529-92ef-1af132018186/241-1
+00:25:42.170 --> 00:25:48.698
+<v Anand Vardhan>and where to insert the code and all?
+Is that figured out or do you still need</v>
+
+8490020e-69c6-4529-92ef-1af132018186/242-0
+00:25:48.226 --> 00:25:54.419
+<v Dinesh Vemana>It, it, sir, it will be like,
+and already the reason the book services</v>
+
+8490020e-69c6-4529-92ef-1af132018186/241-2
+00:25:48.698 --> 00:25:48.946
+<v Anand Vardhan>to?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/242-1
+00:25:54.419 --> 00:25:58.518
+<v Dinesh Vemana>does not change anything in that book
+service.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/242-2
+00:25:58.518 --> 00:26:04.798
+<v Dinesh Vemana>We just added one point like that.
+There is a lot of trading for trader</v>
+
+8490020e-69c6-4529-92ef-1af132018186/242-3
+00:26:04.798 --> 00:26:07.066
+<v Dinesh Vemana>posts and SQL trader list.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/243-0
+00:26:07.146 --> 00:26:10.386
+<v Dinesh Vemana>Calling different things in that we added
+the api care.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/244-0
+00:26:11.906 --> 00:26:16.466
+<v Dinesh Vemana>And in that way,
+something like a conditions.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/245-0
+00:26:17.346 --> 00:26:19.786
+<v Dinesh Vemana>If the api is added in the loop.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/246-0
+00:26:20.906 --> 00:26:24.099
+<v Dinesh Vemana>So,
+then we will call our our separate lamp</v>
+
+8490020e-69c6-4529-92ef-1af132018186/246-1
+00:26:24.099 --> 00:26:25.986
+<v Dinesh Vemana>separate handler function.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/247-0
+00:26:27.186 --> 00:26:29.146
+<v Dinesh Vemana>Hey,
+just exposing the line that person to us.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/249-0
+00:26:31.306 --> 00:26:34.386
+<v Dinesh Vemana>It is not inserted in their code;
+it is separate here,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/249-1
+00:26:34.386 --> 00:26:36.906
+<v Dinesh Vemana>just one line to add it in their
+controller.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/248-0
+00:26:35.106 --> 00:26:35.586
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/250-0
+00:26:38.626 --> 00:26:39.586
+<v Dinesh Vemana>And they have this.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/253-0
+00:26:45.026 --> 00:26:48.563
+<v Vardhan>Hey, hey Anand, hey Dinesh,
+just a small request.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/253-1
+00:26:48.563 --> 00:26:52.948
+<v Vardhan>Can I join back in 5 minutes?
+I have something to attend for.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/253-2
+00:26:52.948 --> 00:26:56.626
+<v Vardhan>I'll be back in 5 minutes,
+5 minutes exactly, so...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/252-0
+00:26:54.266 --> 00:26:54.546
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/266-0
+00:27:36.066 --> 00:27:37.266
+<v Dinesh Vemana>Also, can I see my screen?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/267-0
+00:27:38.706 --> 00:27:40.226
+<v Anand Vardhan>Yeah, yeah, I can see your screen, yes.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/268-0
+00:27:40.786 --> 00:27:44.067
+<v Dinesh Vemana>So,
+these three are they are handling books,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/268-1
+00:27:44.067 --> 00:27:47.785
+<v Dinesh Vemana>so in that we added this be careful based
+on this,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/268-2
+00:27:47.785 --> 00:27:52.306
+<v Dinesh Vemana>they are already generating the payload,
+right? JSON payload.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/269-0
+00:27:55.506 --> 00:27:55.986
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/270-0
+00:28:00.066 --> 00:28:02.866
+<v Dinesh Vemana>This one is our configuration;
+we added this one.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/271-0
+00:28:03.746 --> 00:28:04.146
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/272-0
+00:28:07.346 --> 00:28:11.746
+<v Dinesh Vemana>This one is our thing,
+something like an if I think that is</v>
+
+8490020e-69c6-4529-92ef-1af132018186/272-1
+00:28:11.746 --> 00:28:12.186
+<v Dinesh Vemana>there.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/273-0
+00:28:13.186 --> 00:28:13.666
+<v Dinesh Vemana>Then.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/274-0
+00:28:14.866 --> 00:28:16.546
+<v Dinesh Vemana>Is formalize in the URL.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/275-0
+00:28:17.826 --> 00:28:20.564
+<v Dinesh Vemana>Add water,
+and then it will be forwarded to our</v>
+
+8490020e-69c6-4529-92ef-1af132018186/275-1
+00:28:20.564 --> 00:28:20.906
+<v Dinesh Vemana>hands.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/276-0
+00:28:22.626 --> 00:28:24.306
+<v Anand Vardhan>Okay, okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/277-0
+00:28:24.106 --> 00:28:29.586
+<v Dinesh Vemana>This is the our handler, the process, I,
+right? This is our.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/278-0
+00:28:30.866 --> 00:28:34.544
+<v Dinesh Vemana>In that handler,
+we can handle the remain complete.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/278-1
+00:28:34.544 --> 00:28:35.746
+<v Dinesh Vemana>This will be our.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/279-0
+00:28:36.786 --> 00:28:37.186
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/280-0
+00:28:39.746 --> 00:28:43.491
+<v Anand Vardhan>OK, we know, we know,
+we are aware of what what needs to be</v>
+
+8490020e-69c6-4529-92ef-1af132018186/280-1
+00:28:43.491 --> 00:28:45.426
+<v Anand Vardhan>done and where we need to talk.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/282-0
+00:28:44.066 --> 00:28:47.418
+<v Dinesh Vemana>Yeah,
+this like this thing like a gateway</v>
+
+8490020e-69c6-4529-92ef-1af132018186/282-1
+00:28:47.418 --> 00:28:51.089
+<v Dinesh Vemana>session,
+but here does not fit their existing</v>
+
+8490020e-69c6-4529-92ef-1af132018186/282-2
+00:28:51.089 --> 00:28:56.436
+<v Dinesh Vemana>alert database at all. Here,
+the exit and entry completely happens</v>
+
+8490020e-69c6-4529-92ef-1af132018186/282-3
+00:28:56.436 --> 00:29:00.746
+<v Dinesh Vemana>very based on their payload,
+so don't touch anything.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/281-0
+00:29:00.466 --> 00:29:02.226
+<v Anand Vardhan>Hmm, okay, okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/283-0
+00:29:05.626 --> 00:29:10.095
+<v Anand Vardhan>So everything is conditionally driven now,
+whether it is a paper account or whether</v>
+
+8490020e-69c6-4529-92ef-1af132018186/283-1
+00:29:10.095 --> 00:29:11.106
+<v Anand Vardhan>it is live account.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/285-0
+00:29:12.546 --> 00:29:18.520
+<v Dinesh Vemana>That, that's it does not change anything;
+the live contact paperwork for changing</v>
+
+8490020e-69c6-4529-92ef-1af132018186/284-0
+00:29:16.146 --> 00:29:17.986
+<v Anand Vardhan>It does not change, yeah.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/285-1
+00:29:18.520 --> 00:29:23.036
+<v Dinesh Vemana>the URLs are completely same,
+and everything will be only the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/285-2
+00:29:23.036 --> 00:29:27.626
+<v Dinesh Vemana>credentials if you change,
+it will be going to a live account.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/287-0
+00:29:31.426 --> 00:29:36.070
+<v Dinesh Vemana>But if that Vardhan is asking the exit is
+handling, if you storing any data,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/287-1
+00:29:36.070 --> 00:29:39.327
+<v Dinesh Vemana>but we are, we are just,
+we are just not reading any,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/287-2
+00:29:39.327 --> 00:29:41.981
+<v Dinesh Vemana>we just pay informing based on his
+payload,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/286-0
+00:29:40.706 --> 00:29:41.346
+<v Anand Vardhan>Understood.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/287-3
+00:29:41.981 --> 00:29:46.866
+<v Dinesh Vemana>because last time he only said that exit
+one, exit two, exit three is happening.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/288-0
+00:29:48.546 --> 00:29:50.346
+<v Dinesh Vemana>Based on that, we added that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/289-0
+00:29:50.866 --> 00:29:54.499
+<v Anand Vardhan>Correct.
+So because we are working out of the play</v>
+
+8490020e-69c6-4529-92ef-1af132018186/289-1
+00:29:54.499 --> 00:29:57.704
+<v Anand Vardhan>payload so far,
+we didn't have the database.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/289-2
+00:29:57.704 --> 00:30:01.621
+<v Anand Vardhan>We don't have a way to check whether
+there is an exit,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/289-3
+00:30:01.621 --> 00:30:07.106
+<v Anand Vardhan>whether there is an equivalent entry for
+that exit, exit one or two or both.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/290-0
+00:30:16.786 --> 00:30:17.546
+<v Anand Vardhan>I understand.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/292-0
+00:30:18.426 --> 00:30:21.026
+<v Dinesh Vemana>Rose already,
+they are using only we are using.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/291-0
+00:30:18.506 --> 00:30:19.626
+<v Anand Vardhan>I understand, yeah, right.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/293-0
+00:30:22.186 --> 00:30:22.706
+<v Anand Vardhan>Okay.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/294-0
+00:30:28.826 --> 00:30:33.462
+<v Dinesh Vemana>This one, I already updated the code.
+If it is possible, they will,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/294-1
+00:30:33.462 --> 00:30:38.439
+<v Dinesh Vemana>without hosting also, we can check,
+but they need to provide it from the</v>
+
+8490020e-69c6-4529-92ef-1af132018186/294-2
+00:30:38.439 --> 00:30:43.620
+<v Dinesh Vemana>alerts or some data, so for this purpose,
+and I need to run it in my local.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/294-3
+00:30:43.620 --> 00:30:47.506
+<v Dinesh Vemana>I need to connect the database,
+so if they provide that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/295-0
+00:30:47.546 --> 00:30:51.306
+<v Dinesh Vemana>Tables only without data for testing
+purpose, we will check.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/296-0
+00:30:51.866 --> 00:30:52.346
+<v Anand Vardhan>That.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/298-0
+00:30:53.386 --> 00:30:56.986
+<v Anand Vardhan>Understood.
+So if we have to change it back to...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/299-0
+00:30:59.306 --> 00:31:03.350
+<v Anand Vardhan>verifying with the database after the
+integration, right?</v>
+
+8490020e-69c6-4529-92ef-1af132018186/299-1
+00:31:03.350 --> 00:31:07.463
+<v Anand Vardhan>We have to add some more logic there.
+Our code, basically,</v>
+
+8490020e-69c6-4529-92ef-1af132018186/299-2
+00:31:07.463 --> 00:31:12.134
+<v Anand Vardhan>to go back to the verify,
+go back to the database and see if there</v>
+
+8490020e-69c6-4529-92ef-1af132018186/299-3
+00:31:12.134 --> 00:31:16.666
+<v Anand Vardhan>is an equivalent entry for the teller ID
+or something like that.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/300-0
+00:31:25.066 --> 00:31:27.706
+<v Anand Vardhan>We'll see, anyway, we'll see.
+Let Vardhan and...</v>
+
+8490020e-69c6-4529-92ef-1af132018186/301-0
+00:31:29.226 --> 00:31:30.746
+<v Anand Vardhan>Chandu would come back.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/314-0
+00:32:15.546 --> 00:32:18.367
+<v Anand Vardhan>Personal,
+let's stop the recording and start it</v>
+
+8490020e-69c6-4529-92ef-1af132018186/314-1
+00:32:18.367 --> 00:32:21.306
+<v Anand Vardhan>back when Vardhan and Chandra both are
+available.</v>
+
+8490020e-69c6-4529-92ef-1af132018186/315-0
+00:32:22.106 --> 00:32:23.026
+<v Prasanna>Okay, thanks, okay.</v>

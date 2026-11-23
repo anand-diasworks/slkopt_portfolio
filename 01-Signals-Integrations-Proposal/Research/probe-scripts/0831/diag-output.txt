@@ -1,0 +1,12 @@
+=== IBKR Diagnostic (08/31/2026 15:44:39) ===
+
+[1] Ledger USD/INR summary
+USD cashbalance = -3197.0
+INR cashbalance = 1000000.0
+BASE currency net = 999837.9
+
+[2] Account allowed asset types
+allowedAssetTypes = STK,CFD,OPT,FOP,WAR,FUT,BAG,PDC,CASH,IND,BOND,BILL,FUND,SLB,News,CMDTY,IOPT,ICU,ICS,PHYSS,CRYPTO
+allowFXConv = True
+
+=== done ===

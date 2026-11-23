@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Technical Solution — Review & Feedback | Dinesh</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #e0e0e0; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #121212; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #3949ab; }
+        .header h1 { font-size: 1.5em; color: #7986cb; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #9e9e9e; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; }
+        .meta-table td:first-child { font-weight: 600; color: #9e9e9e; width: 160px; }
+        h2 { font-size: 1.2em; color: #7986cb; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #333; }
+        h3 { font-size: 1.02em; color: #b0bec5; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #333; padding: 7px 10px; text-align: left; }
+        th { background: #1e1e2e; font-weight: 700; color: #7986cb; }
+        tr:nth-child(even) { background: #1a1a2a; }
+        tr:nth-child(odd) { background: #151520; }
+        .callout { border-left: 4px solid #3949ab; background: #1a1a2e; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .callout-warn { border-left: 4px solid #ff6f00; background: #2a1a00; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .callout-green { border-left: 4px solid #22c186; background: #0a2a1a; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.8em; font-weight: 600; }
+        .badge-good { background: #1b5e20; color: #a5d6a7; }
+        .badge-warn { background: #e65100; color: #ffe0b2; }
+        .badge-risk { background: #b71c1c; color: #ffcdd2; }
+        .score-table td.score { text-align: center; font-weight: 700; font-size: 1.1em; color: #eb9e4c; }
+        /* Architecture Diagram */
+        .arch-container { margin: 20px 0; padding: 20px; background: #1a1a2e; border: 2px solid #3949ab; border-radius: 10px; }
+        .arch-flow { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+        .arch-node { padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 0.82em; text-align: center; min-width: 120px; }
+        .arch-node.ext { background: #e65100; color: #fff; }
+        .arch-node.new { background: #3949ab; color: #fff; }
+        .arch-node.plat { background: #1b5e20; color: #a5d6a7; }
+        .arch-arrow { font-size: 1.6em; color: #7986cb; }
+        .arch-title { text-align: center; color: #7986cb; font-weight: 700; margin-bottom: 12px; font-size: 0.95em; }
+        /* Detailed Architecture */
+        .arch-detail { margin: 16px 0; padding: 18px; background: #0d0d1a; border: 1px solid #333; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.85em; line-height: 1.7; white-space: pre; color: #b0bec5; overflow-x: auto; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #3949ab; font-size: 0.78em; color: #757575; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; background: #121212; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <span class="doc-title">Technical Solution — Review & Feedback</span>
+</div>
+
+<div class="header">
+    <h1>Technical Solution Review</h1>
+    <p>Signals Pipeline Integration — Stock Alerts Platform to IBKR</p>
+    <table class="meta-table">
+        <tr><td>Reviewed By</td><td>Dinesh</td></tr>
+        <tr><td>Document</td><td>1-Technical-Solution (Dias.Works)</td></tr>
+        <tr><td>Date</td><td>August 2026</td></tr>
+        <tr><td>Verdict</td><td><span class="badge badge-good">Solid — Refinements Needed</span></td></tr>
+    </table>
+</div>
+
+<!-- SECTION 1: Overall Assessment -->
+<h2>1. Overall Assessment</h2>
+
+<div class="callout-green">
+    <strong>Verdict:</strong> Well-structured solution document that correctly addresses the requirements. Clean, traceable back to the requirement context, and appropriate for a fixed-bid delivery. A few areas need tightening.
+</div>
+
+<h3>Strengths</h3>
+<ul>
+    <li>Clean architecture flow — easy for non-technical stakeholders to follow</li>
+    <li>Component decomposition is right-sized (8 components, no over-engineering)</li>
+    <li>Database design additions are sensible and minimal</li>
+    <li>Security section covers the right concerns</li>
+    <li>Scope boundary on IBKR is clearly called out (good liability protection)</li>
+    <li>Staying on the existing tech stack is the right call for this volume/complexity</li>
+</ul>
+
+<!-- SECTION 2: Architecture Flow -->
+<h2>2. Architecture Flow</h2>
+
+<div class="arch-container">
+    <div class="arch-title">High-Level Pipeline Flow</div>
+    <div class="arch-flow">
+        <span class="arch-node ext">Upstream Provider<br><small>(Polygon / Webhook)</small></span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node new">Webhook Receiver<br><small>(ASP.NET API)</small></span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node new">Signal Processor<br><small>(Validate / Dedup)</small></span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node plat">Recommendation Engine<br><small>(Existing .NET Logic)</small></span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node new">Data Sync Builder<br><small>(Payload Constructor)</small></span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-node ext">IBKR API<br><small>(Public REST)</small></span>
+    </div>
+</div>
+
+<h3>Detailed Architecture Diagram</h3>
+<div class="arch-detail">
+┌──────────────────────────────────────────────────────────────────────────┐
+│                        SIGNALS PIPELINE ARCHITECTURE                      │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│   ┌─────────────────┐         ┌─────────────────────────────────────┐   │
+│   │  UPSTREAM        │         │  STOCK ALERTS PLATFORM (.NET/C#)    │   │
+│   │  PROVIDER        │  POST   │                                     │   │
+│   │  (Polygon)       │────────▶│  ① Webhook Receiver (ASP.NET API)   │   │
+│   │                  │         │     • Auth (signature/token)         │   │
+│   └─────────────────┘         │     • Payload validation             │   │
+│                                │     • Rate limiting                  │   │
+│                                │         │                            │   │
+│                                │         ▼                            │   │
+│                                │  ② Signal Processor                  │   │
+│                                │     • Normalize to internal model    │   │
+│                                │     • Duplicate check (idempotency)  │   │
+│                                │     • Store raw signal               │   │
+│                                │         │                            │   │
+│                                │         ▼                            │   │
+│   ┌─────────────────┐         │  ③ User Validator                    │   │
+│   │  SQL SERVER      │◀───────│     • Check eligibility              │   │
+│   │  (Database)      │────────▶│     • Verify IBKR mapping           │   │
+│   │                  │         │         │                            │   │
+│   │  • RawSignals    │         │         ▼                            │   │
+│   │  • Recommendations│        │  ④ Recommendation Engine             │   │
+│   │  • IBKRSyncLog   │         │     • Existing platform logic       │   │
+│   │  • ProcessAudit  │         │     • Generate option recommendation │   │
+│   │  • UserIBKRMap   │         │         │                            │   │
+│   │                  │         │         ▼                            │   │
+│   └─────────────────┘         │  ⑤ Data Sync Builder                 │   │
+│                                │     • Combine signal + recommendation│   │
+│                                │     • Build IBKR-compatible payload  │   │
+│                                │         │                            │   │
+│                                │         ▼                            │   │
+│   ┌─────────────────┐         │  ⑥ IBKR API Client                   │   │
+│   │  IBKR            │◀───────│     • Authenticate (API Key)         │   │
+│   │  (Interactive     │ HTTPS  │     • Push payload                   │   │
+│   │   Brokers)       │────────▶│     • Retry (exponential backoff)   │   │
+│   │                  │ Response│     • Error handling                 │   │
+│   └─────────────────┘         │     • Status tracking                │   │
+│                                │                                     │   │
+│                                └─────────────────────────────────────┘   │
+│                                                                          │
+│   ┌──────────────────────────────────────────────────────────────────┐   │
+│   │  CROSS-CUTTING: Audit Logging • Error Alerting • Health Checks   │   │
+│   └──────────────────────────────────────────────────────────────────┘   │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+ERROR PATH:
+  Signal → Fails Validation → Dead-Letter Table → Manual Retry (Admin)
+  IBKR Push → Fails (3x) → Dead-Letter Queue → Alert Ops → Manual Retry
+</div>
+
+<!-- SECTION 3: Gaps & Suggestions -->
+<h2>3. Gaps & Recommendations</h2>
+
+<h3>3.1 Architecture — Missing Error Path</h3>
+
+<div class="callout-warn">
+    <strong>Issue:</strong> The original architecture flow shows only the happy path. A signal that fails user validation or IBKR push has no visible path in the diagram.
+</div>
+
+<table>
+    <tr><th>Gap</th><th>Why It Matters</th><th>Suggestion</th></tr>
+    <tr><td>No error/dead-letter handling in architecture flow</td><td>Stakeholders won't understand failure behavior</td><td>Add: Signal → Fails → Dead-letter table → Manual retry via admin</td></tr>
+    <tr><td>Idempotency strategy not specified</td><td>"Idempotency key" in Step 4 — but who generates it? Provider or platform?</td><td>Define key source in the design</td></tr>
+    <tr><td>No circuit breaker pattern for IBKR</td><td>Exponential backoff is good, but if IBKR is down for hours, you'll hammer and burn rate limits</td><td>Add circuit breaker: stop after N failures, alert ops, resume on health check</td></tr>
+</table>
+
+<h3>3.2 IBKR Integration — Needs Specificity</h3>
+
+<table>
+    <tr><th>Concern</th><th>Detail</th></tr>
+    <tr><td><span class="badge badge-risk">Which IBKR API?</span></td><td>IBKR has Client Portal API, TWS API, and FIX/CTCI. The approach differs significantly per API. "Public REST API" is an assumption that needs explicit confirmation.</td></tr>
+    <tr><td><span class="badge badge-risk">Session Management</span></td><td>IBKR's Client Portal API requires an authenticated gateway session that expires. This isn't simple API-key-in-header — it's a major hidden complexity.</td></tr>
+    <tr><td><span class="badge badge-warn">Rate Limits</span></td><td>Mentioned but no specifics. IBKR's limits are quite restrictive on some endpoints.</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Recommendation:</strong> Add a discovery task specifically for "IBKR API selection and session management approach" as a <strong>Week 1 gate</strong>. Do not proceed past design without confirming which API and how auth works.
+</div>
+
+<h3>3.3 Data Model Refinements</h3>
+
+<table>
+    <tr><th>Item</th><th>Suggestion</th></tr>
+    <tr><td>RawSignals.RawPayload</td><td>Smart choice (audit trail + reprocessing). Ensure <code>NVARCHAR(MAX)</code> or equivalent.</td></tr>
+    <tr><td>UserIBKRMapping</td><td>Add <code>IBKRAccountType</code> field — IBKR distinguishes paper vs. live accounts.</td></tr>
+    <tr><td><span class="badge badge-warn">Missing Table</span></td><td>Add <code>SignalProviderConfig</code> — stores webhook secret, provider ID, endpoint URL. Supports future additional providers without code changes.</td></tr>
+</table>
+
+<h3>3.4 Security — One Addition</h3>
+
+<div class="callout-warn">
+    <strong>Missing:</strong> Webhook replay protection. Signature verification alone doesn't prevent replay attacks. Add timestamp validation (reject payloads older than N minutes) or nonce tracking.
+</div>
+
+<h3>3.5 Monitoring — Missing Health Check</h3>
+
+<p>Add a <strong>health check endpoint</strong> for the webhook receiver. If GoDaddy recycles the app pool, you need to know the endpoint is alive before the upstream provider hits a timeout and marks delivery as failed.</p>
+
+<h3>3.6 GoDaddy Hosting Concern</h3>
+
+<table>
+    <tr><th>Issue</th><th>Impact</th></tr>
+    <tr><td>App pool recycling on shared hosting</td><td>Cold-start latency on webhook receiver — provider could timeout</td></tr>
+    <tr><td>Limited background task support</td><td>Retry processing may not run reliably without a scheduler</td></tr>
+    <tr><td>Hosting type unclear</td><td>Shared vs. VPS vs. dedicated changes the constraint profile entirely</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Action:</strong> Confirm GoDaddy hosting type (shared/VPS/dedicated) and document constraints explicitly in the solution.
+</div>
+
+<!-- SECTION 4: Recommended Changes -->
+<h2>4. Recommended Changes Summary</h2>
+
+<table>
+    <tr><th>#</th><th>Change</th><th>Priority</th></tr>
+    <tr><td>1</td><td>Add error/failure path to architecture flow diagram</td><td><span class="badge badge-risk">High</span></td></tr>
+    <tr><td>2</td><td>Specify IBKR API selection as a gated discovery outcome (Week 1)</td><td><span class="badge badge-risk">High</span></td></tr>
+    <tr><td>3</td><td>Add webhook replay protection to security section</td><td><span class="badge badge-warn">Medium</span></td></tr>
+    <tr><td>4</td><td>Add health check endpoint to monitoring section</td><td><span class="badge badge-warn">Medium</span></td></tr>
+    <tr><td>5</td><td>Call out GoDaddy hosting constraints (shared vs. dedicated)</td><td><span class="badge badge-warn">Medium</span></td></tr>
+    <tr><td>6</td><td>Add <code>SignalProviderConfig</code> table for multi-provider extensibility</td><td><span class="badge badge-good">Low</span></td></tr>
+    <tr><td>7</td><td>Note IBKR session management complexity as a documented risk</td><td><span class="badge badge-risk">High</span></td></tr>
+</table>
+
+<!-- SECTION 5: Rating -->
+<h2>5. Rating</h2>
+
+<table class="score-table">
+    <tr><th>Dimension</th><th>Score (1–5)</th><th>Notes</th></tr>
+    <tr><td>Completeness</td><td class="score">4</td><td>Covers all major areas; gaps are edge cases</td></tr>
+    <tr><td>Clarity</td><td class="score">5</td><td>Very readable, good for client-facing</td></tr>
+    <tr><td>Technical Accuracy</td><td class="score">4</td><td>Correct approach; IBKR details need sharpening</td></tr>
+    <tr><td>Risk Awareness</td><td class="score">3</td><td>Happy-path focused; needs more failure-mode thinking</td></tr>
+    <tr><td>Alignment with Requirements</td><td class="score">5</td><td>Maps cleanly to requirement context</td></tr>
+</table>
+
+<div class="callout-green">
+    <strong>Overall: 4 / 5</strong> — A strong first-pass solution document. The gaps are refinements, not foundational issues. Address the IBKR specificity and error-path visibility before client sign-off.
+</div>
+
+<div class="footer">
+    Review by Dinesh | August 2026
+</div>
+
+</body>
+</html>

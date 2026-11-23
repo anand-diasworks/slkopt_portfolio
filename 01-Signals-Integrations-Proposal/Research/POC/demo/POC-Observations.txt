@@ -1,0 +1,150 @@
+OBSERVATIONS:
+
+On 31 Aug - its proved the IBKR order mechanics end-to-end against a paper account — authenticate, resolve
+the contract, submit the order. IBKR understood the request and processed it; the USD order was cleanly
+rejected purely for insufficient USD funds, and FX conversion was blocked by account permissions. So the
+integration works — the only dependency is provisioning a USD-funded, US-permissioned account, which is what Sleek Options has to set up. The 11 Sep run then showed a same-currency (INR) order
+being ACCEPTED, confirming the submit path on a fundable instrument."
+
+DID A TRADE EXECUTE ON 31 AUG? NO. Both USD orders were rejected (insufficient funds); the FX conversion was
+denied. The value is the evidence: mechanics proven + documented need for a proper account.
+
+==============================================================================================================================================================
+
+
+FILES (0831 folder)
+- probe-output.txt    : authenticated session + account
+- ledger-output.txt   : INR 1,000,000 funded; USD -3197 (the funding gap)
+- order-output.txt    : USD AAPL order rejected (Scenario 2), parseable reason
+- optionA-output.txt  : FX convert blocked (permission/regulatory) + repeat AAPL rejection
+- fxlookup-output.txt : USD IDEALPRO cash conid (42292708); currency-pair requirement
+- diag-output.txt     : session/diagnostic checks
+
+
+
+==============================================================================================================================================================
+
+UPDATE — 15 Sep 2026: USD ORDER PROVEN ON REPRESENTATIVE ACCOUNT (DUT132444)
+
+Context: client provisioned a proper test account. Confirmed via ledger + portfolio:
+  - Account DUT132444, type "DEMO" (isPaper:true) — no real money.
+  - Base currency USD; USD settled cash / buying power = 1,000,000 (virtual).
+  - tradingType STKNOPT (US stock + options permitted). Holder: Mallikarjun Kandula.
+This is the USD-funded, US-permissioned account the POC said was needed (dependency #6 / B3). Now satisfied.
+
+WHAT WE PROVED (USD path — the piece the trial account never could):
+  - Resolved SYF to the US listing (NYSE, conid 162231797).
+  - Submitted BUY 1 SYF MKT DAY in USD -> ACCEPTED.
+    order_id 1835516928, status "PreSubmitted" (order_ccp_status "Submitted"), cashCcy USD, listingExchange NYSE.
+  - Poll showed sizeAndFills "0/1", filledQuantity 0, remainingQuantity 1 — accepted, not yet executed.
+  - No fill / no position yet: US market CLOSED at run time. Fill is deferred to market open (async).
+
+BONUS FINDING — IDEMPOTENCY (answers A10):
+  - Re-running with the same cOID ("poc-usd-001") was REJECTED:
+    "Order couldn't be submitted: Local order ID=poc-usd-001 is already registered."
+  - IBKR uses the client order id (cOID) to prevent duplicate orders. This confirms cOID can be
+    used for dedupe / retry-safety in the integration. (Script now generates a unique cOID per run.)
+
+DID THE ORDER EXECUTE? NO — accepted (PreSubmitted), not filled. Market closed; fill lands at open.
+NEXT: after US market open, run .\probe-order-status.ps1 to capture the fill + position + P&L (closes C6 / Scenario 1).
+
+STATUS SUMMARY (cumulative POC evidence):
+  [x] Authenticated session
+  [x] Market data (SYF, HOOD, CCJ, ENPH)
+  [x] USD order ACCEPTED on US instrument (SYF/NYSE) — representative domain
+  [x] Idempotency (duplicate cOID rejected)
+  [ ] Fill execution — pending US market open (deferred, async by design)
+
+Evidence file: probe-scripts/order-usd-output.txt
+
+
+==============================================================================================================================================================
+
+UPDATE — 15 Sep 2026 (after US market open): SYF ORDER FILLED — full USD lifecycle proven
+
+Ran probe-order-status.ps1 at 19:29 IST (US market open, EDT).
+
+RESULT:
+  - /iserver/account/orders -> {"orders":[]}  (empty = order no longer working; it filled and moved to positions)
+  - /portfolio/DUT132444/positions/0 ->
+      SYF | position 1.0 | avgCost/avgPrice 76.399403 USD (fill price) |
+      mktPrice 74.8256531 | mktValue 74.83 | unrealizedPnl -1.57 USD | assetClass STK
+
+MEANING: the earlier USD order (order_id 1835516928, submitted 15 Sep as PreSubmitted) EXECUTED at
+market open. We now hold 1 share of SYF at avg cost ~76.40 USD, with live mkt price + P&L visible.
+This is SCENARIO 1 (successful fill) — the piece the whole POC could not show on the trial account.
+
+FULL USD LIFECYCLE NOW PROVEN END-TO-END:
+  authenticate -> resolve US contract -> submit USD order -> accepted (PreSubmitted)
+  -> FILLED at market open -> position + P&L retrievable.
+
+Fill retrieval confirmed as ASYNC: order accepted while market closed, executed at open, retrieved
+later via status/positions poll (validates the two-phase design note C6.1/C6.2). Empty orders list +
+a new position is the normal filled end-state.
+
+NOTE (shared account): this order is placed under DUT132444, which the client also accesses — it is
+visible in their account. Coordinate test activity. (Also: client's "manual entry" comment to be
+clarified — funding vs order classification.)
+
+
+==============================================================================================================================================================
+
+UPDATE — 15 Sep 2026 (~21:52 IST, US market OPEN): HOOD ORDER — IN-HOURS FAST FILL
+
+Second Scenario-1 data point, this time with the US market OPEN (contrast to SYF which was placed while closed).
+Ran: .\probe-curl.ps1 ; .\probe-order-usd.ps1 -Symbol HOOD
+
+SEQUENCE OBSERVED:
+  - Resolve HOOD -> NASDAQ conid 504546674 (multi-listing: NASDAQ vs TSE; US listing picked). Correct.
+  - Submit BUY 1 HOOD MKT DAY (USD), cOID poc-usd-20260915-215221 (unique-cOID fix working).
+    RESPONSE: order_id 533186142, order_status "Submitted"   <-- note "Submitted", NOT "PreSubmitted" (market open).
+  - Poll 1 (~2s): {"orders":[]}  -- brief lag; accepted but not yet visible/executed.
+  - Poll 2 (~4s): status "Filled", order_ccp_status "Filled", sizeAndFills "1", filledQuantity 1,
+                  avgPrice 111.99, orderDesc "Bought 1 HOOD Market, Day", listingExchange NASDAQ.NMS.
+  - Poll 3: same (terminal).
+  - positions/0: HOOD 1 @ avgCost 112.99 (mkt 111.97, uPnL -1.02) + SYF 1 @ 76.40 (both USD STK).
+
+KEY INTERPRETATION (synchronous vs asynchronous, in-hours):
+  - The POST is synchronous ONLY for ACCEPTANCE (order_id + Submitted returned immediately).
+  - The FILL is still ASYNC even in-hours -- it did NOT come in the POST response; it appeared on poll 2
+    (empty on poll 1 -> Filled on poll 2), i.e. within seconds.
+  - Lesson: acceptance is always sync; fill is always retrieved separately (poll/subscribe). Market-open only
+    makes the fill FAST (seconds) vs deferred-to-open when closed. Validates two-phase design (C6.1/C6.2).
+
+STATUS DIFFERENCE (useful signal):
+  - Market CLOSED (SYF)  -> submit status "PreSubmitted", fills at next open.
+  - Market OPEN  (HOOD) -> submit status "Submitted", fills in seconds.
+
+SCENARIO 1 now proven in BOTH modes: deferred (SYF) and in-hours fast fill (HOOD).
+
+SHARED ACCOUNT: HOOD position is under DUT132444 -> visible to the client. Coordinate test activity.
+
+
+==============================================================================================================================================================
+
+UPDATE — 15 Sep 2026 (~23:24-23:34 IST, US market OPEN): SELL / CLOSE proven (round-trip complete)
+
+Closed the two positions opened earlier (SYF, HOOD) via probe-order-sell.ps1 (side=SELL, oversell-guarded).
+
+SYF SELL:  order_id 363317726, Submitted -> Filled, "Sold 1 SYF", avgPrice 75.56. Accepted directly (no prompt).
+HOOD SELL: order_id 363317727, Filled, "Sold 1 HOOD", avgPrice 110.09.
+           *** First response was a REPLY/CONFIRM PROMPT (o354: "submitting an order without market data ...
+           Are you sure?"), auto-answered via POST /iserver/reply/{id} {"confirmed":true}, then accepted+filled. ***
+
+SETTLED (23:34 status check):
+  SYF  position 0, realizedPnl -1.60  (bought 76.40, sold 75.56)
+  HOOD position 0, realizedPnl -3.90  (bought 112.99, sold 110.09)
+
+FINDINGS:
+  1. Order-side symmetry: SELL uses the same endpoint/flow as BUY; only side changes. Round-trip proven.
+  2. Reply/confirm chain finally exercised (HOOD) -> multi-step confirmation flow is real (C6.6).
+     Prompt was due to "no market data" on the demo entitlement (C7); may differ with real-time md.
+  3. Positions/P&L eventually-consistent: right after SYF sell, positions still showed SYF=1/pnl=0;
+     settled to 0/-1.6 minutes later. Order STATUS was Filled immediately = source of truth (C6.7).
+
+SCOPE PROVEN (mechanics): entry BUY-to-open + exit SELL-to-close, submit->confirm->fill->position->realized P&L.
+STILL DESIGN-PHASE: staged/partial exits, remaining-qty tracking, position source-of-truth/reconciliation,
+                    sell-quantity origin, short-selling policy, exit->entry correlation (A8/A9/A1).
+
+Account DUT132444 now flat (no open positions). Shared account -> visible to client.
+Evidence: probe-scripts/order-sell-output.txt, order-status-output.txt. Playbook: POC_playbook_SELL_15092026.txt

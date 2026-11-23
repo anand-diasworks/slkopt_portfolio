@@ -1,0 +1,20 @@
+Scoring Algo implementation:
+
+1. Filters applied to eliminate bad alerts
+2. Once filters are applied we can apply the scoring for including better alerts
+3. Code base access
+
+
+
+===============================================
+Maintenance Activity
+1. Access to the database, dev server rdp, Azure server rdp and the application
+2. All the batch jobs running as scheduled. During the market hours (before and after a few hours of open time 9:30AM EST - better time would 3be 10:30AM EST)
+3. Features list (Bucket list for maintenance app) such as Date filter in options page (for results), User management with the API, Broken links in the database (prior sleek db), Pre-market Trends (maintenance check list)
+4. Need a Demo of the system from Vardhan
+
+
+
+
+
+Stocks and Options are already enabled. Bhargav needs the exact error returned in the response. Dinesh to bring up the response code (Ex: NSF)

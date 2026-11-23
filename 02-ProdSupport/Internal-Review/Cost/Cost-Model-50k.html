@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Model — ₹50k Budget | SleekOptions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background: #f7fafc;
+        }
+        .header {
+            border-bottom: 3px solid #2b6cb0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 1.8em; color: #1a365d; margin-bottom: 10px; }
+        .meta-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .meta-table td { padding: 4px 12px 4px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #4a5568; width: 200px; }
+        h2 { font-size: 1.4em; color: #1a365d; margin: 35px 0 15px 0; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+        h3 { font-size: 1.15em; color: #2c5282; margin: 25px 0 10px 0; }
+        h4 { font-size: 1em; color: #2d3748; margin: 20px 0 8px 0; }
+        p { margin: 8px 0 12px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 20px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+        th { background: #edf2f7; font-weight: 600; color: #2d3748; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #f7fafc; }
+        tr:hover { background: #edf2f7; }
+        tr.total-row { background: #ebf8ff !important; font-weight: 600; }
+        tr.total-row td { border-top: 2px solid #2b6cb0; }
+        .highlight { background: #fffff0; border-left: 4px solid #ecc94b; padding: 12px 16px; margin: 15px 0; font-size: 0.9em; }
+        .constraint-box { background: #fff5f5; border: 2px solid #c53030; border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+        .constraint-box strong { color: #c53030; }
+        .model-box { border: 2px solid #2b6cb0; border-radius: 8px; padding: 20px 24px; margin: 20px 0; background: #ffffff; }
+        .footer { margin-top: 50px; padding-top: 20px; border-top: 2px solid #e2e8f0; font-size: 0.95em; }
+        .footer strong { color: #1a365d; }
+        @media print { body { padding: 20px; background: white; } .header { border-bottom-color: #000; } tr:hover { background: inherit; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Cost Model — Budget Constrained</h1>
+    <table class="meta-table">
+        <tr><td>Project</td><td>SleekOptions Platform Operations, Support & Maintenance</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Date</td><td>27 July 2026</td></tr>
+        <tr><td>Version</td><td>1.0 — Draft</td></tr>
+        <tr><td>Billing Frequency</td><td>Monthly</td></tr>
+        <tr><td>Exchange Rate</td><td>₹96 / USD (July 2026)</td></tr>
+    </table>
+</div>
+
+<div class="constraint-box">
+    <strong>Budget Constraint:</strong> ₹50,000/month client billable (all-inclusive)<br>
+    <strong>Timeline:</strong> No cap — work delivered within available monthly capacity<br>
+    <strong>Transition:</strong> Same (Phase 1 + Phase 2 as one-time, billed in Month 1)
+</div>
+
+<h2>1. Budget Analysis</h2>
+
+<h3>Reverse Calculation from Budget</h3>
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Monthly budget</td><td class="currency">₹50,000</td></tr>
+    <tr><td>USD equivalent</td><td class="currency">~$520</td></tr>
+    <tr><td>Rate @ Option 1 (₹650/hr)</td><td class="num">76.9 billable hrs/month</td></tr>
+    <tr><td>Rate @ Option 2 (₹780/hr)</td><td class="num">64.1 billable hrs/month</td></tr>
+</table>
+
+<h3>Capacity Fit Assessment</h3>
+<table>
+    <tr><th>Scenario</th><th>Rate</th><th>Hours Available</th><th>Track 1 (Maintenance)</th><th>Track 2 (Remaining)</th></tr>
+    <tr><td>Option A (₹650/hr)</td><td class="num">₹650</td><td class="num">76 hrs/month</td><td class="num">55 hrs</td><td class="num">21 hrs</td></tr>
+    <tr><td>Option B (₹780/hr)</td><td class="num">₹780</td><td class="num">64 hrs/month</td><td class="num">55 hrs</td><td class="num">9 hrs</td></tr>
+</table>
+
+<div class="highlight">
+    <strong>Recommendation:</strong> At ₹50k/month, Option A (₹650/hr) provides meaningful Track 2 capacity (~21 hrs/month). Option B leaves only ~9 hrs/month for features — limiting Track 2 throughput significantly. <strong>Option A is the recommended fit for this budget.</strong>
+</div>
+
+<h2>2. Recommended Model — ₹650/hr within ₹50k budget</h2>
+
+<div class="model-box">
+    <table>
+        <tr><th>Parameter</th><th>Value</th></tr>
+        <tr><td>Billing rate</td><td><strong>₹650/hr (~$6.75/hr)</strong></td></tr>
+        <tr><td>Monthly budget</td><td><strong>₹50,000/month</strong></td></tr>
+        <tr><td>Billable hours/month</td><td><strong>76 hours</strong></td></tr>
+        <tr><td>Track 1 allocation (maintenance)</td><td>55 hours (72%)</td></tr>
+        <tr><td>Track 2 allocation (features)</td><td>21 hours (28%)</td></tr>
+        <tr><td>Profit margin</td><td>20%</td></tr>
+        <tr><td>Timeline cap</td><td>None — delivery within monthly capacity</td></tr>
+    </table>
+</div>
+
+<h2>3. Cost Breakdown</h2>
+
+<h3>One-Time: Transition (Month 1)</h3>
+<table>
+    <tr><th>Phase</th><th>Effort (Hours)</th><th>Rate (INR/hr)</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Phase 1: Handoff & KT</td><td class="num">80</td><td class="num">650</td><td class="currency">₹52,000</td><td class="currency">$540</td></tr>
+    <tr><td>Phase 2: SOPs & Transition</td><td class="num">48</td><td class="num">650</td><td class="currency">₹31,200</td><td class="currency">$325</td></tr>
+    <tr class="total-row"><td><strong>Total Transition</strong></td><td class="num"><strong>128</strong></td><td></td><td class="currency"><strong>₹83,200</strong></td><td class="currency"><strong>$865</strong></td></tr>
+</table>
+
+<div class="highlight">
+    <strong>Transition billing option:</strong> ₹83,200 can be billed as a lump sum in Month 1, or spread across Month 1 & 2 (₹41,600 × 2) to ease cash flow — by agreement.
+</div>
+
+<h3>Monthly Recurring (Month 2 onward) — Capped at ₹50,000</h3>
+<table>
+    <tr><th>Component</th><th>Hours/Month</th><th>Rate (INR/hr)</th><th>Cost/Month (INR)</th><th>Cost/Month (USD)</th></tr>
+    <tr><td>Track 1 — Maintenance</td><td class="num">55</td><td class="num">650</td><td class="currency">₹35,750</td><td class="currency">$370</td></tr>
+    <tr><td>Track 2 — Feature Development</td><td class="num">21</td><td class="num">650</td><td class="currency">₹13,650</td><td class="currency">$142</td></tr>
+    <tr class="total-row"><td><strong>Monthly Total</strong></td><td class="num"><strong>76</strong></td><td></td><td class="currency"><strong>₹49,400</strong></td><td class="currency"><strong>$515</strong></td></tr>
+    <tr><td><em>Buffer (unused)</em></td><td></td><td></td><td class="currency"><em>₹600</em></td><td class="currency"><em>$6</em></td></tr>
+</table>
+
+<h2>4. Track 2 — Feature Timeline (No Cap)</h2>
+<p>With 21 hrs/month available for Track 2, feature delivery timelines extend compared to full-capacity model. There is no deadline constraint — work is delivered at the pace the budget allows.</p>
+
+<table>
+    <tr><th>#</th><th>Feature</th><th>Est. Hours</th><th>Months @ 21 hrs/mo</th><th>Sprints</th></tr>
+    <tr><td>F4</td><td>DB Performance Optimization</td><td class="num">60</td><td class="num">~3</td><td class="num">3</td></tr>
+    <tr><td>F1</td><td>Focus Symbol Signals via Tradier API</td><td class="num">120</td><td class="num">~6</td><td class="num">6</td></tr>
+    <tr><td>F2</td><td>Legacy Website Migration & Decommission</td><td class="num">280</td><td class="num">~13</td><td class="num">13</td></tr>
+    <tr><td>F3</td><td>Infrastructure Migration</td><td class="num">300</td><td class="num">~14</td><td class="num">14</td></tr>
+    <tr class="total-row"><td></td><td><strong>Total</strong></td><td class="num"><strong>760</strong></td><td class="num"><strong>~36 months</strong></td><td class="num"><strong>~36</strong></td></tr>
+</table>
+
+<div class="highlight">
+    <strong>Note:</strong> All 4 features sequential at 21 hrs/month = ~36 months total. If Track 1 maintenance is lighter than estimated in any month, surplus hours flow into Track 2, accelerating delivery.
+</div>
+
+<h3>Prioritized Delivery Sequence</h3>
+<table>
+    <tr><th>Priority</th><th>Feature</th><th>Rationale</th><th>Cumulative Months</th></tr>
+    <tr><td>1</td><td>F4 — DB Performance</td><td>Quick win; stabilizes platform; supports Track 1</td><td class="num">3</td></tr>
+    <tr><td>2</td><td>F1 — Tradier API Signals</td><td>Core business value; medium complexity</td><td class="num">9</td></tr>
+    <tr><td>3</td><td>F2 — Website Migration</td><td>Decommission legacy; consolidate platform</td><td class="num">22</td></tr>
+    <tr><td>4</td><td>F3 — Infrastructure Migration</td><td>Cost savings; planned last (highest risk)</td><td class="num">36</td></tr>
+</table>
+
+<h2>5. Annual Cost Projection</h2>
+<table>
+    <tr><th>Period</th><th>Components</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Month 1</td><td>Transition (one-time)</td><td class="currency">₹83,200</td><td class="currency">$865</td></tr>
+    <tr><td>Month 2–12 (11 months)</td><td>Maintenance + Features @ ₹50k/mo</td><td class="currency">₹5,50,000</td><td class="currency">$5,730</td></tr>
+    <tr class="total-row"><td><strong>Year 1 Total</strong></td><td></td><td class="currency"><strong>₹6,33,200</strong></td><td class="currency"><strong>$6,595</strong></td></tr>
+    <tr><td>Year 2 onward (12 months)</td><td>Maintenance + Features @ ₹50k/mo</td><td class="currency">₹6,00,000</td><td class="currency">$6,250</td></tr>
+</table>
+
+<h2>6. What Client Gets for ₹50k/month</h2>
+<table>
+    <tr><th>Deliverable</th><th>Included</th></tr>
+    <tr><td>24/7 platform monitoring & incident response</td><td>✓ (within SLA)</td></tr>
+    <tr><td>Production bug fixes</td><td>✓</td></tr>
+    <tr><td>User/auth/subscription support</td><td>✓</td></tr>
+    <tr><td>Tradier & Stripe integration support</td><td>✓</td></tr>
+    <tr><td>Symbol onboarding</td><td>✓</td></tr>
+    <tr><td>System maintenance & security patches</td><td>✓</td></tr>
+    <tr><td>Minor enhancements (below threshold)</td><td>✓</td></tr>
+    <tr><td>Documentation maintenance</td><td>✓</td></tr>
+    <tr><td>Monthly operational health report</td><td>✓</td></tr>
+    <tr><td>Feature development (Track 2)</td><td>✓ (~21 hrs/month, no timeline cap)</td></tr>
+    <tr><td>Sprint review & progress reporting</td><td>✓ (monthly)</td></tr>
+</table>
+
+<h2>7. Billing Schedule</h2>
+<table>
+    <tr><th>Month</th><th>Invoice Amount (INR)</th><th>Invoice Amount (USD)</th><th>Components</th></tr>
+    <tr><td>Month 1</td><td class="currency">₹83,200</td><td class="currency">$865</td><td>Transition (Phase 1 + Phase 2)</td></tr>
+    <tr><td>Month 2</td><td class="currency">₹50,000</td><td class="currency">$520</td><td>Maintenance + Features</td></tr>
+    <tr><td>Month 3</td><td class="currency">₹50,000</td><td class="currency">$520</td><td>Maintenance + Features</td></tr>
+    <tr><td>Month 4+</td><td class="currency">₹50,000</td><td class="currency">$520</td><td>Maintenance + Features (recurring)</td></tr>
+</table>
+
+<h3>Billing Terms</h3>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Invoice frequency</td><td>Monthly</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from invoice date</td></tr>
+    <tr><td>Monthly cap</td><td>₹50,000 (hours capped at 76/month @ ₹650/hr)</td></tr>
+    <tr><td>Transition cost</td><td>₹83,200 one-time (Month 1) — or split across 2 months by agreement</td></tr>
+    <tr><td>Currency</td><td>INR (primary) with USD equivalent noted</td></tr>
+    <tr><td>Taxes</td><td>All costs exclusive of GST / applicable taxes</td></tr>
+    <tr><td>Overage</td><td>Hours beyond 76/month only with prior written approval; billed at ₹650/hr</td></tr>
+</table>
+
+<h2>8. Notes</h2>
+<table>
+    <tr><th>#</th><th>Note</th></tr>
+    <tr><td>1</td><td>All costs exclusive of GST / applicable taxes.</td></tr>
+    <tr><td>2</td><td>Track 2 timelines are indicative. Lighter Track 1 months accelerate feature delivery.</td></tr>
+    <tr><td>3</td><td>If Track 1 volume consistently exceeds 55 hrs/month, Track 2 progress slows proportionally. A revised plan will be proposed if sustained.</td></tr>
+    <tr><td>4</td><td>Track 2 effort estimates are pre-KT. Final sizing after knowledge transition.</td></tr>
+    <tr><td>5</td><td>No timeline cap means features are delivered at budget pace — no penalty for extended timelines.</td></tr>
+    <tr><td>6</td><td>DevOps/Infra specialist (if needed for F3) quoted separately when that sprint approaches.</td></tr>
+    <tr><td>7</td><td>Rate card effective for 12 months; subject to annual review.</td></tr>
+</table>
+
+<div class="footer">
+    <strong>Dias.Works</strong>
+</div>
+
+</body>
+</html>

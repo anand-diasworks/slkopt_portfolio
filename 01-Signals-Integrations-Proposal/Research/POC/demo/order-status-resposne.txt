@@ -1,0 +1,18 @@
+Submitted order for qty:1 buy while market was closed.
+
+Check order status Script: .\probe-order-status.ps1
+=== IBKR Order Status Check (09/15/2026 19:29:42) ===
+>> Account: DUT132444
+
+Response: 
+
+[1] GET /iserver/account/orders (all orders + status)
+{"orders":[],"snapshot":false}
+
+[2] GET /portfolio/accounts (prime)
+[{"id":"DUT132444","PrepaidCrypto-Z":false,"PrepaidCrypto-P":false,"brokerageAccess":true,"accountId":"DUT132444","accountVan":"DUT132444","accountTitle":"Mallikarjun Kandula","displayName":"Mallikarjun Kandula","accountAlias":null,"accountStatus":1789401600000,"currency":"USD","type":"DEMO","tradingType":"STKNOPT","businessType":"INDEPENDENT","category":"","ibEntity":"IBLLC-US","faclient":false,"clearingStatus":"O","covestor":false,"noClientTrading":false,"trackVirtualFXPortfolio":false,"acctCustType":"INDIVIDUAL","parent":{"mmc":[],"accountId":"","isMParent":false,"isMChild":false,"isMultiplex":false},"desc":"DUT132444"}]
+
+[3] GET /portfolio/DUT132444/positions/0 (positions)
+[{"acctId":"DUT132444","conid":162231797,"contractDesc":"SYF","position":1.0,"mktPrice":74.8256531,"mktValue":74.83,"currency":"USD","avgCost":76.399403,"avgPrice":76.399403,"realizedPnl":0.0,"unrealizedPnl":-1.57,"exchs":null,"expiry":null,"putOrCall":null,"multiplier":null,"strike":0.0,"exerciseStyle":null,"conExchMap":[],"assetClass":"STK","undConid":0,"model":""}]
+
+=== done (09/15/2026 19:29:42) ===

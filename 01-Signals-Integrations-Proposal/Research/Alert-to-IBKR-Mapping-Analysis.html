@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Alert → IBKR Request Mapping — Analysis | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 10px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 150px; }
+        h2 { font-size: 1.2em; color: #1a237e; margin: 26px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.02em; color: #424242; margin: 16px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul, ol { margin: 6px 0 12px 22px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 0.85em; }
+        th, td { border: 1px solid #e0e0e0; padding: 7px 10px; text-align: left; vertical-align: top; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.ctr, th.ctr { text-align: center; }
+        tr:nth-child(even) { background: #fafafa; }
+        code { background: #f5f5f5; padding: 1px 5px; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 0.9em; }
+        pre { background: #1e1e2e; color: #e0e0e0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.82em; margin: 8px 0 14px 0; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .callout-warn { border-left-color: #ff6f00; background: #fff3e0; }
+        .callout-ok { border-left-color: #22c186; background: #e6f7f0; }
+        .yes { color: #22c186; font-weight: 700; } .no { color: #c62828; font-weight: 700; } .part { color: #ff6f00; font-weight: 700; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Alert → IBKR Mapping Analysis</span>
+</div>
+<div class="header">
+    <h1>Alert &rarr; IBKR Request Mapping — Analysis</h1>
+    <p>Signals Integration &mdash; Data Sync Layer / DataMapper &amp; IBKR API Client</p>
+    <table class="meta-table">
+        <tr><td>Project</td><td>Signals Integration (#SignalsIntegration)</td></tr>
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Input</td><td>Sample upstream alerts (compiled internally from client-shared alert samples; not a client-provided file)</td></tr>
+        <tr><td>Date</td><td>4 September 2026</td></tr>
+        <tr><td>Status</td><td>Analysis / open questions for SME deep-dive</td></tr>
+    </table>
+</div>
+
+<h2>1. Question Being Answered</h2>
+<p><em>In an auto-trading scenario, does a single upstream alert map <strong>entirely</strong> to one IBKR request, or should each be a <strong>separate</strong> request?</em></p>
+<div class="callout callout-warn">
+    <strong>Short answer: No — one alert does not map cleanly to one IBKR order.</strong> An alert is a <em>trading intent</em> about an <strong>options</strong> position; an IBKR order needs a precisely resolved option contract (<code>conid</code>) plus order parameters the alert does not carry. Some alert types expand into <strong>multiple IBKR requests</strong> (straddle = 2 legs; staged exit = several orders). So the mapping is <strong>one alert &rarr; one-or-more IBKR requests, preceded by a contract-resolution sequence</strong> — not a 1:1 field copy.
+</div>
+
+<h2>2. What the Sample Contains</h2>
+<p>Five alert shapes are present. All are <strong>options</strong> (calls/puts/straddles), not plain stock.</p>
+<table>
+    <tr><th class="ctr">#</th><th>Alert</th><th>alertType</th><th>symbol</th><th>optionType</th><th>Key fields</th><th>Notes</th></tr>
+    <tr><td class="ctr">1</td><td>Primary Alert</td><td>entryAlert</td><td>SYF</td><td>Calls</td><td><code>strikeDesc</code>, <code>alertPrice</code>, <code>expiryDate</code></td><td>Standalone entry</td></tr>
+    <tr><td class="ctr">2</td><td>Primary (Straddle)</td><td>entryAlert</td><td>SYF</td><td>Straddles</td><td>+ <code>parent_id</code> &rarr; #1</td><td>Linked to #1; straddle = call + put</td></tr>
+    <tr><td class="ctr">3</td><td>Dip-Alert</td><td>entryAlert</td><td>HOOD</td><td>Calls</td><td><code>riskLevel:Dip-70</code>, <code>parent_id</code></td><td>Secondary entry; parent not in sample</td></tr>
+    <tr><td class="ctr">4</td><td>Exit-1</td><td>exitAlert</td><td>CCJ</td><td>Puts</td><td><code>strikePrice</code>, <code>exit1{price,date,reason}</code></td><td>Staged partial exit (stage 1)</td></tr>
+    <tr><td class="ctr">5</td><td>Exit-3</td><td>exitAlert</td><td>ENPH</td><td>Puts</td><td><code>exit3{...}</code>, <code>exit1Triggered</code>, <code>exit2Triggered</code></td><td>Emergency exit; prior stages fired</td></tr>
+</table>
+<h3>Structural observations</h3>
+<ul>
+    <li>Entries use free-text <code>strikeDesc</code> (e.g. <code>"Dec-19 75 Calls P"</code>); exits use a discrete <code>strikePrice</code> (e.g. <code>"120.000"</code>). <strong>Schema differs between entry and exit.</strong></li>
+    <li><code>parent_id</code> links related alerts (straddle leg &rarr; primary; dip &rarr; primary). Correlation is required.</li>
+    <li>Exits are <strong>staged</strong> (<code>exit1/2/3</code>) with <code>exitNTriggered</code> booleans — positions close in tranches.</li>
+    <li><code>alertType</code> is the primary discriminator; <code>riskLevel</code> (<code>Primary</code>, <code>Dip-70</code>) sub-classifies entries.</li>
+</ul>
+
+<h2>3. What IBKR Needs (and the Alert Does Not Provide)</h2>
+<p>To place an <strong>option</strong> order, IBKR requires a fully-resolved option contract plus order params. Resolving an option is a <strong>multi-step lookup</strong>, not a single field.</p>
+<pre>conid (specific option contract) + side (BUY/SELL) + quantity + orderType (MKT/LMT) + price + tif + account</pre>
+<p style="font-size:0.85em; color:#616161;">Resolving the option <code>conid</code> typically requires <code>secdef/search</code> (underlying) &rarr; <code>secdef/strikes</code> (strikes for an expiry) &rarr; <code>secdef/info</code> (exact option by strike + right + expiry). <em>Rephrased from IBKR docs for licensing compliance; confirm at build.</em></p>
+
+<h3>Field-by-field: alert vs IBKR need</h3>
+<table>
+    <tr><th>IBKR needs</th><th class="ctr">From alert?</th><th>Gap / transformation</th></tr>
+    <tr><td>Underlying symbol</td><td class="ctr yes">Yes</td><td>Direct (<code>symbol</code>)</td></tr>
+    <tr><td>Option right (Call/Put)</td><td class="ctr part">Partial</td><td><code>Calls</code>/<code>Puts</code> &rarr; <code>C</code>/<code>P</code>; <strong><code>Straddles</code> is not a single right</strong> (expands to call + put)</td></tr>
+    <tr><td>Strike price</td><td class="ctr part">Partial</td><td><code>strikeDesc</code> (entries, free text — must be parsed) vs <code>strikePrice</code> (exits, clean number). Schemas differ.</td></tr>
+    <tr><td>Expiry</td><td class="ctr yes">Yes</td><td><code>expiryDate</code> — check format vs IBKR</td></tr>
+    <tr><td>Specific option <code>conid</code></td><td class="ctr no">No</td><td>Must be <strong>derived</strong> via IBKR contract-resolution sequence</td></tr>
+    <tr><td>Side (BUY/SELL)</td><td class="ctr no">No</td><td><strong>Inferred</strong> from <code>alertType</code> (entry&rarr;BUY-to-open, exit&rarr;SELL-to-close) — confirm</td></tr>
+    <tr><td>Quantity / position size</td><td class="ctr no">No</td><td><strong>Not in alert</strong> — needs a sizing policy (capital, risk %, fixed lots)</td></tr>
+    <tr><td>Order type (MKT/LMT)</td><td class="ctr no">No</td><td>Not specified — policy decision</td></tr>
+    <tr><td>Limit price</td><td class="ctr part">Partial</td><td><code>alertPrice</code>/<code>exit.price</code> present, but semantics unclear (reference vs execution limit)</td></tr>
+    <tr><td>tif (DAY/GTC)</td><td class="ctr no">No</td><td>Policy decision</td></tr>
+    <tr><td>Account</td><td class="ctr no">No</td><td>System config (funded IBKR account)</td></tr>
+</table>
+<div class="callout callout-warn">
+    <strong>Right-field anomaly:</strong> in the sample, <code>optionType</code> and the trailing <code>C</code>/<code>P</code> in <code>strikeDesc</code> <strong>disagree</strong> in some records (e.g. #2: <code>optionType:"Straddles"</code> with <code>strikeDesc "...Calls C"</code>). A wrong option right is a material trading error — resolve with the SME which field is authoritative.
+</div>
+
+<h3>3.1 Mapping Feasibility &amp; Confidence (from the sample)</h3>
+<p>Can the IBKR fields actually be populated from the sample JSON, and how accurate is each mapped value? Worked below on one entry and one exit.</p>
+
+<p><strong>Worked example — Entry (Alert #1, SYF)</strong></p>
+<table>
+    <tr><th>IBKR field</th><th>Mapped value from sample</th><th class="ctr">Confidence</th><th>Why</th></tr>
+    <tr><td>Underlying symbol</td><td><code>SYF</code></td><td class="ctr yes">High ~95%</td><td>Direct field; only risk is symbol/exchange ambiguity</td></tr>
+    <tr><td>Expiry</td><td><code>20251219</code></td><td class="ctr yes">High ~90%</td><td>Clean ISO; reformat to IBKR form</td></tr>
+    <tr><td>Strike</td><td><code>75</code> (parsed from <code>strikeDesc</code>)</td><td class="ctr part">Medium ~70%</td><td>Requires text parsing; fragile if format varies</td></tr>
+    <tr><td>Right (C/P)</td><td><strong>CONFLICT</strong> — <code>optionType:"Calls"</code> vs trailing <code>P</code></td><td class="ctr no">Low ~40%</td><td>Sources disagree; not resolvable from data alone</td></tr>
+    <tr><td>Side</td><td><code>BUY</code> (from <code>entryAlert</code>)</td><td class="ctr part">Medium ~75%</td><td>Reasonable inference, not stated</td></tr>
+    <tr><td>Quantity</td><td>&mdash;</td><td class="ctr no">None 0%</td><td>Absent; needs sizing policy</td></tr>
+    <tr><td>Order type / tif / limit</td><td>partial (<code>alertPrice</code> present)</td><td class="ctr no">Low ~30%</td><td>Price present, semantics unknown; MKT vs LMT not stated</td></tr>
+    <tr><td>Option <code>conid</code></td><td>&mdash;</td><td class="ctr">N/A (derived)</td><td>Resolved via IBKR lookups; depends on strike+right+expiry</td></tr>
+</table>
+
+<p><strong>Worked example — Exit (Alert #4, CCJ)</strong></p>
+<table>
+    <tr><th>IBKR field</th><th>Mapped value</th><th class="ctr">Confidence</th><th>Why</th></tr>
+    <tr><td>Symbol</td><td><code>CCJ</code></td><td class="ctr yes">High ~95%</td><td>Direct</td></tr>
+    <tr><td>Expiry</td><td><code>20260313</code></td><td class="ctr yes">High ~90%</td><td>Clean</td></tr>
+    <tr><td>Strike</td><td><code>120</code></td><td class="ctr yes">High ~90%</td><td>Discrete <code>strikePrice</code> field — no parsing</td></tr>
+    <tr><td>Right</td><td><code>P</code> (from <code>optionType:"Puts"</code>)</td><td class="ctr yes">High ~90%</td><td>No competing <code>strikeDesc</code> — no conflict</td></tr>
+    <tr><td>Side</td><td><code>SELL</code>-to-close (from <code>exitAlert</code>)</td><td class="ctr part">Medium ~75%</td><td>Inference</td></tr>
+    <tr><td>Quantity to close</td><td>&mdash;</td><td class="ctr no">None 0%</td><td>Not present; staged exits need tracked remaining qty</td></tr>
+    <tr><td>Target position (<code>conid</code>)</td><td>&mdash;</td><td class="ctr">N/A (state)</td><td>Must match an open position, not resolved fresh</td></tr>
+</table>
+
+<p><strong>Overall auto-map accuracy (of the fields present):</strong></p>
+<table>
+    <tr><th>Scope</th><th class="ctr">Accuracy</th><th>Limiting factor</th></tr>
+    <tr><td>Exit alerts</td><td class="ctr part">~70&ndash;75%</td><td>Blocker is quantity/state, not field quality</td></tr>
+    <tr><td>Entry alerts</td><td class="ctr part">~55&ndash;60%</td><td>Right-field conflict + free-text strike parsing</td></tr>
+    <tr><td>A <strong>fully submittable</strong> order (all IBKR-required fields)</td><td class="ctr no">~0% today</td><td>Quantity, side-policy, order-type &amp; option <code>conid</code> all missing/unresolved</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Key insight:</strong> accuracy is limited not by parsing ability but by the <strong>alert's completeness</strong> and one <strong>data-integrity conflict</strong> (the option right). Even at 100% parse accuracy, an order cannot be placed without policy fields (sizing, order type) and contract resolution.
+</div>
+
+<div class="callout callout-warn">
+    <strong>Prerequisite — Defined ingest schema (semantic, versioned).</strong> A client-provided, versioned interface schema at the <strong>semantic level</strong> — structural types/enums <strong>plus</strong> documented field meanings (authoritative option-right source, side convention, price semantics, strike/expiry formats, straddle-leg and staged-exit representation) — is required to raise mapping confidence. This resolves the schema/quality gaps (&sect;6.B) and lifts entry-alert auto-map confidence from ~55% to ~90%+. It does <strong>not</strong> by itself resolve the data-policy gaps (&sect;6.A — sizing, order type) or the state/correlation gaps (&sect;6.C — position tracking, staged-exit quantity), which need business rules and stateful tracking regardless of schema.<br><br>
+    <strong>Required schema level:</strong> semantic interface contract (not merely structural). Structural-only would leave the option-right conflict unresolved; behavioural guarantees (<code>parent_id</code> always present, entry-before-exit ordering, <code>alert_id</code> idempotency) are the ideal next level and tie into the state gaps.
+</div>
+
+<h3>3.2 Two Avenues to Close the Data Gaps (both explored in Discovery)</h3>
+<p>The missing/ambiguous fields can be closed via two complementary avenues; Discovery should evaluate both and decide per field:</p>
+<ol>
+    <li><strong>Client-side — defined ingest schema (primary).</strong> The client supplies the missing values in the payload under a defined semantic schema (quantity, side, order type, tif, etc.). Recommended and most controllable.</li>
+    <li><strong>IBKR-side — tolerance for missing/default values (to explore in Discovery).</strong> Determine whether IBKR (or the account configuration) accepts a <strong>default</strong> for a missing field rather than rejecting the order. For example: <em>if quantity is absent, does IBKR accommodate a default (e.g. 1) to avoid a failure, or is quantity strictly required?</em></li>
+</ol>
+<div class="callout">
+    <strong>Discovery task:</strong> for <strong>each</strong> missing/ambiguous field (quantity, side, order type, tif, and the option-right ambiguity), test IBKR's behaviour — <strong>required vs optional vs defaulted</strong>. Where IBKR enforces a value, the ingest schema must supply it; where IBKR tolerates a safe default, that default may be used deliberately. Validated live against the API, not assumed.
+</div>
+<div class="callout callout-warn">
+    <strong>Caution:</strong> core order fields (quantity, side, contract) are typically <strong>required</strong> by IBKR and rejected if absent (trading on an assumed value is risky). Any default must be a <strong>deliberate, documented, client-approved</strong> decision — not silent behaviour. Realistic expectation: most gaps are closed by the schema, with defaults used only where IBKR explicitly supports them and the client agrees.
+</div>
+
+<h2>4. Does One Alert Map to One IBKR Request?</h2>
+<table>
+    <tr><th>Alert type</th><th>Maps to</th><th>Requests</th></tr>
+    <tr><td>Primary / Dip entry (single Call or Put)</td><td>1 contract-resolution sequence + 1 order</td><td>Resolution (multi-call) + 1 order (may return a reply/confirm prompt)</td></tr>
+    <tr><td>Straddle entry</td><td><strong>2 legs</strong> (call <strong>and</strong> put)</td><td>2 separate orders, or 1 multi-leg/combo — <strong>design decision</strong></td></tr>
+    <tr><td>Staged exit (<code>exit1/2/3</code>)</td><td>1 order <strong>per triggered stage</strong> on the held position</td><td>Potentially multiple SELL orders over time; targets the held qty, not a re-open</td></tr>
+</table>
+<p><strong>Therefore</strong> each alert triggers: (1) contract resolution (1&ndash;3 lookups), (2) order construction with policy-supplied fields the alert lacks, (3) one or more submissions (single, straddle legs, or staged exits) — each possibly needing a reply/confirmation per the earlier IBKR probe.</p>
+
+<h2>5. Auto-Trading Considerations (Entry vs Exit)</h2>
+<ul>
+    <li><strong>Entry</strong> alerts open a position (BUY-to-open) — need sizing + order-type policy.</li>
+    <li><strong>Exit</strong> alerts close an existing position (SELL-to-close) — <strong>require prior state</strong>: which position, opened by which entry, and remaining quantity after earlier staged exits. Exits cannot be treated as standalone orders.</li>
+    <li><strong>Straddles</strong> need both legs handled atomically (or defined behaviour if one fills and the other doesn't) — ties to Response Scenario 3/4 (partial success).</li>
+    <li><strong>Staged exits</strong> (<code>exitNTriggered</code>) mean the system must know how much was already closed to size the next exit.</li>
+</ul>
+
+<h2>6. Gaps to Use This Alert to Trigger IBKR</h2>
+<h3>A. Data gaps (fields for a valid order)</h3>
+<ol>
+    <li>Position size / quantity — needs a sizing policy.</li>
+    <li>Side (BUY/SELL) — inferred; confirm open vs close semantics.</li>
+    <li>Order type + limit/market + tif — policy needed.</li>
+    <li>Specific option <code>conid</code> — resolved via IBKR lookups.</li>
+    <li>Account — system configuration.</li>
+</ol>
+<h3>B. Schema / quality gaps</h3>
+<ol start="6">
+    <li>Entry vs exit schema differ (<code>strikeDesc</code> vs <code>strikePrice</code>) — two parse paths.</li>
+    <li><code>strikeDesc</code> free-text parsing (extract expiry, strike, right reliably).</li>
+    <li><code>optionType</code> vs <code>strikeDesc</code> right mismatch — SME clarification (data-integrity risk).</li>
+    <li><code>Straddles</code> expansion — one alert &rarr; two contracts; mapper must fan out.</li>
+    <li>Date/number format normalization (<code>alertPrice</code> numeric vs <code>strikePrice</code> string; expiry format).</li>
+</ol>
+<h3>C. State / correlation gaps</h3>
+<ol start="11">
+    <li>Position tracking — exits need the open position and remaining quantity.</li>
+    <li>Parent/child correlation via <code>parent_id</code> (straddle legs, dip-to-primary).</li>
+    <li>Idempotency — map <code>alert_id</code> to a client order id (<code>cOID</code>) to avoid duplicates on retry.</li>
+</ol>
+<h3>D. Auto-trading policy gaps (business rules)</h3>
+<ol start="14">
+    <li>Sizing rules, max exposure, per-symbol limits.</li>
+    <li>Entry filters — trade every alert, or only certain <code>riskLevel</code>s?</li>
+    <li>Straddle leg-failure handling (partial fill).</li>
+    <li>Exit reconciliation — tracked position vs IBKR position.</li>
+</ol>
+
+<h2>7. Implications for the Build</h2>
+<ul>
+    <li>The <strong>DataMapper is non-trivial</strong> — parses two schemas, resolves option contracts via IBKR lookups, expands straddles, applies policy fields the alert lacks. More than field renaming.</li>
+    <li><strong>State is required</strong> — a position/correlation store for exits and staged exits; the pipeline is <strong>not stateless</strong> in auto-trading.</li>
+    <li>The four <strong>Response Scenarios</strong> now have concrete drivers: straddle leg partial fill (Scenario 3), staged/partial exits (Scenario 4).</li>
+    <li>Reinforces the earlier finding that order submission is <strong>multi-step</strong> (resolve &rarr; submit &rarr; reply/confirm), now compounded by option-contract resolution and multi-leg/staged expansion.</li>
+</ul>
+
+<h2>8. Open Questions for the SME Deep-Dive</h2>
+<ol>
+    <li>Confirm side semantics: entry = BUY-to-open, exit = SELL-to-close? Any short/write cases?</li>
+    <li>Where does <strong>position size</strong> come from (fixed lots, % capital, per-alert)?</li>
+    <li><strong>Order type policy:</strong> market vs limit; is <code>alertPrice</code>/<code>exit.price</code> an execution limit or reference?</li>
+    <li>Resolve the <strong><code>optionType</code> vs <code>strikeDesc</code> right</strong> discrepancy — which field is authoritative?</li>
+    <li>How is <code>strikeDesc</code> guaranteed parseable (formal grammar / fixed format)?</li>
+    <li><strong>Straddle:</strong> two independent orders or a combo? Behaviour if one leg fails?</li>
+    <li><strong>Staged exits:</strong> what proportion does each stage close? How is remaining quantity known?</li>
+    <li>Does <strong>every</strong> alert auto-trade, or are there filters (riskLevel, symbol allow-list, market hours)?</li>
+    <li>Is the <strong>parent</strong> of a dip/straddle always previously received (for correlation)?</li>
+    <li>Required <strong>idempotency / dedupe</strong> behaviour on repeated <code>alert_id</code>.</li>
+    <li>Can the client provide a <strong>defined, versioned ingest schema at the semantic level</strong> (types/enums + authoritative field meanings — option right, side, price semantics, strike/expiry formats, straddle-leg and staged-exit representation)? This is the single biggest lever on mapping accuracy.</li>
+    <li>For each missing/ambiguous field, does <strong>IBKR accept a default or is the field strictly required</strong> (e.g. if quantity is absent, does IBKR accommodate a default such as 1, or reject the order)? To be tested live in Discovery for every missing item, with any default confirmed as a deliberate, client-approved decision.</li>
+</ol>
+
+<h2>9. Bottom Line</h2>
+<div class="callout callout-ok">
+    A single upstream alert <strong>does not map one-to-one to a single IBKR request.</strong> Each alert requires (a) an <strong>option contract-resolution sequence</strong>, (b) <strong>enrichment</strong> with order parameters the alert does not carry (quantity, side, order type, tif, account), and (c) potentially <strong>multiple order submissions</strong> (straddle legs; staged exits) — with <strong>stateful position/parent correlation</strong> for exits. The alert is a trading intent; the Data Sync Layer / DataMapper must translate it into one or more fully-specified IBKR orders under auto-trading policies still to be confirmed with the SME.
+</div>
+
+<div class="footer">www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.</div>
+</body>
+</html>

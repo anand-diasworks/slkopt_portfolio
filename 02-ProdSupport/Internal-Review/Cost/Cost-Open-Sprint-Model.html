@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Cost Estimate — Open Sprint Model | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 960px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.5em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta { display: flex; gap: 24px; font-size: 0.82em; color: #616161; margin-top: 8px; flex-wrap: wrap; }
+        .meta div span:first-child { font-weight: 600; color: #212121; }
+        h2 { font-size: 1.25em; color: #1a237e; margin: 28px 0 10px 0; padding-bottom: 5px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #1a237e; margin: 20px 0 8px 0; }
+        p { margin: 6px 0 10px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.88em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 12px 16px; margin: 14px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .callout-note { border-left-color: #ff6f00; background: #fff3e0; }
+        .footer { margin-top: 36px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Cost Estimate — Open Sprint Model</span>
+</div>
+
+<div class="header">
+    <h1>Cost Estimate — Open Sprint Model</h1>
+    <p>Flexible capacity retainer for SleekOptions Platform Operations & Feature Development</p>
+    <div class="meta">
+        <div><span>Client:</span> Sleek Options</div>
+        <div><span>Provider:</span> Dias.Works</div>
+        <div><span>Date:</span> August 2026</div>
+        <div><span>Model:</span> T&M Retainer — Open Sprint</div>
+    </div>
+</div>
+
+<h2>1. Engagement Model</h2>
+<p>This is a <strong>Time & Material retainer</strong> with open sprint planning. Dias.Works provides a dedicated shared resource on a monthly capacity basis. Sprint content is flexible — highest-priority items (maintenance or features) are picked up each cycle based on Sleek Options' direction.</p>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Resource</td><td>1 shared resource (.NET, C#)</td></tr>
+    <tr><td>Sprint cadence</td><td>2 weeks</td></tr>
+    <tr><td>Scope coverage</td><td>Track 1 (Maintenance) + Track 2 (Features) — flexible allocation per sprint</td></tr>
+    <tr><td>Priority setting</td><td>Sleek Options decides sprint priorities; Dias.Works advises on feasibility</td></tr>
+    <tr><td>Minimum commitment</td><td>6 months</td></tr>
+    <tr><td>Billing</td><td>Monthly, based on actual hours within min/max band</td></tr>
+</table>
+
+<h2>2. Schedule</h2>
+
+<h3>Phase View</h3>
+<table>
+    <tr><th>Phase</th><th>Duration</th><th>Content</th></tr>
+    <tr><td>Phase 1 — Transition</td><td>Weeks 1–3</td><td>Knowledge transfer, environment access, backlog creation, shadow period</td></tr>
+    <tr><td>Phase 2 — SOPs & Governance</td><td>Weeks 2–4</td><td>SOPs, SLAs, escalation matrix, incident tracking, ownership sign-off</td></tr>
+    <tr><td>Phase 3 — Production + Features</td><td>Week 5 onward</td><td>Open sprints — mix of maintenance and features based on priority</td></tr>
+</table>
+
+<h3>Monthly Capacity — Open Sprint</h3>
+<table>
+    <tr><th>Month</th><th>Focus</th><th>Billable Hours</th></tr>
+    <tr><td>Month 1</td><td>Transition (Phase 1 + 2)</td><td class="num">80–120</td></tr>
+    <tr><td>Month 2</td><td>Maintenance ramp-up + first feature sprint</td><td class="num">80–132</td></tr>
+    <tr><td>Month 3+</td><td>Steady state — open sprints (maintenance + features)</td><td class="num">80–132</td></tr>
+</table>
+
+<div class="callout">
+    <strong>Open Sprint principle:</strong> Each 2-week sprint is planned at sprint start. Sleek Options sets priorities from the combined backlog (maintenance tickets + feature requests). No fixed scope commitment per sprint — maximum flexibility.
+</div>
+
+<h3>Sprint Allocation (Indicative)</h3>
+<table>
+    <tr><th>Scenario</th><th>Track 1 (Maintenance)</th><th>Track 2 (Features)</th><th>Total/Sprint</th></tr>
+    <tr><td>Heavy maintenance month</td><td class="num">50 hrs</td><td class="num">16 hrs</td><td class="num">66 hrs</td></tr>
+    <tr><td>Balanced month</td><td class="num">30 hrs</td><td class="num">36 hrs</td><td class="num">66 hrs</td></tr>
+    <tr><td>Feature-heavy month</td><td class="num">20 hrs</td><td class="num">46 hrs</td><td class="num">66 hrs</td></tr>
+</table>
+<p><em>Allocation varies per sprint based on priorities. Numbers above are per-sprint at full capacity (132 hrs/month = 2 sprints × 66 hrs).</em></p>
+
+<h2>3. Cost</h2>
+
+<h3>Rate</h3>
+<table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Billing rate</td><td><strong>₹650/hr</strong></td></tr>
+    <tr><td>USD equivalent</td><td>~$6.75/hr (@ ₹96/USD)</td></tr>
+    <tr><td>Resource</td><td>1 shared (.NET, C#)</td></tr>
+</table>
+
+<h3>Monthly Billing — Min / Max Band</h3>
+<table>
+    <tr><th>Parameter</th><th>Minimum</th><th>Maximum</th></tr>
+    <tr><td>Billable hours/month</td><td class="num">80 hrs</td><td class="num">132 hrs</td></tr>
+    <tr><td>Monthly cost (INR)</td><td class="currency">₹52,000</td><td class="currency">₹85,800</td></tr>
+    <tr><td>Monthly cost (USD)</td><td class="currency">$540</td><td class="currency">$895</td></tr>
+</table>
+
+<div class="callout-note callout">
+    <strong>Min/Max explained:</strong><br>
+    • <strong>Minimum (80 hrs):</strong> Guaranteed monthly commitment from client — covers base maintenance and partial feature work.<br>
+    • <strong>Maximum (132 hrs):</strong> Full capacity of the shared resource (75% utilization of 176 working hours).<br>
+    • Actual billing each month falls within this band based on sprint commitments and actuals.
+</div>
+
+<h3>Cost Projections</h3>
+<table>
+    <tr><th>Scenario</th><th>Hrs/Month</th><th>Monthly (INR)</th><th>Monthly (USD)</th><th>Annual (INR)</th><th>Annual (USD)</th></tr>
+    <tr><td>Minimum utilization</td><td class="num">80</td><td class="currency">₹52,000</td><td class="currency">$540</td><td class="currency">₹6,24,000</td><td class="currency">$6,500</td></tr>
+    <tr><td>Average utilization (~100 hrs)</td><td class="num">100</td><td class="currency">₹65,000</td><td class="currency">$675</td><td class="currency">₹7,80,000</td><td class="currency">$8,125</td></tr>
+    <tr><td>Full capacity</td><td class="num">132</td><td class="currency">₹85,800</td><td class="currency">$895</td><td class="currency">₹10,29,600</td><td class="currency">$10,725</td></tr>
+</table>
+
+<h3>Transition Cost (Month 1)</h3>
+<table>
+    <tr><th>Phase</th><th>Estimated Hours</th><th>Cost (INR)</th><th>Cost (USD)</th></tr>
+    <tr><td>Phase 1: Handoff & KT</td><td class="num">60–80</td><td class="currency">₹39,000 – ₹52,000</td><td class="currency">$405 – $540</td></tr>
+    <tr><td>Phase 2: SOPs & Transition</td><td class="num">20–40</td><td class="currency">₹13,000 – ₹26,000</td><td class="currency">$135 – $270</td></tr>
+    <tr class="total-row"><td><strong>Month 1 Total</strong></td><td class="num"><strong>80–120</strong></td><td class="currency"><strong>₹52,000 – ₹78,000</strong></td><td class="currency"><strong>$540 – $810</strong></td></tr>
+</table>
+
+<h3>6-Month Projection (Minimum Commitment Period)</h3>
+<table>
+    <tr><th>Month</th><th>Hours</th><th>Invoice (INR)</th><th>Invoice (USD)</th><th>Focus</th></tr>
+    <tr><td>Month 1</td><td class="num">80–120</td><td class="currency">₹52,000 – ₹78,000</td><td class="currency">$540 – $810</td><td>Transition</td></tr>
+    <tr><td>Month 2</td><td class="num">80–132</td><td class="currency">₹52,000 – ₹85,800</td><td class="currency">$540 – $895</td><td>Ramp-up</td></tr>
+    <tr><td>Month 3</td><td class="num">80–132</td><td class="currency">₹52,000 – ₹85,800</td><td class="currency">$540 – $895</td><td>Open sprint</td></tr>
+    <tr><td>Month 4</td><td class="num">80–132</td><td class="currency">₹52,000 – ₹85,800</td><td class="currency">$540 – $895</td><td>Open sprint</td></tr>
+    <tr><td>Month 5</td><td class="num">80–132</td><td class="currency">₹52,000 – ₹85,800</td><td class="currency">$540 – $895</td><td>Open sprint</td></tr>
+    <tr><td>Month 6</td><td class="num">80–132</td><td class="currency">₹52,000 – ₹85,800</td><td class="currency">$540 – $895</td><td>Open sprint</td></tr>
+    <tr class="total-row"><td><strong>6-Month Range</strong></td><td class="num"><strong>480–792</strong></td><td class="currency"><strong>₹3,12,000 – ₹5,14,800</strong></td><td class="currency"><strong>$3,250 – $5,365</strong></td><td></td></tr>
+</table>
+
+<h2>4. Terms</h2>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Minimum commitment</td><td>6 months from engagement start</td></tr>
+    <tr><td>Minimum monthly hours</td><td>80 hours (guaranteed by client)</td></tr>
+    <tr><td>Maximum monthly hours</td><td>132 hours (resource capacity ceiling)</td></tr>
+    <tr><td>Invoice frequency</td><td>Monthly (based on actuals within band)</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from invoice date</td></tr>
+    <tr><td>Currency</td><td>INR (primary); USD equivalent noted</td></tr>
+    <tr><td>Rate review</td><td>After 12 months or upon renewal</td></tr>
+    <tr><td>Sprint planning</td><td>Bi-weekly; priorities set by Sleek Options</td></tr>
+    <tr><td>Reporting</td><td>Sprint review + monthly operational summary</td></tr>
+    <tr><td>Taxes</td><td>All costs exclusive of GST / applicable taxes</td></tr>
+    <tr><td>Exit clause</td><td>30-day written notice after minimum commitment period</td></tr>
+</table>
+
+<h2>5. What's Included</h2>
+<table>
+    <tr><th>Coverage</th><th>Included</th></tr>
+    <tr><td>Platform monitoring & incident response</td><td>✔</td></tr>
+    <tr><td>Production bug fixes</td><td>✔</td></tr>
+    <tr><td>User/auth/subscription support</td><td>✔</td></tr>
+    <tr><td>Tradier & Stripe integration support</td><td>✔</td></tr>
+    <tr><td>Symbol onboarding</td><td>✔</td></tr>
+    <tr><td>System maintenance & security patches</td><td>✔</td></tr>
+    <tr><td>Feature development (sprint-planned)</td><td>✔</td></tr>
+    <tr><td>Documentation maintenance</td><td>✔</td></tr>
+    <tr><td>Sprint planning & review reports</td><td>✔</td></tr>
+    <tr><td>Monthly operational health report</td><td>✔</td></tr>
+</table>
+
+<h2>6. Advantages of Open Sprint Model</h2>
+<table>
+    <tr><th>#</th><th>Advantage</th></tr>
+    <tr><td>1</td><td>Maximum flexibility — reprioritize work every 2 weeks based on business needs</td></tr>
+    <tr><td>2</td><td>No fixed feature commitment — pivot between maintenance and features freely</td></tr>
+    <tr><td>3</td><td>Predictable cost range — min/max band provides budget certainty</td></tr>
+    <tr><td>4</td><td>Single resource, dual-track coverage — efficient for low-to-medium volume</td></tr>
+    <tr><td>5</td><td>Scale up/down within band — use more hours in busy months, fewer in quiet months</td></tr>
+</table>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.
+</div>
+
+</body>
+</html>

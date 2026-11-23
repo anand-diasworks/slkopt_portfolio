@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minutes of Meeting — Dias.Works &amp; Sleek Options</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'EB Garamond', Garamond, serif;
+      font-size: 14px;
+      color: #212121;
+      background: #ffffff;
+      padding: 0;
+      margin: 0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 20mm 25mm 25mm 25mm;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #1a237e, #22c186);
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .header-logo {
+      width: 100px;
+      height: auto;
+    }
+
+    .header-title {
+      text-align: center;
+      flex: 1;
+    }
+
+    .header-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .header-title p {
+      font-size: 13px;
+      color: #e0e0e0;
+      margin-top: 4px;
+    }
+
+    /* Gradient bar */
+    .gradient-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #1a237e, #22c186);
+      margin-bottom: 24px;
+      border-radius: 2px;
+    }
+
+    /* Meta info */
+    .meta-section {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .meta-section p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+
+    .meta-section strong {
+      color: #1a237e;
+    }
+
+    /* Sections */
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a237e;
+      margin: 28px 0 12px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #22c186;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #212121;
+      margin: 18px 0 8px 0;
+    }
+
+    p, li {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #212121;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 12px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+    }
+
+    th {
+      background: #1a237e;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 13px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f5f5f5;
+    }
+
+    /* Status badges */
+    .status-pending {
+      display: inline-block;
+      background: #ff6f00;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-completed {
+      display: inline-block;
+      background: #22c186;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      position: absolute;
+      bottom: 15mm;
+      left: 25mm;
+      right: 25mm;
+      text-align: center;
+      font-size: 11px;
+      color: #616161;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 10px;
+    }
+
+    /* Print */
+    @media print {
+      body { margin: 0; }
+      .page {
+        width: 100%;
+        padding: 15mm 20mm 20mm 20mm;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">
+      <img src="../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works" style="width:100px; height:auto;" onerror="this.outerHTML='<span style=font-size:18px;font-weight:700;color:#1a237e>Dias.Works</span>'">
+    </div>
+    <div class="header-title">
+      <h1>Minutes of Meeting</h1>
+      <p>Dias.Works &amp; Sleek Options</p>
+    </div>
+    <div style="width:100px;"></div>
+  </div>
+
+  <div class="gradient-bar"></div>
+
+  <!-- Meta -->
+  <div class="meta-section">
+    <p><strong>Date:</strong> 14 June 2026</p>
+    <p><strong>Subject:</strong> Initial Discussion — Application Maintenance &amp; Modernization</p>
+    <p><strong>Location:</strong> Virtual</p>
+  </div>
+
+  <!-- Participants -->
+  <h2>Participants</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Organization</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Anand Kasiraju</td>
+        <td>Dias.Works</td>
+        <td>Project Decisions</td>
+      </tr>
+      <tr>
+        <td>Vinod Achanta</td>
+        <td>Dias.Works</td>
+        <td>Legal Signatory</td>
+      </tr>
+      <tr>
+        <td>Chandrasekhar Vinnakota (Chandu)</td>
+        <td>Sleek Options</td>
+        <td>Tech Partner</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Agenda -->
+  <h2>Agenda</h2>
+  <ul>
+    <li>Understand Sleek Options business and problem statement</li>
+    <li>Dias.Works to suggest options for application maintenance services</li>
+  </ul>
+
+  <!-- Discussion Summary -->
+  <h2>Discussion Summary</h2>
+
+  <h3>Sleek Options Business Overview</h3>
+  <ul>
+    <li><strong>Domain:</strong> Signal alerts for stocks (options trading)</li>
+    <li><strong>Target Audience:</strong> Customers interested in options trading who use the platform to monitor best symbols</li>
+    <li><strong>Business Model:</strong> Initially B2C, now transitioning to B2B</li>
+    <li><strong>Customer Base:</strong> Customers on annual subscriptions</li>
+    <li><strong>Service Usage:</strong> Daily signals (alerts) with no set limit — currently a promotional offer</li>
+    <li><strong>Signal Success Rate:</strong> 90%</li>
+  </ul>
+
+  <h3>Current Tech Stack</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Technology</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Website Deployment</td>
+        <td>GoDaddy CPanel</td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td>SQL Server</td>
+      </tr>
+      <tr>
+        <td>Data Pipeline</td>
+        <td>DBMart</td>
+      </tr>
+      <tr>
+        <td>Front End</td>
+        <td>.NET</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Goals Discussed</h3>
+  <ul>
+    <li><strong>Immediate:</strong> Start with maintaining the existing portal</li>
+    <li><strong>Future:</strong> Cloud migration from Azure and platform modernization (to be explored as future independent projects)</li>
+  </ul>
+
+  <h3>Dias.Works Suggestions</h3>
+  <ul>
+    <li>Draft a scope of work document including tech stack details and expected services</li>
+    <li>Define scope and deliverables first; Dias.Works will then plan resourcing accordingly</li>
+    <li>Establish a monthly payment model</li>
+    <li>Explore options of cloud migration from Azure and platform modernization — to be explored as future independent projects</li>
+  </ul>
+
+  <!-- Action Items -->
+  <h2>Action Items</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Action Item</th>
+        <th>Owner</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Indicate a budget</td>
+        <td>Chandu</td>
+        <td><span class="status-pending">Pending</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Scope Draft</td>
+        <td>Chandu</td>
+        <td><span class="status-pending">Pending</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Share Dias.Works contact email</td>
+        <td>Anand</td>
+        <td><span class="status-completed">Completed</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Dias.Works Legal signatory</td>
+        <td>Vinod Achanta</td>
+        <td><span class="status-pending">Pending</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Project Decisions</td>
+        <td>Anand Kasiraju</td>
+        <td><span class="status-pending">Pending</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Statement of Work preparation (subject to availability of scope and budget)</td>
+        <td>Anand</td>
+        <td><span class="status-pending">Pending</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Next Steps -->
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Chandu to share budget indication and scope draft</li>
+    <li>Dias.Works to prepare Statement of Work once scope and budget are available</li>
+  </ul>
+
+  <!-- Footer -->
+  <div class="footer">
+    www.dias.works &nbsp;|&nbsp; Copyright &copy; 2026 Dias.Works. All rights reserved.
+  </div>
+
+</div>
+
+</body>
+</html>

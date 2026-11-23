@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Statement of Work — SleekOptions Platform | Dias.Works</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.6; color: #212121; max-width: 900px; margin: 0 auto; padding: 0 24px 36px 24px; background: #fff; font-size: 14px; }
+        .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; margin: 0 -24px 0 -24px; }
+        .topbar img { height: 36px; }
+        .topbar .doc-title { color: #fff; font-size: 0.9em; font-weight: 600; }
+        .header { padding: 20px 0 14px 0; margin-bottom: 20px; border-bottom: 2px solid #1a237e; }
+        .header h1 { font-size: 1.6em; color: #1a237e; margin-bottom: 4px; }
+        .header p { font-size: 0.88em; color: #616161; }
+        .meta-table { border: none; margin: 12px 0 0 0; font-size: 0.9em; }
+        .meta-table td { border: none; padding: 3px 12px 3px 0; vertical-align: top; }
+        .meta-table td:first-child { font-weight: 600; color: #616161; width: 180px; }
+        h2 { font-size: 1.25em; color: #1a237e; margin: 28px 0 10px 0; padding-bottom: 4px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.05em; color: #424242; margin: 18px 0 6px 0; }
+        p { margin: 4px 0 8px 0; font-size: 0.92em; }
+        ul { margin: 6px 0 12px 20px; }
+        li { margin: 4px 0; font-size: 0.92em; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 0.9em; }
+        th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; }
+        th { background: #f5f5f5; font-weight: 700; color: #1a237e; }
+        td.num { text-align: center; }
+        td.currency { text-align: right; font-family: 'Consolas', monospace; }
+        tr:nth-child(even) { background: #fafafa; }
+        tr.total-row { background: #e8eaf6 !important; font-weight: 700; }
+        tr.total-row td { border-top: 2px solid #1a237e; }
+        .callout { border-left: 4px solid #1a237e; background: #e8eaf6; padding: 10px 14px; margin: 12px 0; font-size: 0.88em; border-radius: 0 4px 4px 0; }
+        .sig-block { margin-top: 40px; display: flex; gap: 60px; }
+        .sig-col { flex: 1; }
+        .sig-col p { margin: 4px 0; font-size: 0.88em; }
+        .sig-line { border-bottom: 1px solid #212121; height: 40px; margin: 20px 0 4px 0; }
+        .footer { margin-top: 40px; padding: 14px 0; border-top: 2px solid #1a237e; font-size: 0.78em; color: #616161; text-align: center; }
+        @media print { body { padding: 0 16px 16px 16px; } .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Statement of Work</span>
+</div>
+
+<div class="header">
+    <h1>Statement of Work</h1>
+    <p>SleekOptions Platform — Operations, Support & Maintenance</p>
+    <table class="meta-table">
+        <tr><td>Client</td><td>Sleek Options</td></tr>
+        <tr><td>Service Provider</td><td>Dias.Works</td></tr>
+        <tr><td>Effective Date</td><td>_______________ 2026</td></tr>
+        <tr><td>Version</td><td>1.0</td></tr>
+        <tr><td>SOW Reference</td><td>SOW/DW/SO/2026-001</td></tr>
+    </table>
+</div>
+
+<h2>1. Purpose</h2>
+<p>This Statement of Work defines the services, deliverables, timeline, commercial terms, and working arrangements for the engagement between Dias.Works (Service Provider) and Sleek Options (Client) for the operations, support, maintenance, and feature development of the SleekOptions trading alerts platform.</p>
+
+<h2>2. Background</h2>
+<p>Sleek Options operates a stock options signal alert platform that helps traders monitor and identify the best symbols for options trading. The platform currently runs on GoDaddy CPanel with Azure cloud services, .NET front-end, SQL Server database, and DBMart data pipeline.</p>
+<p>Sleek Options requires a technology partner to maintain the existing portal and deliver planned feature enhancements. Platform modernization is agreed as a separate future project and is not in scope of this SOW.</p>
+
+<h2>3. Scope of Services</h2>
+
+<h3>3.1 Track 1 — Maintenance & Operations</h3>
+<p>Track 1 covers the full lifecycle of operational ownership: transition, stabilization, and ongoing production maintenance.</p>
+
+<h3>Phase 1: Handoff & Knowledge Transition</h3>
+<ul>
+    <li>Technology stack walkthrough (GoDaddy, Azure, .NET, SQL Server, DBMart)</li>
+    <li>Business domain knowledge transfer (options trading, alert logic, subscription model, Tradier integration)</li>
+    <li>Codebase handover — Git repository access, code walkthrough, architecture review</li>
+    <li>Environment access provisioning (hosting, cloud, database, payment systems, monitoring tools)</li>
+    <li>Existing documentation review (if available)</li>
+    <li>Shadow period — observe current operations alongside Sleek Options team</li>
+</ul>
+
+<h3>Phase 2: SOPs, SLAs & Access Transition</h3>
+<ul>
+    <li>Define or adopt SOPs for monitoring, incident management, deployment, and maintenance</li>
+    <li>Formalize SLAs with response/resolution targets</li>
+    <li>Establish support communication channels and escalation matrix</li>
+    <li>Set up incident tracking and reporting mechanisms</li>
+    <li>Define governance structure and review cadence</li>
+    <li>Complete operational ownership transition</li>
+</ul>
+
+<h3>Phase 3: Production Maintenance (Ongoing)</h3>
+<ul>
+    <li>Platform Monitoring & Incident Management</li>
+    <li>User Login & Authentication Support</li>
+    <li>Database Administration & Support</li>
+    <li>Subscription & Customer Account Management</li>
+    <li>Alerting System Operations</li>
+    <li>Tradier Integration Support</li>
+    <li>Payment Processing & Billing Support (Stripe)</li>
+    <li>Symbol Onboarding & Market Support</li>
+    <li>System Maintenance (patches, deployments, infrastructure health)</li>
+    <li>Bug Fixes</li>
+    <li>Minor Enhancements</li>
+    <li>Documentation Maintenance</li>
+</ul>
+
+<h3>3.2 Track 2 — Feature Development</h3>
+<p>Track 2 covers planned feature development beyond minor enhancements. Work is planned around available capacity outside Track 1 commitments and delivered through sprint cycles.</p>
+
+<p><strong>Key Principle:</strong> Track 1 is the primary track. Track 2 fills idle capacity in Track 1.</p>
+
+<p><strong>Agreed feature scope:</strong></p>
+<table>
+    <tr><th>#</th><th>Feature</th><th>Priority</th></tr>
+    <tr><td>F1</td><td>Focus symbol signals to send via API to Tradier</td><td>High</td></tr>
+    <tr><td>F2</td><td>Move all legacy pages to new website and decommission old website</td><td>High</td></tr>
+    <tr><td>F3</td><td>Move infrastructure to low-cost environment (from Azure)</td><td>High</td></tr>
+    <tr><td>F4</td><td>DB performance optimization</td><td>High</td></tr>
+</table>
+
+<p>Feature prioritization per sprint will be determined by Sleek Options. Additional features may be added to the backlog during the engagement.</p>
+
+<h3>3.3 Exclusions</h3>
+<ul>
+    <li>Platform modernization (agreed as a separate future project)</li>
+    <li>Front-end migration from .NET to React (future scope)</li>
+    <li>New customer acquisition or marketing activities</li>
+    <li>Third-party vendor management (Tradier, Stripe, GoDaddy) beyond integration support</li>
+</ul>
+
+<h2>4. Timeline</h2>
+
+<table>
+    <tr><th>Phase</th><th>Duration</th><th>Period</th></tr>
+    <tr><td>Phase 1 — Handoff & Knowledge Transition</td><td>2–3 weeks</td><td>Weeks 1–3</td></tr>
+    <tr><td>Phase 2 — SOPs, SLAs & Access Transition</td><td>1–2 weeks</td><td>Weeks 2–4</td></tr>
+    <tr><td>Phase 3 — Production Maintenance + Track 2 Features</td><td>Ongoing</td><td>Week 4 onward</td></tr>
+</table>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Initial engagement period</td><td>5–6 months</td></tr>
+    <tr><td>Sprint cadence</td><td>2 weeks</td></tr>
+    <tr><td>Prioritization</td><td>Sleek Options sets sprint priorities and maintenance ticket priority</td></tr>
+</table>
+
+<h2>5. Resource</h2>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Team size</td><td>1 shared resource</td></tr>
+    <tr><td>Skills</td><td>.NET, C#, SQL Server</td></tr>
+    <tr><td>Allocation</td><td>Track 1 + Track 2 (shared capacity)</td></tr>
+    <tr><td>Working model</td><td>Remote; sprint-based delivery</td></tr>
+</table>
+
+<h2>6. Commercial Terms</h2>
+
+<h3>6.1 Pricing</h3>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Billing rate</td><td>₹600 – ₹650 per hour</td></tr>
+    <tr><td>Partnership adjustment</td><td>~20% goodwill adjustment applied (long-term partnership consideration)</td></tr>
+    <tr><td>Monthly budget</td><td>₹50,000 – ₹55,000 (exclusive of GST)</td></tr>
+    <tr><td>Monthly billable hours</td><td>80 hours</td></tr>
+    <tr><td>Billing basis</td><td>Effort-based (actual clock hours)</td></tr>
+</table>
+
+<h3>6.2 Rate Revision</h3>
+<table>
+    <tr><th>Period</th><th>Revision</th></tr>
+    <tr><td>After 6 months (first revision)</td><td>+20% on billing rate</td></tr>
+    <tr><td>Year 2 onward</td><td>Standard Rate Revision (SRR) +15% annually</td></tr>
+</table>
+
+<h3>6.3 Billing & Payment</h3>
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Invoice frequency</td><td>Monthly</td></tr>
+    <tr><td>Invoice basis</td><td>Actual hours worked (clock hours, capped at 80/month)</td></tr>
+    <tr><td>GST</td><td>Applicable; added on every invoice</td></tr>
+    <tr><td>Payment terms</td><td>Net 15 days from invoice date</td></tr>
+    <tr><td>Currency</td><td>INR</td></tr>
+</table>
+
+<h2>7. Deliverables</h2>
+
+<table>
+    <tr><th>#</th><th>Deliverable</th><th>Frequency</th></tr>
+    <tr><td>1</td><td>Knowledge transition documentation</td><td>Phase 1 (one-time)</td></tr>
+    <tr><td>2</td><td>SOPs, SLA matrix, governance plan</td><td>Phase 2 (one-time)</td></tr>
+    <tr><td>3</td><td>Ongoing operational support & incident resolution</td><td>Continuous</td></tr>
+    <tr><td>4</td><td>Monthly operational health report</td><td>Monthly</td></tr>
+    <tr><td>5</td><td>Sprint planning & review reports</td><td>Per sprint (bi-weekly)</td></tr>
+    <tr><td>6</td><td>Working features deployed to production</td><td>Per sprint</td></tr>
+    <tr><td>7</td><td>Updated technical & operational documentation</td><td>Ongoing</td></tr>
+</table>
+
+<h2>8. Responsibilities</h2>
+
+<h3>8.1 Dias.Works (Service Provider)</h3>
+<ul>
+    <li>Provide 1 dedicated shared resource (.NET, C#) for the engagement duration</li>
+    <li>Execute all scope items as defined in Section 3</li>
+    <li>Deliver KT documentation, SOPs, and operational artifacts</li>
+    <li>Provide sprint planning, execution, and review reports</li>
+    <li>Maintain platform stability and resolve production incidents per SLAs</li>
+    <li>Deliver features per agreed sprint priorities</li>
+    <li>Provide monthly operational health reports</li>
+</ul>
+
+<h3>8.2 Sleek Options (Client)</h3>
+<ul>
+    <li>Provide knowledge transfer sessions during transition (Phase 1)</li>
+    <li>Provision environment access (hosting, cloud, database, payment systems, Git)</li>
+    <li>Set sprint priorities and maintenance ticket priorities</li>
+    <li>Accept/sign-off on delivered features</li>
+    <li>Provide timely decisions on escalated items</li>
+    <li>Make payments per agreed billing terms</li>
+    <li>Assign a point of contact for day-to-day communication</li>
+</ul>
+
+<h2>9. Governance</h2>
+
+<table>
+    <tr><th>Forum</th><th>Frequency</th><th>Purpose</th></tr>
+    <tr><td>Daily standup (Phase 1 only)</td><td>Daily</td><td>KT progress, blockers</td></tr>
+    <tr><td>Sprint planning</td><td>Bi-weekly</td><td>Prioritize and commit sprint items</td></tr>
+    <tr><td>Sprint review</td><td>Bi-weekly</td><td>Demo, acceptance, retrospective</td></tr>
+    <tr><td>Monthly operational review</td><td>Monthly</td><td>SLA performance, health report, plan adjustments</td></tr>
+</table>
+
+<h2>10. Assumptions</h2>
+<ul>
+    <li>Sleek Options will provide timely access to personnel, systems, and documentation for knowledge transition</li>
+    <li>Phase 1 and Phase 2 are prerequisites before assuming full operational ownership</li>
+    <li>Track 1 maintenance volume is expected to be low; Track 2 fills remaining capacity</li>
+    <li>Feature estimates are indicative until confirmed post-KT</li>
+    <li>Platform modernization is a separate future engagement (not in scope)</li>
+    <li>1 shared resource serves both tracks; no additional specialist assumed at this time</li>
+</ul>
+
+<h2>11. Term & Termination</h2>
+
+<table>
+    <tr><th>Parameter</th><th>Detail</th></tr>
+    <tr><td>Initial term</td><td>5–6 months from effective date</td></tr>
+    <tr><td>Renewal</td><td>Auto-renewal on monthly basis after initial term unless terminated</td></tr>
+    <tr><td>Termination notice</td><td>30 days written notice by either party</td></tr>
+    <tr><td>Transition-out</td><td>Upon termination, Dias.Works will provide 2 weeks of knowledge transfer back to Sleek Options or successor</td></tr>
+</table>
+
+<h2>12. Confidentiality</h2>
+<p>Both parties agree to treat all information shared during this engagement as confidential. Neither party shall disclose proprietary business information, technical details, customer data, or financial terms to any third party without prior written consent.</p>
+
+<h2>13. Acceptance</h2>
+<p>This Statement of Work is accepted and agreed upon by the authorized representatives of both parties as indicated below.</p>
+
+<div class="sig-block">
+    <div class="sig-col">
+        <p><strong>For Dias.Works</strong></p>
+        <div class="sig-line"></div>
+        <p>Name: Vinod Achanta</p>
+        <p>Title: CEO & Founder</p>
+        <p>Date: ___________________________</p>
+    </div>
+    <div class="sig-col">
+        <p><strong>For Sleek Options</strong></p>
+        <div class="sig-line"></div>
+        <p>Name: ___________________________</p>
+        <p>Title: ___________________________</p>
+        <p>Date: ___________________________</p>
+    </div>
+</div>
+
+<div class="footer">
+    www.dias.works | Copyright &copy; 2026 Dias.Works. All rights reserved.
+</div>
+
+</body>
+</html>
