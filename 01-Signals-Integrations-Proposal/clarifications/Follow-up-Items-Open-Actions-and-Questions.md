@@ -49,7 +49,7 @@
 | N7 | Finalise **Container Apps vs VM** decision for the IL | Dias.Works (Architect) + SleekOptions | ⏳ Pending — awaiting client architect review | See `Research/Deployment/Architecture-Recommendation-IL-Deployment.md` |
 | N8 | Define **IBKR Gateway restart cadence** (scheduled restarts frequency) | Dias.Works | ⏳ Pending | Gateway session management; schedule daily/session restarts |
 | N9 | Design and implement **multiple customer support** (container-per-customer) | Dias.Works | 🔵 Deferred | Follows single-customer validation; see `Research/Tech-Approach-Multi-Account-Gateway-Containers.md` |
-| N13 | **TOTP pass-through research** for headless gateway login (multi-user context, see MT requirement §2.2 and §12) | Dias.Works (Dinesh, research) · Anand / Chandu (account access) | 🟠 In Progress — blocked on account access | The research needs the TOTP private key from the IBKR account security settings. Login to the test account (`sl*****26`) is blocked: IBKR sends a verification code by email to the registered address (`dw************ns@gmail.com`) and the code is not received. 21-Nov: Anand and Chandu tried to resolve it, unresolved. Anand called IBKR support, who advised that Chandu call support himself. 23-Nov: Anand emailed and sent a WhatsApp message to Chandu. **Next:** Chandu to call IBKR support and restore access. **Include in the next status report.** |
+| N13 | **TOTP pass-through research** for headless gateway login (multi-user context, see MT requirement §2.2 and §12) | Dias.Works (Dinesh, research) · Anand / Chandu (account access) | 🟠 In Progress — blocked on account access | The research needs the TOTP private key from the IBKR account security settings. Login to the test account (`sl*****26`) is blocked: IBKR sends a verification code by email to the registered address (`dw************ns@gmail.com`) and the code is not received. 21-Nov: Anand and Chandu tried to resolve it, unresolved. Anand called IBKR support, who advised that Chandu call support himself. 23-Nov: Anand emailed and sent a WhatsApp message to Chandu. **Next:** Chandu to call IBKR support and restore access. |
 
 ---
 
@@ -118,7 +118,7 @@
 4. **Scoring model deployment within 2-week sprint** (S3) — confirm progress and deployment date with Prakyath.
 5. **Pending payment chase** (I1) — internal priority.
 6. **Architecture decision** (I2/N7) — tech lead to review `Architecture-Recommendation-IL-Deployment.md` and confirm Container Apps vs VM before client architect review.
-7. **Restore access to the IBKR test account** (N13) — Chandu to call IBKR support. Needed for the TOTP research. Report in the next status report.
+7. **Restore access to the IBKR test account** (N13) — Chandu to call IBKR support. Needed for the TOTP research.
 
 ---
 

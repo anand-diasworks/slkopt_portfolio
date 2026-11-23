@@ -167,7 +167,7 @@ Details of A, with phases P0–P6, are in `Research\Tech-Approach-Multi-Account-
 ## 12. Progress log
 
 ### TOTP pass-through research (follow-up item N13)
-**Status:** In Progress, blocked on account access. Included in the next status report.
+**Status:** In Progress, blocked on account access.
 
 **Why it matters:** headless gateway login for each customer depends on the account's TOTP secret (§2.2, 27–28 Sep research). The research needs the **private key (TOTP secret) from the IBKR account security settings**. Handle it as a secret: do not record it in documents, chats or tickets.
 
