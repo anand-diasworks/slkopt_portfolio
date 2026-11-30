@@ -167,21 +167,26 @@ Details of A, with phases P0–P6, are in `Research\Tech-Approach-Multi-Account-
 ## 12. Progress log
 
 ### TOTP pass-through research (follow-up item N13)
-**Status:** In Progress, blocked on account access.
+**Status:** In Progress. The 2FA private key was received on 29-Nov and research started on 30-Nov.
 
 **Why it matters:** headless gateway login for each customer depends on the account's TOTP secret (§2.2, 27–28 Sep research). The research needs the **private key (TOTP secret) from the IBKR account security settings**. Handle it as a secret: do not record it in documents, chats or tickets.
 
-**Issue:** login to the IBKR test account (`sl*****26`) is blocked. IBKR sends a verification code by email to the registered address (`dw************ns@gmail.com`) and the code is not received, so the security settings cannot be opened.
+**Earlier issue:** login to the IBKR test account (`sl*****26`) was blocked. IBKR sent the verification code by email to the registered address (`dw************ns@gmail.com`) and it was not received, so the security settings could not be opened.
 
 | Date | Progress |
 |---|---|
 | 21-Nov-2026 | Anand and Chandu worked on the issue. Not resolved. |
 | By 23-Nov-2026 | Anand called IBKR support. Support advised that Chandu call support himself to resolve it. |
 | 23-Nov-2026 | Anand sent Chandu an email and a WhatsApp message with the request. |
+| 29-Nov-2026 | Chandu provided the 2FA private key (a secret, not recorded here). |
+| 30-Nov-2026 | Team research started. Mutyala Rao (Bobby) was given access to create a container and experiment with passing the dynamic TOTP, and has started. |
+| Date not recorded | A test account was provided. It runs in its own new container while the research item resolves the multi-user, multi-container approach. Credentials are held only in the secure Excel workbook on SharePoint, not in this document. |
 
-**Next step:** Chandu calls IBKR support to restore access (confirm the registered email, or have it changed). Then the TOTP secret is read from the security settings and the pass-through research continues. Owner for research: Dinesh. Owner for account access: Anand / Chandu.
+**Approach under research:** pass a dynamic TOTP into each customer's container. This is the route for the actual solution.
 
-**Impact:** research on multi-user headless login (MT-F2, MT-F4, MT-N4) cannot continue until access is restored. Phase 1 single-account delivery is not affected.
+**Next step:** Bobby continues the container experiment, and the results are recorded here. Research owners: Mutyala Rao (Bobby) and Dinesh.
+
+**Impact:** the outcome feeds multi-user headless login (MT-F2, MT-N4) and the container-per-customer requirement. Phase 1 single-account delivery is not affected.
 
 
 ---

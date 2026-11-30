@@ -3,7 +3,7 @@
 **Project:** Signals Integration (`#SignalsIntegration`) — IBKR Integration
 **Prepared by:** Dias.Works
 **Purpose:** Live list of pending action items, open questions, and next steps across all tracks. Closed items shown for context; superseded by current state.
-**Last updated:** 06 November 2026. N12 and C5 added later (Nov-2026) after Bhargav's symbol-scope clarification. N13 added 23-Nov-2026 under Track 1 (TOTP research, account access blocked). Other items have not been refreshed since 06-Nov.
+**Last updated:** 06 November 2026. N12 and C5 added later (Nov-2026) after Bhargav's symbol-scope clarification. N13 added 23-Nov-2026 under Track 1 (TOTP research) and updated 30-Nov-2026 (2FA key received, research started). Other items have not been refreshed since 06-Nov.
 
 > Legend: ✅ Complete · 🟠 In Progress / WIP · ⏳ Pending · ⛔ Blocked · 🔵 Deferred · ❓ Open question
 
@@ -42,7 +42,7 @@
 | N12b | **RY (10-Nov) is a bug, not a scope exclusion** — ambiguous-ticker contract lookup fix and re-test | Dias.Works (Dinesh) | ⏳ Pending — re-test after redeploy | RY 200 Put Nov-20 returned NOT_EXECUTED. Fix applied (US-listed optionable underlying selected) but not confirmed. Do not close until an RY alert resolves and fills. Also check whether ZS and C failed for the same reason. See `Testing/daily-test-report/Client-Account-DUR337741/10-Nov-2026/NotExecuted-Analysis.txt` |
 | N12c | Record that the **"12 tickers" in the scope documents is a Tradier sample**, not an IBKR limit; reword at next revision | Dias.Works (Anand) | ⏳ Pending | `Deliverables/ProjectDocs/1-Scope-and-Deliverables.html` ("Tickers (12)") and `WorkingFiles/0-Requirement-Context-v2.md`. The Statement of Work does not name the tickers |
 | N12d | Add the **per-user focus-symbol rule** to the multi-tenancy requirement (MT-F9) | Dias.Works (Anand) | ⏳ Pending | If a user has a focus list, send only those alerts; live accounts use the user's list or 10–15 Sleek Options favourites. See `clarifications/Requirement-Multi-User-Multi-Tenancy-DRAFT.md` |
-| N13 | **TOTP pass-through research** for headless gateway login (multi-user context, see MT requirement §2.2 and §12) | Dias.Works (Dinesh, research) · Anand / Chandu (account access) | 🟠 In Progress — blocked on account access | The research needs the TOTP private key from the IBKR account security settings. Login to the test account (`sl*****26`) is blocked: IBKR sends a verification code by email to the registered address (`dw************ns@gmail.com`) and the code is not received. 21-Nov: Anand and Chandu tried to resolve it, unresolved. Anand called IBKR support, who advised that Chandu call support himself. 23-Nov: Anand emailed and sent a WhatsApp message to Chandu. **Next:** Chandu to call IBKR support and restore access. |
+| N13 | **TOTP pass-through research** for headless gateway login (multi-user context, see MT requirement §2.2 and §12) | Dias.Works (Mutyala Rao "Bobby" and Dinesh, research) · Anand / Chandu (account access) | 🟠 In Progress — research under way | **Approach:** pass a dynamic TOTP into each customer's container. This is the route for the actual solution. **29-Nov:** Chandu provided the 2FA private key (a secret, not recorded here). **30-Nov:** team research started. Mutyala Rao (Bobby) was given access to create a container and experiment with passing the dynamic TOTP, and has started. **Test account:** provided. It runs in its own new container, which is how the multi-user, multi-container approach is being tried out. The research item resolves that approach. Credentials are held only in the secure Excel workbook on SharePoint, not in this document. **Earlier (21–23 Nov):** login to the test account (`sl*****26`) was blocked because the verification code email (`dw************ns@gmail.com`) was not received. Anand and Chandu tried to resolve it, Anand called IBKR support, and Anand emailed and messaged Chandu on 23-Nov. **Next:** record the results of the container experiment. |
 
 ### Track 2 · Production Model (Infrastructure)
 | # | Action | Owner | Status | Notes |
@@ -118,7 +118,7 @@
 4. **Scoring model deployment within 2-week sprint** (S3) — confirm progress and deployment date with Prakyath.
 5. **Pending payment chase** (I1) — internal priority.
 6. **Architecture decision** (I2/N7) — tech lead to review `Architecture-Recommendation-IL-Deployment.md` and confirm Container Apps vs VM before client architect review.
-7. **Restore access to the IBKR test account** (N13) — Chandu to call IBKR support. Needed for the TOTP research. Report in the next status report.
+7. **Dynamic TOTP pass-through research** (N13) — Bobby experimenting with a customer container since 30-Nov. Record the results.
 
 ---
 
