@@ -68,3 +68,8 @@ Desktop.ini
 # ============================================================
 # Signals Integrations project docs folder (all content)
 01-Signals-Integrations-Proposal/Deliverables/ProjectDocs/
+
+# ============================================================
+# Personal reminder hooks (local only)
+# ============================================================
+.kiro/hooks/remind-tool-licenses.json
