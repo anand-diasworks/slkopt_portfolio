@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Phase-wise Plan — Alert Scoring and Filtering | Dias.Works</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.45; color: #212121; background: #fff; font-size: 13px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; margin: 0 auto; padding: 0 10mm 8mm 10mm; }
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 8px 10mm; margin: 0 -10mm; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .topbar img { height: 32px; }
+  .topbar .doc-title { color: #fff; font-size: 14px; font-weight: 700; text-align: center; }
+  .header { padding: 12px 0 8px 0; border-bottom: 2px solid #1a237e; margin-bottom: 8px; }
+  .header h1 { font-size: 21px; color: #1a237e; line-height: 1.2; }
+  .header p { color: #616161; font-size: 12.5px; margin-top: 2px; }
+  h2 { font-size: 15.5px; color: #1a237e; margin: 10px 0 4px 0; }
+  p, li { font-size: 12.5px; }
+  ul { margin-left: 18px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1.5px solid #1a237e; border-radius: 8px; overflow: hidden; margin: 4px 0 8px 0; font-size: 11.5px; }
+  th { background: #1a237e; color: #fff; text-align: left; padding: 4px 6px; font-size: 11.5px; }
+  td { padding: 4px 6px; border-top: 1px solid #c5cae9; vertical-align: top; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  tr.group td { background: #e8eaf6; color: #1a237e; font-weight: 700; font-size: 12px; }
+  tr.group.p2 td { background: #f5f5f5; color: #424242; }
+  td.act { font-weight: 700; color: #1a237e; width: 100px; }
+  td.req { width: 92px; }
+  td.dur { width: 52px; white-space: nowrap; }
+  td.dt { width: 66px; white-space: nowrap; }
+  .note { border-left: 4px solid #ff6f00; background: #f5f5f5; padding: 4px 9px; margin: 6px 0; font-size: 11.5px; border-radius: 0 6px 6px 0; }
+  .sprint td { text-align: left; }
+  .footer { margin-top: 12px; padding: 8px 0; border-top: 2px solid #1a237e; font-size: 10.5px; color: #616161; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Phase-wise Plan</span>
+    <span></span>
+  </div>
+
+  <div class="header">
+    <h1>Alert Scoring and Alert Filtering: Phase-wise Plan</h1>
+    <p>Sleek Options &nbsp;|&nbsp; Prepared by Dias.Works &nbsp;|&nbsp; Draft for discussion, dates are indicative &nbsp;|&nbsp; Nov 2026</p>
+  </div>
+
+  <h2>Sprint calendar (2-week sprints, progress measured weekly)</h2>
+  <table class="sprint">
+    <tr><th>Sprint 1</th><th>Sprint 2</th><th>Sprint 3</th><th>Sprint 4</th><th>Sprint 5</th><th>Phase 2 (indicative)</th></tr>
+    <tr>
+      <td>07-Dec-2026 to 18-Dec-2026</td>
+      <td>21-Dec-2026 to 01-Jan-2027</td>
+      <td>04-Jan-2027 to 15-Jan-2027</td>
+      <td>18-Jan-2027 to 29-Jan-2027</td>
+      <td>01-Feb-2027 to 12-Feb-2027</td>
+      <td>15-Feb-2027 onward, in 2-week sprints</td>
+    </tr>
+  </table>
+
+  <h2>Plan</h2>
+  <table>
+    <thead>
+      <tr><th>Activity</th><th>Requirement</th><th>Deliverables</th><th>Duration</th><th>Start Date</th><th>End Date</th><th>Dependency</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><td colspan="7">Phase 1, Goal 1: Integrate scoring with Sleek Options alerts, deploy, and test that every alert has a score</td></tr>
+      <tr>
+        <td class="act">Identify Requirements</td><td class="req">HL-1, HL-2, HL-2a to HL-2f</td>
+        <td>Confirmed list of Goal 1 requirements. Score definition and scoring table confirmed.</td>
+        <td class="dur">3 days</td><td class="dt">07-Dec-2026</td><td class="dt">09-Dec-2026</td>
+        <td>Sleek Options decisions on the score definition and on showing the score (decisions 2 and 6)</td>
+      </tr>
+      <tr>
+        <td class="act">Environment Readiness</td><td class="req">HL-1, HL-2f</td>
+        <td>Access in place to the model file, training notebook and data query, to Azure, to the alert database and server, and to the Jira board.</td>
+        <td class="dur">5 days</td><td class="dt">07-Dec-2026</td><td class="dt">11-Dec-2026</td>
+        <td>NDA sign-off. Azure, database and server access from Sleek Options. Jira board set up.</td>
+      </tr>
+      <tr>
+        <td class="act">Analysis</td><td class="req">HL-1, HL-2, HL-2a, HL-2b</td>
+        <td>Design of the alert-to-score flow: how an alert calls the score service without delay, how the score is stored, and the hosting choice for the service.</td>
+        <td class="dur">5 days</td><td class="dt">10-Dec-2026</td><td class="dt">16-Dec-2026</td>
+        <td>Requirements confirmed. Access to the model, notebook and alert data.</td>
+      </tr>
+      <tr>
+        <td class="act">Environment Readiness</td><td class="req">HL-2f</td>
+        <td>Development and test environments ready. The existing service runs locally first, then the Azure target is prepared.</td>
+        <td class="dur">4 days</td><td class="dt">14-Dec-2026</td><td class="dt">17-Dec-2026</td>
+        <td>Azure access. Hosting choice from the Analysis step.</td>
+      </tr>
+      <tr>
+        <td class="act">Development</td><td class="req">HL-1, HL-2, HL-2a, HL-2b, HL-2c, HL-2d</td>
+        <td>Scoring service ready: alert details prepared, probability turned into a score of 1 to 5, threshold configurable. Score stored with the alert. The alert calls the service and is never held up if scoring fails.</td>
+        <td class="dur">10 days</td><td class="dt">21-Dec-2026</td><td class="dt">01-Jan-2027</td>
+        <td>Environment ready. Analysis complete. Permission to change the alert database (new score field).</td>
+      </tr>
+      <tr>
+        <td class="act">Testing</td><td class="req">HL-1, HL-2, HL-2b, HL-2f</td>
+        <td>Test plan and test report. Historical alerts run through the service and compared with expected scores. Failure cases checked: scoring slow or unavailable.</td>
+        <td class="dur">5 days</td><td class="dt">04-Jan-2027</td><td class="dt">08-Jan-2027</td>
+        <td>Development complete. Test data: past alerts with expected scores.</td>
+      </tr>
+      <tr>
+        <td class="act">Deployment</td><td class="req">HL-1, HL-2f</td>
+        <td>Scoring service live in the target environment. Basic checks passed.</td>
+        <td class="dur">2 days</td><td class="dt">11-Jan-2027</td><td class="dt">12-Jan-2027</td>
+        <td>Test sign-off. Production access and an agreed deployment window.</td>
+      </tr>
+      <tr>
+        <td class="act">Testing</td><td class="req">HL-2f</td>
+        <td>Live check that every new alert gets a score, or a recorded reason. Goal 1 sign-off.</td>
+        <td class="dur">3 days</td><td class="dt">13-Jan-2027</td><td class="dt">15-Jan-2027</td>
+        <td>Deployment complete. Live alerts being generated.</td>
+      </tr>
+      <tr>
+        <td class="act">Not scheduled</td><td class="req">HL-2e</td>
+        <td>Show the score next to the alert on the website. Low priority and unconfirmed. Added to a sprint only if confirmed.</td>
+        <td class="dur">TBD</td><td class="dt">TBD</td><td class="dt">TBD</td>
+        <td>Sleek Options confirmation. Website change access.</td>
+      </tr>
+
+      <tr class="group"><td colspan="7">Phase 1, Goal 2: Filter out under-performing alerts (elaboration first, then build)</td></tr>
+      <tr>
+        <td class="act">Identify Requirements</td><td class="req">HL-3, HL-4, HL-6, HL-7</td>
+        <td>Elaboration session and agreed filter definition: Score = 1 as the criterion and its band edge, what "filter out" means, where it applies, who is affected, and what happens to an alert with no score.</td>
+        <td class="dur">5 days</td><td class="dt">04-Jan-2027</td><td class="dt">08-Jan-2027</td>
+        <td>Sleek Options product owner available. Decisions 1, 3, 4 and 5.</td>
+      </tr>
+      <tr>
+        <td class="act">Analysis</td><td class="req">HL-3 to HL-7</td>
+        <td>Filter design, and the effect on past alerts: what share would be filtered and how many good alerts could be lost. How the rule is made configurable.</td>
+        <td class="dur">5 days</td><td class="dt">11-Jan-2027</td><td class="dt">15-Jan-2027</td>
+        <td>Filter definition agreed. Per-score accuracy from the training notebook. Past alerts scored by the model.</td>
+      </tr>
+      <tr>
+        <td class="act">Development</td><td class="req">HL-3, HL-4, HL-5, HL-6, HL-7</td>
+        <td>Filter logic built. Which scores are filtered, and the on/off switch, are configurable. Filtered alerts are recorded. Alerts with no score handled as agreed.</td>
+        <td class="dur">10 days</td><td class="dt">18-Jan-2027</td><td class="dt">29-Jan-2027</td>
+        <td>Analysis complete. Goal 1 scoring live. HL-7 behaviour agreed.</td>
+      </tr>
+      <tr>
+        <td class="act">Testing</td><td class="req">HL-3 to HL-7</td>
+        <td>Tests show: lowest band filtered, other alerts pass unchanged, switch works, filtered alerts are recorded, unscored alerts handled. Test report.</td>
+        <td class="dur">5 days</td><td class="dt">01-Feb-2027</td><td class="dt">05-Feb-2027</td>
+        <td>Development complete. Test data from past alerts.</td>
+      </tr>
+      <tr>
+        <td class="act">Deployment</td><td class="req">HL-3 to HL-7</td>
+        <td>Filter deployed. It is switched on only when Sleek Options approves.</td>
+        <td class="dur">2 days</td><td class="dt">08-Feb-2027</td><td class="dt">09-Feb-2027</td>
+        <td>Test sign-off. Written approval from Sleek Options to switch the filter on. Production access.</td>
+      </tr>
+
+      <tr class="group p2"><td colspan="7">Phase 2, Goal 3: Productionise, monitor and fine-tune the model (indicative, firmed up after Phase 1 is live)</td></tr>
+      <tr>
+        <td class="act">Identify Requirements</td><td class="req">HL-8 to HL-13</td>
+        <td>Goal 3 broken into backlog stories. Retraining frequency and ownership agreed.</td>
+        <td class="dur">3 days</td><td class="dt">10-Feb-2027</td><td class="dt">12-Feb-2027</td>
+        <td>Phase 1 live and stable. Sleek Options product owner available.</td>
+      </tr>
+      <tr>
+        <td class="act">Environment Readiness</td><td class="req">HL-8, HL-9</td>
+        <td>Production environment, monitoring tools and access ready.</td>
+        <td class="dur">5 days</td><td class="dt">15-Feb-2027</td><td class="dt">19-Feb-2027</td>
+        <td>Azure and monitoring tool access. Requirements agreed.</td>
+      </tr>
+      <tr>
+        <td class="act">Analysis</td><td class="req">HL-9, HL-10, HL-11, HL-12</td>
+        <td>Per-score accuracy breakdown, drift measures, and data needs for retraining.</td>
+        <td class="dur">10 days</td><td class="dt">15-Feb-2027</td><td class="dt">26-Feb-2027</td>
+        <td>Past alerts with known outcomes. Training notebook and data query.</td>
+      </tr>
+      <tr>
+        <td class="act">Development</td><td class="req">HL-8, HL-11</td>
+        <td>Productionised service: secured endpoint, secrets handling, logging, fixed versions, repeatable deployment, runbook. Model version recorded with each score.</td>
+        <td class="dur">10 days</td><td class="dt">22-Feb-2027</td><td class="dt">05-Mar-2027</td>
+        <td>Production environment ready.</td>
+      </tr>
+      <tr>
+        <td class="act">Development</td><td class="req">HL-9, HL-9a</td>
+        <td>Monitoring and alerts for health, speed, failures, share of alerts scored, and predicted versus actual outcomes. Scoring speed and alert table load tuned against an agreed target.</td>
+        <td class="dur">10 days</td><td class="dt">01-Mar-2027</td><td class="dt">12-Mar-2027</td>
+        <td>Monitoring tool access. Outcome data available.</td>
+      </tr>
+      <tr>
+        <td class="act">Development</td><td class="req">HL-10, HL-12, HL-13</td>
+        <td>Retrained model candidate, retuned threshold, comparison with the current model, retraining process, and review of the filter rule.</td>
+        <td class="dur">15 days</td><td class="dt">08-Mar-2027</td><td class="dt">26-Mar-2027</td>
+        <td>Analysis complete. Approval from Sleek Options to retrain.</td>
+      </tr>
+      <tr>
+        <td class="act">Testing</td><td class="req">HL-8 to HL-13</td>
+        <td>Productionised service, monitoring and the new model version verified. Test report.</td>
+        <td class="dur">5 days</td><td class="dt">29-Mar-2027</td><td class="dt">02-Apr-2027</td>
+        <td>Development complete.</td>
+      </tr>
+      <tr>
+        <td class="act">Deployment</td><td class="req">HL-8 to HL-13</td>
+        <td>Productionised service and monitoring live. New model version promoted if approved.</td>
+        <td class="dur">3 days</td><td class="dt">05-Apr-2027</td><td class="dt">07-Apr-2027</td>
+        <td>Test sign-off. Sleek Options approval to promote the new model.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>Assumptions:</b>
+    <ul>
+      <li>Planning starts on 07-Dec-2026. Durations are working days (Monday to Friday).</li>
+      <li>Public holidays and the year-end period are not yet taken into account. They may move the Sprint 2 dates.</li>
+      <li>The start depends on NDA sign-off and access being in place (see Environment Readiness).</li>
+      <li>Goal 2 starts building only after the elaboration step, and the filter is switched on only with written approval from Sleek Options.</li>
+      <li>Phase 2 dates are indicative and will be firmed up once Phase 1 is live.</li>
+      <li>This plan will be refined as sprint backlogs are agreed.</li>
+    </ul>
+  </div>
+
+  <div class="footer">www.dias.works &nbsp;|&nbsp; Copyright (c) 2026 Dias.Works. All rights reserved.</div>
+</div>
+</body>
+</html>

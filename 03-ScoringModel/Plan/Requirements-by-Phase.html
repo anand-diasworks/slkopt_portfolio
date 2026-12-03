@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Requirements by Phase — Alert Scoring and Filtering | Dias.Works</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'EB Garamond', Garamond, serif; line-height: 1.5; color: #212121; background: #fff; font-size: 14px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; margin: 0 auto; padding: 0 14mm 10mm 14mm; }
+  .topbar { background: linear-gradient(90deg, #1a237e, #eb9e4c); padding: 10px 14mm; margin: 0 -14mm; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .topbar img { height: 34px; }
+  .topbar .doc-title { color: #fff; font-size: 14px; font-weight: 700; text-align: center; }
+  .header { padding: 16px 0 10px 0; border-bottom: 2px solid #1a237e; margin-bottom: 12px; }
+  .header h1 { font-size: 22px; color: #1a237e; line-height: 1.2; }
+  .header p { color: #616161; font-size: 13px; margin-top: 3px; }
+  h2 { font-size: 17px; color: #1a237e; margin: 16px 0 6px 0; }
+  h3 { font-size: 14.5px; color: #1a237e; margin: 12px 0 4px 0; }
+  p, li { font-size: 13.5px; }
+  ul { margin-left: 20px; }
+  .intro { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1.5px solid #1a237e; border-radius: 8px; overflow: hidden; margin: 6px 0 10px 0; font-size: 12.5px; }
+  th { background: #1a237e; color: #fff; text-align: left; padding: 5px 8px; font-size: 12.5px; }
+  td { padding: 5px 8px; border-top: 1px solid #c5cae9; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  td.id { white-space: nowrap; font-weight: 700; color: #1a237e; width: 62px; }
+  td.pri { width: 56px; }
+  td.st { width: 118px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 9px; color: #fff; }
+  .p-c { background: #22c186; } .p-t { background: #ff6f00; } .p-n { background: #616161; } .p-i { background: #1a237e; }
+  .phase { background: #f5f5f5; border-left: 5px solid #1a237e; padding: 6px 10px; margin: 14px 0 4px 0; border-radius: 0 6px 6px 0; }
+  .phase b { color: #1a237e; font-size: 15.5px; }
+  .note { border-left: 4px solid #ff6f00; background: #f5f5f5; padding: 5px 10px; margin: 8px 0; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+  .footer { margin-top: 20px; padding: 10px 0; border-top: 2px solid #1a237e; font-size: 11px; color: #616161; text-align: center; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <img src="../../Assets/dwi/DIAS_Logo_WhiteColored.png" alt="Dias.Works">
+    <span class="doc-title">Requirements by Phase</span>
+    <span></span>
+  </div>
+
+  <div class="header">
+    <h1>Alert Scoring and Alert Filtering: Requirements by Phase</h1>
+    <p>Sleek Options &nbsp;|&nbsp; Prepared by Dias.Works &nbsp;|&nbsp; Draft for discussion &nbsp;|&nbsp; Nov 2026</p>
+  </div>
+
+  <h2>1. Overview</h2>
+  <p class="intro">Sleek Options already has a trained model that predicts how profitable an alert is likely to be. The model has not been put into the platform yet. The aim is to reduce exposure to losing trades in three steps:</p>
+  <ol style="margin-left:20px; font-size:13.5px;">
+    <li><b>Phase 1, Goal 1:</b> every alert receives a score.</li>
+    <li><b>Phase 1, Goal 2:</b> alerts expected to under-perform are filtered out using that score.</li>
+    <li><b>Phase 2, Goal 3:</b> the model is made production-grade, monitored and fine-tuned.</li>
+  </ol>
+  <p style="margin-top:5px;">The model returns a <b>raw score</b> between 0 and 1. For example, 0.2 means 20% and 0.63 means 63%. The raw score is the chance that the alert makes a profit above a threshold, which starts at 30%. The raw score is then converted into a <b>score of 1 to 5</b> using this table:</p>
+  <table style="width:auto; min-width:340px;">
+    <tr><th>Score</th><th>Raw score returned by the model</th><th>Use</th></tr>
+    <tr><td><b>1</b></td><td>0 to 20%</td><td>Lowest band. Filtered out under Goal 2.</td></tr>
+    <tr><td><b>2</b></td><td>20 to 40%</td><td>Good alert</td></tr>
+    <tr><td><b>3</b></td><td>40 to 60%</td><td>Good alert</td></tr>
+    <tr><td><b>4</b></td><td>60 to 80%</td><td>Good alert</td></tr>
+    <tr><td><b>5</b></td><td>80 to 100%</td><td>Good alert</td></tr>
+  </table>
+  <p style="font-size:12px; color:#616161;">Source: score bands agreed in the scoring model knowledge transfer of 09-Oct-2026, and the 30% threshold recorded there. Earlier notes from 26-Sep-2026 describe the same five bands as predicted profit ranges instead. Decision 2 asks Sleek Options to confirm which is correct. How a raw score of exactly 0.20, 0.40 and so on is placed is covered by Decision 1.</p>
+  <p style="margin-top:5px;">Work is delivered in <b>2-week sprints</b>, with progress measured weekly and common daily stand-ups across the portfolio. Backlog tracking is in Jira.</p>
+
+  <!-- PHASE 1 -->
+  <div class="phase"><b>Phase 1</b> &nbsp;Score every alert and filter under-performing alerts</div>
+
+  <h3>Goal 1: Integrate scoring with Sleek Options alerts, deploy it, and test that every alert has a score</h3>
+  <table>
+    <tr><th>Ref</th><th>Requirement</th><th>Priority</th><th>Status</th></tr>
+    <tr><td class="id">HL-1</td><td>When an alert is generated, the system calls the scoring service and assigns a score to that alert.</td><td class="pri">Must</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-2</td><td>The alert details are prepared as the model needs them. The model's raw score is converted into a score of 1 to 5 using the scoring table in section 1. Details unknown at alert time are not used.</td><td class="pri">Must</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-2a</td><td>The score is stored with the alert so the rest of the platform can use it.</td><td class="pri">Must</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-2b</td><td>Scoring does not delay or block an alert. If scoring fails or is slow, the alert still goes out without a score. How slow scoring can be depends on the design and on tuning, so the work is split: <b>Phase 1</b> designs the call so an alert never waits on scoring (the design depends on the load on the alert table where the call starts). <b>Phase 2</b> measures speed and tunes it (HL-9a).</td><td class="pri">Must</td><td class="st"><span class="pill p-t">To be confirmed</span></td></tr>
+    <tr><td class="id">HL-2c</td><td>The existing model is used as it is. There is no retraining or retuning in Phase 1.</td><td class="pri">Must</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-2d</td><td><b>Scoring settings:</b> the threshold and the score table can be changed without a code change. This controls how a score is produced. The way it is done is set out in the technical approach.</td><td class="pri">Could</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-2e</td><td>The score is shown next to the alert on the Sleek Options website.</td><td class="pri">Low</td><td class="st"><span class="pill p-n">Unconfirmed</span></td></tr>
+    <tr><td class="id">HL-2f</td><td>The scoring service is deployed and tested end to end. Every alert generated after go-live has a score, or a recorded reason why it has none.</td><td class="pri">Must</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+  </table>
+
+  <h3>Goal 2: Filter out under-performing alerts <span style="font-weight:400; color:#616161;">(needs further elaboration before build)</span></h3>
+  <table>
+    <tr><th>Ref</th><th>Requirement</th><th>Priority</th><th>Status</th></tr>
+    <tr><td class="id">HL-3</td><td>Alerts expected to earn little or cause a loss are filtered out. An alert is under-performing when its <b>Score = 1</b>, the lowest band (raw score below 20%, for example 0.15). No other score is filtered.</td><td class="pri">Must</td><td class="st"><span class="pill p-t">Band edge to confirm</span></td></tr>
+    <tr><td class="id">HL-4</td><td>Alerts with any other score are treated as good alerts and pass through unchanged.</td><td class="pri">Must</td><td class="st"><span class="pill p-t">Follows HL-3</span></td></tr>
+    <tr><td class="id">HL-5</td><td><b>Filter settings:</b> which scores are filtered, and whether the filter is on or off, can be changed without a code change. This controls what is done with a score. It is separate from HL-2d, which controls how a score is produced. Both are set out in the technical approach.</td><td class="pri">Should</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-6</td><td>Filtered alerts are recorded, not silently lost, so the filter can be reviewed and its effect measured.</td><td class="pri">Should</td><td class="st"><span class="pill p-c">Confirmed</span></td></tr>
+    <tr><td class="id">HL-7</td><td>What happens to an alert that has no score because scoring failed.</td><td class="pri">Must</td><td class="st"><span class="pill p-t">Needs elaboration</span></td></tr>
+  </table>
+
+  <!-- PHASE 2 -->
+  <div class="phase"><b>Phase 2</b> &nbsp;Productionise, monitor and fine-tune</div>
+
+  <h3>Goal 3: Productionise, monitor and fine-tune the model <span style="font-weight:400; color:#616161;">(initial breakdown, to be refined)</span></h3>
+  <table>
+    <tr><th>Ref</th><th>Requirement</th><th>Priority</th><th>Status</th></tr>
+    <tr><td class="id">HL-8</td><td><b>Productionise.</b> The scoring service is hardened for production use: secured endpoint, safe handling of secrets, proper logging and error responses, fixed software versions, repeatable deployment, and a runbook.</td><td class="pri">Must</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+    <tr><td class="id">HL-9</td><td><b>Monitor.</b> Service health, speed and failures are tracked, along with the share of alerts that were scored. Predicted results are compared with actual outcomes to detect drift.</td><td class="pri">Must</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+    <tr><td class="id">HL-9a</td><td><b>Tune scoring speed.</b> Measure how long scoring takes and the load it puts on the alert table, then tune against a target agreed with Sleek Options. This completes HL-2b.</td><td class="pri">Should</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+    <tr><td class="id">HL-10</td><td><b>Fine-tune.</b> Produce a per-score accuracy breakdown, retrain on current data, retune the 30% threshold, and compare any new model with the current one before it replaces it.</td><td class="pri">Must</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+    <tr><td class="id">HL-11</td><td>The model version used for each score is recorded, so results can be traced.</td><td class="pri">Should</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+    <tr><td class="id">HL-12</td><td>A retraining process is agreed: how often, who owns it, and whether it is automated.</td><td class="pri">Should</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+    <tr><td class="id">HL-13</td><td>The filter rule (HL-3) is reviewed against measured accuracy, and the filtered scores are adjusted if needed.</td><td class="pri">Should</td><td class="st"><span class="pill p-i">Indicative</span></td></tr>
+  </table>
+
+  <p style="margin-top:4px;"><b>Not planned yet:</b> an AI confidence indicator (Red / Orange / Green from an external AI service) and live re-scoring. Both are possible later additions.</p>
+
+  <h2>2. Decisions needed from Sleek Options</h2>
+  <table>
+    <tr><th style="width:28px;">#</th><th>Decision</th><th style="width:70px;">Needed for</th></tr>
+    <tr><td>1</td><td>Confirm that an alert is filtered only when its <b>Score = 1</b> (raw score below 20%). Also say how a raw score of exactly 0.20 is treated: Score 1 (filtered) or Score 2 (kept). The same question applies to the other band edges.</td><td>HL-3, HL-4</td></tr>
+    <tr><td>2</td><td>Confirm the score definition: 1 to 5 by probability band, or 0 to 5 by predicted profit range.</td><td>HL-2, HL-3</td></tr>
+    <tr><td>3</td><td>Define what "filter out" means: hide the alert from users, hold it back from the alert feed or trading, or only mark it.</td><td>HL-3</td></tr>
+    <tr><td>4</td><td>Alerts reach users and systems in more than one place: the alert list on the Sleek Options website, and the alert webhook that feeds automated order placement. Say <b>where</b> a Score 1 alert is filtered: everywhere, or only in some of these places.</td><td>HL-3</td></tr>
+    <tr><td>5</td><td>Decide how an alert with no score is handled.</td><td>HL-7</td></tr>
+    <tr><td>6</td><td>Confirm whether the score is shown on the website.</td><td>HL-2e</td></tr>
+    <tr><td>7</td><td>Name a product owner for sprint reviews and agree the definition of done.</td><td>Delivery</td></tr>
+  </table>
+
+  <div class="note"><b>Please note:</b> the model's accuracy at training time was about 60 to 70%. Filtering on the lowest band may also remove some good alerts. A per-score accuracy breakdown is therefore needed before the filter goes live.</div>
+
+  <div class="footer">www.dias.works &nbsp;|&nbsp; Copyright (c) 2026 Dias.Works. All rights reserved.</div>
+</div>
+</body>
+</html>

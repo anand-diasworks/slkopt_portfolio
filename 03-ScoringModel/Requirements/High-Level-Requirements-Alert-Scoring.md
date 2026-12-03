@@ -13,7 +13,17 @@
 - The model is **not deployed today**. It exists as a trained model file, a training notebook, and a small FastAPI app that exposes a `/predict` endpoint.
 - Knowledge transfer from Sleek Options (Vardhan) to Dias.Works is under way. Dias.Works takes ownership of productionising, integrating and maintaining the model (KT-01 decision D1).
 - **Business intent:** reduce exposure to losing trades. First give every alert a score, then use the score to keep out under-performing alerts, then make the model production-grade and keep it accurate.
-- **Scoring bands** (KT-01): the model returns a probability from 0 to 1. It maps to a score of 1 to 5 in 0.2-wide steps. Score 1 is the lowest band (0 to 20%).
+- **Raw score and scoring table** (KT-01, 09-Oct-2026): the model returns a raw score between 0 and 1. For example 0.2 means 20% and 0.63 means 63%. The raw score is the chance that the alert makes a profit above a threshold, which starts at 30% (KT-01 decision D2). It maps to a score of 1 to 5:
+
+  | Score | Raw score |
+  |---|---|
+  | 1 | 0 to 20% (lowest band) |
+  | 2 | 20 to 40% |
+  | 3 | 40 to 60% |
+  | 4 | 60 to 80% |
+  | 5 | 80 to 100% |
+
+  The 26-Sep-2026 notes describe the same five bands as predicted profit ranges instead (1 = 0 to 20% profit up to 5 = 80%+). Open item 2 asks which is correct. The rule for a raw score exactly on a band edge (for example 0.20) is not stated and is part of open item 1.
 
 > **Change in intent to note:** earlier notes said the model is advisory and must not filter alerts (26-Sep and KT-01, non-goal NG1). Goal 2 below now asks for filtering, on a **directive from Bhargav on the call of 27-Nov-2026**. The older requirements document in `Design-Arch/` needs updating once the filter logic is elaborated and confirmed.
 
@@ -45,11 +55,11 @@
 | ID | Requirement | Priority |
 |---|---|---|
 | HL-1 | **Integrate the scoring API with Sleek Options alerts.** When an alert is generated, the system calls the scoring service and assigns a score to that alert. | Must |
-| HL-2 | **Prepare model inputs from the alert** and convert the model's probability into a score of 1 to 5 using the agreed bands and a starting threshold of 30%. Fields unknown at alert time must not be used. | Must |
+| HL-2 | **Prepare model inputs from the alert** and convert the model's raw score into a score of 1 to 5 using the scoring table in section 1. Fields unknown at alert time must not be used. (The 30% is the profit threshold behind the raw score, set at training time. It is not a score cut-off. Retuning is HL-10.) | Must |
 | HL-2a | **Store the score against the alert** (database change) so it is available to the rest of the platform. | Must |
-| HL-2b | **Scoring must not delay or block alert publication.** If scoring fails or is slow, the alert still goes out, without a score. **(Assumption)** | Must |
+| HL-2b | **Scoring must not delay or block alert publication.** If scoring fails or is slow, the alert still goes out, without a score. Speed depends on design and on tuning, so it is split by phase. **Phase 1 (design):** the call is designed so an alert never waits on scoring. The right design depends on the load on the table where the trigger starts the call (solution to be decided in the technical approach). **Phase 2 (tuning):** speed and table load are measured and tuned (HL-9a). **(Assumption)** | Must |
 | HL-2c | **Use the existing model as it is.** No retraining or retuning in Phase 1. | Must |
-| HL-2d | The threshold and score bands are configurable without a code change. Confirmed. The solution is deferred to the technical approach. | Could |
+| HL-2d | **Scoring settings** (the threshold and the scoring table) are configurable without a code change. This controls how a score is produced. Confirmed. The solution is deferred to the technical approach. | Could |
 | HL-2e | Show the score next to the alert in the SO Website. **Unconfirmed.** | Low |
 | HL-2f | **Deploy the scoring service and test it end to end,** including that every alert generated after go-live has a score (or a recorded scoring failure). | Must |
 
@@ -57,9 +67,9 @@
 
 | ID | Requirement | Priority |
 |---|---|---|
-| HL-3 | **Filter out under-performing alerts**, meaning alerts expected to earn little or cause a loss. An alert is under-performing when the scoring algorithm puts it in the lowest band: predicted profit 0 to 20%, raw score 0 to 1, or **Score = 1**. **(See open item 1 on the exact criterion.)** | Must |
+| HL-3 | **Filter out under-performing alerts**, meaning alerts expected to earn little or cause a loss. An alert is under-performing when its **Score = 1**, the lowest band (raw score below 20%, for example 0.15). No other score is filtered. The raw score is already a value between 0 and 1 (0.2 means 20%), so "raw score 0 to 1" in the first request is not a usable criterion and is dropped. **(See open item 1 on the band edge.)** | Must |
 | HL-4 | **All alerts with any other score are treated as good alerts** and pass through unchanged. | Must |
-| HL-5 | The filter rule is **configurable** (which scores are filtered) and can be switched on or off without a code change. Confirmed. The solution is deferred to the technical approach. | Should |
+| HL-5 | **Filter settings** (which scores are filtered, and on/off) are configurable without a code change. This controls what is done with a score. It is separate from HL-2d, which controls how a score is produced. Both could be solved together in the technical approach. Confirmed. | Should |
 | HL-6 | **Filtered alerts are recorded, not silently lost**, so the filter can be reviewed and its effect measured. Confirmed. | Should |
 | HL-7 | **Failure behaviour:** what happens to an alert with no score (scoring failed). The earlier assumption was to treat it as good and not filter it. **Further elaboration required.** | Must |
 
@@ -73,6 +83,7 @@ The goal was given at a high level. The items below are an initial breakdown for
 |---|---|---|
 | HL-8 | **Productionise:** harden the scoring service for production use: secured endpoint, secrets handling, proper logging and error responses, pinned dependencies, repeatable deployment, and a documented runbook. | Must |
 | HL-9 | **Monitor:** track service health, latency and failures, and the share of alerts scored. Compare predicted probability with actual outcome and detect drift. | Must |
+| HL-9a | **Tune scoring speed:** measure scoring time and the load on the alert table where the call starts, and tune against an agreed target. Completes HL-2b. | Should |
 | HL-10 | **Fine-tune the model:** produce a per-score accuracy breakdown, retrain on current data, retune the 30% threshold, and evaluate new versions against the current baseline before promotion. | Must |
 | HL-11 | **Version tracking:** record the model version used for each score, so results can be traced. | Should |
 | HL-12 | **Retraining process:** agree cadence and ownership, and consider an automated pipeline (tools such as MLflow were suggested). | Should |
@@ -127,10 +138,10 @@ The goal was given at a high level. The items below are an initial breakdown for
 
 | # | Open item | Owner | Affects |
 |---|---|---|---|
-| 1 | **Exact filter criterion.** The request gives three forms: profit 0 to 20%, raw score 0 to 1, and Score = 1. A probability between 0 and 1 covers every alert, so "raw score 0 to 1" probably means the 0-to-5 scale or the lowest band. Confirm that all three mean the same thing: **score band 1 (probability below 0.2)**. | Sleek Options / Vardhan | HL-3, HL-4 |
+| 1 | **Filter criterion and band edges.** The criterion is now **Score = 1** (raw score below 20%). Confirm it, and the rule for a raw score exactly on a band edge such as 0.20 (score 1 or score 2). | Sleek Options / Vardhan | HL-3, HL-4 |
 | 2 | **Score definition.** The 26-Sep notes say 0 to 5 by predicted profit range. KT-01 says 1 to 5 by probability band. Confirm which is correct. | Vardhan / Anand | HL-2, HL-3 |
 | 3 | **What "filter out" means.** Is the alert hidden from users on the SO Website, not sent to the webhook or trading, not published at all, or only marked? | Bhargav / Sleek Options | Goal 2 |
-| 4 | **Where the filter runs and who is affected:** all users, or specific products (for example the alert feed versus automated IBKR trading)? | Bhargav / Sleek Options | Goal 2 |
+| 4 | **Where the filter applies.** Alerts reach users and systems in several places: the SO Website alert list, and the alert webhook that feeds automated order placement. Is a Score 1 alert filtered everywhere or only in some places? | Bhargav / Sleek Options | Goal 2 |
 | 5 | **Accuracy needed to filter safely.** The baseline is about 60 to 70%, and no per-score accuracy is known. Filtering on band 1 may remove good alerts. Needs the per-score accuracy breakdown before the filter goes live. | Vardhan / Bhargav | Goal 2 |
 | 6 | **Goal 2 elaboration.** Goal 2 is in Phase 1 but needs a refinement session before it is pulled into a sprint. Decide who attends and when. | Anand / Bhargav | Goal 2 |
 | 7 | **Exact profit threshold and per-score accuracy** from the training notebook. | Vardhan | HL-2, HL-3, HL-10 |
