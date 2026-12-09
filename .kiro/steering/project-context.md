@@ -47,7 +47,7 @@ Use these **legal entity names** on all sign-off / contractual documents (SoW, P
 | Role | Legal entity name | Authorized signatory | Title |
 |------|-------------------|----------------------|-------|
 | Client | **SleekOptions Investment LLC** | Shekar Gupta Vinnakota Chandra (short: Chandu; email: shekar@sleekoptions.com) | Authorized Signatory |
-| Service Provider | **Dias Works** | Vinod Achanta | Authorized Signatory |
+| Service Provider | **DOTWEB IDEAS LLP** (reference name: Dias.Works) | Vinod Achanta | CEO & Founder (Authorized Signatory) |
 
 ## Rates & Commercials
 
