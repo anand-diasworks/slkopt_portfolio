@@ -72,6 +72,8 @@ Desktop.ini
 Project-Logistics/RetainerContract/
 # Scoring Model knowledge base (all content)
 03-ScoringModel/A-Scoring Knowledge Base/
+# Scoring Model ML filtering folder (all content)
+03-ScoringModel/1-ML-Filtering/
 
 # ============================================================
 # Personal reminder hooks (local only)
