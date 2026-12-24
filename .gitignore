@@ -74,7 +74,8 @@ Project-Logistics/RetainerContract/
 03-ScoringModel/A-Scoring Knowledge Base/
 # Scoring Model ML filtering folder (all content)
 03-ScoringModel/1-ML-Filtering/
-
+# Database
+02-ProdSupport\01-Datbase\archive
 # ============================================================
 # Personal reminder hooks (local only)
 # ============================================================
